@@ -1,0 +1,18 @@
+{
+ "shots": [
+  { "lines": [0], "place": "thames", "light": "day", "mood": "hook", "ambience": "wind" },
+  { "lines": [1], "place": "dock", "light": "day", "mood": "groove", "ambience": "beach" },
+  { "lines": [2], "place": "thames", "light": "golden", "mood": "escalate", "ambience": "beach" },
+  { "lines": [3], "place": "pump", "light": "day", "mood": "escalate", "ambience": "wind" },
+  { "lines": [4], "place": "parliament", "light": "warm", "mood": "groove", "ambience": "crowd" },
+  { "lines": [5], "place": "hall", "light": "golden", "mood": "escalate", "ambience": "wind" },
+  { "lines": [6], "place": "parliament", "light": "golden", "mood": "action", "ambience": "crowd" },
+  { "lines": [7], "place": "hall", "light": "warm", "mood": "action", "ambience": "crowd" },
+  { "lines": [8], "place": "office", "light": "warm", "mood": "suspense", "ambience": "room" },
+  { "lines": [9], "place": "board", "light": "night", "mood": "night", "ambience": "room" },
+  { "lines": [10], "place": "kitchen", "light": "night", "mood": "night", "ambience": "room" },
+  { "lines": [11], "place": "sewer", "light": "night", "mood": "action", "ambience": "wind" },
+  { "lines": [12], "place": "pump", "light": "day", "mood": "groove", "ambience": "wind" },
+  { "lines": [13], "place": "parliament", "light": "warm", "mood": "deadpan", "ambience": "room" }
+ ]
+}

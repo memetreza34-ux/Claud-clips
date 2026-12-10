@@ -1,0 +1,8 @@
+{
+ "comp": "GestankShort",
+ "out": "out/gestank",
+ "shots": "projects/gestank/shots_render.json",
+ "format": "short",
+ "width": 1080,
+ "height": 1920
+}

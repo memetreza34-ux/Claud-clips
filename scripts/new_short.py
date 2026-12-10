@@ -11,8 +11,7 @@ Creates (and never overwrites an existing file):
   projects/<name>/voice/lines.json, words.json         a one-line placeholder until tts.py and words.py replace them
   projects/<name>/audio/mix.wav                        1 s of silence until scripts/mix_audio.py writes the real mix
   src/videos/<name>/shots.ts                           timeline from the voice + shots.json (beat(id, word), A, B)
-  src/videos/<name>/sets.ts                            which set plays each shot (all on the placeholder set at first)
-  src/videos/<name>/stage.ts                           placeholder set: a lit floor, so every shot renders from day one
+  src/videos/<name>/sets.ts                           sets from the set library (src/sets), driven by shots.json
   src/videos/<name>/<Comp>.tsx                         the composition (src/lib/CodeShort.tsx)
 and registers the composition in src/Root.tsx. After the voice exists: `python3 scripts/new_short.py <name> --shots`
 rewrites shots.json with one shot per voice line (short) or per paragraph of lines (long, blank-line separated in the
@@ -72,8 +71,8 @@ def make_shots(name: str, long: bool) -> None:
     shots = []
     for i, g in enumerate(groups):
         prev = old["shots"][i] if i < len(old["shots"]) else {}
-        shots.append({"lines": g, "place": prev.get("place", "stage"), "light": prev.get("light", "warm")})
-    (proj / "shots.json").write_text(json.dumps({"shots": shots}, indent=1, ensure_ascii=False), encoding="utf-8")
+        shots.append({**{k: v for k, v in prev.items() if k != "lines"}, "lines": g, "place": prev.get("place", "labor"), "light": prev.get("light", "warm")})
+    (proj / "shots.json").write_text(json.dumps({**old, "shots": shots}, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"  shots.json: {len(shots)} shots from {len(lines)} voice lines")
 
 
@@ -106,7 +105,7 @@ def main() -> None:
                                  "format": fmt, "width": w, "height": h}, indent=1))
     write(proj / "voice/lines.json", json.dumps([{"id": 0, "text": "(placeholder)", "start": 0.0, "end": 3.0}], indent=1))
     write(proj / "voice/words.json", json.dumps([{"w": "(placeholder)", "s": 0.0, "e": 3.0}], indent=1))
-    write(proj / "shots.json", json.dumps({"shots": [{"lines": [0], "place": "stage", "light": "warm"}]}, indent=1))
+    write(proj / "shots.json", json.dumps({"shots": [{"lines": [0], "place": "labor", "light": "warm", "cam": ["weit"]}]}, indent=1))
     write(proj / "shots_render.json", json.dumps({"shots": []}))
     mix = proj / "audio/mix.wav"
     if not mix.exists():
@@ -127,41 +126,15 @@ export const PSHOTS: ShotRow[] = SHOTS.map((s, i) => ({{ ...s, light: (plan.shot
 export const PLACES = plan.shots.map((s) => s.place);
 export {{ words }};
 ''')
-    write(src / "stage.ts", f'''// Placeholder set: a lit floor and a sky, so every shot renders before its real place exists. Replace shot by shot
-// with real sets (start from a fitting set in src/videos/whalefull/, see .agents/skills/clip-pipeline/SETS.md).
-import * as THREE from "three";
-import {{ Batch, Kit, lam }} from "../pigeon/build";
-import {{ RoomWorld, ShotCam, Stage, camOf, dofOf }} from "../../lib/room";
-import {{ PSHOTS }} from "./shots";
+    write(src / "sets.ts", f'''// Sets of "{a.title or name}": every place comes from the set library (src/sets, catalogue src/sets/LIBRARY.md),
+// driven by projects/{name}/shots.json (place, cam, cast, text per shot). A gag only this clip needs: extend() a place
+// and pass it in places (see src/sets/clip.ts).
+import plan from "../../../projects/{name}/shots.json";
+import {{ librarySets }} from "../../sets/clip";
+import {{ Plan }} from "../../sets/place";
+import {{ PSHOTS, T }} from "./shots";
 
-const CAMS: Record<number, ShotCam> = Object.fromEntries(PSHOTS.map((s) => [s.id, {{
-  keys: [{{ f: s.a, pos: [0, 1.6, 5], look: [0, 1.3, 0], fov: 40 }}], creep: 0.001, cInf: [6] }}]));
-export const stageCam = camOf(CAMS, PSHOTS);
-export const stageDof = dofOf(CAMS);
-
-export class StageWorld extends RoomWorld {{
-  constructor(_kit: Kit) {{
-    super(stageCam, PSHOTS);
-    const b = new Batch();
-    const fl = new THREE.PlaneGeometry(40, 40); fl.rotateX(-Math.PI / 2);
-    b.add(fl, lam("stage{pascal(name)}", () => ({{ color: "#e6c189" }})));
-    b.build(this.root, false);
-  }}
-  protected stage(_id: number, _f: number, _light: number): Stage {{ return {{ places: [], fx: [] }}; }}
-}}
-''')
-    write(src / "sets.ts", f'''// Which set plays each shot of "{a.title or name}". Add a set: import its World and Dof, add it to MAKE under the
-// place name used in projects/{name}/shots.json ("place"). Shots whose place has no set yet play the placeholder.
-import {{ OwnSet }} from "../../lib/CodeShort";
-import {{ PSHOTS, PLACES }} from "./shots";
-import {{ StageWorld, stageDof }} from "./stage";
-
-const MAKE: Record<string, OwnSet> = {{
-  stage: {{ key: "stage", make: (k) => new StageWorld(k), dof: stageDof }},
-}};
-export const SETS: Record<number, OwnSet> = Object.fromEntries(PSHOTS.map((s, i) => [s.id, MAKE[PLACES[i]] ?? MAKE.stage]));
-/** shots that crossfade in: every change of place */
-export const XF = new Set(PSHOTS.filter((s, i) => i > 0 && PLACES[i] !== PLACES[i - 1]).map((s) => s.id));
+export const {{ SETS, XF }} = librarySets(plan as Plan, T, PSHOTS);
 ''')
     write(src / f"{comp}.tsx", f'''// "{a.title or name}" ({fmt}, {w}x{h}), built entirely in code on src/lib/CodeShort.tsx.
 import React from "react";

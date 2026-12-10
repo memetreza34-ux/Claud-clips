@@ -5,20 +5,22 @@
 // its canvas has drawn real frames before it shows. White flashes and an orange afterglow on the frames you pass.
 import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
 import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect, HueSaturationEffect } from "postprocessing";
 import { InkPass, noInkFallback } from "../videos/pigeon/ink";
 import { LensBlur } from "../videos/pigeon/lensblur";
-import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "../videos/pigeon/grade";
+import { GradeEffect, GradeParams, GRADES, GRADE_STRENGTH, gradeFor } from "../videos/pigeon/grade";
+import { WhipBlur } from "./whip";
+import { LightPool, POOLS } from "./pool";
 import { Kit } from "../videos/pigeon/build";
 import { loadProps } from "../videos/pigeon/props";
 import { Captions } from "./Captions";
 import { ShotRow } from "./room";
 
-type World = { root: THREE.Object3D; update: (id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) => THREE.Vector3 };
+type World = { root: THREE.Object3D; whipVel?: [number, number]; inside?: boolean; update: (id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) => THREE.Vector3 };
 type Dof = (id: number, f: number) => { cInf: number; focus?: (f: number) => [number, number, number] };
 /** one place: a key (shots with the same key share nothing but the code), how to build it, its depth of field */
 export type OwnSet = { key: string; make: (kit: Kit) => World; dof: Dof };
@@ -26,6 +28,9 @@ type Word = { w: string; s: number; e: number };
 export type CodeShortProps = {
   shots: ShotRow[]; sets: Record<number, OwnSet>; xf: Set<number>; audio: string; words: Word[];
   captions?: "short" | "long" | "none"; flashes?: number[]; glowAt?: number; background?: string;
+  /** shots rendered in Blender (scripts/blender/render.py): shot id -> folder under public/ holding <clip frame>.jpg,
+   *  or { dir, step } when only every step-th frame of the shot was rendered (render.py --step) */
+  plates?: Record<number, string | { dir: string; step: number }>;
 };
 const FADE = 8, PRE = 10;
 
@@ -35,7 +40,7 @@ const makeBloom = (h: number) => {
   mip.setSize = (w: number, hh: number) => setSize(Math.round((h * w) / Math.max(hh, 1)), h);
   return b;
 };
-const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
+const fwd = new THREE.Vector3(), fpt = new THREE.Vector3(), scr = new THREE.Vector3();
 type Warm = { h: number; done: boolean };
 const release = (w: Warm) => { if (!w.done) { w.done = true; continueRender(w.h); } };
 
@@ -47,17 +52,62 @@ const useKit = () => {
   return kit;
 };
 
-const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet; h: number }> = ({ id, f, kit, warm, set, h }) => {
+const GRADE_NIGHT: GradeParams = {
+  ky: [0.02, 0.11, 0.27, 0.56, 0.84, 0.96, 1],
+  sat: [0.95, 1.12, 1.24],
+  tintS: [0.026, -0.008],
+  tintM: [0.014, -0.004],
+  tintH: [0, 0.004],
+  vig: [0.22, 0.38],
+};
+
+/** rooms (look probe 2026-12-09): the reference's interiors are dark, rich and warm, with deep coloured corners.
+ *  Firmer S-curve with lifted (not crushed) blacks, more saturation in the mids, warm highlights, violet shadows,
+ *  a strong vignette. */
+const GRADE_INSIDE: GradeParams = {
+  ky: [0.035, 0.1, 0.25, 0.53, 0.81, 0.945, 1],
+  sat: [1.2, 1.4, 1.2],
+  tintS: [0.02, 0.0],
+  tintM: [-0.02, 0.018],
+  tintH: [-0.03, 0.02],
+  vig: [0.55, 0.22],
+};
+const POOL_INSIDE = { strength: 0.85, radius: 0.6, shade: [0.36, 0.34, 0.62] as [number, number, number], warm: [1.08, 1.0, 0.9] as [number, number, number] };
+
+const applyGrade = (fx: GradeEffect, light: ShotRow["light"], inside = false) => {
+  const tag = fx as unknown as { _light?: string };
+  const key = inside ? "in-" + light : light;
+  if (tag._light === key) return;
+  if (inside) {
+    fx.set(GRADE_INSIDE);
+    fx.amount = 1;
+    tag._light = key;
+  } else if (light === "golden" || light === "day") {
+    gradeFor(fx, light);
+  } else if (light === "warm") {
+    fx.set(GRADES.day, GRADES.golden, 0.28);
+    fx.amount = 1;
+    tag._light = light;
+  } else {
+    fx.set(GRADE_NIGHT);
+    fx.amount = 1;
+    tag._light = light;
+  }
+};
+
+const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet; h: number; light: ShotRow["light"] }> = ({ id, f, kit, warm, set, h, light }) => {
   const { camera, scene } = useThree();
   const world = useMemo(() => set.make(kit), [kit, set]);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
+    whip: new WhipBlur(),
     bloom: makeBloom(h),
     tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
     grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
-    sat: new HueSaturationEffect({ saturation: 0.12 }),
-    vig: new VignetteEffect({ offset: 0.32, darkness: 0.42 }),
+    pool: new LightPool(),
+    sat: new HueSaturationEffect({ saturation: 0.08 }),
+    vig: new VignetteEffect({ offset: 0.34, darkness: 0.36 }),
   }), [camera, scene, h]);
   useEffect(() => () => fx.ink.dispose(), [fx]);
   useEffect(() => {
@@ -72,9 +122,11 @@ const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet
       <primitive object={fx.ink} dispose={null} />
       <primitive object={fx.lens.pre} dispose={null} />
       <primitive object={fx.lens.main} dispose={null} />
+      <primitive object={fx.whip} dispose={null} />
       <primitive object={fx.bloom} dispose={null} />
       <primitive object={fx.tone} dispose={null} />
       <primitive object={fx.grade} dispose={null} />
+      <primitive object={fx.pool} dispose={null} />
       <primitive object={fx.sat} dispose={null} />
       <primitive object={fx.vig} dispose={null} />
     </EffectComposer>
@@ -85,9 +137,14 @@ const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet
   const d = set.dof(id, f);
   cam.getWorldDirection(fwd);
   if (d.focus) fpt.set(...d.focus(f)); else fpt.copy(target);
+  // light pool around the subject: its screen position, nudged up toward the faces
+  scr.copy(fpt).project(cam);
+  fx.pool.set((scr.x + 1) / 2, (scr.y + 1) / 2 + 0.05, cam.aspect, world.inside ? POOL_INSIDE : POOLS[light]);
   fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
   fx.lens.cInf = d.cInf;
-  gradeFor(fx.grade, "day");
+  const wv = world.whipVel;
+  fx.whip.setVel(wv ? wv[0] : 0, wv ? wv[1] : 0);
+  applyGrade(fx.grade, light, !!world.inside);
   return (
     <>
       <primitive key={world.root.uuid} object={world.root} dispose={null} />
@@ -98,15 +155,25 @@ const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet
 
 const ShotView: React.FC<{ id: number; kit: Kit; from: number; p: CodeShortProps }> = ({ id, kit, from, p }) => {
   const t = useCurrentFrame(), { width, height } = useVideoConfig();
-  const f = from + t, a = p.shots[id - 1].a, set = p.sets[id];
+  const f = from + t, sh = p.shots[id - 1], a = sh.a, set = p.sets[id];
   const alpha = p.xf.has(id) ? Math.max(0, Math.min(1, (f - (a - FADE) + 1) / (FADE + 1))) : 1;
-  const warm = useMemo<Warm>(() => ({ h: delayRender("warm up " + set.key + id), done: false }), [set, id]);
+  const plate = p.plates?.[id];
+  const warm = useMemo<Warm>(() => (plate ? { h: 0, done: true } : { h: delayRender("warm up " + set.key + id), done: false }), [set, id, plate]);
   useEffect(() => () => release(warm), [warm]);
+  if (plate) {
+    const dir = typeof plate === "string" ? plate : plate.dir, step = typeof plate === "string" ? 1 : plate.step;
+    const pf = Math.min(sh.b - 1, Math.max(a, f)), shown = a + Math.floor((pf - a) / step) * step;
+    return (
+      <AbsoluteFill style={{ opacity: alpha }}>
+        <Img src={staticFile(`${dir}/${shown}.jpg`)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ opacity: alpha }}>
       <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
         camera={{ fov: 40, near: 0.2, far: 1500 }}>
-        <Inner id={id} f={Math.max(a, f)} kit={kit} warm={warm} set={set} h={height} />
+        <Inner id={id} f={Math.max(a, f)} kit={kit} warm={warm} set={set} h={height} light={sh.light} />
       </ThreeCanvas>
     </AbsoluteFill>
   );

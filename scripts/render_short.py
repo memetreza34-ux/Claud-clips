@@ -37,6 +37,7 @@ SHORTS = {
     "whale": ("WhaleShort", "out/whale", "projects/whale/shots_render.json"),
     "whalefull": ("WhaleFullShort", "out/whale", "projects/whale/shots_render.json"),
     "whalecode": ("WhaleCodeShort", "out/whale", "projects/whale/code_shots.json"),
+    "gestank_blender": ("GestankBlenderShort", "out/gestank", "projects/gestank/shots_render.json"),
 }
 
 
@@ -149,9 +150,11 @@ def main() -> None:
     times: dict[str, float] = {}
     raw = OUT / f"{a.short}_{a.name}_raw.mp4"
     final = OUT / f"{a.short}_{a.name}.mp4"
-    # full resolution: one tab is faster AND clean (measured on frames 150-420: 1 tab 71 s / 0 glitches, 2 tabs 90 s /
-    # 1 glitch; with 2 tabs under memory pressure v15 came out with 269 glitched frames)
-    tabs = a.tabs or (4 if a.draft else 1)
+    # Single Chrome tab avoids multi-tab WebGL viewport-tiling glitches and was measured faster & clean even for drafts
+    tabs = a.tabs or 1
+
+    if not a.frames and (ROOT / "src/videos" / a.short).exists():
+        run("code_check", [sys.executable, "scripts/code_check.py", a.short, "--strict-tex"], times)
 
     if a.chunk and not a.frames:
         # long videos: parts of `chunk` frames, each rendered (and repaired) on its own; parts already there are kept,

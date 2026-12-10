@@ -85,3 +85,16 @@ in the look above, moved by our Remotion camera with our 2D effects on top (`src
 - The warm key is fixed per shot from the shot's first camera; when it lights the back of the subject (whale, back
   wall) seed the shot's sun from the front-right (az ~125, el ~30) via RoomWorld's sunCache, as office.ts and beach.ts do.
 - A 14 m prop seen from close fills the frame as one flat colour: frame it from higher and further away.
+
+## Lessons from ratten v2 (2026-11-25, real MP4 review)
+- **Dynamic CanvasTextures must set `tex.needsUpdate = true`:** any custom 2D canvas board/gauge (`LiveBoard`) without `needsUpdate = true` freezes on its first rendered frame in multi-frame Chrome runs and flashes sporadically on patched/new chunks.
+- **Keep camera paths clean, unobstructed, and un-jittered:**
+  - Never zig-zag lateral camera keyframes (`left -> right -> center`); pair directional push-ins with clean framing where named subjects and targets (e.g. windows/signs/characters) both stay cleanly inside frame.
+  - Check every 3D foreground prop against camera rays so plants, lamps, or cards (`stamp_4` hovering in front of faces) never cross the lens or occlude characters.
+  - Avoid multi-frame alternating `n % 2` roll `kicks` (15 Hz strobing reads as stuttering/hanging); use one smooth damped impulse instead, and avoid holding idle > ~10 frames mid-shot.
+- **Exact word matching & grounded props:** match `beat()` safely so substrings (`"Baum"` hitting `"Apfelbaum"`) cannot trigger early punches; draw held tools (scissors, axe, stamp) attached to hands/handles rather than floating mid-air cards, and watch the actual rendered MP4 (not only contact sheets) before sign-off.
+
+
+## Wackelbrücke – 2026-12-02
+- Tilt and translate the bridge deck against a fixed skyline so the lateral motion reads. Show the feet and the rail grip in separate inserts.
+- Use one close-up of the experimental damper and one under the bridge to show the same movement in context. Keep the camera drifting slightly once the piston slows.

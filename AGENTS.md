@@ -25,9 +25,11 @@ the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles
 | New clip | `python3 scripts/new_short.py <name> --title "..."` (`--long` for 16:9) |
 | Check the script | `python3 scripts/script_check.py projects/<name>` |
 | Voice, word timings, shots | `~/claud-clips-work/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, `python3 scripts/words.py projects/<name>/voice`, `python3 scripts/new_short.py <name> --shots` |
+| Code check (before render) | `python3 scripts/code_check.py <name>` (catches frozen CanvasTextures, zig-zag cams, lens-blocking props, late beats) |
 | Stills (bundle cached) | `WITH_PUBLIC=1 node scripts/stills.mjs <Comp> out/<name>_test/sb_ <frames> 0.3` |
 | Sound | `~/claud-clips-work/venv-qwen/bin/python scripts/mix_audio.py <name>` |
 | Draft / final | `python3 scripts/render_short.py v1 --short <name> --draft` / `... final --short <name> --detach` (long: `--chunk 3000`) |
+| Blender shots (better light) | `scripts/blender/README.md`: export, `blender -b -P scripts/blender/render.py -- ...`, `plates` in the composition |
 | Types | `npx tsc --noEmit -p .` |
 | To the T7 | `python3 scripts/to_t7.py <name>` (then `--clean` after asking) |
 

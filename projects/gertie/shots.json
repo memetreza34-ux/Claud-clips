@@ -1,0 +1,21 @@
+{"shots": [
+ {"lines": [0], "place": "bruecke", "light": "day", "mood": "hook", "ambience": "wind",
+  "cam": ["totale", "deck_hoch@zerrissen|cut"], "fx": {"welle": "", "reissen": "zerrissen"}, "kick": ["zerrissen"], "crowd": 6},
+ {"lines": [1], "place": "bruecke", "light": "golden", "mood": "groove", "ambience": "wind",
+  "cam": ["deck", "deck_tief@Teppich|cut"], "fx": {"welle": "Teppich"}, "crowd": 8,
+  "cast": [{"who": "passant", "at": "vorne", "on": [{"word": "Teppich", "expr": "shock", "arms": ["reach", "reach"]}]}]},
+ {"lines": [2], "place": "bruecke", "light": "day", "mood": "groove", "ambience": "crowd",
+  "cam": ["deck_hoch", "deck_nah@Schaukeln|cut"], "fx": {"welle": ""}, "punch": ["Schaukeln"], "crowd": 14,
+  "cast": [{"who": "dame", "at": "vorne", "expr": "laugh", "arms": ["up", "wave"]}]},
+ {"lines": [3], "place": "bruecke", "light": "warm", "mood": "action", "ambience": "wind",
+  "cam": ["totale_links", "deck_hoch@reißt|cut"], "fx": {"verdrehen": "verdrehen", "reissen": "reißt"}, "kick": ["reißt"]},
+ {"lines": [4], "place": "labor", "light": "warm", "mood": "suspense", "ambience": "room",
+  "cam": ["pult"], "punch": ["Stahlbrücke"], "text": {"monitor": "SCHWINGUNG / WIND"},
+  "cast": [{"who": "forscher", "at": "pult", "expr": "nervous", "arms": ["temple", "hang"], "look": -0.3, "hold": "clipboard"}]},
+ {"lines": [5], "place": "labor", "light": "warm", "mood": "groove", "ambience": "room",
+  "cam": ["werkbank", "weit@Schaukel"], "text": {"plan": "WIND IM TAKT\n+ + + + = RIESIG"},
+  "cast": [{"who": "forscher", "at": "werkbank", "on": [{"word": "Takt", "arms": ["point", "hang"], "expr": "smile"}]}]},
+ {"lines": [6], "place": "bruecke", "light": "golden", "mood": "deadpan", "ambience": "wind",
+  "cam": ["gelaender"], "kick": ["biss"],
+  "cast": [{"who": "forscher", "at": "gelaender", "on": [{"word": "biss", "expr": "pained", "arms": ["cheek", "hang"]}]}]}
+]}

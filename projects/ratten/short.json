@@ -1,0 +1,8 @@
+{
+ "comp": "RattenShort",
+ "out": "out/ratten",
+ "shots": "projects/ratten/shots_render.json",
+ "format": "short",
+ "width": 1080,
+ "height": 1920
+}

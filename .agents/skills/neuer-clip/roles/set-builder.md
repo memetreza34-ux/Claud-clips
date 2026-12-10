@@ -14,10 +14,9 @@ Rules
   depth of field `dofOf(CAMS)`; frames and beats from `./shots` (`A(id)`, `beat(id, "word")`).
 - Start from a finished set in `../SETS.md` when the place is similar; redress it. Otherwise build from geometry
   (Batch + boxGeo / extrude / lathe), painted canvas textures (`ctex`), materials (`lam`), Kenney furniture (`placeProp`).
-- Fill the frame: foreground framing objects, mid props, a far layer, sky or back wall. Saturated colours, never pure
-  black. Heads white. Faces and the joke prop in the upper 60 % of a short (captions at 64 %) / middle band of a long video.
-- Story-critical effects in 3D (chunks, clouds, flying things), small ones as cards. If the key light falls on the back of
-  your subject, `this.seedSun(id, 125, 30)`.
+- Fill the frame on 3 depth planes: near **blurred foreground framing edge props** (0.40-0.65m off-center ray, `cInf 10-15`, never crossing lens center), dense **mid-ground 3D details** (window sills, trim, drawers, pipes, curbs, cross-section cutaways so `InkPass` draws crisp 2-3px edges), and **atmospheric distance** (`this.addSkyDome()` + horizon fog outdoors, or distant lit rooms/sky views indoors). Saturated, bright clean surfaces (`L* 65-80`, never muddy dark greys). Heads white `#fbf8f2`. Faces and key props clean inside upper 60% safe zone.
+- Never slap floating yellow/red text badges (`"ALARM!"`, `"1858!"`) over heads — let physical acting, props attached directly inside hands (`personAt` / `personSide`), deadpan expressions, `blinkAt(f, seed, [beatFrames])`, `floorPool()` pools, and Close-Up / Insert angles (`cut: true` or `whip: true`, `focus: V3`) tell the story.
+- Keep `LiveCanvas` (`tex.needsUpdate = true`) on animated 2D boards/gauges; avoid zig-zag `pos.x` keyframes; use exact words in `beat(id, word)`. Preserve dramatic directional shadows (`golden` backlight casts silhouettes; only call `seedSun` when back-wall/face falls into mud).
 - Check yourself: at most two rounds of stills, all frames of a round in ONE call, scale 0.3:
   `WITH_PUBLIC=1 node scripts/stills.mjs <Comp> out/<name>_test/<place>_ <frames> 0.3` and look at every still.
 - Report in under 150 words: the file, the shots it covers, the still paths, anything not fixed.

@@ -1,0 +1,8 @@
+{
+ "comp": "MilleniumShort",
+ "out": "out/millenium",
+ "shots": "projects/millenium/shots_render.json",
+ "format": "short",
+ "width": 1080,
+ "height": 1920
+}

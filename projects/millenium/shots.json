@@ -1,0 +1,121 @@
+{
+  "shots": [
+    {
+      "lines": [
+        0
+      ],
+      "place": "thames",
+      "light": "day",
+      "mood": "hook",
+      "ambience": "wind"
+    },
+    {
+      "lines": [
+        1
+      ],
+      "place": "thames",
+      "light": "golden",
+      "mood": "groove",
+      "ambience": "crowd"
+    },
+    {
+      "lines": [
+        2
+      ],
+      "place": "thames",
+      "light": "day",
+      "mood": "escalate",
+      "ambience": "crowd"
+    },
+    {
+      "lines": [
+        3
+      ],
+      "place": "thames",
+      "light": "day",
+      "mood": "action",
+      "ambience": "crowd"
+    },
+    {
+      "lines": [
+        4
+      ],
+      "place": "thames",
+      "light": "warm",
+      "mood": "suspense",
+      "ambience": "wind"
+    },
+    {
+      "lines": [
+        5
+      ],
+      "place": "lab",
+      "light": "warm",
+      "mood": "suspense",
+      "ambience": "room"
+    },
+    {
+      "lines": [
+        6
+      ],
+      "place": "lab",
+      "light": "warm",
+      "mood": "groove",
+      "ambience": "room"
+    },
+    {
+      "lines": [
+        7
+      ],
+      "place": "lab",
+      "light": "warm",
+      "mood": "groove",
+      "ambience": "room"
+    },
+    {
+      "lines": [
+        8
+      ],
+      "place": "lab",
+      "light": "warm",
+      "mood": "escalate",
+      "ambience": "room"
+    },
+    {
+      "lines": [
+        9
+      ],
+      "place": "lab",
+      "light": "warm",
+      "mood": "groove",
+      "ambience": "room"
+    },
+    {
+      "lines": [
+        10
+      ],
+      "place": "under",
+      "light": "day",
+      "mood": "groove",
+      "ambience": "wind"
+    },
+    {
+      "lines": [
+        11
+      ],
+      "place": "thames",
+      "light": "golden",
+      "mood": "groove",
+      "ambience": "crowd"
+    },
+    {
+      "lines": [
+        12
+      ],
+      "place": "thames",
+      "light": "golden",
+      "mood": "deadpan",
+      "ambience": "wind"
+    }
+  ]
+}

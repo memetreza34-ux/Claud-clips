@@ -54,7 +54,34 @@ for i in range(len(diff)):
     else:
         if run_start is not None and i - run_start >= 12: frozen.append((run_start, i))
         run_start = None
+stagnant, st_start = [], None
+for i in range(len(diff)):
+    if diff[i] < 0.70 and (i + 1) not in planned:
+        st_start = i if st_start is None else st_start
+    else:
+        if st_start is not None and i - st_start >= 8: stagnant.append((st_start, i))
+        st_start = None
+g_sub = luma[:, ::4, ::4]  # 80x45 grayscale for fast split-tiling & strobe detection
+gh = g_sub.shape[1]
+splits = []
+for m in range(n):
+    for dy in range(gh // 2 - 4, gh // 2 + 5):
+        a, b = g_sub[m, :gh - dy].ravel(), g_sub[m, dy:].ravel()
+        sd = float(np.std(a))
+        if sd > 0.015 and float(np.std(b)) > 0.015 and float(np.corrcoef(a, b)[0, 1]) > 0.62 and float(np.mean(np.abs(a - b))) < 0.45 * sd:
+            splits.append(m)
+            break
+strobes = []
+for t in range(1, n - 1):
+    if t in planned or (t + 1) in planned:
+        continue
+    da = float(np.mean(np.abs(g_sub[t] - g_sub[t - 1])))
+    db = float(np.mean(np.abs(g_sub[t + 1] - g_sub[t])))
+    dc = float(np.mean(np.abs(g_sub[t + 1] - g_sub[t - 1])))
+    if da > 0.012 and db > 0.012 and dc < 0.72 * min(da, db):
+        strobes.append(t)
 R.append(f"FRAMES {n}; black {black[:20]}; unplanned white {white[:20]}; frozen spans >=12f {frozen[:20]}")
+R.append(f"GLITCHES split_tiled {splits[:20]}; stagnant >=8f(diff<0.7) {stagnant[:20]}; strobe/pingpong {strobes[:20]}")
 R.append(f"POPS (unplanned frame-diff spikes > 3x local median): {pops[:40]}")
 R.append(f"MOTION mean diff {diff.mean():.2f}; frames with diff<0.3 (held): {int((diff < 0.3).sum())} ({(diff < 0.3).mean() * 100:.0f}%)")
 

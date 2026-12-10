@@ -101,8 +101,8 @@ def main() -> None:
     ap.add_argument("out", type=Path)
     ap.add_argument("--voice", default=None)
     ap.add_argument("--speed", type=float, default=None)
-    ap.add_argument("--gap", type=float, default=0.05)
-    ap.add_argument("--max-pause", type=float, default=0.12)
+    ap.add_argument("--gap", type=float, default=0.04)
+    ap.add_argument("--max-pause", type=float, default=0.10)
     ap.add_argument("--engine", choices=["qwen", "piper"], default="qwen", help="German only")
     ap.add_argument("--ref", type=Path, default=Path("voice-ref/meine-stimme.wav"))
     ap.add_argument("--seed", type=int, default=2)
@@ -124,7 +124,7 @@ def main() -> None:
         def speak(text: str) -> tuple[np.ndarray, int]:
             mx.random.seed(args.seed)
             parts = list(qwen.generate(text=de_years(respell(text, say)), ref_audio=ref_audio, ref_text=ref_text,
-                                       lang_code="german", speed=args.speed or 1.0))
+                                       lang_code="german", speed=args.speed or 1.15))
             return np.concatenate([np.array(r.audio) for r in parts]).astype(np.float32), parts[0].sample_rate
     elif german:
         from piper import PiperVoice, SynthesisConfig

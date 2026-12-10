@@ -1,0 +1,36 @@
+{
+ "people": {
+  "ingenieurin": {"skin": "#fbf8f2", "jacket": "#4d7bba", "pants": "#31374f", "boots": "#292337", "hat": "hair", "hair": "#8c5a36", "belt": "#762d43"}
+ },
+ "shots": [
+  {"lines": [0], "place": "bruecke", "light": "day", "mood": "hook", "ambience": "wind",
+   "cam": ["deck_nah"], "punch": ["schließen"], "crowd": 6,
+   "cast": [{"who": "passant", "at": "vorne", "expr": "neutral", "on": [{"word": "schließen", "expr": "shock", "arms": ["reach", "reach"]}]}]},
+  {"lines": [1], "place": "bruecke", "light": "golden", "mood": "groove", "ambience": "crowd", "cam": ["totale"], "crowd": 14},
+  {"lines": [2], "place": "bruecke", "light": "day", "mood": "escalate", "ambience": "crowd", "cam": ["deck", "deck_hoch@Menschen"], "crowd": 16},
+  {"lines": [3], "place": "bruecke", "light": "day", "mood": "action", "ambience": "crowd",
+   "cam": ["deck_hoch", "deck_nah@rechts|cut"], "kick": ["links", "rechts"], "crowd": 16,
+   "cast": [{"who": "dame", "at": "vorne", "on": [{"word": "links", "expr": "shock", "arms": ["up", "reach"]}, {"word": "fest", "expr": "nervous"}]}]},
+  {"lines": [4], "place": "bruecke", "light": "warm", "mood": "suspense", "ambience": "wind",
+   "cam": ["gelaender", "totale_links@gesperrt|cut"],
+   "cast": [{"who": "arbeiter", "at": "gelaender", "arms": ["reach", "hang"], "expr": "nervous"}]},
+  {"lines": [5], "place": "labor", "light": "warm", "mood": "suspense", "ambience": "room",
+   "cam": ["pult", "pult_nah@Schaukeln"], "text": {"monitor": "QUERBEWEGUNG / ZEIT"},
+   "cast": [{"who": "ingenieurin", "at": "pult", "arms": ["hip", "hang"], "look": -0.35,
+     "on": [{"word": "Stahlbrücke", "arms": ["point", "cheek"]}, {"word": "Schaukeln", "expr": "nervous"}]}]},
+  {"lines": [6], "place": "labor", "light": "warm", "mood": "groove", "ambience": "room", "cam": ["pruefstand"], "kick": ["Schritt"]},
+  {"lines": [7], "place": "labor", "light": "warm", "mood": "groove", "ambience": "room",
+   "cam": ["weit", "pruefstand@Gleichgewicht"],
+   "cast": [{"who": "passant", "at": "pruefstand_l", "arms": ["reach", "hang"], "on": [{"word": "Gleichgewicht", "expr": "nervous", "arms": ["up", "reach"]}]},
+            {"who": "assistent", "at": "pruefstand_r", "facing": -1}]},
+  {"lines": [8], "place": "labor", "light": "warm", "mood": "escalate", "ambience": "room",
+   "cam": ["werkbank"], "text": {"plan": "SCHRITT + SCHWANKEN\nLeute -> Brücke\nBrücke -> Leute"}},
+  {"lines": [9], "place": "labor", "light": "warm", "mood": "groove", "ambience": "room",
+   "cam": ["weit", "maschine@Stoßdämpfer"], "punch": ["Stoßdämpfer"],
+   "cast": [{"who": "ingenieurin", "at": "werkbank", "expr": "neutral", "on": [{"word": "schluckt", "arms": ["point", "hang"], "expr": "smile"}]}]},
+  {"lines": [10], "place": "bruecke", "light": "warm", "mood": "suspense", "ambience": "wind", "cam": ["unter_deck"], "punch": ["Dämpfer"]},
+  {"lines": [11], "place": "bruecke", "light": "golden", "mood": "groove", "ambience": "crowd", "cam": ["totale_links"], "crowd": 14},
+  {"lines": [12], "place": "bruecke", "light": "golden", "mood": "deadpan", "ambience": "crowd", "cam": ["deck"], "crowd": 8,
+   "cast": [{"who": "passant", "at": "vorne", "expr": "stern", "on": [{"word": "trotzdem", "expr": "smile_closed"}]}]}
+ ]
+}

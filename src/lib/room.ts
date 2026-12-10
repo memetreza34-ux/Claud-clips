@@ -9,10 +9,22 @@ import * as THREE from "three";
 import { Batch, quad, boxGeo, V } from "../videos/pigeon/build";
 import { Pen, fxContact } from "../videos/pigeon/toon";
 import { LIGHTS, LOOK, LightPreset } from "../videos/pigeon/lights";
+import { cloudHD, ctex } from "../videos/pigeon/paint";
+
+const LOOK_NIGHT = {
+  sky: { c: ["#1d2c5e", "#162450", "#111c42", "#0c1535", "#080e28"], e: [0, 4, 12, 24, 45] },
+  water: { near: "#0c2548", mid: "#133a6e", far: "#1a4a82", crest: "#4da2c8", trough: "#081832", glint: "#dce8ff", shade: [0.32, 0.36, 0.62] as [number, number, number] },
+  cloud: { lit: "#4c5c94", mid: "#354173", shade: "#222952" },
+  bounce: [0.01, 0.015, 0.05] as [number, number, number],
+  sat: 1.05,
+};
+
+const WARM_LOOK = { ...LOOK.day, bounce: [0.02, 0.01, 0.0] as [number, number, number], sat: 1.08 };
+const lookOf = (l: ShotRow["light"]) => (l === "golden" ? LOOK.golden : l === "night" ? LOOK_NIGHT : l === "warm" ? WARM_LOOK : LOOK.day);
 
 /** warm interior evening instead of the bridge's backlit sunset (which turned rooms violet and dark): lamp-warm key,
  *  soft lilac shade, no deep crush */
-const EVENING: LightPreset = { ...LIGHTS.golden, el: 28, lit: [1.5, 1.12, 0.8], shade: [0.4, 0.35, 0.46], lift: [0.08, 0.07, 0.09],
+const EVENING: LightPreset = { ...LIGHTS.golden, el: 28, lit: [1.6, 1.16, 0.8], shade: [0.27, 0.25, 0.43], lift: [0.05, 0.05, 0.1],
   charTint: [1.0, 0.9, 0.8], charShade: 0.88, sideTint: [0.92, 0.88, 0.94], sunCol: "#ffd9a8", sunI: 2.6, sky: "#f3d9c0", hemiI: 0.6, fog: "#e9c9a8", actorShadow: false };
 /** night for the explanation (tutorial: "a deep night blue right as the explanation begins"): warm lamp key on deep blue
  *  shade, characters cooled toward the room's blue */
@@ -20,16 +32,26 @@ const NIGHT: LightPreset = { ...LIGHTS.day, el: 35, lit: [1.3, 1.06, 0.82], shad
   charTint: [0.8, 0.84, 1.05], charShade: 0.82, sideTint: [0.74, 0.8, 1.0], sunCol: "#ffd6a0", sunI: 2.3, sky: "#3a4f8a",
   ground: "#2a2440", hemiI: 0.35, fog: "#1e2a55", actorShadow: false };
 /** warm low afternoon key from the right, blue-violet shade (shot-judge round 1: "no warm key against violet shade") */
-const WARM: LightPreset = { ...LIGHTS.day, az: 70, el: 24, lit: [1.62, 1.3, 0.98], shade: [0.3, 0.27, 0.48], lift: [0.06, 0.05, 0.13],
+const WARM: LightPreset = { ...LIGHTS.day, az: 70, el: 24, lit: [1.7, 1.32, 0.96], shade: [0.21, 0.2, 0.42], lift: [0.04, 0.04, 0.12],
   charTint: [1.0, 0.93, 0.85], charShade: 0.86, sideTint: [0.9, 0.86, 0.98], sunCol: "#ffc27a", sunI: 2.6, sky: "#9fc4ff", ground: "#6c5fa8", hemiI: 0.55 };
 const lightOf = (l: "day" | "golden" | "night" | "warm") => (l === "golden" ? EVENING : l === "night" ? NIGHT : l === "warm" ? WARM : LIGHTS.day);
+/** interiors (no sky dome): the reference's rooms are dark and rich, lit by lamps you can see. Deeper shade, a warm but
+ *  lower key so the lamp pools read, characters a touch darker (look probe 2026-12-09). Exteriors keep the presets above. */
+const INSIDE: Record<ShotRow["light"], LightPreset> = {
+  day: { ...WARM, az: 60, el: 30, lit: [1.3, 1.12, 0.9], shade: [0.13, 0.13, 0.25], lift: [0.02, 0.02, 0.06], charTint: [1.0, 0.93, 0.84], charShade: 0.8 },
+  warm: { ...WARM, el: 30, lit: [0.82, 0.6, 0.38], shade: [0.1, 0.075, 0.13], lift: [0.01, 0.01, 0.04], charTint: [1.0, 0.89, 0.76], charShade: 0.78 },
+  golden: { ...EVENING, lit: [1.35, 0.92, 0.58], shade: [0.11, 0.09, 0.22], lift: [0.02, 0.02, 0.07], charTint: [1.0, 0.85, 0.7], charShade: 0.78 },
+  night: { ...NIGHT, lit: [1.0, 0.82, 0.62], shade: [0.07, 0.09, 0.24], lift: [0.01, 0.02, 0.07], charShade: 0.76 },
+};
+/** practical lamps in rooms: stronger, so their pools carry the light */
+const LAMP_INSIDE = 1.3;
 export const isNight = (SH: ShotRow[], id: number) => SH[id - 1].light === "night";
 import { TONE, CHAR, untone } from "../videos/pigeon/shade";
 import { NOINK } from "../videos/pigeon/ink";
 import { Pool, Actor, Fx, Place, FxPlace } from "../videos/pigeon/cast";
 export type ShotRow = { id: number; a: number; b: number; light: "day" | "golden" | "night" | "warm" };
 import { drawPigeon, PigeonOpts } from "../videos/pigeon/pcast";
-import { FrontOpts, Outfit, bodyFront } from "../videos/pigeon/toon";
+import { FrontOpts, SideOpts, Outfit, bodyFront, bodySide } from "../videos/pigeon/toon";
 
 export type V3 = [number, number, number];
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -52,50 +74,83 @@ export const rad = (d: number) => (d * Math.PI) / 180;
 /** reactions land 2 frames before their word */
 export const LEAD = 2;
 export const q = (v: number) => Math.round(v * 40) / 40;
-/** blink: closed for 3 frames every ~1.7 s, staggered per character */
-export const blinkAt = (f: number, seed: number) => ((f + seed * 17) % 52) < 3;
+/** 4-frame natural blink (motion.md 5.3: half / shut / shut / half), irregular 0.5-2.3s gaps, plus blink on expression swaps */
+const BLINK_LID: (0.5 | 1)[] = [0.5, 1, 1, 0.5];
+export const blinkAt = (f: number, seed: number, swaps: number[] = []): 0 | 0.5 | 1 => {
+  for (const fs of swaps) {
+    const k = f - (fs - LEAD) + 1;
+    if (k >= 0 && k < 4) return BLINK_LID[k];
+  }
+  const h = (n: number) => {
+    const v = Math.sin(seed * 91.7 + n * 173.3) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  let cur = -Math.round(45 * h(0));
+  for (let n = 1; cur <= f + 4 && n < 220; n++) {
+    const k = f - cur;
+    if (k >= 0 && k < 4) return BLINK_LID[k];
+    cur += 16 + Math.round(52 * h(n));
+  }
+  return 0;
+};
 /** one peck: down at frame `at`, up again 8 frames later */
 export const peckAt = (f: number, at: number) => { const d = f - (at - 4); return d < 0 || d > 12 ? 0 : d < 4 ? d / 4 : 1 - (d - 4) / 8; };
 
 // ---------------- cameras ----------------
-export type Key = { f: number; dur?: number; pos: V3; look: V3; fov: number; roll?: number; path?: V3[] };
-/** keys glide in over `dur` frames from the previous key; creep = fov shrink per frame of the hold; punch words push
- *  0.4 %/f for 20 f; kicks flip the roll every frame for 7 f; cInf = lens blur per key */
-export type ShotCam = { keys: Key[]; creep: number; punch?: number[]; kicks?: number[]; cInf: number[]; drift?: V3 };
-/** default slow dolly over every shot (metres, camera space: right, up, forward): parallax instead of a frozen frame */
-const DRIFT: V3 = [0.06, 0.02, 0.2]; // mostly a slow push-in, a hint of sideways parallax
-export type Cam = { pos: V3; look: V3; fov: number; roll: number };
+export type Key = { f: number; dur?: number; cut?: boolean; whip?: boolean; pos: V3; look: V3; fov: number; roll?: number; path?: V3[]; focus?: V3 };
+/** keys glide in over `dur` frames from the previous key (or snap cleanly on `cut: true`); `whip: true` adds directional blur;
+ *  creep = fov shrink per frame; punch pushes 0.4%/f; kicks smoothly impulse roll; cInf = lens blur per key */
+export type ShotCam = { keys: Key[]; creep: number; punch?: number[]; kicks?: number[]; cInf: number[]; drift?: V3; noArrive?: boolean; direct?: boolean };
+/** Regie (Ricks Clips comparison 2026-11-28: our shots were all frontal, eye-level stage views). Unless a shot sets
+ *  `direct: false`, its keys are turned around their look point: a yaw (deg, + = camera to the right), a pitch
+ *  (deg, + = higher, looking down; - = low angle, looking up) and pulled closer. Consecutive shots never share an angle. */
+const DIRECT_YAW = [-24, 19, -13, 27, -19, 14, 23, -27];
+const DIRECT_PITCH = [-7, 9, -3, 12, -8, 5, -5, 10];
+const DIRECT_NEAR = 0.93;
+const direct = (id: number, pos: V3, look: V3) => {
+  const n = id - 1, yaw = rad(DIRECT_YAW[n % DIRECT_YAW.length]), pitch = rad(DIRECT_PITCH[n % DIRECT_PITCH.length]);
+  const dx = pos[0] - look[0], dy = pos[1] - look[1], dz = pos[2] - look[2];
+  const d = Math.hypot(dx, dy, dz) || 1, h = Math.hypot(dx, dz) || 1e-6;
+  const az = Math.atan2(dx, dz) + yaw;
+  const el = Math.max(rad(-14), Math.min(rad(34), Math.atan2(dy, h) + pitch)), r = d * DIRECT_NEAR;
+  const y = Math.max(0.32, look[1] + r * Math.sin(el));
+  return [look[0] + r * Math.cos(el) * Math.sin(az), y, look[2] + r * Math.cos(el) * Math.cos(az)] as V3;
+};
+/** reaction zoom on a punch word: fov narrows by PUNCH_K over 6 frames (ease-out), and stays until the shot ends */
+const PUNCH_K = 0.11, PUNCH_MIN = 0.72;
+/** gentle default push-in dolly (metres in camera space: right, up, forward) */
+const DRIFT: V3 = [0.015, 0.0, 0.16];
+export type Cam = { pos: V3; look: V3; fov: number; roll: number; whip?: boolean };
 const keyAt = (ks: Key[], f: number) => {
   let i = 0; while (i + 1 < ks.length && f >= ks[i + 1].f) i++;
-  const k = ks[i], u = i && k.dur ? glide((f - k.f) / k.dur) : 1;
+  const k = ks[i], u = k.cut ? 1 : i && k.dur ? glide((f - k.f) / k.dur) : 1;
   return { i, k, p: ks[Math.max(0, i - 1)], u };
 };
 export const camOf = (CAMS: Record<number, ShotCam>, PSHOTS: ShotRow[]) => (id: number, f: number): Cam => {
   const S = CAMS[id], { k, p, u } = keyAt(S.keys, f);
-  // a key with via-points flies a curve (kit motion.js) instead of a straight line
-  const pos = k.path && u < 1 ? spline([p.pos, ...k.path, k.pos], u) : lerp3(p.pos, k.pos, u), look = lerp3(p.look, k.look, u);
-  // slow dolly across the shot: sideways from -dx/2 to +dx/2, a little up and forward; the look point follows at 40 %
+  let pos = k.path && u < 1 ? spline([p.pos, ...k.path, k.pos], u) : lerp3(p.pos, k.pos, u);
+  const look = lerp3(p.look, k.look, u);
+  if (S.direct !== false) pos = direct(id, pos, look);
   const sh = PSHOTS[id - 1], t = clamp01((f - sh.a) / Math.max(1, sh.b - sh.a)) - 0.5, [dx, dy, dz] = S.drift ?? DRIFT;
   const fx = look[0] - pos[0], fz = look[2] - pos[2], fl = Math.hypot(fx, fz) || 1, rx = -fz / fl, rz = fx / fl;
-  // drift and arrival scale with the distance to the subject (a fixed 0.3 m push crops close-ups): at most 4 % / 6 %
   const dist = Math.hypot(fx, look[1] - pos[1], fz), dk = Math.min(1, (0.04 * dist) / Math.max(1e-3, Math.hypot(dx, dz)));
   const mv: V3 = [rx * dx * dk * t + (fx / fl) * dz * dk * (t + 0.5), dy * dk * t, rz * dx * dk * t + (fz / fl) * dz * dk * (t + 0.5)];
   for (let j = 0; j < 3; j++) { pos[j] += mv[j]; look[j] += 0.4 * mv[j]; }
-  // arrival: every shot opens 0.3 m further back and pushes in with an ease-out burst over 14 f (reference moves peak on
-  // their first frame and decay; with the crossfades this reads as the camera travelling into the next moment)
-  const arrive = Math.min(0.3, 0.06 * dist) * (1 - ease.out((f - sh.a + 4) / 14));
+  const arrive = S.noArrive || k.cut ? 0 : Math.min(0.24, 0.05 * dist) * (1 - ease.out((f - sh.a + 4) / 14));
   for (let j = 0; j < 3; j += 2) pos[j] -= ((j ? fz : fx) / fl) * arrive;
   let fov = p.fov + (k.fov - p.fov) * u, roll = (p.roll ?? 0) + ((k.roll ?? 0) - (p.roll ?? 0)) * u;
-  let push = S.creep * Math.max(0, f - PSHOTS[id - 1].a);
-  for (const w of S.punch ?? []) push += 0.002 * Math.max(0, Math.min(15, f - (w - 2)));
-  // never more than 6 % tighter than the framing set in the keys: what is framed stays in frame (readable text, heads)
-  fov *= Math.max(0.94, 1 - push);
-  for (const w of S.kicks ?? []) { const n = f - (w - 1); if (n >= 0 && n < 7) roll += rad(1.6) * (n % 2 ? -1 : 1) * (1 - n / 7); }
-  return { pos, look, fov, roll };
+  const push = S.creep * Math.max(0, f - PSHOTS[id - 1].a);
+  let zoom = Math.max(0.9, 1 - push);
+  for (const w of S.punch ?? []) zoom *= 1 - PUNCH_K * ease.out((f - (w - 3)) / 6);
+  fov *= Math.max(PUNCH_MIN, zoom);
+  const KICK = [0.55, 1.0, 0.45, -0.22, -0.28, -0.1, 0];
+  for (const w of S.kicks ?? []) { const n = f - (w - 1); if (n >= 0 && n < KICK.length) roll += rad(1.5) * KICK[n]; }
+  return { pos, look, fov, roll, whip: !!k.whip && u > 0 && u < 1 };
 };
 export const dofOf = (CAMS: Record<number, ShotCam>) => (id: number, f: number) => {
-  const S = CAMS[id], { i, u } = keyAt(S.keys, f), a = S.cInf[Math.max(0, i - 1)], b = S.cInf[i];
-  return { cInf: 1.45 * (a + (b - a) * u), focus: undefined as undefined | ((f: number) => V3) };
+  const S = CAMS[id], { i, k, p, u } = keyAt(S.keys, f), a = S.cInf[Math.max(0, i - 1)], b = S.cInf[i];
+  const focusPt = k.focus && p.focus && u < 1 ? lerp3(p.focus, k.focus, u) : k.focus;
+  return { cInf: 1.45 * (a + (b - a) * u), focus: focusPt ? (() => focusPt) : (undefined as undefined | ((f: number) => V3)) };
 };
 
 // ---------------- room shell ----------------
@@ -136,11 +191,12 @@ export const pigeonAt = (key: string, at: V3, o: PigeonOpts, mirror = false, sca
   const oq = { ...o, peck: q(o.peck ?? 0), nod: q(nod) };
   return { key: `PG|${key}|${JSON.stringify(oq)}`, x: at[0], y: at[1], z: at[2], scale: PIG_SCALE * scale, mirror, draw: (p: Pen) => drawPigeon(p, oq) };
 };
-export const personAt = (name: string, o: Outfit, x: number, z: number, fo0: FrontOpts, draw?: (p: Pen, fo: FrontOpts) => void): Place => {
-  // idle: a slow head tilt in half-degree steps unless the stage sets one
-  // whole-degree steps (5 drawings), slower: each change redraws a big canvas
-  const fo = { ...fo0, headTilt: fo0.headTilt ?? Math.round(2 * Math.sin(IDLE_F / 28 + 6.28 * hashOf(name))) };
-  return { key: `${name}|${JSON.stringify(fo)}`, x, y: 0, z, draw: (p: Pen) => (draw ? draw(p, fo) : bodyFront(p, o, fo)) };
+export const personAt = (name: string, o: Outfit, x: number, z: number, fo0: FrontOpts, draw?: (p: Pen, fo: FrontOpts) => void, y = 0, mirror = false, scale = 1): Place => {
+  const fo = { ...fo0, headTilt: fo0.headTilt ?? 0 };
+  return { key: `${name}|${JSON.stringify(fo)}`, x, y, z, mirror, scale, draw: (p: Pen) => (draw ? draw(p, fo) : bodyFront(p, o, fo)) };
+};
+export const personSide = (name: string, o: Outfit, at: V3, so: SideOpts, mirror = false, scale = 1, draw?: (p: Pen, so: SideOpts) => void): Place => {
+  return { key: `SD|${name}|${JSON.stringify(so)}`, x: at[0], y: at[1], z: at[2], mirror, scale, draw: (p: Pen) => (draw ? draw(p, so) : bodySide(p, o, so)) };
 };
 /** soft floating dust mote on a 64 x 64 canvas */
 const fxDust = (p: Pen) => {
@@ -148,36 +204,181 @@ const fxDust = (p: Pen) => {
   gr.addColorStop(0, "rgba(255,246,222,0.42)"); gr.addColorStop(0.5, "rgba(255,240,210,0.12)"); gr.addColorStop(1, "rgba(255,240,210,0)");
   g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
 };
-export const contact = (out: Stage, x: number, y: number, z: number, w: number) =>
-  out.fx.push({ key: "blob|contact|room", cw: 128, ch: 128, draw: (p) => fxContact(p, "#5d6080"), x, y: y + 0.004, z, w, h: w * 0.75, flat: true });
+export const contact = (out: Stage, x: number, y: number, z: number, w: number, rot = 0) =>
+  out.fx.push({ key: "blob|contact|room", cw: 128, ch: 128, draw: (p) => fxContact(p, "#5d6080"), x, y: y + 0.004, z, w, h: w * 0.72, flat: true, rot });
+/** soft radial floor/wall glow pool (e.g. warm streetlamp, window sun patch) */
+export const floorPool = (out: Stage, x: number, y: number, z: number, w: number, rgb = "255,214,150", alpha = 0.28) =>
+  out.fx.push({
+    key: `pool|${rgb}|${alpha}`,
+    cw: 128,
+    ch: 128,
+    draw: (p) => {
+      const g = p.g, gr = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+      gr.addColorStop(0, `rgba(${rgb},${alpha})`);
+      gr.addColorStop(0.55, `rgba(${rgb},${alpha * 0.35})`);
+      gr.addColorStop(1, `rgba(${rgb},0)`);
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 128, 128);
+    },
+    x,
+    y: y + 0.006,
+    z,
+    w,
+    h: w,
+    flat: true,
+    soft: true,
+  });
 export const card = (out: Stage, key: string, cw: number, ch: number, draw: (p: Pen) => void, x: number, y: number, z: number, w: number, soft = false, rot = 0) =>
   out.fx.push({ key, cw, ch, draw, x, y, z, w, h: (w * ch) / cw, soft, rot });
 /** a flat card lying on a surface (folders, maps, papers) */
 export const flatCard = (out: Stage, key: string, cw: number, ch: number, draw: (p: Pen) => void, x: number, y: number, z: number, w: number, rot = 0) =>
   out.fx.push({ key, cw, ch, draw, x, y, z, w, h: (w * ch) / cw, flat: true, rot });
 
+/** 2D canvas surface mounted in 3D space; redraw() always sets tex.needsUpdate = true so WebGL never stalls on frame 0 */
+export class LiveCanvas {
+  mat: THREE.MeshBasicMaterial;
+  mesh: THREE.Mesh;
+  private tex: THREE.CanvasTexture;
+  private g: CanvasRenderingContext2D;
+  private lastKey = "";
+
+  constructor(parent: THREE.Object3D, cw: number, ch: number, w: number, h: number, pos: V3) {
+    const cv = document.createElement("canvas");
+    cv.width = cw; cv.height = ch;
+    this.g = cv.getContext("2d")!;
+    this.tex = new THREE.CanvasTexture(cv);
+    this.tex.colorSpace = THREE.SRGBColorSpace;
+    this.tex.anisotropy = 8;
+    this.mat = new THREE.MeshBasicMaterial({ map: this.tex, transparent: true, depthWrite: false });
+    this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), this.mat);
+    this.mesh.position.set(...pos);
+    this.mesh.layers.set(NOINK);
+    parent.add(this.mesh);
+  }
+
+  redraw(key: string, fn: (g: CanvasRenderingContext2D, p: Pen) => void) {
+    if (key === this.lastKey) return;
+    this.lastKey = key;
+    const g = this.g;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, g.canvas.width, g.canvas.height);
+    fn(g, new Pen(g));
+    this.tex.needsUpdate = true;
+  }
+}
+
+const discTex = () =>
+  ctex("rmSunDisc", 128, 128, (g) => {
+    const gr = g.createRadialGradient(64, 64, 54, 64, 64, 64);
+    gr.addColorStop(0, "rgba(255,255,255,1)");
+    gr.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 128, 128);
+  });
+
+const haloTex = () =>
+  ctex("rmSunHalo", 256, 256, (g) => {
+    const im = g.createImageData(256, 256);
+    for (let y = 0; y < 256; y++) {
+      for (let x = 0; x < 256; x++) {
+        const u = Math.hypot(x - 127.5, y - 127.5) / 128;
+        const a = (0.55 * Math.exp(-((u / 0.25) ** 2)) + 0.35 * Math.exp(-((u / 0.6) ** 2))) * (1 - Math.min(1, Math.max(0, (u - 0.8) / 0.2)));
+        const i = (y * 256 + x) * 4;
+        im.data[i] = im.data[i + 1] = im.data[i + 2] = 255;
+        im.data[i + 3] = Math.round(255 * Math.min(1, a));
+      }
+    }
+    g.putImageData(im, 0, 0);
+  });
+
+type SkyRig = {
+  dome: THREE.Mesh;
+  mat: THREE.ShaderMaterial;
+  sunDisc: THREE.Sprite;
+  sunHalo: THREE.Sprite;
+  clouds: THREE.Mesh[];
+  cloudMaps: Record<"day" | "golden" | "night", THREE.Texture[]>;
+  showSun: boolean | ((id: number) => boolean);
+};
+
 // ---------------- world ----------------
 export abstract class RoomWorld {
   root = new THREE.Group();
+  whipVel: [number, number] = [0, 0];
   private pool = new Pool();
   private actors: Actor[] = [];
   private fxs: Fx[] = [];
   private hemi = new THREE.HemisphereLight("#cfe6ff", "#6c5c8c", 0.55);
   private sun = new THREE.DirectionalLight("#fff3e0", 2.8);
+  private fog: THREE.Fog | null = null;
+  private fogCustom = false;
+  private skyRig: SkyRig | null = null;
   protected sunCache = new Map<number, THREE.Vector3>();
   /** turn the key light of shot `id`: az degrees from the shot's first camera direction toward screen right (0 =
-   *  backlight, 90 = from the right, 125 = front-right), el degrees up. Use it when the default light hits the back of
-   *  the subject (it then reads as a flat violet slab). */
+   *  backlight, 90 = from the right, 125 = front-right), el degrees up. */
   protected seedSun(id: number, azDeg: number, elDeg: number) {
+    // a front key (az > 105) lights every face the camera sees: flat. Keep it a side key so half the set is in shade.
+    azDeg = Math.sign(azDeg) * Math.min(Math.abs(azDeg), 105);
     const c0 = this.camAt(id, this.PSHOTS[id - 1].a), fw = V(c0.look[0] - c0.pos[0], 0, c0.look[2] - c0.pos[2]).normalize(), rt = V(-fw.z, 0, fw.x);
     const az = (azDeg * Math.PI) / 180, el = (elDeg * Math.PI) / 180;
     this.sunCache.set(id, fw.multiplyScalar(Math.cos(az)).addScaledVector(rt, Math.sin(az)).multiplyScalar(Math.cos(el)).setY(Math.sin(el)).normalize());
   }
+  /** Enable aerial perspective fog on any scene (color defaults to active horizon tone) */
+  protected setFog(near = 14, far = 140, color?: string) {
+    this.fog = new THREE.Fog(color ?? "#b8d0ec", near, far);
+    this.fogCustom = !!color;
+  }
+  /** Add measured 5-stop Ricks-Clips sky dome, 3-tone painted clouds, HDR glowing sun + halo, and horizon haze */
+  protected addSkyDome(opts: { showSun?: boolean | ((id: number) => boolean); clouds?: boolean; fogNear?: number; fogFar?: number } = {}) {
+    const R = this.root;
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        c0: { value: new THREE.Color() }, c1: { value: new THREE.Color() }, c2: { value: new THREE.Color() },
+        c3: { value: new THREE.Color() }, c4: { value: new THREE.Color() }, e: { value: new THREE.Vector4() },
+      },
+      vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: `uniform vec3 c0, c1, c2, c3, c4; uniform vec4 e; varying vec3 vP;
+        void main(){ float el = asin(clamp(normalize(vP).y, -1.0, 1.0));
+          vec3 c = mix(c0, c1, smoothstep(0.0, e.x, el));
+          c = mix(c, c2, smoothstep(e.x, e.y, el));
+          c = mix(c, c3, smoothstep(e.y, e.z, el));
+          c = mix(c, c4, smoothstep(e.z, e.w, el));
+          gl_FragColor = vec4(c, 1.0); }`,
+      side: THREE.BackSide, depthWrite: false, fog: false,
+    });
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(1100, 48, 24), mat);
+    dome.renderOrder = -1; dome.frustumCulled = false; dome.layers.set(NOINK); R.add(dome);
+    const sunDisc = new THREE.Sprite(new THREE.SpriteMaterial({ map: discTex(), color: new THREE.Color(6.0, 4.4, 2.4), fog: false, depthWrite: false }));
+    const sunHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: new THREE.Color(1, 1, 1), fog: false, depthWrite: false, depthTest: true, transparent: true, blending: THREE.AdditiveBlending }));
+    sunDisc.renderOrder = -0.5; sunHalo.renderOrder = 5;
+    for (const m of [sunDisc, sunHalo]) { m.frustumCulled = false; m.layers.set(NOINK); R.add(m); }
+    const cloudMaps = {
+      day: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.day.cloud)),
+      golden: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.golden.cloud)),
+      night: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK_NIGHT.cloud)),
+    };
+    const clouds: THREE.Mesh[] = [];
+    if (opts.clouds !== false) {
+      for (let i = 0; i < 9; i++) {
+        const a = (i / 9) * Math.PI * 2 + 0.35, d = 480 + (i % 3) * 55;
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: cloudMaps.day[i % 4], color: new THREE.Color(1.08, 1.08, 1.08), transparent: true, depthWrite: false, fog: false }));
+        const w = 110 + (i % 4) * 28;
+        m.position.set(Math.cos(a) * d, 95 + (i % 4) * 32, Math.sin(a) * d);
+        m.scale.set(w, w / 2, 1); m.layers.set(NOINK);
+        clouds.push(m); R.add(m);
+      }
+    }
+    this.skyRig = { dome, mat, sunDisc, sunHalo, clouds, cloudMaps, showSun: opts.showSun ?? ((id) => this.PSHOTS[id - 1]?.light === "golden") };
+    if (!this.fog) this.setFog(opts.fogNear ?? 14, opts.fogFar ?? 140);
+  }
   /** floating dust in the light (interiors) */
   protected dust = true;
+  /** a room (no sky dome): darker interior light, stronger lamps, interior grade */
+  get inside() { return !this.skyRig; }
+  private lightFor(l: ShotRow["light"]) { return this.inside ? INSIDE[l] : lightOf(l); }
 
   constructor(protected camAt: (id: number, f: number) => Cam, protected PSHOTS: ShotRow[]) {
-    this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048);
+    this.sun.castShadow = true; this.sun.shadow.mapSize.set(3072, 3072);
     this.root.add(this.hemi, this.sun, this.sun.target);
   }
   /** who stands where at frame f of shot id; light = canvas angle the key light comes from */
@@ -192,9 +393,10 @@ export abstract class RoomWorld {
   private shotSun(id: number) {
     let s = this.sunCache.get(id);
     if (!s) {
-      const sh = this.PSHOTS[id - 1], L = lightOf(sh.light), c = this.camAt(id, sh.a);
+      const sh = this.PSHOTS[id - 1], L = this.lightFor(sh.light), c = this.camAt(id, sh.a);
       const fw = V(c.look[0] - c.pos[0], 0, c.look[2] - c.pos[2]).normalize(), rt = V(-fw.z, 0, fw.x);
-      const az = rad(sh.light === "golden" ? 40 : sh.light === "night" ? -35 : L.az), el = rad(L.el);
+      const az = rad(sh.light === "golden" ? 15 : sh.light === "night" ? -35 : sh.light === "warm" ? 65 : L.az);
+      const el = rad(sh.light === "golden" ? 9 : sh.light === "night" ? 28 : L.el);
       s = fw.multiplyScalar(Math.cos(az)).addScaledVector(rt, Math.sin(az)).multiplyScalar(Math.cos(el)).setY(Math.sin(el)).normalize();
       this.sunCache.set(id, s);
     }
@@ -202,23 +404,66 @@ export abstract class RoomWorld {
   }
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
-    const sh = this.PSHOTS[id - 1], L = lightOf(sh.light), K = LOOK.day;
+    const sh = this.PSHOTS[id - 1], L = this.lightFor(sh.light), K = lookOf(sh.light);
+    TONE.uLampK.value = this.inside ? LAMP_INSIDE : 1;
     const c = this.camAt(id, f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
-    cam.fov = c.fov; cam.near = 0.05; cam.far = 60; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.fov = c.fov; cam.near = 0.12; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     cam.layers.enable(NOINK);
-    const focus = V(...c.look), sunDir = this.shotSun(id);
+    if (c.whip && f > sh.a) {
+      const cp = this.camAt(id, f - 1);
+      const pCam = new THREE.PerspectiveCamera(cp.fov, cam.aspect, cam.near, cam.far);
+      pCam.position.set(...cp.pos); pCam.up.set(0, 1, 0); pCam.lookAt(...cp.look); pCam.rotateZ(cp.roll); pCam.updateMatrixWorld();
+      const fp = V(...c.look).project(cam), pp = V(...c.look).project(pCam);
+      const dx = THREE.MathUtils.clamp((fp.x - pp.x) * 0.28, -0.14, 0.14);
+      const dy = THREE.MathUtils.clamp((fp.y - pp.y) * 0.28, -0.14, 0.14);
+      this.whipVel = Math.hypot(dx, dy) > 0.008 ? [dx, dy] : [0, 0];
+    } else {
+      this.whipVel = [0, 0];
+    }
+    const focus = V(...c.look), dist = cam.position.distanceTo(focus), sunDir = this.shotSun(id);
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
     this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI;
-    this.sun.position.copy(focus).addScaledVector(sunDir, 30); this.sun.target.position.copy(focus);
-    const sc = this.sun.shadow.camera, Rr = 7;
-    sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 1; sc.far = 70; sc.updateProjectionMatrix();
-    this.sun.shadow.bias = L.bias; this.sun.shadow.normalBias = L.normalBias;
+    let Rr = THREE.MathUtils.clamp(dist * 1.15 + 4, 7, 36);
+    if (sh.light === "golden") Rr = Math.max(Rr, 14);
+    this.sun.position.copy(focus).addScaledVector(sunDir, 60); this.sun.target.position.copy(focus);
+    const sc = this.sun.shadow.camera;
+    sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 5; sc.far = 160; sc.updateProjectionMatrix();
+    this.sun.shadow.bias = L.bias; this.sun.shadow.normalBias = L.normalBias * Math.max(1, Rr / 12);
     TONE.uLitCol.value.set(...L.lit); TONE.uShadeCol.value.set(...L.shade); TONE.uShadeLift.value.set(...L.lift);
-    TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...K.bounce); TONE.uSat.value = K.sat * 1.1; // a bit more colour (measured: ours .40 vs reference .47)
+    TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...K.bounce); TONE.uSat.value = K.sat;
     CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
-    scene.fog = null; scene.background = new THREE.Color(untone(L.fog));
+    if (this.skyRig) {
+      const su = this.skyRig.mat.uniforms;
+      K.sky.c.forEach((h, i) => untone(h, su["c" + i].value));
+      const e = K.sky.e.map((deg) => THREE.MathUtils.degToRad(deg));
+      su.e.value.set(e[1], e[2], e[3], e[4]);
+      this.skyRig.dome.position.copy(cam.position);
+      const showSun = typeof this.skyRig.showSun === "function" ? this.skyRig.showSun(id) : this.skyRig.showSun;
+      this.skyRig.sunDisc.visible = this.skyRig.sunHalo.visible = showSun;
+      if (showSun) {
+        this.skyRig.sunDisc.position.copy(cam.position).addScaledVector(sunDir, 900);
+        this.skyRig.sunDisc.scale.setScalar(2 * 900 * Math.tan(THREE.MathUtils.degToRad(1.8)));
+        this.skyRig.sunHalo.position.copy(this.skyRig.sunDisc.position);
+        this.skyRig.sunHalo.scale.setScalar(2 * 900 * Math.tan(THREE.MathUtils.degToRad(24)));
+        (this.skyRig.sunHalo.material as THREE.SpriteMaterial).color.set(L.sunDisc === "#000000" ? "#fff0cc" : L.sunDisc).multiplyScalar(1.3);
+      }
+      const cSet = sh.light === "golden" ? this.skyRig.cloudMaps.golden : sh.light === "night" ? this.skyRig.cloudMaps.night : this.skyRig.cloudMaps.day;
+      for (let i = 0; i < this.skyRig.clouds.length; i++) {
+        const m = this.skyRig.clouds[i], mat = m.material as THREE.MeshBasicMaterial;
+        m.lookAt(cam.position.x, m.position.y, cam.position.z);
+        mat.map = cSet[i % 4];
+      }
+    }
+    if (this.fog) {
+      if (!this.fogCustom) untone(K.sky.c[0] ?? L.fog, this.fog.color);
+      scene.fog = this.fog;
+      scene.background = this.skyRig ? null : this.fog.color;
+    } else {
+      scene.fog = null;
+      scene.background = new THREE.Color(untone(L.fog));
+    }
     this.tick(id, f);
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const light = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
@@ -240,11 +485,11 @@ export abstract class RoomWorld {
       a.r = this.pool.req(p.key, w, h, k, p.draw);
       a.mesh.visible = true;
       a.mesh.position.set(p.x, p.y, p.z);
-      // idle on every card: breathing (height +-1.2 %) and a slow sway about the feet (+-0.6 deg), own phase each
+      // subtle grounded breathing/sway only (motion.md: no jelly wobble)
       const ph = 6.28 * hashOf(p.key.split("|")[0] + ai);
-      a.mesh.rotation.set(0, Math.atan2(cam.position.x - p.x, cam.position.z - p.z), (p.roll ?? 0) + 0.02 * Math.sin(f / 29 + ph));
-      a.mesh.scale.set(p.mirror ? -s : s, s * (1 + 0.012 * Math.sin(f / 16 + ph)), s);
-      a.mesh.castShadow = L.actorShadow;
+      a.mesh.rotation.set(0, Math.atan2(cam.position.x - p.x, cam.position.z - p.z), (p.roll ?? 0) + 0.006 * Math.sin(f / 29 + ph));
+      a.mesh.scale.set(p.mirror ? -s : s, s * (1 + 0.004 * Math.sin(f / 16 + ph)), s);
+      a.mesh.castShadow = L.actorShadow || sh.light === "golden";
       used.push(a);
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = false;

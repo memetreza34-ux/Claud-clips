@@ -11,10 +11,13 @@ export const makeTiming = (lines: Line[], words: Word[], groups?: number[][]) =>
   const gs = groups ?? lines.map((_, i) => [i]);
   const starts = gs.map((g, i) => (i ? Math.round(lines[g[0]].start * FPS) : 0));
   const SHOTS: Shot[] = gs.map((g, i) => ({ id: i + 1, a: starts[i], b: starts[i + 1] ?? TOTAL, lines: g }));
-  /** start frame of the first word starting with `w` in shot `id` (`nth` = which occurrence, from 0) */
+  /** start frame of `w` in shot `id` (`nth` = occurrence, from 0): exact word match first, prefix fallback only if absent */
   const beat = (id: number, w: string, nth = 0) => {
-    const g = gs[id - 1], a = lines[g[0]].start - 0.05, b = lines[g[g.length - 1]].end + 0.05, key = w.toLowerCase();
-    const hits = words.filter((x) => x.s >= a && x.s <= b && x.w.replace(/[„“"”,.:;?!()]/g, "").toLowerCase().startsWith(key));
+    const g = gs[id - 1], a = lines[g[0]].start - 0.05, b = lines[g[g.length - 1]].end + 0.05;
+    const strip = (s: string) => s.replace(/[„“"”‚‘’…–—.,:;?!()]/g, "").toLowerCase();
+    const key = strip(w), inShot = words.filter((x) => x.s >= a && x.s <= b);
+    const exact = inShot.filter((x) => strip(x.w) === key);
+    const hits = exact.length ? exact : inShot.filter((x) => strip(x.w).startsWith(key));
     if (!hits[nth]) throw new Error(`no word ${w} (#${nth}) in shot ${id}`);
     return Math.round(hits[nth].s * FPS);
   };

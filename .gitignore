@@ -28,3 +28,6 @@ projects/*/audio/
 
 # Rejected AI-generated plates (the project is built in code now)
 public/*_plates/
+
+# Blender renders of whole shots (scripts/blender/render.py), rebuilt from the export
+public/blender/

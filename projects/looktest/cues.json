@@ -1,0 +1,18 @@
+{
+ "cues": [
+  { "shot": 1, "word": "Mailand", "offset": 0, "sfx": "step", "gain": -4 },
+  { "shot": 1, "word": "Café", "offset": 0, "sfx": "step", "gain": -4 },
+  { "shot": 1, "word": "großen", "offset": -2, "sfx": "timpani", "gain": -5 },
+  { "shot": 2, "word": "Schild", "offset": -2, "sfx": "wood", "gain": -1 },
+  { "shot": 2, "word": "geschlossen", "offset": -1, "sfx": "click", "gain": 0 },
+  { "shot": 2, "word": "und", "offset": -2, "sfx": "whoosh", "gain": -2 },
+  { "shot": 3, "word": "tief", "offset": -2, "sfx": "whoosh_low", "gain": -2 },
+  { "shot": 3, "word": "gräbt", "offset": -2, "sfx": "metal", "gain": -1 },
+  { "shot": 3, "word": "Nacht", "offset": -1, "sfx": "metal", "gain": -2 },
+  { "shot": 3, "word": "still", "offset": -1, "sfx": "thud", "gain": -3 },
+  { "shot": 4, "word": "Morgens", "offset": -2, "sfx": "scratch", "gain": -2 },
+  { "shot": 4, "word": "mitten", "offset": -1, "sfx": "boom", "gain": 0 },
+  { "shot": 4, "word": "Marmorboden", "offset": -2, "sfx": "thud", "gain": -2 },
+  { "shot": 4, "word": "Tresor", "offset": -2, "sfx": "bell", "gain": -1 }
+ ]
+}

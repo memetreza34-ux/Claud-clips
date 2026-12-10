@@ -1,0 +1,28 @@
+{
+  "cues": [
+    {"shot": 1, "word": "Brücke", "sfx": "whoosh_low", "gain": -6},
+    {"shot": 1, "word": "schließen", "sfx": "metal", "offset": -2, "gain": -6},
+    {"shot": 2, "word": "eröffnet", "sfx": "applause", "gain": -11},
+    {"shot": 3, "word": "Menschen", "sfx": "step", "gain": -4},
+    {"shot": 3, "word": "strömen", "sfx": "step", "gain": -1},
+    {"shot": 4, "word": "links", "sfx": "whoosh_low"},
+    {"shot": 4, "word": "rechts", "sfx": "metal", "gain": -3},
+    {"shot": 4, "word": "fest", "sfx": "gasp", "gain": -5},
+    {"shot": 5, "word": "Geländer", "sfx": "metal", "gain": -3},
+    {"shot": 5, "word": "gesperrt", "sfx": "thud", "gain": -3},
+    {"shot": 6, "word": "Schaukeln", "sfx": "swish", "gain": -5},
+    {"shot": 7, "word": "Schritt", "sfx": "step"},
+    {"shot": 7, "word": "Seite", "sfx": "click", "gain": -3},
+    {"shot": 8, "word": "schwankenden", "sfx": "whoosh_low", "gain": -7},
+    {"shot": 8, "word": "Gleichgewicht", "sfx": "step", "gain": -4},
+    {"shot": 9, "word": "Schwanken", "sfx": "whoosh_low", "gain": -2},
+    {"shot": 9, "word": "bewegt", "sfx": "thud", "gain": -4},
+    {"shot": 10, "word": "schluckt", "sfx": "click", "gain": -4},
+    {"shot": 10, "word": "Stoßdämpfer", "sfx": "pop", "gain": -4},
+    {"shot": 11, "word": "Dämpfer", "sfx": "metal", "gain": -4},
+    {"shot": 11, "word": "bremsen", "sfx": "whoosh_low", "gain": -8},
+    {"shot": 12, "word": "wieder", "sfx": "swish", "gain": -6},
+    {"shot": 12, "word": "rüber", "sfx": "step", "gain": -4},
+    {"shot": 13, "word": "Wackelbrücke", "sfx": "bell", "gain": -10}
+  ]
+}

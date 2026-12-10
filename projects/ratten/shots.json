@@ -1,0 +1,18 @@
+{
+ "shots": [
+  { "lines": [0], "place": "street", "light": "day", "mood": "hook", "ambience": "wind" },
+  { "lines": [1], "place": "board", "light": "day", "mood": "groove", "ambience": "room" },
+  { "lines": [2], "place": "sewer", "light": "warm", "mood": "groove", "ambience": "room" },
+  { "lines": [3], "place": "office", "light": "warm", "mood": "escalate", "ambience": "room" },
+  { "lines": [4], "place": "counter", "light": "warm", "mood": "escalate", "ambience": "room" },
+  { "lines": [5], "place": "board", "light": "warm", "mood": "escalate", "ambience": "room" },
+  { "lines": [6], "place": "office", "light": "golden", "mood": "action", "ambience": "crowd" },
+  { "lines": [7], "place": "street", "light": "golden", "mood": "action", "ambience": "wind" },
+  { "lines": [8], "place": "kitchen", "light": "golden", "mood": "suspense", "ambience": "room" },
+  { "lines": [9], "place": "yard", "light": "night", "mood": "night", "ambience": "wind" },
+  { "lines": [10], "place": "garden", "light": "night", "mood": "night", "ambience": "wind" },
+  { "lines": [11], "place": "yard", "light": "night", "mood": "groove", "ambience": "wind" },
+  { "lines": [12], "place": "office", "light": "warm", "mood": "action", "ambience": "crowd" },
+  { "lines": [13], "place": "counter", "light": "warm", "mood": "deadpan", "ambience": "room" }
+ ]
+}

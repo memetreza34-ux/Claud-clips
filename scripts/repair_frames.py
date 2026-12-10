@@ -28,17 +28,27 @@ def frames_small(video: Path) -> np.ndarray:
 
 
 def suspects(fr: np.ndarray, ratio: float) -> list[int]:
-    """runs of 1-3 frames that jump away from frame n-1 and come back: d(n-1, n) large, d(n-1, n+k) small"""
+    """Catch both multi-frame jump runs (1..13 frames) and Chromium half-screen vertical split-tiling glitches."""
     d = lambda a, b: float(np.mean(np.abs(fr[a] - fr[b])))
     out: set[int] = set()
-    for n in range(1, len(fr) - 1):
+    n = 1
+    while n < len(fr) - 1:
         jump = d(n - 1, n)
-        if jump < 4.0:
-            continue
-        for k in (1, 2, 3):
-            if n + k < len(fr) and ratio * (d(n - 1, n + k) + 0.5) < jump:
-                out.update(range(n, n + k))
-                break
+        if jump >= 4.0:
+            for k in range(1, 14):
+                if n + k < len(fr) and ratio * (d(n - 1, n + k) + 0.5) < jump:
+                    out.update(range(n, n + k))
+                    n += k - 1
+                    break
+        n += 1
+    for m in range(len(fr)):
+        for dy in range(44, 53):
+            a, b = fr[m, :H - dy].ravel(), fr[m, dy:].ravel()
+            sd = float(np.std(a))
+            if sd > 2.0 and float(np.std(b)) > 2.0:
+                if float(np.corrcoef(a, b)[0, 1]) > 0.62 and float(np.mean(np.abs(a - b))) < 0.45 * sd:
+                    out.add(m)
+                    break
     return sorted(out)
 
 
@@ -87,13 +97,17 @@ for (const f of list.split(",").map(Number))
   await renderStill({ composition, serveUrl, frame: f + Number(offset), output: `${out}/f${f}.png`, imageFormat: "png", scale: Number(scale),
     browserExecutable: chrome, chromiumOptions, timeoutInMilliseconds: 600000 });
 """
-    parts = [bad[i::a.workers] for i in range(a.workers) if bad[i::a.workers]]
-    procs = [subprocess.Popen(["node", "--input-type=module", "-e", js, serve, str(tmp), a.comp, ",".join(map(str, part)), CHROME,
-                               str(a.scale), str(a.offset)], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True) for part in parts]
-    for pr in procs:
-        _, err = pr.communicate()
-        if pr.returncode:
-            sys.exit("still worker failed: " + "\n".join(l for l in err.splitlines() if "404" not in l)[-800:])
+    # Render clean stills in bounded chunks (<=20 frames per browser process so Chromium WebGL doesn't OOM)
+    chunks = [bad[i:i + 20] for i in range(0, len(bad), 20)]
+    for wi in range(0, len(chunks), max(1, a.workers)):
+        batch = chunks[wi:wi + max(1, a.workers)]
+        procs = [subprocess.Popen(["node", "--input-type=module", "-e", js, serve, str(tmp), a.comp, ",".join(map(str, ch)),
+                                   CHROME, str(a.scale), str(a.offset)], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+                 for ch in batch]
+        for pr in procs:
+            _, err = pr.communicate()
+            if pr.returncode:
+                sys.exit("still worker failed: " + "\n".join(l for l in err.splitlines() if "404" not in l)[-800:])
     # overlay each clean still on its own frame number
     inputs, chain, last = [], [], "[0:v]"
     for i, n in enumerate(bad):

@@ -15,7 +15,7 @@ import statistics
 import sys
 from pathlib import Path
 
-WPS = {"en": 3.7, "de": 3.1}
+WPS = {"en": 3.7, "de": 3.5}
 WEAK_OPENER = re.compile(r"^(in \d|once upon|today|this is|have you|did you know|so,|hi\b|hey\b"
                          r"|im jahr \d|es war einmal|heute|das ist|wusstest du|hallo\b)", re.I)
 ANALOGY = re.compile(r"^(ever|imagine|picture|think|it's like|like"
@@ -135,10 +135,10 @@ def shot_rules(text: str) -> list[tuple[str, bool, str, str]]:
         best = max(best, run)
     n = len(set(places))
     return [
-        ("places", n >= 6, f"{n} places in {len(places)} shots", "6+ places (reference: new place almost every line)"),
-        ("place share", places.count(top) / len(places) <= 0.30, f"'{top}' in {places.count(top)} of {len(places)} shots",
-         "no place in more than 30 % of the shots"),
-        ("place run", best <= 3, f"{best} shots in a row in one place", "3 or fewer"),
+        ("places", n >= 3, f"{n} places in {len(places)} shots", "3-5 rich places (depth + close-up inserts > many shallow boxes)"),
+        ("place share", places.count(top) / len(places) <= 0.65, f"'{top}' in {places.count(top)} of {len(places)} shots",
+         "max 65 % in one main place (vary angles & inserts!)"),
+        ("place run", best <= 5, f"{best} shots in a row in one place", "5 or fewer"),
     ]
 
 

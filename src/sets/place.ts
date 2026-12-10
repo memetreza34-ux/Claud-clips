@@ -1,0 +1,226 @@
+// Set library: places built once and reused by every clip. A place (PlaceDef) holds its geometry, tested camera angles
+// and marks where people stand. A clip only writes data in projects/<name>/shots.json (which place, which angles on
+// which words, who stands where and changes face/arms/position on which word); src/sets/clip.ts turns that into sets.
+// Catalogue for writing shots.json: src/sets/LIBRARY.md. A clip that needs a special gag extends a place (extend()).
+import * as THREE from "three";
+import { Outfit, Expr, ArmPose, Hold } from "../videos/pigeon/toon";
+import {
+  RoomWorld, ShotCam, ShotRow, Stage, V3, LEAD, LiveCanvas, blinkAt, contact, personAt, q, clamp01,
+} from "../lib/room";
+
+/** a tested camera position; blur = lens blur (0 on wides, 8-14 on close-ups), drift = slow move in camera space */
+export type Angle = { pos: V3; look: V3; fov: number; focus?: V3; blur?: number; drift?: V3; note: string };
+/** a spot where a person can stand; y = floor height there, scale < 1 for people further back */
+export type Mark = { x: number; z: number; y?: number; scale?: number; facing?: -1 | 0 | 1; note: string };
+/** a surface that shows text from the shot plan ("text": {"<board>": "..."}); draw paints it (t = frames into shot) */
+export type Board = { canvas: LiveCanvas; draw: (g: CanvasRenderingContext2D, text: string, t: number) => void; animated?: boolean; fallback: string };
+
+export type PlaceDef = {
+  key: string;
+  /** one line for LIBRARY.md: what the place is and what it fits */
+  about: string;
+  build: (w: PlaceWorld) => void;
+  angles: Record<string, Angle>;
+  marks: Record<string, Mark>;
+  /** key light per shot (az, el; see RoomWorld.seedSun); omitted = the engine's default per light */
+  sun?: [number, number];
+  /** camera feel: creep = slow zoom per frame, arrive = small push when a shot starts */
+  cam?: { creep?: number; arrive?: boolean };
+  /** area where "crowd" walkers stroll toward the camera (+z): x range, z range, floor y */
+  crowd?: { x: [number, number]; z: [number, number]; y: number };
+  /** named effects a shot can start on a word ("fx": {"welle": "Wort"}); name -> note for LIBRARY.md */
+  effects?: Record<string, string>;
+  /** height offset of the floor under (x, z) right now (moving decks); people follow it */
+  floor?: (w: PlaceWorld, x: number, z: number) => number;
+  /** per-frame animation of the place itself (water, clocks, screens) */
+  tick?: (w: PlaceWorld, id: number, f: number) => void;
+};
+
+// ---------- shot plan (projects/<name>/shots.json) ----------
+export type CastChange = {
+  word: string; nth?: number;
+  expr?: Expr; arms?: [ArmPose, ArmPose]; look?: number; facing?: -1 | 0 | 1;
+  /** walk to another mark, taking `dur` frames (default from the distance) */
+  walk?: string; dur?: number;
+  mode?: "stand" | "sit" | "fall"; hide?: boolean; show?: boolean;
+  /** take something in the right hand ("" = put it away) */
+  hold?: Hold | "";
+};
+export type CastPlan = {
+  who: string; at: string;
+  expr?: Expr; arms?: [ArmPose, ArmPose]; look?: number; facing?: -1 | 0 | 1; mode?: "stand" | "sit" | "fall";
+  hidden?: boolean; scale?: number;
+  /** something in the right hand: clipboard, mug, paper, phone, book, wrench */
+  hold?: Hold;
+  on?: CastChange[];
+};
+export type ShotPlan = {
+  lines: number[]; place: string; light?: ShotRow["light"]; mood?: string; ambience?: string;
+  /** camera: angle names; "angle@Wort" moves there on that word, "|cut" or "|whip" instead of a glide */
+  cam?: string[];
+  /** words with a reaction zoom (punch) or an impact shake (kick) */
+  punch?: string[]; kick?: string[];
+  cast?: CastPlan[];
+  /** walkers in the background (places with a crowd area) */
+  crowd?: number;
+  /** place effects started on a word ("" = from the shot start), e.g. {"welle": "Teppich"} */
+  fx?: Record<string, string>;
+  /** text on the place's boards, e.g. {"tafel": "WARUM?"} */
+  text?: Record<string, string>;
+};
+export type Plan = { people?: Record<string, Outfit>; shots: ShotPlan[] };
+export type Timing = { beat: (id: number, w: string, nth?: number) => number; A: (id: number) => number; B: (id: number) => number };
+
+// ---------- people ----------
+const base = { skin: "#fbf8f2", boots: "#2b2a3c", buttons: "#ffd987" };
+/** stock cast; a clip adds or overrides people in shots.json "people" */
+export const CAST: Record<string, Outfit> = {
+  forscher: { ...base, jacket: "#5d86b0", pants: "#3a3f55", hat: "bald", hair: "#9a8f90", coat: "#f1efe8", glasses: "#2a2a34", tie: "#c0503a", build: "thin" },
+  assistent: { ...base, jacket: "#cd763f", pants: "#484965", hat: "beanie", cap: "#3a6a9a", glasses: "#2a2a34", build: "thin" },
+  passant: { ...base, jacket: "#a83b45", pants: "#5e4d76", hat: "fedora", cap: "#5a4636", coat: "#9a7a52", tie: "#2f3f6e" },
+  chef: { ...base, jacket: "#2f3f6e", pants: "#26283a", hat: "bald", hair: "#3a2e36", moustache: "#3a2e36", tie: "#c0503a", build: "round" },
+  reporter: { ...base, jacket: "#6d578f", pants: "#3a3550", hat: "hair", hair: "#8c5a36", glasses: "#7a2a2a", tie: "#e0b060", hold: "phone" },
+  arbeiter: { ...base, jacket: "#e3af54", pants: "#3d4b6a", hat: "hardhat", cap: "#f0b030", beard: "#6a4a3a", belt: "#5a3a2a", build: "stout" },
+  dame: { ...base, jacket: "#965e84", pants: "#4b3b62", dress: "#965e84", hat: "hair", hair: "#4b3b62", belt: null, glasses: "#2a2a34" },
+  kind: { ...base, jacket: "#2b9c9b", pants: "#31374f", hat: "cap", cap: "#e3a34c", build: "kid" },
+};
+const CROWD: Outfit[] = [CAST.passant, CAST.assistent, CAST.dame, CAST.reporter, CAST.arbeiter, CAST.kind, CAST.forscher];
+
+// ---------- the world ----------
+export class PlaceWorld extends RoomWorld {
+  boards: Record<string, Board> = {};
+  /** anything a place or an extension wants to keep (groups it animates in tick) */
+  parts: Record<string, THREE.Object3D> = {};
+
+  constructor(
+    readonly def: PlaceDef,
+    camAt: (id: number, f: number) => import("../lib/room").Cam,
+    PSHOTS: ShotRow[],
+    readonly plans: ShotPlan[],
+    readonly T: Timing,
+    readonly people: Record<string, Outfit>,
+    extra?: (w: PlaceWorld) => void,
+  ) {
+    super(camAt, PSHOTS);
+    def.build(this);
+    extra?.(this);
+    if (def.sun) for (const s of PSHOTS) if (plans[s.id - 1]?.place === def.key) this.seedSun(s.id, def.sun[0], def.sun[1]);
+  }
+
+  /** for place builders: sky dome with fog (exteriors) and no floating dust */
+  sky(opts: { fogNear?: number; fogFar?: number; showSun?: (id: number) => boolean } = {}) {
+    this.dust = false;
+    this.addSkyDome({ fogNear: opts.fogNear, fogFar: opts.fogFar, showSun: opts.showSun });
+  }
+  /** for place builders: a text surface the shot plan can fill */
+  board(name: string, canvas: LiveCanvas, fallback: string, draw: Board["draw"], animated = false) {
+    this.boards[name] = { canvas, draw, fallback, animated };
+  }
+  /** start frame of effect `name` in shot id, or null when the shot does not use it */
+  effectAt(id: number, name: string): number | null {
+    const w = this.plan(id)?.fx?.[name];
+    if (w === undefined) return null;
+    return w ? this.at(id, w) : this.PSHOTS[id - 1].a;
+  }
+  floorAt(x: number, z: number) { return this.def.floor ? this.def.floor(this, x, z) : 0; }
+  lightOf(id: number) { return this.PSHOTS[id - 1].light; }
+  plan(id: number) { return this.plans[id - 1]; }
+  /** frame where `word` is spoken in shot id, minus the anticipation lead */
+  at(id: number, word: string, nth = 0) { return this.T.beat(id, word, nth) - LEAD; }
+
+  protected tick(id: number, f: number) {
+    const t = f - this.PSHOTS[id - 1].a, texts = this.plan(id)?.text ?? {};
+    for (const [name, b] of Object.entries(this.boards)) {
+      const text = texts[name] ?? b.fallback;
+      b.canvas.redraw(b.animated ? `${text}|${t}` : text, (g) => b.draw(g, text, t));
+    }
+    this.def.tick?.(this, id, f);
+  }
+
+  protected stage(id: number, f: number, light: number): Stage {
+    const out: Stage = { places: [], fx: [] }, plan = this.plan(id), L = q(light);
+    if (!plan) return out;
+    const marks = this.def.marks;
+    (plan.cast ?? []).forEach((c, ci) => {
+      const s = castState(this, id, f, c);
+      if (s.hidden) return;
+      const m0 = marks[c.at], y = m0.y ?? 0, scale = (c.scale ?? 1) * (m0.scale ?? 1);
+      const outfit = this.people[c.who] ?? CAST[c.who];
+      out.places.push(personAt(`${this.def.key}-${c.who}-${ci}`, outfit, s.x, s.z, {
+        mode: s.walking ? "stroll" : s.mode, phase: q((f % 24) / 24), expr: s.expr, arms: s.walking ? undefined : s.arms,
+        look: s.look, facing: s.facing, blink: blinkAt(f, 11 + ci * 7, s.swaps), light: L, seed: 11 + ci * 7,
+        headTilt: Math.round(Math.sin(f * 0.11 + ci) * 2), hold: s.walking ? undefined : s.hold,
+      }, undefined, (s.y ?? y) + this.floorAt(s.x, s.z), false, scale));
+      contact(out, s.x, (s.y ?? y) + this.floorAt(s.x, s.z) + 0.003, s.z, 0.5 * scale);
+    });
+    const crowd = this.def.crowd;
+    if (crowd && plan.crowd) {
+      const t = f - this.PSHOTS[id - 1].a, n = plan.crowd;
+      for (let i = 0; i < n; i++) {
+        const u = (i * 0.618) % 1, x = crowd.x[0] + (crowd.x[1] - crowd.x[0]) * u;
+        const span = crowd.z[1] - crowd.z[0], z = crowd.z[0] + ((i / n) * span + t * 0.011) % span;
+        const near = z > crowd.z[1] - span * 0.25;
+        out.places.push(personAt(`${this.def.key}-crowd-${i}`, CROWD[i % CROWD.length], x, z, {
+          mode: "stroll", phase: q(((t + i * 9) / (near ? 25 : 31)) % 1), expr: i % 4 ? "neutral" : "grin",
+          blink: blinkAt(f, i + 40), light: L, seed: i + 40,
+        }, undefined, crowd.y + this.floorAt(x, z), false, 0.84 + (i % 5) * 0.04));
+        if (near) contact(out, x, crowd.y + this.floorAt(x, z) + 0.003, z, 0.45);
+      }
+    }
+    return out;
+  }
+}
+
+/** position, face and arms of one cast member at frame f (changes apply at their word minus LEAD) */
+const castState = (w: PlaceWorld, id: number, f: number, c: CastPlan) => {
+  const marks = w.def.marks, m0 = marks[c.at];
+  let x = m0.x, z = m0.z, y: number | undefined = m0.y, walking = false;
+  let expr = c.expr ?? "neutral", arms = c.arms ?? (["hang", "hang"] as [ArmPose, ArmPose]), look = c.look ?? 0;
+  let facing = c.facing ?? m0.facing ?? 0, mode = c.mode ?? "stand", hidden = !!c.hidden;
+  let hold: Hold | undefined = c.hold ?? w.people[c.who]?.hold ?? CAST[c.who]?.hold;
+  const swaps: number[] = [];
+  for (const ch of c.on ?? []) {
+    const at = w.at(id, ch.word, ch.nth ?? 0);
+    if (ch.expr) swaps.push(at);
+    if (f < at) continue;
+    if (ch.expr) expr = ch.expr;
+    if (ch.arms) arms = ch.arms;
+    if (ch.look !== undefined) look = ch.look;
+    if (ch.facing !== undefined) facing = ch.facing;
+    if (ch.mode) mode = ch.mode;
+    if (ch.hide) hidden = true;
+    if (ch.show) hidden = false;
+    if (ch.hold !== undefined) hold = ch.hold || undefined;
+    if (ch.walk) {
+      const to = marks[ch.walk], d = Math.hypot(to.x - x, to.z - z), dur = ch.dur ?? Math.max(12, Math.round(d / 0.035));
+      const u = clamp01((f - at) / dur);
+      walking = u < 1;
+      if (walking) facing = Math.abs(to.x - x) > 0.05 ? (to.x > x ? 1 : -1) : facing;
+      x += (to.x - x) * u; z += (to.z - z) * u;
+      const ty = to.y ?? 0, fy = y ?? 0;
+      y = fy + (ty - fy) * u;
+    }
+  }
+  return { x, z, y, walking, expr, arms, look, facing, mode, hidden, swaps, hold };
+};
+
+/** shot camera from the plan's angle list: first angle at the shot start, "name@Wort" moves on that word */
+export const shotCam = (def: PlaceDef, id: number, plan: ShotPlan, T: Timing, prevAngle?: string): ShotCam => {
+  const names = Object.keys(def.angles);
+  let auto = names[(id - 1) % names.length];
+  if (auto === prevAngle) auto = names[id % names.length];
+  const list = plan.cam?.length ? plan.cam : [auto];
+  const keys = list.map((entry, i) => {
+    const [main, how] = entry.split("|"), [name, word] = main.split("@"), a = def.angles[name];
+    const f = i === 0 || !word ? T.A(id) + (i ? 20 * i : 0) : T.beat(id, word) - LEAD - (how === "cut" ? 0 : 6);
+    return { f, dur: how === "cut" ? undefined : how === "whip" ? 10 : 18, cut: how === "cut", whip: how === "whip",
+      pos: [...a.pos] as V3, look: [...a.look] as V3, fov: a.fov, focus: a.focus };
+  });
+  const first = def.angles[list[0].split("|")[0].split("@")[0]];
+  const words = (ws?: string[]) => (ws ?? []).map((w) => T.beat(id, w));
+  return {
+    keys, cInf: list.map((e) => def.angles[e.split("|")[0].split("@")[0]].blur ?? 5),
+    creep: def.cam?.creep ?? 0.0004, noArrive: def.cam?.arrive === false, direct: false,
+    drift: first.drift, punch: words(plan.punch), kicks: words(plan.kick),
+  };
+};

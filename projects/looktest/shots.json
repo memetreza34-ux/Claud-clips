@@ -1,0 +1,32 @@
+{
+ "shots": [
+  {
+   "lines": [0],
+   "place": "street",
+   "light": "golden",
+   "mood": "groove",
+   "ambience": "wind"
+  },
+  {
+   "lines": [1],
+   "place": "street",
+   "light": "golden",
+   "mood": "suspense",
+   "ambience": "wind"
+  },
+  {
+   "lines": [2],
+   "place": "tunnel",
+   "light": "night",
+   "mood": "night",
+   "ambience": "room"
+  },
+  {
+   "lines": [3],
+   "place": "vault",
+   "light": "warm",
+   "mood": "deadpan",
+   "ambience": "room"
+  }
+ ]
+}
