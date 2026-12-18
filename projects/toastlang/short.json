@@ -1,0 +1,8 @@
+{
+ "comp": "ToastlangShort",
+ "out": "out/toastlang",
+ "shots": "projects/toastlang/shots_render.json",
+ "format": "short",
+ "width": 1080,
+ "height": 1920
+}

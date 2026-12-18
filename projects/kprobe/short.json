@@ -1,0 +1,8 @@
+{
+ "comp": "KprobeShort",
+ "out": "out/kprobe",
+ "shots": "projects/kprobe/shots_render.json",
+ "format": "short",
+ "width": 1080,
+ "height": 1920
+}

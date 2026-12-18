@@ -326,7 +326,7 @@ export const bruecke: PlaceDef = {
   key: "bruecke",
   about: "Moderne Fußgängerbrücke über einen breiten Stadtfluss, Uferpromenade mit Laternen, Häuserzeilen, Kuppelkirche dahinter. Für Stadt, Menschenmengen, Brücken, Ufer, draußen.",
   build,
-  cam: { creep: 0, arrive: false },
+  cam: { creep: 0, arrive: false, box: false },
   crowd: { x: [-1.2, 1.2], z: [-20, -1.2], y: Y },
   angles: {
     totale: { pos: [10.8, 8.0, 17.9], look: [0.0, 3.0, -11.0], fov: 38, blur: 0, drift: [-2.7, -0.6, 2], note: "ganze Brücke über dem Fluss, Stadt und Kuppel, langsamer Flug" },

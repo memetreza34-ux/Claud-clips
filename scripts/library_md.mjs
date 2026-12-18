@@ -34,7 +34,7 @@ Ein Clip schreibt nur \`projects/<name>/shots.json\`. Pro Shot:
 Personen: ${castNames.join(", ")}. Eigene Personen unter \`"people"\` oben in shots.json anlegen.
 Gesichter (\`expr\`): neutral, stern, grin, laugh, smile, smile_closed, nervous, shock, relief, dazed, pained, whistle.
 Arme: hang, point, up, wave, hip, belly, temple, lift, reach, cross, cheek, thumb.
-In der Hand (\`hold\`, rechte Hand, \`""\` = weglegen): clipboard, mug, paper, phone, book, wrench.
+In der Hand (\`hold\`, rechte Hand, \`""\` = weglegen): clipboard, mug, paper, phone, book, wrench, toast.
 Eigene Person (\`"people"\`): \`{"jacket", "pants", "boots", "skin", "hat", "hair", "cap", "coat", "glasses", "beard", "moustache", "tie", "belt", "dress", "build", "hold"}\` (Farben als #hex).
 Hüte (\`hat\`): hair, bald, cap, beanie, fedora, hardhat, tophat, bonnet (Farbe in \`hair\` bzw. \`cap\`). Körper (\`build\`): adult, thin, round, stout, kid.
 Fehler (unbekannter Winkel, Marke, Person oder Wort) stoppen das Rendern mit einer klaren Liste.

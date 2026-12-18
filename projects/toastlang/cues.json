@@ -1,0 +1,142 @@
+{
+ "cues": [
+  {
+   "shot": 1,
+   "word": "Preis",
+   "sfx": "applause",
+   "gain": -12
+  },
+  {
+   "shot": 1,
+   "word": "Butter",
+   "sfx": "pop",
+   "gain": -6
+  },
+  {
+   "shot": 2,
+   "word": "stößt",
+   "sfx": "thud",
+   "gain": -8
+  },
+  {
+   "shot": 2,
+   "word": "rutscht",
+   "sfx": "swish",
+   "gain": -6
+  },
+  {
+   "shot": 2,
+   "word": "landet",
+   "sfx": "splat",
+   "gain": -2
+  },
+  {
+   "shot": 3,
+   "word": "fluchen",
+   "sfx": "oof",
+   "gain": -10
+  },
+  {
+   "shot": 4,
+   "word": "rechnen",
+   "sfx": "click",
+   "gain": -6
+  },
+  {
+   "shot": 5,
+   "word": "albern",
+   "sfx": "crowd_cheer",
+   "gain": -16
+  },
+  {
+   "shot": 5,
+   "word": "Münzwurf",
+   "sfx": "kenney:handleCoins",
+   "gain": -6
+  },
+  {
+   "shot": 6,
+   "word": "schwerer",
+   "sfx": "thud",
+   "gain": -6
+  },
+  {
+   "shot": 7,
+   "word": "vier",
+   "sfx": "pop",
+   "gain": -6
+  },
+  {
+   "shot": 8,
+   "word": "falsch",
+   "sfx": "splat",
+   "gain": -3
+  },
+  {
+   "shot": 9,
+   "word": "Tisch",
+   "sfx": "scratch",
+   "gain": -6
+  },
+  {
+   "shot": 10,
+   "word": "Turmspringer",
+   "sfx": "whoosh",
+   "gain": -10
+  },
+  {
+   "shot": 10,
+   "word": "Brett",
+   "sfx": "whoosh_low",
+   "gain": -6
+  },
+  {
+   "shot": 11,
+   "word": "normalen",
+   "sfx": "swish",
+   "gain": -8
+  },
+  {
+   "shot": 11,
+   "word": "unten",
+   "sfx": "splat",
+   "gain": -2
+  },
+  {
+   "shot": 12,
+   "word": "drei",
+   "sfx": "bell",
+   "gain": -8
+  },
+  {
+   "shot": 13,
+   "word": "größer",
+   "sfx": "whoosh",
+   "gain": -10
+  },
+  {
+   "shot": 14,
+   "word": "Stolpern",
+   "sfx": "whoosh_low",
+   "gain": -6
+  },
+  {
+   "shot": 14,
+   "word": "Schädel",
+   "sfx": "thud",
+   "gain": 0
+  },
+  {
+   "shot": 15,
+   "word": "Ig-Nobelpreis",
+   "sfx": "applause",
+   "gain": -10
+  },
+  {
+   "shot": 16,
+   "word": "Pech",
+   "sfx": "splat",
+   "gain": -3
+  }
+ ]
+}

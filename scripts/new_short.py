@@ -134,7 +134,7 @@ import {{ librarySets }} from "../../sets/clip";
 import {{ Plan }} from "../../sets/place";
 import {{ PSHOTS, T }} from "./shots";
 
-export const {{ SETS, XF }} = librarySets(plan as Plan, T, PSHOTS);
+export const {{ SETS, XF }} = librarySets(plan as unknown as Plan, T, PSHOTS);
 ''')
     write(src / f"{comp}.tsx", f'''// "{a.title or name}" ({fmt}, {w}x{h}), built entirely in code on src/lib/CodeShort.tsx.
 import React from "react";

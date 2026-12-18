@@ -1,0 +1,18 @@
+{"shots": [
+ {"lines": [0], "place": "labor", "light": "warm", "mood": "hook", "ambience": "room",
+  "cam": ["pult", "kante@Toast|cut", "pult@Butter|cut"], "fx": {"toast": "Toast"}, "punch": ["Butter"],
+  "cast": [{"who": "forscher", "at": "pult", "expr": "neutral", "arms": ["hang", "hang"], "look": -0.4,
+            "on": [{"word": "Warum", "expr": "nervous", "arms": ["reach", "hang"]}, {"word": "Butter", "expr": "shock", "arms": ["temple", "temple"]}]}]},
+ {"lines": [1], "place": "labor", "light": "warm", "mood": "groove", "ambience": "room",
+  "cam": ["weit", "werkbank@niedrig|cut"], "punch": ["niedrig"],
+  "text": {"plan": "TOAST-FORMEL\nTISCH 0,75 m\n= ZU NIEDRIG!"},
+  "cast": [{"who": "forscher", "at": "werkbank", "expr": "smile", "hold": "clipboard",
+            "on": [{"word": "Tische", "arms": ["point", "hang"], "expr": "stern"}]},
+           {"who": "assistent", "at": "pruefstand_l", "expr": "neutral", "hold": "mug", "on": [{"word": "niedrig", "expr": "shock"}]}]},
+ {"lines": [2], "place": "labor", "light": "warm", "mood": "groove", "ambience": "room",
+  "cam": ["kante"], "fx": {"toast_zeitlupe": ""}},
+ {"lines": [3], "place": "labor", "light": "warm", "mood": "deadpan", "ambience": "room",
+  "cam": ["turm"], "fx": {"turm": "bräuchte"}, "kick": ["Metern"],
+  "cast": [{"who": "forscher", "at": "turm", "expr": "nervous", "arms": ["hang", "hang"], "look": 0.5,
+            "on": [{"word": "Tisch", "expr": "shock", "arms": ["up", "up"]}, {"word": "Metern", "expr": "laugh", "arms": ["up", "wave"]}]}]}
+]}

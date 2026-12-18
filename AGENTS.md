@@ -25,6 +25,7 @@ the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles
 | New clip | `python3 scripts/new_short.py <name> --title "..."` (`--long` for 16:9) |
 | Check the script | `python3 scripts/script_check.py projects/<name>` |
 | Voice, word timings, shots | `~/claud-clips-work/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, `python3 scripts/words.py projects/<name>/voice`, `python3 scripts/new_short.py <name> --shots` |
+| Look check (numbers vs. Ricks Clips) | `python3 scripts/make_clip.py <name> look` or `python3 scripts/look_check.py <bild.jpg> --light warm` |
 | Code check (before render) | `python3 scripts/code_check.py <name>` (catches frozen CanvasTextures, zig-zag cams, lens-blocking props, late beats) |
 | Stills (bundle cached) | `WITH_PUBLIC=1 node scripts/stills.mjs <Comp> out/<name>_test/sb_ <frames> 0.3` |
 | Sound | `~/claud-clips-work/venv-qwen/bin/python scripts/mix_audio.py <name>` |
@@ -38,7 +39,9 @@ the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles
   `timing.ts` (shots from the voice), `Captions.tsx` (short: one word; long: subtitle line).
 - `src/videos/<name>/`: one clip: `shots.ts`, `sets.ts`, one file per place, the composition.
 - `src/videos/pigeon/`: render engine (ink lines, lens blur, grade, painted textures, Pen characters in `toon.ts`).
-- `src/videos/whalefull/`: the finished whale short, the set library. `src/videos/whale/draw.ts`: its cast and props.
+- `src/sets/`: the set library (places: labor, bruecke, kueche; catalogue `LIBRARY.md`). Each place has a Blender twin
+  in `scripts/blender/sets/`, which draws the final picture; the house style for all of them is `scripts/blender/style.py`.
+- `src/videos/whalefull/`: the finished whale short (old set library). `src/videos/whale/draw.ts`: its cast and props.
 - `projects/<name>/`: SCRIPT.md, SHOTS.md, shots.json, cues.json, voice/, audio/. Templates: `projects/_template`,
   `projects/_template_long`.
 - `scripts/`: the pipeline (above). `vendor/claude-animated-shorts/`: reference study and audio templates.

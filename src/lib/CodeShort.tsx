@@ -5,7 +5,7 @@
 // its canvas has drawn real frames before it shows. White flashes and an orange afterglow on the frames you pass.
 import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, getInputProps, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
@@ -14,13 +14,13 @@ import { InkPass, noInkFallback } from "../videos/pigeon/ink";
 import { LensBlur } from "../videos/pigeon/lensblur";
 import { GradeEffect, GradeParams, GRADES, GRADE_STRENGTH, gradeFor } from "../videos/pigeon/grade";
 import { WhipBlur } from "./whip";
-import { LightPool, POOLS } from "./pool";
+import { LightPool, POOLS, PoolLook } from "./pool";
 import { Kit } from "../videos/pigeon/build";
 import { loadProps } from "../videos/pigeon/props";
 import { Captions } from "./Captions";
 import { ShotRow } from "./room";
 
-type World = { root: THREE.Object3D; whipVel?: [number, number]; inside?: boolean; update: (id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) => THREE.Vector3 };
+type World = { root: THREE.Object3D; whipVel?: [number, number]; inside?: boolean; grade?: GradeParams; poolLook?: PoolLook; update: (id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) => THREE.Vector3 };
 type Dof = (id: number, f: number) => { cInf: number; focus?: (f: number) => [number, number, number] };
 /** one place: a key (shots with the same key share nothing but the code), how to build it, its depth of field */
 export type OwnSet = { key: string; make: (kit: Kit) => World; dof: Dof };
@@ -139,12 +139,13 @@ const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet
   if (d.focus) fpt.set(...d.focus(f)); else fpt.copy(target);
   // light pool around the subject: its screen position, nudged up toward the faces
   scr.copy(fpt).project(cam);
-  fx.pool.set((scr.x + 1) / 2, (scr.y + 1) / 2 + 0.05, cam.aspect, world.inside ? POOL_INSIDE : POOLS[light]);
+  fx.pool.set((scr.x + 1) / 2, (scr.y + 1) / 2 + 0.05, cam.aspect, world.poolLook ?? (world.inside ? POOL_INSIDE : POOLS[light]));
   fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
   fx.lens.cInf = d.cInf;
   const wv = world.whipVel;
   fx.whip.setVel(wv ? wv[0] : 0, wv ? wv[1] : 0);
-  applyGrade(fx.grade, light, !!world.inside);
+  if (world.grade) { const g = fx.grade as unknown as { _light?: string }; if (g._light !== "own") { fx.grade.set(world.grade); fx.grade.amount = 1; g._light = "own"; } }
+  else applyGrade(fx.grade, light, !!world.inside);
   return (
     <>
       <primitive key={world.root.uuid} object={world.root} dispose={null} />
@@ -157,7 +158,8 @@ const ShotView: React.FC<{ id: number; kit: Kit; from: number; p: CodeShortProps
   const t = useCurrentFrame(), { width, height } = useVideoConfig();
   const f = from + t, sh = p.shots[id - 1], a = sh.a, set = p.sets[id];
   const alpha = p.xf.has(id) ? Math.max(0, Math.min(1, (f - (a - FADE) + 1) / (FADE + 1))) : 1;
-  const plate = p.plates?.[id];
+  // plates from the clip, or from the render's input props (make_clip.py final --blender passes {plates: {...}})
+  const plate = (p.plates ?? (getInputProps() as { plates?: CodeShortProps["plates"] }).plates)?.[id];
   const warm = useMemo<Warm>(() => (plate ? { h: 0, done: true } : { h: delayRender("warm up " + set.key + id), done: false }), [set, id, plate]);
   useEffect(() => () => release(warm), [warm]);
   if (plate) {

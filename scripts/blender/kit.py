@@ -27,6 +27,8 @@ def hexc(h, a=1.0):
 # ---------------- scene ----------------
 def setup(scale=50, samples=48, fast=False):
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    for k in ("body_me", "fx_me"):  # meshes of the last place are gone after the reset (clips with several places)
+        S.pop(k, None)
     sc = bpy.context.scene
     engines = {e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items}
     sc.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
@@ -117,6 +119,36 @@ def pattern_mat(name, base, accent, kind, scale=10.0, rough=0.8):
         wv.inputs["Detail"].default_value = 3.0
         nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
         nt.links.new(wv.outputs["Fac"], mix.inputs["Factor"])
+    elif kind in ("tiles", "checker"):
+        # tiles: square tiles with light grout (accent = grout); checker: two-colour floor squares
+        if kind == "tiles":
+            tx = nt.nodes.new("ShaderNodeTexBrick")
+            tx.offset = 0.0
+            tx.inputs["Scale"].default_value = scale
+            tx.inputs["Mortar Size"].default_value = 0.025
+            tx.inputs["Brick Width"].default_value = 0.5
+            tx.inputs["Row Height"].default_value = 0.5
+            tx.inputs["Color1"].default_value = (0, 0, 0, 1)
+            tx.inputs["Color2"].default_value = (0.08, 0.08, 0.08, 1)
+            tx.inputs["Mortar"].default_value = (1, 1, 1, 1)
+            # walls: brick runs in its own (u, v) = (along the wall, up), for back (x) and side walls (y) alike
+            sep, add, comb = nt.nodes.new("ShaderNodeSeparateXYZ"), nt.nodes.new("ShaderNodeMath"), nt.nodes.new("ShaderNodeCombineXYZ")
+            nt.links.new(tc.outputs["Object"], sep.inputs[0])
+            nt.links.new(sep.outputs[0], add.inputs[0])
+            nt.links.new(sep.outputs[1], add.inputs[1])
+            nt.links.new(add.outputs[0], comb.inputs[0])
+            nt.links.new(sep.outputs[2], comb.inputs[1])
+            nt.links.new(comb.outputs[0], tx.inputs["Vector"])
+            nt.links.new(tx.outputs["Color"], mix.inputs["Factor"])
+            nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+            return m
+        else:
+            tx = nt.nodes.new("ShaderNodeTexChecker")
+            tx.inputs["Scale"].default_value = scale
+            tx.inputs["Color1"].default_value = (1, 1, 1, 1)
+            tx.inputs["Color2"].default_value = (0, 0, 0, 1)
+        nt.links.new(tc.outputs["Object"], tx.inputs["Vector"])
+        nt.links.new(tx.outputs["Color"], mix.inputs["Factor"])
     else:
         nz = nt.nodes.new("ShaderNodeTexNoise")
         nz.inputs["Scale"].default_value = scale
@@ -143,6 +175,15 @@ def link(o, coll=None):
     for c in o.users_collection:
         c.objects.unlink(o)
     (coll or S["world"]).objects.link(o)
+    return o
+
+
+def spin(o, ang):
+    """turn a box() object about its own vertical axis (box() bakes world coordinates, so rotation_euler would
+    swing it around the world origin)"""
+    from mathutils import Matrix
+    c = sum((v.co for v in o.data.vertices), Vector()) / len(o.data.vertices)
+    o.data.transform(Matrix.Translation(c) @ Matrix.Rotation(ang, 4, "Z") @ Matrix.Translation(-c))
     return o
 
 
@@ -224,11 +265,11 @@ def haze(center3, size, density=0.012, color="#ffe2c0"):
     return hz
 
 
-def ink(color="#241626"):
+def ink(color=None):
     """cartoon outlines: an inverted-hull shell (back faces only) on every world mesh"""
     m = bpy.data.materials.new("ink")
     m.use_nodes = True
-    m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = hexc(color)
+    m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = hexc(color or S.get("ink_color", "#241626"))
     m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 1.0
     m.use_backface_culling = True
     for o in list(S["world"].objects):
@@ -236,7 +277,7 @@ def ink(color="#241626"):
             continue
         o.data.materials.append(m)
         sm = o.modifiers.new("ink", "SOLIDIFY")
-        sm.thickness = max(0.007, min(0.02, 0.007 + 0.008 * max(o.dimensions) / 2))
+        sm.thickness = S.get("ink_k", 1.0) * max(0.007, min(0.02, 0.007 + 0.008 * max(o.dimensions) / 2))
         sm.offset = 1.0
         sm.use_flip_normals = True
         sm.use_rim = False
@@ -271,6 +312,14 @@ def _card_mat(key, path, body, soft):
     nt.links.new(tx.outputs["Color"], b.inputs["Emission Color"])
     # characters are lit by the room but keep their drawn colours; effect drawings (badges, puffs) are unlit
     b.inputs["Emission Strength"].default_value = 0.5 if body else 0.62
+    if not body and S.get("flat_cards"):
+        b.inputs["Emission Strength"].default_value = S["flat_cards"]
+    if body and S.get("flat_cards"):
+        # sets with flat_cards: characters show their drawn colours exactly (like the three.js cards), the room light
+        # does not tint them; they still cast shadows
+        b.inputs["Emission Strength"].default_value = S["flat_cards"]
+        nt.links.remove(nt.links[[l.to_socket for l in nt.links].index(b.inputs["Base Color"])])
+        b.inputs["Base Color"].default_value = (0, 0, 0, 1)
     b.inputs["Roughness"].default_value = 0.9
     if not body:
         b.inputs["Base Color"].default_value = (0, 0, 0, 1)
@@ -312,3 +361,20 @@ def place_camera(frame):
     cam.matrix_world = C @ Matrix([[e[col * 4 + row] for col in range(4)] for row in range(4)])
     cam.data.angle_y = math.radians(frame["fov"])
     cam.data.dof.focus_distance = max(0.3, (T(*frame["focus"]) - cam.matrix_world.translation).length)
+
+
+# ---------------- moving parts ----------------
+def part(name, objs):
+    """register objects as the three.js part `name` (w.parts in the TS set). Build them in three.js world coordinates
+    as they stand when the part's group is at the origin; place_parts moves them like the group each frame."""
+    S.setdefault("parts", {})[name] = [(o, o.matrix_world.copy()) for o in objs]
+
+
+def place_parts(parts):
+    reg = S.get("parts", {})
+    for p in parts:
+        for o, base in reg.get(p["n"], []):
+            e = p["m"]
+            M = Matrix([[e[col * 4 + row] for col in range(4)] for row in range(4)])
+            o.matrix_world = C @ M @ C.inverted() @ base
+            o.hide_render = not p["v"]

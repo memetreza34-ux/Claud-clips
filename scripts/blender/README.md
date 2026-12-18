@@ -18,6 +18,18 @@ The same room rendered in Blender came out much closer (warm lamp pools, depth, 
 4. **Clip**: `CodeShort` takes `plates={{ <shot id>: "blender/<clip>" }}` and shows those frames instead of the
    three.js render for these shots (example: `GestankBlenderShort` in `src/videos/gestank/GestankShort.tsx`).
 
+## Library clips in one command (2026-12-11)
+```bash
+python3 scripts/make_clip.py <name> final --blender
+```
+Exports the clip (writes and registers `src/videos/<name>/Export.tsx` if missing), renders every shot whose place has a
+twin in `sets/` (`labor`, `bruecke`) into `public/blender/<name>/`, mixes the sound and renders the clip with these
+plates (input prop `plates`). Options `--scale 50`, `--samples 32`, `--fast`. Clip extras: `sets/<name>_extra.py`
+with `extend(place)` (example: `toast_extra.py`, the 3 m table). Moving 3D parts (`w.parts`: toast, rig, deck
+segments) and boards (plan, monitor, sign) come from the export; sets register parts with `kit.part()`.
+Sets with `S["flat_cards"]` show characters in their drawn colours; a set's `GRADE` (ffmpeg filter) is baked into
+every frame. Measured: toast, 329 frames, 4.8 s per frame at 50 % and 32 samples (26 min).
+
 ## Commands (from the project root, on the Mac)
 ```bash
 node scripts/blender/export.mjs GestankExport out/gestank_blender/export 5,7,14
@@ -44,6 +56,16 @@ Options of `render.py`: `--scale` (percent of 1080x1920, default 50), `--samples
 About 20 s per place to build the set (the very first run on a Mac compiles shaders for a few minutes once).
 `--fast` = no ray tracing, no haze, 16 samples (measured 2026-11-28: 11 s -> 4.5 s, hardly visible).
 
+## House style and look check (2026-12-12)
+Every set ends `build()` with `style.finish(exp, ambient, ambient_k)` (`scripts/blender/style.py`): matte paint on all
+non-metal materials, plum ink at 1.9x thickness, neutral view, one house `GRADE` (a set may still define its own, but
+should not). Interiors also call `style.room_edges()` (ink lines where floor, walls and ceiling meet).
+Per set tune only the exposure, ambient light and palette, against numbers: `python3 scripts/make_clip.py <name> look`
+renders one still per shot and runs `scripts/look_check.py` (brightness, shadows, highlights, saturation vs. the
+reference frames, by light). Measured: bright reference shots sit at saturation 26-38; the strong look comes from clear
+flat colour areas and thick lines, not from more saturation. Status 2026-12-12: kueche inside the range, labor close
+(a bit pale), bruecke day shots too dark and grey (deck palette still to brighten).
+
 ## A new place in Blender
 Copy `sets/parliament.py`, keep `build()` and `relight()`, write the room in three.js coordinates (x right, y up,
 z toward the camera) with `box`, `cyl`, `ball`, `lamp`, `flame`, `sun`, `haze` from `kit.py`, materials from `mat` /
@@ -51,6 +73,6 @@ z toward the camera) with `box`, `cyl`, `ball`, `lamp`, `flame`, `sun`, `haze` f
 Rules: every set has visible light sources (lamps, candles, windows), lots of things lying around, no empty walls.
 
 ## Not done yet
-- Only the parliament exists as a Blender set; the other Gestank places still render in three.js.
+- Blender sets: parliament, labor, bruecke. Other places still render in three.js.
 - Set animation (`tick()` in the TS sets: curtains, flicker) is not exported; Blender sets are static apart from cards.
 - Character cards are flat drawings lit by the room; no real bounce light from them.

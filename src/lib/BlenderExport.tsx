@@ -50,7 +50,28 @@ export const BlenderExport: React.FC<BlenderExportProps> = ({ shots, sets, place
           const soft = s.mesh.material !== (s as unknown as { mat: THREE.Material }).mat;
           cards.push({ k: s.r.key, m: m16(s.mesh), body: 0, soft: soft ? 1 : 0 });
         }
-        out({ t: "frame", id, f, cam: m16(cam), fov: cam.fov, focus: fp, cards });
+        // boards of library places (plan, monitor, sign: LiveCanvas): one unlit card each, scaled to the board's size
+        const boards = (w as unknown as { boards?: Record<string, { canvas: { mesh: THREE.Mesh; tex: THREE.CanvasTexture; lastKey: string } }> }).boards ?? {};
+        for (const [name, bd] of Object.entries(boards)) {
+          const { mesh, tex, lastKey } = bd.canvas;
+          if (!mesh.visible || !lastKey) continue;
+          const key = `board|${name}|${lastKey.replace(/\|\d+$/, "")}`;
+          png(key, tex);
+          const g = mesh.geometry as THREE.PlaneGeometry;
+          mesh.updateMatrixWorld(true);
+          const mm = mesh.matrixWorld.clone().multiply(new THREE.Matrix4().makeScale(g.parameters.width, g.parameters.height, 1));
+          cards.push({ k: key, m: mm.elements.map((v) => Math.round(v * 1e5) / 1e5), body: 0, soft: 1 });
+        }
+        // moving 3D parts of the place (w.parts: toast, test rig, deck segments): world matrix and visibility; a part's
+        // direct children go along as "<part>/<index>" (Blender sets build objects under these names)
+        const parts: { n: string; m: number[]; v: number }[] = [];
+        const shown = (o: THREE.Object3D) => { for (let x: THREE.Object3D | null = o; x; x = x.parent) if (!x.visible) return 0; return 1; };
+        for (const [n, o] of Object.entries((w as unknown as { parts?: Record<string, THREE.Object3D> }).parts ?? {})) {
+          if (!(o instanceof THREE.Object3D) || !o.parent) continue;
+          parts.push({ n, m: m16(o), v: shown(o) });
+          o.children.forEach((c, i) => parts.push({ n: `${n}/${i}`, m: m16(c), v: shown(c) }));
+        }
+        out({ t: "frame", id, f, cam: m16(cam), fov: cam.fov, focus: fp, cards, parts });
       }
     }
     out({ t: "done" });

@@ -1,0 +1,1383 @@
+{
+  "people": {
+    "matthews": {
+      "jacket": "#6a8a5a",
+      "pants": "#3a3f55",
+      "boots": "#2b2a3c",
+      "skin": "#fbf8f2",
+      "buttons": "#ffd987",
+      "hat": "hair",
+      "hair": "#7a5236",
+      "glasses": "#2a2a34",
+      "tie": "#c0503a",
+      "build": "adult"
+    },
+    "springer": {
+      "jacket": "#e8402c",
+      "pants": "#e8402c",
+      "boots": "#fbf8f2",
+      "skin": "#fbf8f2",
+      "buttons": "#e8402c",
+      "hat": "cap",
+      "cap": "#ffd23f",
+      "belt": null,
+      "build": "thin"
+    },
+    "riese": {
+      "jacket": "#2f6fb8",
+      "pants": "#3a3f55",
+      "boots": "#2b2a3c",
+      "skin": "#fbf8f2",
+      "buttons": "#ffd987",
+      "hat": "hair",
+      "hair": "#c08850",
+      "beard": "#c08850",
+      "build": "stout"
+    }
+  },
+  "shots": [
+    {
+      "lines": [
+        0
+      ],
+      "place": "buehne",
+      "light": "warm",
+      "mood": "hook",
+      "ambience": "crowd",
+      "cam": [
+        "saal",
+        "buehne_total@Toast"
+      ],
+      "punch": [
+        "Butter"
+      ],
+      "fx": {
+        "flieger": "Wissenschaftspreis"
+      },
+      "cast": [
+        {
+          "who": "matthews",
+          "at": "pult",
+          "expr": "smile",
+          "hold": "paper",
+          "arms": [
+            "hang",
+            "lift"
+          ],
+          "on": [
+            {
+              "word": "Physiker",
+              "look": 0.6
+            },
+            {
+              "word": "Wissenschaftspreis",
+              "expr": "grin",
+              "arms": [
+                "wave",
+                "lift"
+              ],
+              "look": 0
+            },
+            {
+              "word": "erklärte",
+              "expr": "stern",
+              "arms": [
+                "point",
+                "lift"
+              ]
+            },
+            {
+              "word": "Toast",
+              "expr": "smile",
+              "arms": [
+                "hang",
+                "lift"
+              ],
+              "look": -0.5
+            },
+            {
+              "word": "Butter",
+              "expr": "laugh",
+              "arms": [
+                "up",
+                "up"
+              ],
+              "look": 0
+            }
+          ]
+        },
+        {
+          "who": "chef",
+          "at": "saal_links",
+          "mode": "sit",
+          "expr": "smile",
+          "on": [
+            {
+              "word": "Wissenschaftspreis",
+              "expr": "grin",
+              "arms": [
+                "up",
+                "up"
+              ]
+            },
+            {
+              "word": "erklärte",
+              "expr": "neutral",
+              "arms": [
+                "hang",
+                "hang"
+              ],
+              "look": 0.5
+            },
+            {
+              "word": "Butter",
+              "expr": "laugh",
+              "arms": [
+                "belly",
+                "belly"
+              ]
+            }
+          ]
+        },
+        {
+          "who": "dame",
+          "at": "saal_rechts",
+          "mode": "sit",
+          "expr": "smile",
+          "on": [
+            {
+              "word": "Wissenschaftspreis",
+              "expr": "laugh",
+              "arms": [
+                "wave",
+                "hang"
+              ]
+            },
+            {
+              "word": "warum",
+              "expr": "smile_closed",
+              "arms": [
+                "cheek",
+                "hang"
+              ]
+            },
+            {
+              "word": "Butter",
+              "expr": "laugh",
+              "arms": [
+                "belly",
+                "cheek"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        1
+      ],
+      "place": "kueche",
+      "light": "warm",
+      "mood": "groove",
+      "ambience": "room",
+      "cam": [
+        "tisch_total",
+        "boden@Butter|cut"
+      ],
+      "fx": {
+        "toast": "rutscht"
+      },
+      "kick": [
+        "landet"
+      ],
+      "cast": [
+        {
+          "who": "matthews",
+          "at": "tisch",
+          "expr": "whistle",
+          "hold": "mug",
+          "arms": [
+            "hang",
+            "belly"
+          ],
+          "look": -0.5,
+          "on": [
+            {
+              "word": "Robert",
+              "expr": "smile_closed",
+              "look": 0
+            },
+            {
+              "word": "Frühstück",
+              "expr": "lick",
+              "arms": [
+                "hang",
+                "lift"
+              ]
+            },
+            {
+              "word": "rutscht",
+              "expr": "shock",
+              "arms": [
+                "reach",
+                "belly"
+              ],
+              "look": -0.8
+            },
+            {
+              "word": "natürlich",
+              "expr": "nervous",
+              "arms": [
+                "temple",
+                "belly"
+              ]
+            },
+            {
+              "word": "Butter",
+              "expr": "pained"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        2
+      ],
+      "place": "kueche",
+      "light": "warm",
+      "mood": "groove",
+      "ambience": "room",
+      "cam": [
+        "tisch_total"
+      ],
+      "punch": [
+        "Taschenrechner"
+      ],
+      "cast": [
+        {
+          "who": "matthews",
+          "at": "tisch",
+          "expr": "pained",
+          "arms": [
+            "temple",
+            "hang"
+          ],
+          "on": [
+            {
+              "word": "andere",
+              "expr": "stern",
+              "arms": [
+                "hip",
+                "hip"
+              ]
+            },
+            {
+              "word": "fluchen",
+              "expr": "pained",
+              "arms": [
+                "up",
+                "up"
+              ],
+              "look": 0.4
+            },
+            {
+              "word": "aber",
+              "expr": "stern",
+              "arms": [
+                "hang",
+                "lift"
+              ],
+              "hold": "phone",
+              "look": 0
+            },
+            {
+              "word": "holt",
+              "expr": "smile_closed",
+              "look": -0.5
+            },
+            {
+              "word": "Taschenrechner",
+              "expr": "grin",
+              "look": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        3
+      ],
+      "place": "labor",
+      "light": "warm",
+      "mood": "deadpan",
+      "ambience": "room",
+      "cam": [
+        "pult_total",
+        "pult@Münze"
+      ],
+      "text": {
+        "monitor": "50 : 50 ?"
+      },
+      "cast": [
+        {
+          "who": "matthews",
+          "at": "pult",
+          "expr": "neutral",
+          "hold": "phone",
+          "arms": [
+            "hang",
+            "lift"
+          ],
+          "on": [
+            {
+              "word": "lachen",
+              "expr": "nervous",
+              "look": 0.8
+            },
+            {
+              "word": "Pech",
+              "expr": "stern",
+              "look": 0
+            },
+            {
+              "word": "fünfzig",
+              "expr": "pained",
+              "arms": [
+                "temple",
+                "lift"
+              ]
+            },
+            {
+              "word": "Münze",
+              "expr": "stern",
+              "arms": [
+                "cross",
+                "cross"
+              ],
+              "hold": ""
+            }
+          ]
+        },
+        {
+          "who": "forscher",
+          "at": "nachbar_r",
+          "expr": "smile",
+          "facing": -1,
+          "arms": [
+            "hang",
+            "hang"
+          ],
+          "look": -0.8,
+          "on": [
+            {
+              "word": "lachen",
+              "expr": "laugh",
+              "arms": [
+                "belly",
+                "point"
+              ]
+            },
+            {
+              "word": "Pech",
+              "expr": "grin",
+              "arms": [
+                "hip",
+                "point"
+              ]
+            },
+            {
+              "word": "fünfzig",
+              "expr": "laugh",
+              "arms": [
+                "thumb",
+                "hang"
+              ],
+              "nth": 1
+            },
+            {
+              "word": "Münze",
+              "expr": "laugh",
+              "arms": [
+                "belly",
+                "belly"
+              ]
+            }
+          ]
+        },
+        {
+          "who": "assistent",
+          "at": "nachbar_l",
+          "expr": "smile_closed",
+          "facing": 1,
+          "look": 0.8,
+          "on": [
+            {
+              "word": "Kollegen",
+              "expr": "grin"
+            },
+            {
+              "word": "aus",
+              "expr": "laugh",
+              "arms": [
+                "belly",
+                "cheek"
+              ]
+            },
+            {
+              "word": "wie",
+              "expr": "laugh",
+              "arms": [
+                "up",
+                "belly"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        4
+      ],
+      "place": "labor",
+      "light": "warm",
+      "mood": "deadpan",
+      "ambience": "room",
+      "cam": [
+        "pult_total"
+      ],
+      "text": {
+        "monitor": "BUTTER = SCHWERER?"
+      },
+      "punch": [
+        "schwerer"
+      ],
+      "cast": [
+        {
+          "who": "chef",
+          "at": "pult",
+          "expr": "smile_closed",
+          "arms": [
+            "hip",
+            "hip"
+          ],
+          "on": [
+            {
+              "word": "sicher",
+              "expr": "stern",
+              "arms": [
+                "hip",
+                "point"
+              ]
+            },
+            {
+              "word": "Butter",
+              "expr": "grin",
+              "arms": [
+                "point",
+                "hang"
+              ]
+            },
+            {
+              "word": "schuld",
+              "expr": "stern",
+              "arms": [
+                "cross",
+                "cross"
+              ]
+            },
+            {
+              "word": "Seite",
+              "expr": "smile_closed",
+              "arms": [
+                "hang",
+                "lift"
+              ],
+              "hold": "toast"
+            },
+            {
+              "word": "schwerer",
+              "expr": "grin",
+              "arms": [
+                "thumb",
+                "lift"
+              ]
+            }
+          ]
+        },
+        {
+          "who": "dame",
+          "at": "nachbar_r",
+          "expr": "smile",
+          "facing": -1,
+          "look": -0.8,
+          "on": [
+            {
+              "word": "Andere",
+              "expr": "smile_closed",
+              "arms": [
+                "cheek",
+                "hang"
+              ]
+            },
+            {
+              "word": "schuld",
+              "expr": "grin",
+              "arms": [
+                "thumb",
+                "hang"
+              ]
+            },
+            {
+              "word": "schwerer",
+              "expr": "laugh",
+              "arms": [
+                "belly",
+                "hang"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        5
+      ],
+      "place": "labor",
+      "light": "warm",
+      "mood": "groove",
+      "ambience": "room",
+      "cam": [
+        "pult_total"
+      ],
+      "text": {
+        "monitor": "TOAST: 35 g"
+      },
+      "punch": [
+        "Gramm"
+      ],
+      "cast": [
+        {
+          "who": "matthews",
+          "at": "nachbar_l",
+          "expr": "stern",
+          "hold": "toast",
+          "arms": [
+            "hang",
+            "lift"
+          ],
+          "on": [
+            {
+              "word": "Also",
+              "walk": "pult",
+              "dur": 28
+            },
+            {
+              "word": "Scheibe",
+              "expr": "smile_closed",
+              "arms": [
+                "hang",
+                "lift"
+              ],
+              "look": 0
+            },
+            {
+              "word": "Waage",
+              "expr": "neutral",
+              "arms": [
+                "reach",
+                "hang"
+              ],
+              "hold": ""
+            },
+            {
+              "word": "wiegt",
+              "expr": "stern",
+              "arms": [
+                "point",
+                "hang"
+              ],
+              "look": -0.8
+            },
+            {
+              "word": "fünfunddreißig",
+              "expr": "relief_open",
+              "look": 0
+            },
+            {
+              "word": "Gramm",
+              "expr": "smile",
+              "arms": [
+                "thumb",
+                "hang"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        6
+      ],
+      "place": "labor",
+      "light": "warm",
+      "mood": "groove",
+      "ambience": "room",
+      "cam": [
+        "pult_total"
+      ],
+      "text": {
+        "monitor": "BUTTER: 4 g"
+      },
+      "punch": [
+        "vier"
+      ],
+      "cast": [
+        {
+          "who": "matthews",
+          "at": "pult",
+          "expr": "stern",
+          "arms": [
+            "point",
+            "hang"
+          ],
+          "look": -0.6,
+          "on": [
+            {
+              "word": "wiegt",
+              "expr": "neutral",
+              "look": 0
+            },
+            {
+              "word": "vier",
+              "expr": "relief_open",
+              "arms": [
+                "up",
+                "hang"
+              ]
+            },
+            {
+              "word": "viel",
+              "expr": "smile_closed",
+              "arms": [
+                "cross",
+                "cross"
+              ]
+            },
+            {
+              "word": "irgendwas",
+              "expr": "smile",
+              "arms": [
+                "hip",
+                "hip"
+              ],
+              "look": 0.6
+            },
+            {
+              "word": "drehen",
+              "look": -0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        7
+      ],
+      "place": "kueche",
+      "light": "warm",
+      "mood": "suspense",
+      "ambience": "room",
+      "cam": [
+        "tisch_total",
+        "boden@falsch|cut"
+      ],
+      "fx": {
+        "toast": "Toast"
+      },
+      "cast": [
+        {
+          "who": "matthews",
+          "at": "tisch",
+          "expr": "stern",
+          "arms": [
+            "hang",
+            "hang"
+          ],
+          "on": [
+            {
+              "word": "Moment",
+              "expr": "stern",
+              "arms": [
+                "up",
+                "hang"
+              ]
+            },
+            {
+              "word": "warum",
+              "expr": "nervous",
+              "arms": [
+                "temple",
+                "hang"
+              ],
+              "look": -0.6
+            },
+            {
+              "word": "Toast",
+              "look": 0.6
+            },
+            {
+              "word": "falsch",
+              "expr": "shock",
+              "arms": [
+                "up",
+                "up"
+              ],
+              "look": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        8
+      ],
+      "place": "labor",
+      "light": "warm",
+      "mood": "escalate",
+      "ambience": "room",
+      "cam": [
+        "pult_total",
+        "kante@Tischkante|cut"
+      ],
+      "fx": {
+        "toast_zeitlupe": "kippt"
+      },
+      "text": {
+        "monitor": "KIPPEN + DREHEN"
+      },
+      "cast": [
+        {
+          "who": "matthews",
+          "at": "pult",
+          "expr": "grin",
+          "arms": [
+            "point",
+            "hang"
+          ],
+          "on": [
+            {
+              "word": "Sache",
+              "expr": "stern",
+              "arms": [
+                "hang",
+                "point"
+              ]
+            },
+            {
+              "word": "nicht",
+              "expr": "smile_closed",
+              "arms": [
+                "cross",
+                "cross"
+              ]
+            },
+            {
+              "word": "unten",
+              "expr": "stern",
+              "arms": [
+                "point",
+                "hang"
+              ],
+              "look": -0.6
+            },
+            {
+              "word": "kippt",
+              "expr": "shock",
+              "arms": [
+                "up",
+                "hang"
+              ],
+              "look": 0
+            },
+            {
+              "word": "Tischkante",
+              "hide": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        9
+      ],
+      "place": "schwimmbad",
+      "light": "day",
+      "mood": "escalate",
+      "ambience": "crowd",
+      "cam": [
+        "turm",
+        "wasser@Wasser|cut"
+      ],
+      "fx": {
+        "platsch": "Wasser"
+      },
+      "cast": [
+        {
+          "who": "springer",
+          "at": "brett",
+          "expr": "smile",
+          "arms": [
+            "hang",
+            "hang"
+          ],
+          "on": [
+            {
+              "word": "Turmspringer",
+              "expr": "grin",
+              "arms": [
+                "wave",
+                "hang"
+              ]
+            },
+            {
+              "word": "vor",
+              "expr": "smile_closed",
+              "arms": [
+                "up",
+                "up"
+              ]
+            },
+            {
+              "word": "langsam",
+              "expr": "nervous"
+            },
+            {
+              "word": "kippt",
+              "expr": "shock",
+              "mode": "fall",
+              "walk": "wasser",
+              "dur": 70
+            },
+            {
+              "word": "Wasser",
+              "hide": true
+            }
+          ]
+        }
+      ],
+      "beats": false
+    },
+    {
+      "lines": [
+        10
+      ],
+      "place": "kueche",
+      "light": "warm",
+      "mood": "escalate",
+      "ambience": "room",
+      "cam": [
+        "tisch_total",
+        "boden@knallt|cut"
+      ],
+      "fx": {
+        "toast_zeitlupe": "Tisch"
+      },
+      "kick": [
+        "knallt"
+      ],
+      "cast": [
+        {
+          "who": "matthews",
+          "at": "tisch",
+          "expr": "stern",
+          "arms": [
+            "hang",
+            "hang"
+          ],
+          "look": -0.8,
+          "on": [
+            {
+              "word": "Tisch",
+              "arms": [
+                "point",
+                "hang"
+              ]
+            },
+            {
+              "word": "Toast",
+              "expr": "nervous",
+              "arms": [
+                "temple",
+                "hang"
+              ]
+            },
+            {
+              "word": "halbe",
+              "expr": "relief_open",
+              "arms": [
+                "up",
+                "hang"
+              ],
+              "look": 0
+            },
+            {
+              "word": "knallt",
+              "expr": "shock",
+              "arms": [
+                "up",
+                "up"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        11
+      ],
+      "place": "labor",
+      "light": "warm",
+      "mood": "deadpan",
+      "ambience": "room",
+      "cam": [
+        "pult_total"
+      ],
+      "fx": {
+        "toast": ""
+      },
+      "punch": [
+        "unten"
+      ],
+      "cast": [
+        {
+          "who": "matthews",
+          "at": "pult",
+          "expr": "smile",
+          "arms": [
+            "up",
+            "hang"
+          ],
+          "on": [
+            {
+              "word": "oben",
+              "expr": "grin",
+              "arms": [
+                "up",
+                "up"
+              ]
+            },
+            {
+              "word": "unten",
+              "expr": "pained",
+              "arms": [
+                "temple",
+                "hang"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        12
+      ],
+      "place": "labor",
+      "light": "warm",
+      "mood": "groove",
+      "ambience": "room",
+      "cam": [
+        "turm"
+      ],
+      "fx": {
+        "turm": "ganze"
+      },
+      "punch": [
+        "drei"
+      ],
+      "cast": [
+        {
+          "who": "matthews",
+          "at": "turm",
+          "expr": "stern",
+          "arms": [
+            "hang",
+            "hang"
+          ],
+          "facing": 1,
+          "on": [
+            {
+              "word": "ganze",
+              "expr": "grin",
+              "arms": [
+                "point",
+                "hang"
+              ]
+            },
+            {
+              "word": "Tisch",
+              "expr": "relief_open",
+              "look": 0.6
+            },
+            {
+              "word": "drei",
+              "expr": "shock",
+              "arms": [
+                "up",
+                "up"
+              ]
+            },
+            {
+              "word": "hoch",
+              "expr": "nervous",
+              "arms": [
+                "temple",
+                "hang"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        13
+      ],
+      "place": "bruecke",
+      "light": "day",
+      "mood": "groove",
+      "ambience": "crowd",
+      "cam": [
+        "deck_hoch"
+      ],
+      "crowd": 8,
+      "punch": [
+        "doppelt"
+      ],
+      "cast": [
+        {
+          "who": "riese",
+          "at": "hinten",
+          "scale": 1.9,
+          "expr": "smile",
+          "arms": [
+            "hang",
+            "hang"
+          ],
+          "on": [
+            {
+              "word": "Dafür",
+              "walk": "mitte",
+              "dur": 60
+            },
+            {
+              "word": "doppelt",
+              "expr": "grin",
+              "arms": [
+                "wave",
+                "hang"
+              ]
+            }
+          ]
+        },
+        {
+          "who": "passant",
+          "at": "vorne",
+          "expr": "neutral",
+          "on": [
+            {
+              "word": "höhere",
+              "expr": "smile_closed",
+              "arms": [
+                "hip",
+                "hip"
+              ]
+            },
+            {
+              "word": "Tische",
+              "expr": "relief_open",
+              "arms": [
+                "hang",
+                "hang"
+              ]
+            },
+            {
+              "word": "Menschen",
+              "expr": "nervous",
+              "look": 0.6
+            },
+            {
+              "word": "doppelt",
+              "expr": "shock",
+              "arms": [
+                "up",
+                "up"
+              ],
+              "look": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        14
+      ],
+      "place": "bruecke",
+      "light": "day",
+      "mood": "action",
+      "ambience": "crowd",
+      "cam": [
+        "deck_hoch",
+        "deck@Schädel|cut"
+      ],
+      "kick": [
+        "Schädel"
+      ],
+      "cast": [
+        {
+          "who": "riese",
+          "at": "mitte",
+          "scale": 1.9,
+          "expr": "smile",
+          "arms": [
+            "wave",
+            "hang"
+          ],
+          "on": [
+            {
+              "word": "nicht",
+              "expr": "stern",
+              "arms": [
+                "hang",
+                "hang"
+              ]
+            },
+            {
+              "word": "Stolpern",
+              "expr": "shock",
+              "mode": "fall",
+              "walk": "vorne_links",
+              "dur": 14
+            },
+            {
+              "word": "Schädel",
+              "expr": "dazed",
+              "mode": "sit"
+            }
+          ]
+        },
+        {
+          "who": "passant",
+          "at": "vorne",
+          "expr": "nervous",
+          "on": [
+            {
+              "word": "Riese",
+              "expr": "shock",
+              "look": -0.6
+            },
+            {
+              "word": "Schädel",
+              "expr": "pained",
+              "arms": [
+                "temple",
+                "temple"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        15
+      ],
+      "place": "buehne",
+      "light": "warm",
+      "mood": "hook",
+      "ambience": "crowd",
+      "cam": [
+        "buehne_total"
+      ],
+      "fx": {
+        "flieger": "Rechnung"
+      },
+      "text": {
+        "banner": "IG-NOBELPREIS\nPHYSIK 1996"
+      },
+      "cast": [
+        {
+          "who": "matthews",
+          "at": "pult",
+          "expr": "smile",
+          "hold": "paper",
+          "arms": [
+            "hang",
+            "lift"
+          ],
+          "on": [
+            {
+              "word": "Rechnung",
+              "expr": "smile_closed",
+              "arms": [
+                "point",
+                "lift"
+              ]
+            },
+            {
+              "word": "Matthews",
+              "expr": "grin",
+              "arms": [
+                "wave",
+                "lift"
+              ]
+            },
+            {
+              "word": "Ig-Nobelpreis",
+              "expr": "laugh",
+              "arms": [
+                "up",
+                "up"
+              ]
+            },
+            {
+              "word": "Physik",
+              "expr": "relief",
+              "arms": [
+                "wave",
+                "lift"
+              ]
+            }
+          ]
+        },
+        {
+          "who": "chef",
+          "at": "saal_links",
+          "mode": "sit",
+          "expr": "smile",
+          "on": [
+            {
+              "word": "Matthews",
+              "expr": "grin",
+              "arms": [
+                "up",
+                "up"
+              ]
+            },
+            {
+              "word": "Ig-Nobelpreis",
+              "expr": "laugh",
+              "arms": [
+                "belly",
+                "belly"
+              ]
+            }
+          ]
+        },
+        {
+          "who": "dame",
+          "at": "saal_rechts",
+          "mode": "sit",
+          "expr": "smile_closed",
+          "on": [
+            {
+              "word": "bekam",
+              "expr": "grin",
+              "arms": [
+                "wave",
+                "hang"
+              ]
+            },
+            {
+              "word": "Ig-Nobelpreis",
+              "expr": "laugh",
+              "arms": [
+                "up",
+                "up"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": [
+        16
+      ],
+      "place": "kueche",
+      "light": "warm",
+      "mood": "deadpan",
+      "ambience": "room",
+      "cam": [
+        "tisch_total",
+        "boden@Universum|cut"
+      ],
+      "fx": {
+        "toast": "Pech"
+      },
+      "punch": [
+        "Universum"
+      ],
+      "cast": [
+        {
+          "who": "matthews",
+          "at": "tisch",
+          "expr": "smile_closed",
+          "hold": "mug",
+          "arms": [
+            "hang",
+            "belly"
+          ],
+          "on": [
+            {
+              "word": "Toast",
+              "expr": "smile",
+              "look": -0.6
+            },
+            {
+              "word": "Pech",
+              "expr": "shock",
+              "look": 0
+            },
+            {
+              "word": "Butter",
+              "expr": "pained",
+              "arms": [
+                "temple",
+                "belly"
+              ]
+            },
+            {
+              "word": "Das",
+              "expr": "relief_open",
+              "arms": [
+                "up",
+                "belly"
+              ],
+              "nth": 0
+            },
+            {
+              "word": "Universum",
+              "expr": "dazed",
+              "arms": [
+                "hang",
+                "hang"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

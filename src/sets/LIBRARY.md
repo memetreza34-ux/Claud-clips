@@ -13,7 +13,7 @@ Ein Clip schreibt nur `projects/<name>/shots.json`. Pro Shot:
 Personen: forscher, assistent, passant, chef, reporter, arbeiter, dame, kind. Eigene Personen unter `"people"` oben in shots.json anlegen.
 Gesichter (`expr`): neutral, stern, grin, laugh, smile, smile_closed, nervous, shock, relief, dazed, pained, whistle.
 Arme: hang, point, up, wave, hip, belly, temple, lift, reach, cross, cheek, thumb.
-In der Hand (`hold`, rechte Hand, `""` = weglegen): clipboard, mug, paper, phone, book, wrench.
+In der Hand (`hold`, rechte Hand, `""` = weglegen): clipboard, mug, paper, phone, book, wrench, toast.
 Eigene Person (`"people"`): `{"jacket", "pants", "boots", "skin", "hat", "hair", "cap", "coat", "glasses", "beard", "moustache", "tie", "belt", "dress", "build", "hold"}` (Farben als #hex).
 Hüte (`hat`): hair, bald, cap, beanie, fedora, hardhat, tophat, bonnet (Farbe in `hair` bzw. `cap`). Körper (`build`): adult, thin, round, stout, kid.
 Fehler (unbekannter Winkel, Marke, Person oder Wort) stoppen das Rendern mit einer klaren Liste.
@@ -25,6 +25,7 @@ Versuchslabor: hohe Stahlfenster, Messpult mit Monitor, Prüfstand auf Schienen,
 - `weit`: ganzer Raum schräg von rechts vorn, Prüfstand in der Mitte
 - `pult`: Person am Messpult, Monitor und Fenster dahinter
 - `pult_nah`: nah auf Monitor und Gesicht am Pult
+- `kante`: tief und nah an der Pultkante: Dinge fallen vom Pult zu Boden, Insert
 - `pruefstand`: tief auf den Prüfstand, Insert
 - `werkbank`: von oben auf die hintere Werkbank, Plan an der Wand
 - `maschine`: nah auf die Maschine mit Kolben, Insert
@@ -38,6 +39,10 @@ Versuchslabor: hohe Stahlfenster, Messpult mit Monitor, Prüfstand auf Schienen,
 - `fenster`: hinten links am Fenster
 
 **Schrift-Flächen**: monitor (sonst "MESSUNG  /  ZEIT"), schild (sonst "VERSUCHSRAUM"), plan (sonst "VERSUCH 1")
+
+**Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
+- `toast`: Butterbrot rutscht vom Messpult, halbe Drehung, landet auf der Butterseite (Winkel pult, kante)
+- `toast_zeitlupe`: dasselbe in Zeitlupe, über gut 2 Sekunden (Winkel kante)
 
 ## bruecke
 Moderne Fußgängerbrücke über einen breiten Stadtfluss, Uferpromenade mit Laternen, Häuserzeilen, Kuppelkirche dahinter. Für Stadt, Menschenmengen, Brücken, Ufer, draußen.
@@ -65,3 +70,65 @@ Moderne Fußgängerbrücke über einen breiten Stadtfluss, Uferpromenade mit Lat
 - `reissen`: Mittelstück reißt und stürzt in den Fluss (danach bleibt es weg)
 
 **Menge**: ja (`"crowd": 6-16`)
+
+## kueche
+Helle Frühstücksküche in Morgensonne: Fenster über der Spüle, Fliesen, Küchenzeile mit Herd, Kühlschrank, Frühstückstisch mit Teller, Toast und Kaffee. Für Alltag, Zuhause, Frühstück, Essen.
+
+**Winkel**
+- `weit`: ganze Küche von vorn rechts, Tisch in der Mitte, Fenster links
+- `tisch`: Person am Frühstückstisch, Fenster und Theke dahinter
+- `tisch_nah`: nah auf das Gesicht hinter dem Tisch
+- `teller`: tief und nah auf Teller und Toast an der Tischkante, Insert
+- `boden`: ganz tief auf den Boden vor dem Tisch: hier landet der Toast, Insert
+- `theke`: Küchenzeile und Fenster mit Sonne, Person an der Spüle
+
+**Marken**
+- `tisch`: hinter dem Frühstückstisch, Blick zur Kamera (Winkel tisch, tisch_nah, weit)
+- `tisch_rechts`: rechts am Tisch (Winkel weit, tisch)
+- `spuele`: an der Spüle unter dem Fenster (Winkel theke, weit)
+- `mitte`: frei neben dem Tisch, ganze Figur (Winkel weit)
+- `herd`: am Herd (Winkel theke, weit)
+- `vorne`: vorne links im Raum (Winkel weit)
+
+**Schrift-Flächen**: kalender (sonst "MAI 1995")
+
+**Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
+- `toast`: Toast rutscht vom Teller über die Tischkante, halbe Drehung, landet auf der Butterseite (Winkel teller, boden, tisch)
+- `toast_zeitlupe`: dasselbe in Zeitlupe, gut 2 Sekunden (Winkel boden, teller)
+
+## schwimmbad
+Helles Hallenbad: Sprungturm mit 3-m-Brett links über dem Becken, Bahnen mit Leinen, große Fenster, Bademeisterstuhl. Für Sport, Sprung, Fallen, Wasser.
+
+**Winkel**
+- `weit`: ganze Halle vom Beckenrand rechts, Turm und Brett links
+- `turm`: tief vom Beckenrand hoch auf das Brett und den Springer (ganze Figur)
+- `wasser`: tief über dem Wasser, wo der Springer eintaucht, Insert
+
+**Marken**
+- `brett`: vorn auf dem 3-m-Brett (Winkel turm, weit)
+- `wasser`: unter Wasser: Ziel für walk mit mode fall vom Brett
+- `rand`: vorn am Beckenrand, ganze Figur (Winkel weit)
+
+**Schrift-Flächen**: schild (sonst "3 m")
+
+**Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
+- `platsch`: Spritzer, wo der Springer eintaucht (Winkel wasser, turm)
+
+## buehne
+Festliche Bühne einer Preisverleihung: rote Vorhänge, Rednerpult mit Mikrofon, großes Banner über der Bühne, Scheinwerfer, rote Sitzreihen. Für Preis, Auszeichnung, Vortrag, Ehrung.
+
+**Winkel**
+- `saal`: aus dem Publikum auf die ganze Bühne, Banner oben, Sitzreihen vorn
+- `pult`: nah auf die Person neben dem Pult, Banner dahinter
+- `banner`: hoch auf das Banner über der Bühne, Insert
+
+**Marken**
+- `pult`: auf der Bühne links neben dem Pult, ganze Figur (Winkel saal, pult)
+- `buehne_links`: links auf der Bühne (Winkel saal)
+- `saal_links`: in der ersten Reihe links, sitzend (mode sit, Winkel saal)
+- `saal_rechts`: in der ersten Reihe rechts, sitzend (mode sit, Winkel saal)
+
+**Schrift-Flächen**: banner (sonst "IG-NOBELPREIS\nPHYSIK 1996")
+
+**Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
+- `flieger`: Papierflieger segeln auf die Bühne (Winkel saal, pult)

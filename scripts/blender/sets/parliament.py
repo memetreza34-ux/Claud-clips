@@ -4,7 +4,7 @@ import math
 
 import bpy
 
-from kit import S, T, ball, box, cyl, flame, haze, hexc, lamp, link, mat, pattern_mat, sun
+from kit import S, T, ball, box, spin, cyl, flame, haze, hexc, lamp, link, mat, pattern_mat, sun
 
 
 def build():
@@ -118,10 +118,10 @@ def build():
     ball(0.03, -0.5, 0.76, -1.34, M["gold"])
     for i in range(8):
         o = box(0.32 + 0.1 * (i % 2), 0.735 + i * 0.006, -1.05, 0.52 + 0.1 * (i % 2), 0.739 + i * 0.006, -0.8, M["paper"], 0)
-        o.rotation_euler.z = -0.1 + 0.05 * i
+        spin(o, -0.1 + 0.05 * i)
     for i in range(5):
         o = box(-0.7, 0.735 + i * 0.004, -1.06, -0.5, 0.738 + i * 0.004, -0.8, M["paper"], 0)
-        o.rotation_euler.z = 0.3 - 0.15 * i
+        spin(o, 0.3 - 0.15 * i)
     cyl(0.03, 0.04, 0.3, 0.735, -0.92, M["black"], 12, 0.022)
     cyl(0.045, 0.18, -0.36, 0.735, -0.92, M["glass"], 16, 0.02)
     for gx in (-0.27, -0.22):
@@ -159,7 +159,7 @@ def build():
     for i in range(7):
         o = box(-1.2 + i * 0.4 + 0.13 * math.sin(i * 3), 0.002, -0.3 + 0.5 * math.cos(i * 2.1), -1.0 + i * 0.4 + 0.13 * math.sin(i * 3), 0.004,
                 -0.03 + 0.5 * math.cos(i * 2.1), M["paper"], 0)
-        o.rotation_euler.z = i * 0.9
+        spin(o, i * 0.9)
     # red rug with a gold border in front of the table
     box(-0.85, 0, -0.6, 0.85, 0.006, 1.2, mat("rugGold", "#d2a040", 0.9), 0)
     box(-0.78, 0.006, -0.53, 0.78, 0.008, 1.13, mat("rugRed", "#8c2228", 0.95), 0)

@@ -20,7 +20,9 @@ copies (ask Arman first). Never work from the T7 itself: every bundle is ~5x slo
 
 ## Fast path (library clip, the normal case)
 `python3 scripts/make_clip.py <name> new --title "..."` -> write SCRIPT.md -> `... voice` -> write shots.json from
-`src/sets/LIBRARY.md` -> `... sheet` (look at out/<name>_test/sheet.jpg, fix shots.json, repeat) -> `... final`.
+`src/sets/LIBRARY.md` -> `... sheet` (look at out/<name>_test/sheet.jpg, fix shots.json, repeat) -> `... look`
+(one Blender still per shot, measured against Ricks Clips by `scripts/look_check.py`; fix the set's exposure/palette
+until the shots are inside the range, never judge the look by eye alone) -> `... final --blender`.
 Claude writes only SCRIPT.md and shots.json. The detailed steps below are what make_clip.py runs.
 
 ## Steps (short and long)

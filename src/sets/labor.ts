@@ -81,6 +81,16 @@ const drawMonitor = (g: CanvasRenderingContext2D, text: string, t: number) => {
   fit(g, text, "bold", 13, "monospace", 330); g.fillText(text, 13, 221);
 };
 
+/** an object sliding off a table edge and tumbling to the floor: t frames since the start, dur frames for the whole
+ *  move, turns = rotations on the way down (0.5 = lands upside down). from/to: start on the edge, landing spot. */
+export const tumble = (o: THREE.Object3D, t: number, dur: number, from: V3 = [-1.8, 0.972, -1.62], to: V3 = [-1.8, 0.014, -1.3], turns = 0.5) => {
+  const u = Math.max(0, Math.min(1, t / dur)), tip = 0.22, slide = Math.min(1, u / tip);
+  const fall = Math.max(0, (u - tip) / (1 - tip));
+  o.position.set(from[0] + (to[0] - from[0]) * fall, fall > 0 ? from[1] - (from[1] - to[1]) * fall * fall : from[1],
+    from[2] + 0.1 * slide + (to[2] - from[2] - 0.1) * fall);
+  o.rotation.set(2 * Math.PI * turns * Math.min(1, Math.max(0, u - 0.1) / 0.9) ** 1.3, 0.3, 0);
+};
+
 const build = (w: PlaceWorld) => {
   const root = w.root;
   const wall = new Batch(), fixtures = new Batch(), glow = new Batch();
@@ -245,6 +255,32 @@ const build = (w: PlaceWorld) => {
   D.papers(1.9, 0.912, 0.62, 3, 0.3, 33);
   D.poster(3.97, 2.4, -1.2, 0.5, 0.62, "chart", 11, "right");
   D.poster(3.97, 2.45, 0.0, 0.55, 0.5, "notes", 6, "right");
+  // foreground framing (depth.md: a near object at a frame edge in ~1/3 of medium shots, blurred by the lens):
+  // a rolling cart with a flask stand at the left edge of the "pult" angle
+  b(M.metal, [-3.13, 0.98, -0.86], [-2.59, 1.02, -0.44]);
+  b(M.metal, [-3.13, 0.3, -0.86], [-2.59, 0.33, -0.44]);
+  for (const [x, z] of [[-3.11, -0.84], [-2.63, -0.84], [-3.11, -0.48], [-2.63, -0.48]]) b(M.ink, [x, 0.04, z], [x + 0.03, 0.98, z + 0.03]);
+  line(M.ink, [-2.80, 1.02, -0.62], [-2.80, 1.72, -0.62], 0.012);
+  line(M.chrome, [-2.80, 1.42, -0.62], [-2.71, 1.42, -0.62], 0.01);
+  {
+    const flask = new THREE.SphereGeometry(0.085, 14, 10); flask.translate(-2.68, 1.34, -0.62);
+    fixtures.add(flask, lam("libLabFlask", () => ({ color: "#5fb08a" })));
+    fixtures.add(new THREE.CylinderGeometry(0.022, 0.026, 0.14, 10).translate(-2.68, 1.47, -0.62), lam("libLabFlask", () => ({ color: "#5fb08a" })));
+  }
+  D.jar(-3.00, 1.02, -0.6, 0.9, "#c87060");
+  D.bottle(-2.90, 1.02, -0.78, 3);
+  D.books(-2.95, 0.33, -0.66, 2, 0.2, 51);
+
+  // a slice of buttered toast at the console's front edge; effect "toast" tips it off (tick below)
+  const toastB = new Batch(), toast = new THREE.Group();
+  box(toastB, lam("libLabToastCrust", () => ({ color: "#a8652e" })), [-0.07, -0.012, -0.075], [0.07, 0.012, 0.075]);
+  box(toastB, lam("libLabToast", () => ({ color: "#e8b868" })), [-0.06, -0.0125, -0.065], [0.06, 0.0125, 0.065]);
+  box(toastB, lam("libLabButter", () => ({ color: "#ffe36a" })), [-0.045, 0.012, -0.05], [0.04, 0.02, 0.045]);
+  toastB.build(toast);
+  toast.visible = false;
+  toast.scale.setScalar(1.6);
+  root.add(toast);
+  w.parts.toast = toast;
 
   wall.build(root, false);
   fixtures.build(root);
@@ -258,21 +294,33 @@ export const labor: PlaceDef = {
   sun: [84, 37],
   angles: {
     weit: { pos: [1.50, 1.82, 2.45], look: [0.03, 1.13, -0.95], fov: 53, blur: 0, note: "ganzer Raum schräg von rechts vorn, Prüfstand in der Mitte" },
-    pult: { pos: [-2.77, 1.76, 0.45], look: [-1.48, 1.33, -1.74], fov: 51, blur: 2, note: "Person am Messpult, Monitor und Fenster dahinter" },
-    pult_nah: { pos: [-2.55, 1.62, -0.02], look: [-1.77, 1.49, -1.89], fov: 46, blur: 4, note: "nah auf Monitor und Gesicht am Pult" },
-    pruefstand: { pos: [0.83, 0.95, 0.74], look: [0.02, 0.35, -0.60], fov: 44, focus: [0.12, 0.38, -0.55], blur: 4, note: "tief auf den Prüfstand, Insert" },
-    werkbank: { pos: [3.05, 2.10, -0.55], look: [2.12, 1.29, -1.82], fov: 59, focus: [2.13, 1.18, -1.82], blur: 1.5, note: "von oben auf die hintere Werkbank, Plan an der Wand" },
-    maschine: { pos: [2.49, 1.53, 1.40], look: [2.00, 1.18, 0.22], fov: 62, focus: [2.0, 1.15, 0.20], blur: 2, note: "nah auf die Maschine mit Kolben, Insert" },
+    pult_total: { pos: [-3.1, 1.55, 1.75], look: [-1.3, 0.85, -1.45], fov: 55, blur: 4, note: "ganze Figur am Pult mitten im Bild, Raum drumherum (Rick-Totale)" },
+    pult: { pos: [-2.77, 1.76, 0.45], look: [-1.48, 1.33, -1.74], fov: 51, blur: 8, note: "Person am Messpult, Monitor und Fenster dahinter" },
+    pult_nah: { pos: [-2.55, 1.62, -0.02], look: [-1.77, 1.49, -1.89], fov: 46, blur: 12, note: "nah auf Monitor und Gesicht am Pult" },
+    kante: { pos: [-0.95, 1.3, 0.25], look: [-1.75, 0.8, -1.45], fov: 46, focus: [-1.8, 0.9, -1.45], blur: 10, note: "tief und nah an der Pultkante: Dinge fallen vom Pult zu Boden, Insert" },
+    pruefstand: { pos: [0.83, 0.95, 0.74], look: [0.02, 0.35, -0.60], fov: 44, focus: [0.12, 0.38, -0.55], blur: 10, note: "tief auf den Prüfstand, Insert" },
+    werkbank: { pos: [3.45, 1.7, 0.75], look: [2.0, 1.2, -1.45], fov: 56, focus: [2.05, 1.3, -1.05], blur: 6, note: "von oben auf die hintere Werkbank, Plan an der Wand" },
+    maschine: { pos: [2.49, 1.53, 1.40], look: [2.00, 1.18, 0.22], fov: 62, focus: [2.0, 1.15, 0.20], blur: 9, note: "nah auf die Maschine mit Kolben, Insert" },
   },
   marks: {
     pult: { x: -1.19, z: -1.39, facing: -1, note: "vor dem Messpult (Winkel pult, pult_nah)" },
+    nachbar_l: { x: -2.0, z: -1.15, facing: 1, note: "links neben dem Messpult, Kollege (Winkel pult_total)" },
+    nachbar_r: { x: -0.7, z: -1.2, facing: -1, note: "rechts neben dem Messpult, Kollege (Winkel pult_total)" },
     mitte: { x: 0.05, z: 0.55, note: "vor dem Prüfstand (Winkel weit)" },
     pruefstand_l: { x: -0.39, z: -0.86, y: 0.327, scale: 0.85, note: "auf dem Prüfstand links" },
     pruefstand_r: { x: 0.34, z: -1.11, y: 0.327, scale: 0.85, note: "auf dem Prüfstand rechts" },
-    werkbank: { x: 2.05, z: -1.05, facing: 1, note: "an der hinteren Werkbank (Winkel weit, werkbank)" },
+    werkbank: { x: 1.85, z: -1.0, facing: 1, note: "an der hinteren Werkbank (Winkel weit, werkbank)" },
     fenster: { x: -2.45, z: -2.25, scale: 0.95, note: "hinten links am Fenster" },
+  },
+  effects: {
+    toast: "Butterbrot rutscht vom Messpult, halbe Drehung, landet auf der Butterseite (Winkel pult, kante)",
+    toast_zeitlupe: "dasselbe in Zeitlupe, über gut 2 Sekunden (Winkel kante)",
   },
   tick: (w, id, f) => {
     w.parts.piston.position.x = 0.03 * Math.sin(f * 0.21);
+    const toast = w.parts.toast, at = w.effectAt(id, "toast"), slow = w.effectAt(id, "toast_zeitlupe");
+    toast.visible = at !== null || slow !== null;
+    if (at !== null) tumble(toast, f - at, 22);
+    else if (slow !== null) tumble(toast, f - slow, 66);
   },
 };

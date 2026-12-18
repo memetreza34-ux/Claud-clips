@@ -98,3 +98,9 @@ in the look above, moved by our Remotion camera with our 2D effects on top (`src
 ## Wackelbrücke – 2026-12-02
 - Tilt and translate the bridge deck against a fixed skyline so the lateral motion reads. Show the feet and the rail grip in separate inserts.
 - Use one close-up of the experimental damper and one under the bridge to show the same movement in context. Keep the camera drifting slightly once the piston slows.
+
+## Look nach Zahlen – 2026-12-12 (Küchen-Probe)
+- Den Look nie nur nach Auge beurteilen: `python3 scripts/make_clip.py <name> look` misst jedes Standbild gegen Ricks Clips. Die erste Küche sah "gut" aus, war aber pastell und zu bunt.
+- Rick wirkt kräftig durch klare, flache Farbflächen, dicke Linien (auch an Raumkanten) und matte Farbe, nicht durch hohe Sättigung (helle Vorbilder: 26-38).
+- Kamera nah, tief, weit (fov 60-70) und die Figur ganz zeigen, mit dünnen Strichbeinen; nichts groß in den Vordergrund, das die Figur verdeckt.
+- Nichts außerhalb des Fensters darf Schatten werfen (Himmel-Ebene, Hecke), sonst kommt kein Sonnenlicht in den Raum.

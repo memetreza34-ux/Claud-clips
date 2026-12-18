@@ -30,6 +30,8 @@ import dsp  # noqa: E402
 import instruments as I  # noqa: E402
 import sfx_gen as G  # noqa: E402
 from mix import limiter  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts"))
+import music_gm  # noqa: E402
 
 SR, FPS = dsp.SR, 30
 SAMPLES = Path("/Volumes/T7/Claud-clips/assets/kenney-audio")
@@ -132,6 +134,11 @@ def music(shots, starts, total, words, r):
         dsp.place(buf, x / (np.abs(x).max() + 1e-9), t, gain)
 
     moods = [s.get("mood", "hook" if i == 0 else "groove") for i, s in enumerate(shots)]
+    if music_gm.available():  # real instrument samples (scripts/music_gm.py) instead of the synth score below
+        x = music_gm.render(moods, list(starts), words[-1]["e"] + 0.6, SR)
+        n = min(buf.shape[1], x.shape[1])
+        buf[:, :n] = x[:, :n]
+        return duck(buf, words)
     def mood_at(t):
         i = max(0, np.searchsorted(starts, t, side="right") - 1)
         return moods[min(i, len(moods) - 1)]
@@ -180,6 +187,11 @@ def music(shots, starts, total, words, r):
         bar += 1; t += 4 * beat
     put(I.timpani(I.m2f(m("F", 2)), 0.9, r), max(0.0, end - 0.3), 0.55)
     put(I.brass(I.m2f(m("F", 1)), 1.2, 0.8, r, kind="tuba"), max(0.0, end - 0.3), 0.5)
+    return duck(buf, words)
+
+
+def duck(buf, words):
+    """music 3 dB down while the voice speaks"""
     speak = np.zeros(buf.shape[1])
     for w in words:
         speak[int(w["s"] * SR):int(w["e"] * SR)] = 1

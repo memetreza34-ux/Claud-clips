@@ -18,6 +18,8 @@ export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build;
+  /** lower edge of the "hair" cap as a share of the head height (default 0.42); 0.24 leaves the brows free */
+  hairline?: number;
   /** look probe 2026-12-09 (reference cast: coats, glasses, beards, ties): long open coat over the jacket (lab coat,
    *  trench), round glasses (frame colour), full beard, necktie. Hats also: bald, beanie, hardhat, fedora. */
   coat?: string; glasses?: string; beard?: string; tie?: string;
@@ -383,7 +385,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       p.ell(tx, ty, 7 * u, 7 * u, "#2b7a4b", 2.5 * u); // green tuft
     }
   } else if (o.hat === "cap" || o.hat === "hair" || o.hat === "beanie") {
-    const cut = crown + (o.hat === "cap" ? 0.3 : o.hat === "beanie" ? 0.36 : 0.42) * HH;
+    const cut = crown + (o.hat === "cap" ? 0.3 : o.hat === "beanie" ? 0.36 : o.hairline ?? 0.42) * HH;
     const keep = (x: number, y: number) => y < cut || (side && o.hat === "hair" && x < cx - 6 * u && y < hc + 0.42 * H.b);
     // start the arc at the first kept point after a dropped one, so the kept run is contiguous and the cut closes it
     const n = hp.length, startIdx = Math.max(0, hp.findIndex(([x, y], i) => keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
@@ -499,7 +501,7 @@ const sweat = (p: Pen, x: number, y: number, u: number) => {
   }
 };
 /** things a person can hold in the right hand (shots.json "hold") */
-export type Hold = "clipboard" | "mug" | "paper" | "phone" | "book" | "wrench";
+export type Hold = "clipboard" | "mug" | "paper" | "phone" | "book" | "wrench" | "toast";
 const holdAt = (p: Pen, what: Hold, hx: number, hy: number, u: number) => {
   if (what === "clipboard") {
     p.poly([[hx - 4 * u, hy - 30 * u], [hx + 24 * u, hy - 30 * u], [hx + 24 * u, hy + 8 * u], [hx - 4 * u, hy + 8 * u]], "#8a5a34", 2.2 * u);
@@ -516,6 +518,11 @@ const holdAt = (p: Pen, what: Hold, hx: number, hy: number, u: number) => {
   } else if (what === "phone") {
     p.poly([[hx - 2 * u, hy - 20 * u], [hx + 10 * u, hy - 20 * u], [hx + 10 * u, hy + 2 * u], [hx - 2 * u, hy + 2 * u]], "#2a2a34", 1.6 * u);
     p.poly([[hx, hy - 18 * u], [hx + 8 * u, hy - 18 * u], [hx + 8 * u, hy - 2 * u], [hx, hy - 2 * u]], "#7fc8e8", 0.8 * u);
+  } else if (what === "toast") {
+    const T: P2[] = [[hx - 4 * u, hy - 4 * u], [hx - 6 * u, hy - 26 * u], [hx + 2 * u, hy - 34 * u], [hx + 14 * u, hy - 34 * u], [hx + 22 * u, hy - 26 * u], [hx + 20 * u, hy - 4 * u]];
+    p.poly(T, "#a8652e", 2.2 * u);
+    p.poly(T.map(([x, y]) => [hx + 8 * u + (x - hx - 8 * u) * 0.8, hy - 17 * u + (y - hy + 17 * u) * 0.8] as P2), "#f0c878", 0);
+    p.poly([[hx + 1 * u, hy - 24 * u], [hx + 12 * u, hy - 27 * u], [hx + 15 * u, hy - 18 * u], [hx + 3 * u, hy - 14 * u]], "#ffe36a", 1.2 * u);
   } else if (what === "book") {
     p.poly([[hx - 4 * u, hy - 24 * u], [hx + 22 * u, hy - 24 * u], [hx + 22 * u, hy + 6 * u], [hx - 4 * u, hy + 6 * u]], "#2f6a40", 2 * u);
     p.stroke([[hx + 2 * u, hy - 24 * u], [hx + 2 * u, hy + 6 * u]], 1.4 * u);
@@ -546,6 +553,8 @@ export type FrontOpts = {
   /** arm poses [left, right] (from the cartoon-short-kit's roman.js): hang, point, up, wave, hip, belly, temple, lift,
    *  reach, cross, cheek, thumb. Overrides the default arms in every mode but sitting and falling. */
   arms?: [ArmPose, ArmPose]; reachLift?: number;
+  /** draw no arms: the set attaches real 3D arms that can reach anywhere (src/lib/limbs.ts) */
+  noArms?: boolean;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
 };
@@ -566,7 +575,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
-  const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
+  const legCol = mix(o.pants, INK, 0.55), armCol = o.coat ? mix(o.coat, INK, 0.3) : mix(o.jacket, INK, 0.5), footCol = o.boots;
   const legW = 5.8 * u, footW = 7.5 * u;
   // ---- legs + feet (not rotated) ----
   p.rot = null;
@@ -639,7 +648,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     }
   };
   const arms: Arm[] = [];
-  if (opts.arms && mode !== "sit" && mode !== "fall") arms.push(posed(-1, opts.arms[0]), posed(1, opts.arms[1]));
+  if (opts.noArms) { /* arms come from the set */ }
+  else if (opts.arms && mode !== "sit" && mode !== "fall") arms.push(posed(-1, opts.arms[0]), posed(1, opts.arms[1]));
   else if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else {

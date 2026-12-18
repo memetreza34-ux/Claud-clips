@@ -1,0 +1,88 @@
+{
+ "cues": [
+  {
+   "shot": 1,
+   "frame": 26,
+   "sfx": "applause",
+   "gain": -10
+  },
+  {
+   "shot": 1,
+   "frame": 54,
+   "sfx": "swish",
+   "gain": -6
+  },
+  {
+   "shot": 1,
+   "frame": 106,
+   "sfx": "whoosh_low",
+   "gain": -9
+  },
+  {
+   "shot": 1,
+   "frame": 124,
+   "sfx": "splat",
+   "gain": -2
+  },
+  {
+   "shot": 2,
+   "frame": 139,
+   "sfx": "scratch",
+   "gain": -16
+  },
+  {
+   "shot": 2,
+   "frame": 170,
+   "sfx": "bell",
+   "gain": -12
+  },
+  {
+   "shot": 2,
+   "frame": 192,
+   "sfx": "glass",
+   "gain": -6
+  },
+  {
+   "shot": 2,
+   "frame": 193,
+   "sfx": "thud",
+   "gain": -7
+  },
+  {
+   "shot": 2,
+   "frame": 254,
+   "sfx": "swish",
+   "gain": -11
+  },
+  {
+   "shot": 2,
+   "frame": 293,
+   "sfx": "whoosh_low",
+   "gain": -8
+  },
+  {
+   "shot": 2,
+   "frame": 325,
+   "sfx": "splat",
+   "gain": 0
+  },
+  {
+   "shot": 2,
+   "frame": 359,
+   "sfx": "boom_small",
+   "gain": -8
+  },
+  {
+   "shot": 2,
+   "frame": 376,
+   "sfx": "swish",
+   "gain": -7
+  },
+  {
+   "shot": 2,
+   "frame": 386,
+   "sfx": "swish",
+   "gain": -13
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{"people": {
+  "matthews": {"jacket": "#6a8a5a", "pants": "#3a3f55", "boots": "#2b2a3c", "skin": "#fbf8f2", "buttons": "#ffd987",
+               "hat": "hair", "hair": "#7a5236", "glasses": "#2a2a34", "tie": "#c0503a", "build": "adult"}
+ },
+ "shots": [
+ {"lines": [0], "place": "kueche", "light": "warm", "mood": "hook", "ambience": "room",
+  "cam": ["weit"], "punch": ["Butter"],
+  "cast": [{"who": "matthews", "at": "mitte", "expr": "smile", "hold": "paper", "arms": ["hang", "lift"],
+            "on": [{"word": "Wissenschaftspreis", "expr": "grin"}, {"word": "Butter", "expr": "shock", "arms": ["temple", "temple"], "hold": ""}]}]},
+ {"lines": [1], "place": "kueche", "light": "warm", "mood": "groove", "ambience": "room",
+  "cam": ["tisch_nah", "tisch@Matthews"],
+  "cast": [{"who": "matthews", "at": "tisch", "expr": "smile_closed", "hold": "mug", "arms": ["hang", "belly"],
+            "on": [{"word": "Frühstück", "expr": "smile"}]}]},
+ {"lines": [2], "place": "kueche", "light": "warm", "mood": "deadpan", "ambience": "room",
+  "cam": ["teller", "boden@Natürlich|cut"], "fx": {"toast": "rutscht"}, "punch": ["Butterseite"],
+  "cast": [{"who": "matthews", "at": "tisch", "expr": "neutral", "arms": ["hang", "hang"],
+            "on": [{"word": "rutscht", "expr": "nervous", "arms": ["reach", "hang"]}, {"word": "Natürlich", "expr": "pained"}]}]}
+]}

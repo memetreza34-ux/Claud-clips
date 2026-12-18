@@ -4,7 +4,12 @@ usage:
   python3 scripts/make_clip.py <name> new --title "..."   # scaffold (scripts/new_short.py), then write SCRIPT.md
   python3 scripts/make_clip.py <name> voice               # script check, voice (cloned), word timings, shots.json rows
   python3 scripts/make_clip.py <name> sheet               # pre-flight + one still per shot -> out/<name>_test/sheet.jpg
+  python3 scripts/make_clip.py <name> look                # Blender still per shot + look check vs. Ricks Clips
+                                                          # -> out/<name>_look/look.jpg (reference frame left)
   python3 scripts/make_clip.py <name> final               # sound mix + full render + QA -> out/<name>/<name>_final.mp4
+  python3 scripts/make_clip.py <name> final --blender     # same, but every shot whose place has a Blender twin
+                                                          # (scripts/blender/sets/<place>.py) is rendered in Blender
+                                                          # [--scale 50] [--samples 32] [--fast]; about 6-10 s per frame
 Between voice and sheet: fill projects/<name>/shots.json from src/sets/LIBRARY.md. Between sheet and final: look at the
 sheet, fix shots.json, run sheet again. Every step prints its time.
 """
@@ -39,6 +44,95 @@ def shot_frames(name: str) -> list[int]:
     return [int(a + (b - a) * 0.65) for a, b in zip(starts, ends)]
 
 
+def opt(rest: list[str], key: str, default: str) -> str:
+    return rest[rest.index(key) + 1] if key in rest else default
+
+
+def export_comp(name: str, proj: Path) -> str:
+    """the clip's Blender export composition (src/lib/BlenderExport.tsx); written and registered if missing"""
+    comp = json.loads((proj / "short.json").read_text())["comp"]
+    exp = comp[: -len("Short")] + "Export" if comp.endswith("Short") else comp + "Export"
+    f = ROOT / "src/videos" / name / "Export.tsx"
+    if not f.exists():
+        f.write_text(f'''// Blender export of the {name} clip (see src/lib/BlenderExport.tsx, scripts/blender/README.md). Input prop `only`: shot ids.
+import React from "react";
+import plan from "../../../projects/{name}/shots.json";
+import {{ BlenderExport }} from "../../lib/BlenderExport";
+import {{ PSHOTS }} from "./shots";
+import {{ SETS }} from "./sets";
+
+const PLACES = plan.shots.map((s) => s.place);
+export const {exp}: React.FC<{{ only?: number[] }}> = ({{ only = [1] }}) => (
+  <BlenderExport shots={{PSHOTS}} sets={{SETS}} places={{PLACES}} only={{only}} />
+);
+''')
+    root = ROOT / "src/Root.tsx"
+    r = root.read_text()
+    if f'id="{exp}"' not in r:
+        imp = f'import {{ {exp} }} from "./videos/{name}/Export";\n'
+        line = next(l for l in r.splitlines() if f'id="{comp}"' in l)
+        r = r.replace(line, line + f'\n    <Composition id="{exp}" component={{{exp}}} durationInFrames={{1}} fps={{30}} width={{16}} height={{16}} defaultProps={{{{ only: [1] }}}} />')
+        i = r.index("\n", r.rindex("\nimport ")) + 1
+        root.write_text(r[:i] + imp + r[i:])
+    return exp
+
+
+def blender_final(name: str, proj: Path, rest: list[str]) -> None:
+    """final render with Blender plates: export -> Blender (scripts/blender/render.py) -> mix -> render with plates"""
+    plan = json.loads((proj / "shots.json").read_text())["shots"]
+    twins = {p.stem for p in (ROOT / "scripts/blender/sets").glob("*.py")}
+    ids = [i + 1 for i, s in enumerate(plan) if s["place"] in twins]
+    if not ids:
+        sys.exit("no shot of this clip has a Blender twin (scripts/blender/sets/<place>.py)")
+    exp = export_comp(name, proj)
+    edir, pdir = ROOT / "out" / f"{name}_blender/export", ROOT / "public/blender" / name
+    run("node", "scripts/blender/export.mjs", exp, str(edir), ",".join(map(str, ids)))
+    extra = ["--extra", f"{name}_extra"] if f"{name}_extra" in twins else []
+    fast = ["--fast"] if "--fast" in rest else []
+    t = time.time()
+    run("blender", "-b", "-P", "scripts/blender/render.py", "--", str(edir), str(pdir), "--skip-existing",
+        "--scale", opt(rest, "--scale", "50"), "--samples", opt(rest, "--samples", "32"), *fast, *extra)
+    n = len(list(pdir.glob("*.jpg")))
+    print(f"  blender: {n} frames in {time.time() - t:.0f} s ({(time.time() - t) / max(1, n):.1f} s per frame)")
+    run(QPY, "scripts/mix_audio.py", name)
+    plates = json.dumps({"plates": {str(i): f"blender/{name}" for i in ids}})
+    cmd = ["python3", "scripts/render_short.py", "final", "--short", name, "--no-repair", "--props", plates]
+    # the first Chrome start right after Blender sometimes times out loading the furniture kit (seen 2026-12-11): retry once
+    if subprocess.run(cmd, cwd=ROOT, env={**os.environ, "WITH_PUBLIC": "1"}).returncode:
+        print("  render failed, trying once more", flush=True)
+        run(*cmd)
+
+
+def blender_look(name: str, proj: Path, rest: list[str]) -> None:
+    """one Blender still per shot, measured against the reference (scripts/look_check.py) before any long render"""
+    plan = json.loads((proj / "shots.json").read_text())["shots"]
+    twins = {p.stem for p in (ROOT / "scripts/blender/sets").glob("*.py")}
+    ids = [i + 1 for i, s in enumerate(plan) if s["place"] in twins]
+    if not ids:
+        sys.exit("no shot of this clip has a Blender twin (scripts/blender/sets/<place>.py)")
+    exp = export_comp(name, proj)
+    edir, odir = ROOT / "out" / f"{name}_blender/export", ROOT / "out" / f"{name}_look"
+    for f in odir.glob("*.jpg"):
+        f.unlink()
+    run("node", "scripts/blender/export.mjs", exp, str(edir), ",".join(map(str, ids)))
+    frames = shot_frames(name)
+    pick = [frames[i - 1] for i in ids]
+    extra = ["--extra", f"{name}_extra"] if f"{name}_extra" in twins else []
+    run("blender", "-b", "-P", "scripts/blender/render.py", "--", str(edir), str(odir), "--frames", ",".join(map(str, pick)),
+        "--scale", opt(rest, "--scale", "50"), "--samples", opt(rest, "--samples", "32"), *extra)
+    bad = 0
+    for i, f in zip(ids, pick):
+        print(f"\nshot {i} ({plan[i - 1]['place']}, {plan[i - 1].get('light', 'warm')}):", flush=True)
+        bad += subprocess.run(["python3", "scripts/look_check.py", str(odir / f"{f}.jpg"), "--light",
+                               plan[i - 1].get("light", "warm")], cwd=ROOT).returncode
+    ref = ROOT / "vendor/claude-animated-shorts/references/frames/short10_0060.jpg"
+    imgs = [ref] + [odir / f"{f}.jpg" for f in pick]
+    ins = sum((["-i", str(p)] for p in imgs), [])
+    fc = "".join(f"[{k}]scale=240:427[v{k}];" for k in range(len(imgs))) + "".join(f"[v{k}]" for k in range(len(imgs)))
+    run("ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc + f"hstack={len(imgs)}", str(odir / "look.jpg"))
+    print(f"\n  look: {odir / 'look.jpg'} (left: reference), {len(ids) - bad} of {len(ids)} shots inside the reference range")
+
+
 def main() -> None:
     if len(sys.argv) < 3:
         sys.exit(__doc__)
@@ -69,6 +163,10 @@ def main() -> None:
         run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
             "-vf", f"scale=240:-1,tile={cols}x{(len(frames) + cols - 1) // cols}", "-frames:v", "1", str(out / "sheet.jpg"))
         print(f"  sheet: {out / 'sheet.jpg'}  (shots in order, frames {frames})")
+    elif step == "look":
+        blender_look(name, proj, rest)
+    elif step == "final" and "--blender" in rest:
+        blender_final(name, proj, rest)
     elif step == "final":
         run(QPY, "scripts/mix_audio.py", name)
         run("python3", "scripts/render_short.py", "final", "--short", name)

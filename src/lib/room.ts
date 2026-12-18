@@ -116,10 +116,13 @@ const direct = (id: number, pos: V3, look: V3) => {
   const y = Math.max(0.32, look[1] + r * Math.sin(el));
   return [look[0] + r * Math.cos(el) * Math.sin(az), y, look[2] + r * Math.cos(el) * Math.cos(az)] as V3;
 };
-/** reaction zoom on a punch word: fov narrows by PUNCH_K over 6 frames (ease-out), and stays until the shot ends */
-const PUNCH_K = 0.11, PUNCH_MIN = 0.72;
+/** reaction zoom on a punch word: fov narrows by PUNCH_K, glided in over PUNCH_IN frames (reference: ~0.6 %/f for ~20-35 f,
+ *  not a snap), and stays until the shot ends */
+const PUNCH_K = 0.14, PUNCH_IN = 20, PUNCH_MIN = 0.7;
+/** impact kick (motion.md: 6-7 frame shake that flips sign every frame, ~3 px at 720p, roll about ±0.23°) */
+const KICK = [1, -0.85, 0.7, -0.5, 0.32, -0.18, 0.08], KICK_ROLL = 0.35, KICK_SHIFT = 0.006;
 /** gentle default push-in dolly (metres in camera space: right, up, forward) */
-const DRIFT: V3 = [0.015, 0.0, 0.16];
+const DRIFT: V3 = [0.05, 0.02, 0.3]; // 2026-12-13: stronger, the reference camera keeps pushing in (0.14 %/f) and is almost never still
 export type Cam = { pos: V3; look: V3; fov: number; roll: number; whip?: boolean };
 const keyAt = (ks: Key[], f: number) => {
   let i = 0; while (i + 1 < ks.length && f >= ks[i + 1].f) i++;
@@ -133,18 +136,23 @@ export const camOf = (CAMS: Record<number, ShotCam>, PSHOTS: ShotRow[]) => (id: 
   if (S.direct !== false) pos = direct(id, pos, look);
   const sh = PSHOTS[id - 1], t = clamp01((f - sh.a) / Math.max(1, sh.b - sh.a)) - 0.5, [dx, dy, dz] = S.drift ?? DRIFT;
   const fx = look[0] - pos[0], fz = look[2] - pos[2], fl = Math.hypot(fx, fz) || 1, rx = -fz / fl, rz = fx / fl;
-  const dist = Math.hypot(fx, look[1] - pos[1], fz), dk = Math.min(1, (0.04 * dist) / Math.max(1e-3, Math.hypot(dx, dz)));
+  const dist = Math.hypot(fx, look[1] - pos[1], fz), dk = Math.min(1, (0.09 * dist) / Math.max(1e-3, Math.hypot(dx, dz)));
   const mv: V3 = [rx * dx * dk * t + (fx / fl) * dz * dk * (t + 0.5), dy * dk * t, rz * dx * dk * t + (fz / fl) * dz * dk * (t + 0.5)];
   for (let j = 0; j < 3; j++) { pos[j] += mv[j]; look[j] += 0.4 * mv[j]; }
   const arrive = S.noArrive || k.cut ? 0 : Math.min(0.24, 0.05 * dist) * (1 - ease.out((f - sh.a + 4) / 14));
   for (let j = 0; j < 3; j += 2) pos[j] -= ((j ? fz : fx) / fl) * arrive;
   let fov = p.fov + (k.fov - p.fov) * u, roll = (p.roll ?? 0) + ((k.roll ?? 0) - (p.roll ?? 0)) * u;
   const push = S.creep * Math.max(0, f - PSHOTS[id - 1].a);
-  let zoom = Math.max(0.9, 1 - push);
-  for (const w of S.punch ?? []) zoom *= 1 - PUNCH_K * ease.out((f - (w - 3)) / 6);
+  let zoom = Math.max(0.82, 1 - push);
+  for (const w of S.punch ?? []) zoom *= 1 - PUNCH_K * glide(clamp01((f - (w - 4)) / PUNCH_IN));
   fov *= Math.max(PUNCH_MIN, zoom);
-  const KICK = [0.55, 1.0, 0.45, -0.22, -0.28, -0.1, 0];
-  for (const w of S.kicks ?? []) { const n = f - (w - 1); if (n >= 0 && n < KICK.length) roll += rad(1.5) * KICK[n]; }
+  for (const w of S.kicks ?? []) {
+    const n = f - (w - 1);
+    if (n < 0 || n >= KICK.length) continue;
+    const a = KICK[n], sh = KICK_SHIFT * dist * a;
+    roll += rad(KICK_ROLL) * a;
+    pos[1] += sh; look[1] += sh; pos[0] += 0.6 * sh * rx; look[0] += 0.6 * sh * rx; pos[2] += 0.6 * sh * rz; look[2] += 0.6 * sh * rz;
+  }
   return { pos, look, fov, roll, whip: !!k.whip && u > 0 && u < 1 };
 };
 export const dofOf = (CAMS: Record<number, ShotCam>) => (id: number, f: number) => {
@@ -375,7 +383,9 @@ export abstract class RoomWorld {
   protected dust = true;
   /** a room (no sky dome): darker interior light, stronger lamps, interior grade */
   get inside() { return !this.skyRig; }
-  private lightFor(l: ShotRow["light"]) { return this.inside ? INSIDE[l] : lightOf(l); }
+  /** a set's own light on top of the preset (brighter, less saturated rooms) */
+  protected ownLight: Partial<LightPreset> | null = null;
+  private lightFor(l: ShotRow["light"]) { const L = this.inside ? INSIDE[l] : lightOf(l); return this.ownLight ? { ...L, ...this.ownLight } : L; }
 
   constructor(protected camAt: (id: number, f: number) => Cam, protected PSHOTS: ShotRow[]) {
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(3072, 3072);

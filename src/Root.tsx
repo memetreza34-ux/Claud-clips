@@ -17,6 +17,15 @@ import { MilleniumShort, MILLENIUMSHORT_FRAMES } from "./videos/millenium/Millen
 import { LooktestShort, LOOKTESTSHORT_FRAMES } from "./videos/looktest/LooktestShort";
 import { BibtestShort, BIBTESTSHORT_FRAMES } from "./videos/bibtest/BibtestShort";
 import { GertieShort, GERTIESHORT_FRAMES } from "./videos/gertie/GertieShort";
+import { GertieExport } from "./videos/gertie/Export";
+import { ToastShort, TOASTSHORT_FRAMES } from "./videos/toast/ToastShort";
+import { ToastExport } from "./videos/toast/Export";
+import { KprobeExport } from "./videos/kprobe/Export";
+import { KprobeShort, KPROBESHORT_FRAMES } from "./videos/kprobe/KprobeShort";
+import { ToastlangExport } from "./videos/toastlang/Export";
+import { ToastlangShort, TOASTLANGSHORT_FRAMES } from "./videos/toastlang/ToastlangShort";
+import { ToastprobeShort, TOASTPROBESHORT_FRAMES } from "./videos/toastprobe/ToastprobeShort";
+import { ToastrickShort, TOASTRICKSHORT_FRAMES } from "./videos/toastrick/ToastrickShort";
 
 export const Root: React.FC = () => (
   <>
@@ -38,5 +47,14 @@ export const Root: React.FC = () => (
     <Composition id="LooktestShort" component={LooktestShort} durationInFrames={LOOKTESTSHORT_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BibtestShort" component={BibtestShort} durationInFrames={BIBTESTSHORT_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GertieShort" component={GertieShort} durationInFrames={GERTIESHORT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="GertieExport" component={GertieExport} durationInFrames={1} fps={30} width={16} height={16} defaultProps={{ only: [1, 7] }} />
+    <Composition id="ToastShort" component={ToastShort} durationInFrames={TOASTSHORT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ToastExport" component={ToastExport} durationInFrames={1} fps={30} width={16} height={16} defaultProps={{ only: [1, 2, 3, 4] }} />
+    <Composition id="KprobeShort" component={KprobeShort} durationInFrames={KPROBESHORT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="KprobeExport" component={KprobeExport} durationInFrames={1} fps={30} width={16} height={16} defaultProps={{ only: [1] }} />
+    <Composition id="ToastlangShort" component={ToastlangShort} durationInFrames={TOASTLANGSHORT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ToastlangExport" component={ToastlangExport} durationInFrames={1} fps={30} width={16} height={16} defaultProps={{ only: [1] }} />
+    <Composition id="ToastrickShort" component={ToastrickShort} durationInFrames={TOASTRICKSHORT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ToastprobeShort" component={ToastprobeShort} durationInFrames={TOASTPROBESHORT_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

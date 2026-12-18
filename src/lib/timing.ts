@@ -22,5 +22,17 @@ export const makeTiming = (lines: Line[], words: Word[], groups?: number[][]) =>
     return Math.round(hits[nth].s * FPS);
   };
   const A = (id: number) => SHOTS[id - 1].a, B = (id: number) => SHOTS[id - 1].b;
-  return { FPS, TOTAL, SHOTS, beat, A, B };
+  /** start frames of the words in shot `id` that open a phrase (first word, or after , . : ; ? ! or a pause > 0.2 s) */
+  const phrases = (id: number) => {
+    const g = gs[id - 1], a = lines[g[0]].start - 0.05, b = lines[g[g.length - 1]].end + 0.05;
+    const ws = words.filter((x) => x.s >= a && x.s <= b);
+    return ws.filter((x, i) => i === 0 || /[,.:;?!]["“”]?$/.test(ws[i - 1].w) || x.s - (ws[i - 1].e ?? ws[i - 1].s) > 0.2)
+      .map((x) => Math.round(x.s * FPS));
+  };
+  /** start frames of every word in shot `id` */
+  const wordStarts = (id: number) => {
+    const g = gs[id - 1], a = lines[g[0]].start - 0.05, b = lines[g[g.length - 1]].end + 0.05;
+    return words.filter((x) => x.s >= a && x.s <= b).map((x) => Math.round(x.s * FPS));
+  };
+  return { FPS, TOTAL, SHOTS, beat, A, B, phrases, wordStarts };
 };

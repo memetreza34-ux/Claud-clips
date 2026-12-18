@@ -106,6 +106,8 @@ def render_range(a, comp: str, out: Path, frames: str | None, tabs: int, times: 
            "--gl=angle", f"--concurrency={tabs}", "--timeout=120000", f"--browser-executable={CHROME}", "--log=error"]
     if a.draft:
         cmd.append("--scale=0.5")
+    if getattr(a, "props", None):
+        cmd.append(f"--props={a.props}")
     if frames:
         cmd.append(f"--frames={frames}")
     run(f"render ({'draft' if a.draft else 'full'}, {tabs} tabs{', frames ' + frames if frames else ''})", cmd, times)
@@ -113,6 +115,8 @@ def render_range(a, comp: str, out: Path, frames: str | None, tabs: int, times: 
 
 def repair(a, comp: str, src: Path, dst: Path, shots: Path, offset: int | None, times: dict) -> None:
     venv = ROOT / ".venv/bin/python"
+    if not venv.exists():  # repair needs numpy: fall back to the voice venv like the QA step
+        venv = Path(os.environ.get("CLIPS_HOME", Path.home() / "claud-clips-work")) / "venv-qwen/bin/python"
     rep = [str(venv) if venv.exists() else sys.executable, "scripts/repair_frames.py", str(src), str(dst), "--comp", comp]
     if a.repair_xfades and offset is None:
         rep += ["--shots", str(shots)]
@@ -134,6 +138,7 @@ def main() -> None:
     ap.add_argument("--chunk", type=int, help="render in parts of this many frames, resume from the parts already there")
     ap.add_argument("--detach", action="store_true", help="run in the background, detached from this session")
     ap.add_argument("--no-repair", action="store_true")
+    ap.add_argument("--props", help="JSON input props for the composition, e.g. Blender plates (make_clip.py final --blender)")
     ap.add_argument("--repair", action="store_true", help="also repair glitch frames in a draft")
     ap.add_argument("--repair-xfades", action="store_true", help="also re-render every crossfade frame (not needed since the prewarm)")
     a = ap.parse_args()
@@ -202,7 +207,9 @@ def main() -> None:
     if not a.frames:
         qa = TMP / f"qa_{a.short}_{a.name}"
         qa.mkdir(exist_ok=True)
-        run("qa", ["python3", "scripts/short_qa.py", str(final), str(qa), str(SHOTS)], times)
+        # QA needs numpy: use the voice venv (has numpy) when the system python lacks it
+        qpy = Path(os.environ.get("CLIPS_HOME", Path.home() / "claud-clips-work")) / "venv-qwen/bin/python"
+        run("qa", [str(qpy) if qpy.exists() else "python3", "scripts/short_qa.py", str(final), str(qa), str(SHOTS)], times)
     print("\ntiming: " + ", ".join(f"{k.split(' (')[0]} {v / 60:.1f} min" for k, v in times.items())
           + f"  | total {sum(times.values()) / 60:.1f} min  -> {final}")
 

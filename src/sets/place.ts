@@ -25,7 +25,8 @@ export type PlaceDef = {
   /** key light per shot (az, el; see RoomWorld.seedSun); omitted = the engine's default per light */
   sun?: [number, number];
   /** camera feel: creep = slow zoom per frame, arrive = small push when a shot starts */
-  cam?: { creep?: number; arrive?: boolean };
+  /** box: where lens() may move the camera back to [x0, x1, zFront, yTop]; false = outdoors, no limit */
+  cam?: { creep?: number; arrive?: boolean; box?: [number, number, number, number] | false; beats?: boolean };
   /** area where "crowd" walkers stroll toward the camera (+z): x range, z range, floor y */
   crowd?: { x: [number, number]; z: [number, number]; y: number };
   /** named effects a shot can start on a word ("fx": {"welle": "Wort"}); name -> note for LIBRARY.md */
@@ -58,6 +59,8 @@ export type ShotPlan = {
   lines: number[]; place: string; light?: ShotRow["light"]; mood?: string; ambience?: string;
   /** camera: angle names; "angle@Wort" moves there on that word, "|cut" or "|whip" instead of a glide */
   cam?: string[];
+  /** false: no automatic beat moves (a shot whose framing must stay, e.g. following a fall) */
+  beats?: boolean;
   /** words with a reaction zoom (punch) or an impact shake (kick) */
   punch?: string[]; kick?: string[];
   cast?: CastPlan[];
@@ -69,7 +72,11 @@ export type ShotPlan = {
   text?: Record<string, string>;
 };
 export type Plan = { people?: Record<string, Outfit>; shots: ShotPlan[] };
-export type Timing = { beat: (id: number, w: string, nth?: number) => number; A: (id: number) => number; B: (id: number) => number };
+export type Timing = {
+  beat: (id: number, w: string, nth?: number) => number; A: (id: number) => number; B: (id: number) => number;
+  /** phrase / word start frames in a shot (camera beat moves land on them) */
+  phrases?: (id: number) => number[]; wordStarts?: (id: number) => number[];
+};
 
 // ---------- people ----------
 const base = { skin: "#fbf8f2", boots: "#2b2a3c", buttons: "#ffd987" };
@@ -147,7 +154,7 @@ export class PlaceWorld extends RoomWorld {
       const m0 = marks[c.at], y = m0.y ?? 0, scale = (c.scale ?? 1) * (m0.scale ?? 1);
       const outfit = this.people[c.who] ?? CAST[c.who];
       out.places.push(personAt(`${this.def.key}-${c.who}-${ci}`, outfit, s.x, s.z, {
-        mode: s.walking ? "stroll" : s.mode, phase: q((f % 24) / 24), expr: s.expr, arms: s.walking ? undefined : s.arms,
+        mode: s.walking && s.mode !== "fall" ? "stroll" : s.mode, phase: q((f % 24) / 24), expr: s.expr, arms: s.walking ? undefined : s.arms,
         look: s.look, facing: s.facing, blink: blinkAt(f, 11 + ci * 7, s.swaps), light: L, seed: 11 + ci * 7,
         headTilt: Math.round(Math.sin(f * 0.11 + ci) * 2), hold: s.walking ? undefined : s.hold,
       }, undefined, (s.y ?? y) + this.floorAt(s.x, s.z), false, scale));
@@ -204,6 +211,34 @@ const castState = (w: PlaceWorld, id: number, f: number, c: CastPlan) => {
   return { x, z, y, walking, expr, arms, look, facing, mode, hidden, swaps, hold };
 };
 
+/** the reference films with a normal lens at eye level: an angle wider than LENS degrees keeps its framing at the
+ * look point but the camera moves back and narrows (less wide-angle distortion, 2026-12-13); inside a room only as far
+ * as the room box allows */
+export const LENS = 42;
+const ROOM: [number, number, number, number] = [-3.8, 3.8, 2.9, 2.9];
+export const lens = (def: PlaceDef, a: { pos: V3; look: V3; fov: number }): { pos: V3; fov: number } => {
+  if (a.fov <= LENS) return { pos: a.pos, fov: a.fov };
+  const rad = (d: number) => (d * Math.PI) / 360;
+  let k = Math.tan(rad(a.fov)) / Math.tan(rad(LENS));
+  const box = def.cam?.box === undefined ? ROOM : def.cam.box;
+  const d = a.pos.map((p, i) => p - a.look[i]);
+  if (box) {
+    const lim = (p: number, dp: number, lo: number, hi: number) => (dp > 1e-6 ? (hi - p) / dp : dp < -1e-6 ? (lo - p) / dp : Infinity);
+    // largest extra factor e so that look + d * (1 + e) stays inside the box
+    const e = Math.min(lim(a.pos[0], d[0], box[0], box[1]), lim(a.pos[2], d[2], -99, box[2]), lim(a.pos[1], d[1], -99, box[3]));
+    k = Math.max(1, Math.min(k, 1 + Math.max(0, e)));
+  }
+  const fov = (360 / Math.PI) * Math.atan(Math.tan(rad(a.fov)) / k);
+  return { pos: a.look.map((l, i) => l + d[i] * k) as V3, fov };
+};
+
+const BEAT_GAP = 30, BEAT_DUR = 32, BEAT_FIRST = 18, BEAT_TAIL = 22;
+const BEAT_YAW = [20, -16, 24, -22, 14, -19];
+const BEAT_NEAR = [0.86, 0.95, 0.82, 0.92, 0.9, 0.84];
+const BEAT_RISE = [0.07, -0.05, 0.1, 0.0, -0.06, 0.08];
+/** small pan of the look point (metres, sideways in camera space) so the subject shifts in frame like a reframe */
+const BEAT_PAN = [0.18, -0.15, 0.05, 0.22, -0.2, 0.1];
+
 /** shot camera from the plan's angle list: first angle at the shot start, "name@Wort" moves on that word */
 export const shotCam = (def: PlaceDef, id: number, plan: ShotPlan, T: Timing, prevAngle?: string): ShotCam => {
   const names = Object.keys(def.angles);
@@ -213,14 +248,39 @@ export const shotCam = (def: PlaceDef, id: number, plan: ShotPlan, T: Timing, pr
   const keys = list.map((entry, i) => {
     const [main, how] = entry.split("|"), [name, word] = main.split("@"), a = def.angles[name];
     const f = i === 0 || !word ? T.A(id) + (i ? 20 * i : 0) : T.beat(id, word) - LEAD - (how === "cut" ? 0 : 6);
-    return { f, dur: how === "cut" ? undefined : how === "whip" ? 10 : 18, cut: how === "cut", whip: how === "whip",
-      pos: [...a.pos] as V3, look: [...a.look] as V3, fov: a.fov, focus: a.focus };
+    return { f, dur: how === "cut" ? undefined : how === "whip" ? 10 : 22, cut: how === "cut", whip: how === "whip",
+      ...lens(def, a), look: [...a.look] as V3, focus: a.focus, blur: a.blur ?? 5 };
   });
+  // beat moves (motion.md, 2026-12-13: Rick's camera moves on 65 % of frames, ~6 eased glides per 10 s, ~23 f each, peak
+  // ~14 px/f; ours held still 89 %): on phrase starts during a hold the camera glides a little around the look point
+  // (orbit + small push), alternating sides, so every phrase gets its own framing without a cut.
+  if (def.cam?.beats !== false && plan.beats !== false && T.phrases) {
+    const fixed = keys.map((k) => k.f).sort((a, b) => a - b), end = T.B(id);
+    const box = def.cam?.box === undefined ? ROOM : def.cam.box;
+    let last = keys[0].f, n = (id * 3) % BEAT_YAW.length;
+    const cand = [...new Set([...T.phrases(id), ...(T.wordStarts?.(id) ?? [])])].sort((a, b) => a - b);
+    for (const w of cand) {
+      const f = w - LEAD - 4, prev = Math.max(last, ...fixed.filter((x) => x <= f)), next = fixed.find((x) => x > f) ?? end;
+      const gap = prev === keys[0].f ? BEAT_FIRST : BEAT_GAP;
+      if (f - prev < gap || Math.min(next, end) - f < BEAT_TAIL) continue;
+      const base = [...keys].filter((k) => k.f <= f && !(k as { beat?: boolean }).beat).pop() ?? keys[0];
+      const yaw = (BEAT_YAW[n % BEAT_YAW.length] * Math.PI) / 180, near = BEAT_NEAR[n % BEAT_NEAR.length], rise = BEAT_RISE[n % BEAT_RISE.length];
+      n++;
+      const d = base.pos.map((v, i) => v - base.look[i]), c = Math.cos(yaw), sn = Math.sin(yaw);
+      const pos: V3 = [base.look[0] + (d[0] * c + d[2] * sn) * near, base.look[1] + d[1] * near + rise, base.look[2] + (-d[0] * sn + d[2] * c) * near];
+      const hz = Math.hypot(d[0], d[2]) || 1, pan = BEAT_PAN[n % BEAT_PAN.length];
+      const look: V3 = [base.look[0] + (d[2] / hz) * pan, base.look[1], base.look[2] - (d[0] / hz) * pan];
+      if (box) { pos[0] = Math.max(box[0] + 0.15, Math.min(box[1] - 0.15, pos[0])); pos[2] = Math.min(box[2] - 0.1, pos[2]); pos[1] = Math.min(box[3] - 0.15, pos[1]); }
+      keys.push({ ...base, f, dur: BEAT_DUR, cut: false, whip: false, pos, look, beat: true } as (typeof keys)[number]);
+      last = f;
+    }
+    keys.sort((a, b) => a.f - b.f);
+  }
   const first = def.angles[list[0].split("|")[0].split("@")[0]];
   const words = (ws?: string[]) => (ws ?? []).map((w) => T.beat(id, w));
   return {
-    keys, cInf: list.map((e) => def.angles[e.split("|")[0].split("@")[0]].blur ?? 5),
-    creep: def.cam?.creep ?? 0.0004, noArrive: def.cam?.arrive === false, direct: false,
+    keys, cInf: keys.map((k) => k.blur),
+    creep: def.cam?.creep ?? 0.0014, noArrive: def.cam?.arrive === false, direct: false,
     drift: first.drift, punch: words(plan.punch), kicks: words(plan.kick),
   };
 };

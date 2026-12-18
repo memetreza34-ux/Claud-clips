@@ -226,7 +226,7 @@ const steam = (p: Pen) => {
 };
 /** orange tabby sitting on the fridge, 600 x 1000 card (feet at 975): 0 asleep, 1 ears up and eyes open, 2 hit by
  *  egg: huge eyes, open mouth, fur on end, splat on its head */
-const drawCat = (st: number, light: number) => (p: Pen) => {
+export const drawCat = (st: number, light: number) => (p: Pen) => {
   const OR = "#f29c46", ORD = "#c86e2a", CR = "#fbe8cc", PINK = "#f39aa6";
   p.ol = 11;
   const g = p.g;
