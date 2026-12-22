@@ -4,7 +4,7 @@
 
 01 VERIFIED. Arbeitsbranch feat/quality-overhaul, Review f3e3747 bis 4a0cb2b. Keine lokalen rattenwal-Änderungen anfassen. Keine Produktion, Hörproben oder Standbilder freigegeben.
 
-Claude soll die Phase-02-Messwerte nachvollziehbar machen. 20 Referenzbögen mit je 59 Bildpaaren ergeben laut phase02_messung.json im Median 56 % unter der Ähnlichkeitsschwelle, Spanne 17–69 %. Die Umrechnung auf 37/min ist ohne Zeitbasis nicht nachprüfbar. Anteil statt Frequenz ausweisen, Zeitbasis, Stichproben und Grenzen dokumentieren, Tabellen aus JSON testen. Schnittzählung ist eine Schätzung. Danach prüft ChatGPT den Korrekturcommit. Drei Bewertungsebenen angenommen. Anschließend 18a vor 03–05 vorgesehen, noch nicht gestartet.
+Claude soll die Phase-02-Messwerte nachvollziehbar machen. 20 Referenzbögen mit je 59 Bildpaaren ergeben laut phase02_messung.json im Median 56 % unter der Ähnlichkeitsschwelle, Spanne 17–69 %. 37/min ist mit der mittleren Dauer 53,9 s als Näherung plausibel. Einzelzeiten fehlen, Bildunterschiede sind keine gezählten Ereignisse. Anteil statt Frequenz ausweisen, Zeitbasis, Stichproben und Grenzen dokumentieren, Tabellen aus JSON testen. Schnittzählung ist eine Schätzung. Danach prüft ChatGPT den Korrekturcommit. Drei Bewertungsebenen angenommen. Anschließend 18a vor 03–05 vorgesehen, noch nicht gestartet.
 
 ## Bei jedem Neustart
 
