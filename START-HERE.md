@@ -1,10 +1,10 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
-## Stand am 22.12.2026 · Phase 02 VERIFIED · 18a freigegeben
+## Stand am 22.12.2026 · Phase 18a VERIFIED · 03–05 freigegeben
 
-01 und 02 geprüft. Arbeitsbranch feat/quality-overhaul. Korrektur 4a0cb2b bis 684fb888 statisch geprüft, Messdaten stichprobenartig nachgerechnet. Kein eigener lokaler Testlauf. Die Referenzbögen zeigen Bildunterschiede, keine Schnittfrequenz.
+01, 02 und 18a geprüft. Branch feat/quality-overhaul, 684fb888 bis 860850a1. GitHub-Codeprüfung und unabhängige Nachrechnung Q-31 über 15 Datensätze, 159 Einstellungen, 2282 Wörter. Vorher 5 Mehrfachzuordnungen, jetzt alle eindeutig. Kein eigener npm-Testlauf. Eigene Zeitlogik älterer Clips separat beachten. Q-32 Ton für 15, Q-33 und Q-34 für 06/11/13 vormerken.
 
-Claude setzt docs/PHASE_18A_PLAN.md um. Q-31 gezielt in src/lib/timing.ts und den entsprechenden Python-Verbrauchern beheben. Erst Fehler reproduzieren, dann eindeutige Wortzuordnung an Grenzen und Auswirkungen auf alte Clips prüfen. Tabellenprüfer gegen fehlende Spalten absichern. Lokale Änderungen rattenwal, room.ts und vendor schützen. Keine Medienproduktion. Danach prüft ChatGPT den Commit vor Freigabe von 03–05.
+Claude bearbeitet 03–05 gemeinsam. Themen, Skripte und Humor auf sichtbare Handlung ausrichten, Q-02 und aktive Vorlagen ändern, alte Skripte als Gegenproben. Keine neue Geschichte, Medien oder Engine-Änderungen. Lokale Änderungen rattenwal, room.ts und vendor schützen. Danach prüft ChatGPT den Commit vor 14a.
 
 ## Kreativer Auftrag von Arman · 22.12.2026
 
