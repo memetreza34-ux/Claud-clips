@@ -2,6 +2,8 @@
 
 ## Stand am 22.12.2026 · Phase 14a technisch VERIFIED · 06/11/13 freigegeben
 
+**Claude Code – jetzt [vollständigen Auftrag 06/11/13](docs/AUFTRAG_06_11_13.md) lesen und umsetzen.** Auf dem Arbeitsbranch mit `git fetch origin main` und `git show origin/main:docs/AUFTRAG_06_11_13.md` lesen. §3 enthält die Schnittstellen aus 14a. Hörvergleich erst nach 06/11/13 und gesonderter Freigabe, vor endgültigen Schnittzeiten.
+
 01–05, 04b und 18a abgeschlossen. Branch feat/quality-overhaul. Review b57688d bis ea89bd5. 46 Tests aus test_aufnahme und test_sprache bestanden mit Modellattrappen und WAV-Ersatz für soundfile. Keine echte Stimme oder Hörprobe. Natürlichkeit und echte Worterkennung offen bis 14b. Vollständiger Claude-Bericht mit zehn Antworten lag ChatGPT nicht vor.
 
 Claude bearbeitet 06/11/13 gemeinsam ohne Medien. Handlung steuert Bildwechsel, Sprechgruppen und Einstellungen entkoppeln. Q-07/09/10/11/33/34, unsichere Wortzeiten und Schlussreaktionen berücksichtigen. Keine alten Clips umschreiben. Q-32 für Ton, Q-35/36 vor Produktion prüfen (direktes Remotion, --into, alte Renderteile). Lokale Änderungen rattenwal, room.ts und vendor schützen. Danach GitHub-Review vor 10a. Produktionssperre bleibt aktiv.
