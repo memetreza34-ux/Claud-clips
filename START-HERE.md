@@ -1,10 +1,10 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
-## Stand am 22.12.2026 · Phase 04b VERIFIED · 14a ohne Ton freigegeben
+## Stand am 22.12.2026 · Phase 14a technisch VERIFIED · 06/11/13 freigegeben
 
-01–05 und 18a abgeschlossen. Branch feat/quality-overhaul. Review 8695f75 bis b57688d. 22 ausgewählte Tests bestanden mit Modellattrappen und WAV-Ersatz für soundfile. Kein echter Modelllauf, kein vollständiger npm-Test durch ChatGPT.
+01–05, 04b und 18a abgeschlossen. Branch feat/quality-overhaul. Review b57688d bis ea89bd5. 46 Tests aus test_aufnahme und test_sprache bestanden mit Modellattrappen und WAV-Ersatz für soundfile. Keine echte Stimme oder Hörprobe. Natürlichkeit und echte Worterkennung offen bis 14b. Vollständiger Claude-Bericht mit zehn Antworten lag ChatGPT nicht vor.
 
-Claude setzt 14a auf docs/PHASE_14A_ANALYSE.md auf. Aussprachebindung und takes.json aus 04b übernehmen. Zuerst veraltete Wortzeiten nach --redo verhindern, dann Q-01/03/04/24, Sprechgruppen und Alignment testen. Kein Modell laden, keine Hörproben oder Render. Lokale Änderungen rattenwal, room.ts und vendor schützen. Danach Commit prüfen vor 06/11/13. Q-32 bis Q-34 behalten.
+Claude bearbeitet 06/11/13 gemeinsam ohne Medien. Handlung steuert Bildwechsel, Sprechgruppen und Einstellungen entkoppeln. Q-07/09/10/11/33/34, unsichere Wortzeiten und Schlussreaktionen berücksichtigen. Keine alten Clips umschreiben. Q-32 für Ton, Q-35/36 vor Produktion prüfen (direktes Remotion, --into, alte Renderteile). Lokale Änderungen rattenwal, room.ts und vendor schützen. Danach GitHub-Review vor 10a. Produktionssperre bleibt aktiv.
 
 ## Kreativer Auftrag von Arman · 22.12.2026
 
