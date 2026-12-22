@@ -1,23 +1,21 @@
-"""Local narration: one wav per sentence, joined with short gaps, pauses squeezed.
+"""Stimme lokal erzeugen: eine Aufnahme je Sprechgruppe, dazu Pausen. Danach immer scripts/words.py, erst das übernimmt die Aufnahme.
 
-usage: $CLIPS_HOME/venv-qwen/bin/python scripts/tts.py <SCRIPT.md> <out_dir> [--gap 0.04] [--max-pause 0.10] [--redo 3 7]
-The voice follows the "Format:" line of SCRIPT.md. With German/Deutsch in it: the channel voice, Arman's own voice cloned
-with Qwen3-TTS (mlx-audio) from voice-ref/meine-stimme.wav + .txt. WITHOUT it: English Kokoro (am_fenrir), no warning.
-Stops before any model is loaded unless script_check.py --vor-stimme passes (production lock, facts, Arman's approval of this text).
-CLIPS_HOME defaults to ~/claud-clips-work, on the Mac.
-Reads the lines under the "## Voice-over" heading of SCRIPT.md.
-Writes voice.wav, lines.json (start/end of every line, used to time the shots) and takes.json (what every take was made from).
---redo keeps a take only if its spoken text is unchanged, and stops if language, voice reference, model or settings differ or
-takes.json does not belong to these files. A different --seed is allowed: that is how to get another take of one line.
-Every silence inside a line is shortened to --max-pause and each line is trimmed to 20 ms of lead-in and tail.
---speed works for Kokoro and Piper only; the installed Qwen3-TTS ignores it (docs/QUALITY_ISSUES.md Q-03).
-Years such as 1943 are written out as words first ("neunzehnhundertdreiundvierzig"). --seed keeps a take reproducible;
---engine piper falls back to Piper (models/piper/de_DE-thorsten-high). Kokoro files: models/kokoro/.
+usage: <venv>/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice [--redo [Zeile ...]] [--seed N]
+  (ohne --redo)  alles neu sprechen
+  --redo         nur sprechen, was sich geändert hat. Wurden nur Pausen geändert, wird gar nicht gesprochen und kein Modell geladen
+  --redo 4 7     dazu die Gruppen mit diesen Zeilen (Nummern wie in lines.json, ab 0), etwa mit anderem --seed
+  --variante     A, B oder C für den Hörvergleich (docs/STIMME.md), nie in einen Produktionsordner
+Gruppen und Pausen: Tabelle „## Sprachregie“ in SCRIPT.md (scripts/sprachplan.py). Ohne Tabelle: jede Zeile einzeln, Pausen höchstens 0,10 s.
+Deutsch: Armans Stimme mit Qwen3-TTS (oder --engine piper). Englisch: Kokoro, nur wenn „Format:“ ausdrücklich Englisch nennt.
+Schreibt voice/neu/{voice.wav, roh.wav, takes.json}. roh.wav = Sprache ohne jede Kürzung, damit sich Pausen später ohne Modell ändern lassen.
+Hält an, solange scripts/script_check.py --vor-stimme nicht besteht (Freigabe, Produktionssperre).
 """
+from __future__ import annotations
+
 import argparse
-import hashlib
 import json
 import os
+import shutil
 import sys
 from importlib import metadata
 from pathlib import Path
@@ -25,17 +23,25 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
+import aufnahme
 import script_check
+import sprachplan
+from aufnahme import kennung
 from sprechtext import pronunciation, sprechfassung
 
 QWEN = "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit"
+RAND = 0.02  # Sekunden Stille, die an jedem Ende einer Gruppe bleiben
+ABSTAND = 0.04  # eingefügte Stille ohne geplante Pause
+KEINE = "Keine Stimme erzeugt."
 
 
-def squeeze(audio: np.ndarray, rate: int, max_pause: float, edge: float = 0.02, floor_db: float = -38.0) -> np.ndarray:
+def squeeze(audio: np.ndarray, rate: int, max_pause: float, edge: float = RAND, floor_db: float = -38.0) -> np.ndarray:
     """shorten every silent run inside the line to max_pause (keeping its two ends), trim the edges to `edge`"""
     hop = int(0.01 * rate)
     n = len(audio) // hop
-    rms = np.sqrt(np.mean(audio[: n * hop].reshape(n, hop) ** 2, axis=1))
+    if not n:
+        return audio
+    rms = np.sqrt(np.mean(audio[: n * hop].reshape(n, hop).astype(np.float64) ** 2, axis=1))
     quiet = rms < rms.max() * 10 ** (floor_db / 20)
     loud = np.flatnonzero(~quiet)
     if not len(loud):
@@ -59,73 +65,86 @@ def squeeze(audio: np.ndarray, rate: int, max_pause: float, edge: float = 0.02, 
     return np.concatenate(keep)
 
 
-def kennung(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+def als_16bit(audio) -> np.ndarray:
+    """Modellausgabe als 16-Bit-Werte. Ab hier wird nur noch geschnitten, so bleibt Wiederverwendetes bitgleich."""
+    return np.round(np.clip(np.nan_to_num(np.asarray(audio, dtype=np.float64)), -1, 1) * 32767).astype(np.int16)
+
+
+def mangel(audio: np.ndarray, rate: int, woerter: int) -> str:
+    """offensichtlich misslungene Aufnahme. Ob sie gut klingt, hört nur ein Mensch."""
+    n = len(audio) // (hop := int(0.01 * rate))
+    laut = np.abs(audio[: n * hop].astype(np.float64)).reshape(n, hop).max(axis=1) > 100 if n else np.zeros(0)  # 100 = -50 dBFS
+    if not laut.any():
+        return "ist stumm"
+    return f"ist mit {laut.sum() / 100:.2f} s zu kurz für {woerter} Wörter" if laut.sum() / 100 < 0.05 * woerter else ""
+
+
+def zusammensetzen(roh: list[np.ndarray], plan: list[dict], rate: int) -> tuple[np.ndarray, list[tuple[float, float]]]:
+    """Pausen anwenden und aneinanderhängen: (Ton, Beginn und Ende je Gruppe in Sekunden)"""
+    stuecke, zeiten, t = [], [], 0.0
+    for audio, g in zip(roh, plan):
+        audio = squeeze(audio, rate, 1e6 if g["innen"] is None else g["innen"])
+        pause = ABSTAND if g["danach"] is None else max(0.0, g["danach"] - 2 * RAND)
+        stuecke += [audio, np.zeros(int(pause * rate), dtype=audio.dtype)]
+        zeiten.append((round(t, 3), round(t + len(audio) / rate, 3)))
+        t += len(audio) / rate + pause
+    return np.concatenate(stuecke), zeiten
 
 
 def einstellungen(args: argparse.Namespace, sprache: str) -> dict:
-    """alles außer Text und Seed, was den Klang einer Zeile bestimmt"""
-    e = {"sprache": sprache, "max_pause": args.max_pause, "speed": args.speed, "voice": args.voice}
+    """alles außer Text und Seed, was den Klang einer Gruppe bestimmt. Pausen gehören nicht dazu, sie entstehen danach."""
     if sprache == "de" and args.engine == "qwen":
+        if args.speed or args.voice:
+            sys.exit(f"{'--speed' if args.speed else '--voice'}: Qwen hat dafür keine Wirkung (Q-03). Gewünschtes Tempo gehört als Hinweis in die Sprachregie. {KEINE}")
         fehlt = [str(p) for p in (args.ref, args.ref.with_suffix(".txt")) if not p.exists()]
         if fehlt:
-            sys.exit(f"Stimmvorlage fehlt: {', '.join(fehlt)}. Keine Stimme erzeugt.")
+            sys.exit(f"Stimmvorlage fehlt: {', '.join(fehlt)}. {KEINE}")
         stand = Path(os.environ["HF_HOME"]) / "hub" / f"models--{QWEN.replace('/', '--')}" / "refs/main"
         try:
             paket = metadata.version("mlx-audio")
         except metadata.PackageNotFoundError:
             paket = None
-        return {**e, "modell": QWEN, "stand": stand.read_text().strip() if stand.exists() else None, "mlx_audio": paket,
+        return {"sprache": sprache, "modell": QWEN, "stand": stand.read_text().strip() if stand.exists() else None, "mlx_audio": paket,
                 "vorlage": kennung(args.ref), "vorlage_text": kennung(args.ref.with_suffix(".txt"))}
-    return {**e, "modell": "piper" if sprache == "de" else "kokoro"}
+    piper = sprache == "de"
+    return {"sprache": sprache, "modell": "piper" if piper else "kokoro", "voice": args.voice or ("de_DE-thorsten-high" if piper else "am_fenrir"),
+            "tempo": args.speed or (1.15 if piper else 1.25)}
 
 
-def alte_takes(out: Path, jetzt: dict, redo: list[int], zeilen: int) -> tuple[dict[int, tuple[str, np.ndarray]], int]:
-    """Aufnahmen, die weiterverwendet werden dürfen: Zeile -> (gesprochener Text, Ton). Hält an, statt Unpassendes zu mischen."""
-    ganz = "Bitte ohne --redo ganz neu sprechen. Keine Stimme erzeugt."
-    if not all(0 <= i < zeilen for i in redo):
-        sys.exit(f"--redo: Es gibt nur die Zeilen 0 bis {zeilen - 1}. Keine Stimme erzeugt.")
-    try:
-        t = json.loads((out / "takes.json").read_text(encoding="utf-8"))
-        passt = t["dateien"] == [kennung(out / "voice.wav"), kennung(out / "lines.json")]
-        lines = json.loads((out / "lines.json").read_text(encoding="utf-8"))
-        gesagt, damals = t["gesprochen"], t["einstellungen"]
-        passt = passt and len(gesagt) == len(lines)
-    except (OSError, ValueError, KeyError, TypeError):
-        passt = False
-    if not passt:
-        sys.exit(f"--redo: Herkunft der alten Aufnahme unbekannt (takes.json fehlt oder gehört nicht zu voice.wav und lines.json). {ganz}")
-    anders = sorted(k for k in jetzt.keys() | damals.keys() if jetzt.get(k) != damals.get(k))
+def alte_takes(out: Path, jetzt: dict) -> tuple[dict[str, list[tuple[np.ndarray, int]]], int]:
+    """gesprochener Text -> Rohaufnahmen mit Seed, der Reihe nach. Hält an, statt Unpassendes zu mischen."""
+    ganz = f"Bitte ohne --redo ganz neu sprechen. {KEINE}"
+    d = out / "neu" if (out / "neu").exists() else out  # eine noch nicht übernommene Aufnahme ist die neuere
+    if aufnahme.siegel(d, ("voice.wav", "roh.wav")):
+        sys.exit(f"--redo: Herkunft der alten Aufnahme unbekannt (takes.json fehlt oder gehört nicht zu voice.wav und roh.wav in {d}). {ganz}")
+    t = aufnahme.takes(d)
+    anders = sorted(k for k in jetzt.keys() | t["einstellungen"].keys() if jetzt.get(k) != t["einstellungen"].get(k))
     if anders:
         sys.exit(f"--redo: alte Aufnahme entstand mit anderen Einstellungen ({', '.join(anders)}). {ganz}")
-    prev, rate = sf.read(out / "voice.wav", dtype="float32")
-    return {m["id"]: (g, prev[round(m["start"] * rate):round(m["end"] * rate)]) for m, g in zip(lines, gesagt)}, rate
+    prev, rate = sf.read(d / "roh.wav", dtype="int16")
+    da: dict[str, list[tuple[np.ndarray, int]]] = {}
+    for g in t["gruppen"]:
+        da.setdefault(" ".join(g["gesprochen"]), []).append((prev[slice(*g["roh"])], g["seed"]))
+    return da, rate
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("script", type=Path)
-    ap.add_argument("out", type=Path)
-    ap.add_argument("--voice", default=None)
-    ap.add_argument("--speed", type=float, default=None)
-    ap.add_argument("--gap", type=float, default=0.04)
-    ap.add_argument("--max-pause", type=float, default=0.10)
-    ap.add_argument("--engine", choices=["qwen", "piper"], default="qwen", help="German only")
-    ap.add_argument("--ref", type=Path, default=Path("voice-ref/meine-stimme.wav"))
-    ap.add_argument("--seed", type=int, default=2)
-    ap.add_argument("--redo", type=int, nargs="+", help="only regenerate these line ids, keep the rest of voice.wav")
-    args = ap.parse_args()
-    funde, text = script_check.datei_pruefen(args.script, streng=True)
-    offen = [f"FAIL  {b}: {m}" for s, b, m in funde if s == script_check.FAIL]
-    if offen:
-        sys.exit("\n".join(offen) + "\nKeine Stimme erzeugt.")
-    lines, say, sprache = script_check.voice_lines(text), pronunciation(text), script_check.language(text)
-    gesprochen, german = [sprechfassung(l, say, sprache) for l in lines], sprache == "de"
-    # model and venv live on the internal SSD: loading 2 GB from the USB T7 stalls for minutes
-    os.environ.setdefault("HF_HOME", str(Path(os.environ.get("CLIPS_HOME", Path.home() / "claud-clips-work")) / "hf"))
-    jetzt = einstellungen(args, sprache)
-    old, rate = alte_takes(args.out, jetzt, args.redo, len(lines)) if args.redo else ({}, 24000)
-    if german and args.engine == "qwen":
+def wiederverwenden(texte: list[str], da: dict[str, list[tuple[np.ndarray, int]]]) -> list[tuple[np.ndarray, int] | None]:
+    """Zuordnung über den Text, nicht über die Nummer: Eine neue Zeile vorne lässt den Rest unberührt. Kommt derselbe Text jetzt
+    anders oft vor als früher und klangen die alten Fassungen verschieden, ist unklar, welche wohin gehört: dann neu sprechen."""
+    out, gezaehlt = [], {}
+    for x in texte:
+        alt, k = da.get(x, []), gezaehlt.get(x, 0)
+        gezaehlt[x] = k + 1
+        if len(alt) == texte.count(x):
+            out.append(alt[k])
+        else:
+            out.append(alt[0] if alt and all(np.array_equal(alt[0][0], b[0]) for b in alt) else None)
+    return out
+
+
+def sprecher(args: argparse.Namespace, jetzt: dict):
+    """lädt das Modell; Ergebnis: Funktion Text -> (Ton, Abtastrate)"""
+    if jetzt["modell"] == QWEN:
         import mlx.core as mx
         from mlx_audio.tts.utils import load_model
         from mlx_audio.utils import load_audio
@@ -135,13 +154,12 @@ def main() -> None:
 
         def speak(text: str) -> tuple[np.ndarray, int]:
             mx.random.seed(args.seed)
-            parts = list(qwen.generate(text=text, ref_audio=ref_audio, ref_text=ref_text,
-                                       lang_code="german", speed=args.speed or 1.15))
-            return np.concatenate([np.array(r.audio) for r in parts]).astype(np.float32), parts[0].sample_rate
-    elif german:
+            parts = list(qwen.generate(text=text, ref_audio=ref_audio, ref_text=ref_text, lang_code="german"))
+            return np.concatenate([np.array(r.audio) for r in parts]), parts[0].sample_rate
+    elif jetzt["modell"] == "piper":
         from piper import PiperVoice, SynthesisConfig
-        voice = PiperVoice.load(f"models/piper/{args.voice or 'de_DE-thorsten-high'}.onnx")
-        config = SynthesisConfig(length_scale=1 / (args.speed or 1.15))
+        voice = PiperVoice.load(f"models/piper/{jetzt['voice']}.onnx")
+        config = SynthesisConfig(length_scale=1 / jetzt["tempo"])
 
         def speak(text: str) -> tuple[np.ndarray, int]:
             parts = list(voice.synthesize(text, syn_config=config))
@@ -151,28 +169,83 @@ def main() -> None:
         kokoro = Kokoro("models/kokoro/kokoro-v1.0.onnx", "models/kokoro/voices-v1.0.bin")
 
         def speak(text: str) -> tuple[np.ndarray, int]:
-            return kokoro.create(text, voice=args.voice or "am_fenrir", speed=args.speed or 1.25, lang="en-us")
-    args.out.mkdir(parents=True, exist_ok=True)
+            return kokoro.create(text, voice=jetzt["voice"], speed=jetzt["tempo"], lang="en-us")
+    return speak
 
-    chunks, meta, t = [], [], 0.0
-    for i, (line, laut) in enumerate(zip(lines, gesprochen)):
-        if args.redo and i not in args.redo and old.get(i, (None,))[0] == laut:
-            audio = old[i][1]
-        else:
-            audio, rate = speak(laut)
-            audio = squeeze(audio, rate, args.max_pause)
-        dur = len(audio) / rate
-        meta.append({"id": i, "text": line, "start": round(t, 3), "end": round(t + dur, 3)})
-        chunks += [audio, np.zeros(int(args.gap * rate), dtype=audio.dtype)]
-        t += dur + args.gap
-        print(f"{i:2d} {dur:5.2f}s  {line[:70]}", flush=True)
 
-    sf.write(args.out / "voice.wav", np.concatenate(chunks), rate)
-    (args.out / "lines.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
-    dateien = [kennung(args.out / "voice.wav"), kennung(args.out / "lines.json")]
-    (args.out / "takes.json").write_text(json.dumps({"dateien": dateien, "einstellungen": jetzt, "gesprochen": gesprochen}, indent=1, ensure_ascii=False), encoding="utf-8")
-    words = sum(len(m["text"].split()) for m in meta)
-    print(f"total {t:.1f}s, {words} words, {words / t:.2f} words/s")
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("script", type=Path)
+    ap.add_argument("out", type=Path)
+    ap.add_argument("--voice", default=None, help="nur Piper und Kokoro")
+    ap.add_argument("--speed", type=float, default=None, help="nur Piper und Kokoro; Qwen kann das nicht")
+    ap.add_argument("--engine", choices=["qwen", "piper"], default="qwen", help="nur Deutsch")
+    ap.add_argument("--ref", type=Path, default=Path("voice-ref/meine-stimme.wav"))
+    ap.add_argument("--seed", type=int, default=2)
+    ap.add_argument("--redo", type=int, nargs="*")
+    ap.add_argument("--variante", choices=["A", "B", "C"])
+    args = ap.parse_args()
+    funde, text = script_check.datei_pruefen(args.script, streng=True)
+    offen = [f"FAIL  {b}: {m}" for s, b, m in funde if s == script_check.FAIL]
+    if offen:
+        sys.exit("\n".join(offen) + f"\n{KEINE}")
+    lines, say = script_check.voice_lines(text), pronunciation(text)
+    sprache, fehler = script_check.sprachwahl(text)
+    plan, planfehler, _ = sprachplan.lesen(text, lines)
+    if fehler or planfehler:
+        sys.exit("; ".join([fehler] * bool(fehler) + planfehler) + f". {KEINE}")
+    if args.variante:
+        if "voice" in args.out.resolve().parts:
+            sys.exit(f"--variante ist nur für den Hörvergleich, Ziel darf kein Ordner voice sein. {KEINE}")
+        if args.variante != "A" and all(len(g["zeilen"]) == 1 for g in plan):
+            sys.exit(f"--variante {args.variante} braucht eine Sprachregie mit mindestens einer Gruppe aus mehreren Zeilen. {KEINE}")
+        plan = {"A": sprachplan.einzeln(len(lines)), "B": [{**g, "innen": sprachplan.BISHER, "danach": None} for g in plan], "C": plan}[args.variante]
+    if args.redo and not all(0 <= i < len(lines) for i in args.redo):
+        sys.exit(f"--redo: Es gibt nur die Zeilen 0 bis {len(lines) - 1}. {KEINE}")
+    # model and venv live on the internal SSD: loading 2 GB from the USB T7 stalls for minutes
+    os.environ.setdefault("HF_HOME", str(Path(os.environ.get("CLIPS_HOME", Path.home() / "claud-clips-work")) / "hf"))
+    jetzt = einstellungen(args, sprache)
+    gesprochen = [[sprechfassung(lines[i], say, sprache) for i in g["zeilen"]] for g in plan]
+    texte = [" ".join(g) for g in gesprochen]
+    da, rate = alte_takes(args.out, jetzt) if args.redo is not None else ({}, 0)
+    roh = [None if set(g["zeilen"]) & set(args.redo or []) else x for g, x in zip(plan, wiederverwenden(texte, da))]
+
+    if None in roh:
+        speak = sprecher(args, jetzt)
+        for i, x in enumerate(texte):
+            if roh[i] is None:
+                audio, r = speak(x)
+                if rate and r != rate:
+                    sys.exit(f"Abtastrate {r} statt {rate}, passt nicht zu den übrigen Gruppen. Nichts geschrieben.")
+                rate, audio = r, als_16bit(audio)
+                if m := mangel(audio, rate, len(x.split())):
+                    sys.exit(f"Gruppe {i + 1} („{x[:50]}“) {m}. Nichts geschrieben, die bisherige Aufnahme bleibt. Anderen --seed versuchen.")
+                roh[i] = (audio, args.seed)
+                print(f"gesprochen: Gruppe {i + 1}, {len(audio) / rate:.2f} s  {x[:70]}", flush=True)
+    ton, zeiten = zusammensetzen([a for a, _ in roh], plan, rate)
+
+    # erst vollständig daneben schreiben, dann umbenennen: Ein Abbruch lässt keine halbe Aufnahme zurück
+    tmp, neu = args.out / "neu.tmp", args.out / "neu"
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    sf.write(tmp / "voice.wav", ton, rate, subtype="PCM_16")
+    sf.write(tmp / "roh.wav", np.concatenate([a for a, _ in roh]), rate, subtype="PCM_16")
+    gruppen, pos = [], 0
+    for g, laut, (audio, seed), (a, b) in zip(plan, gesprochen, roh, zeiten):
+        gruppen.append({"zeilen": g["zeilen"], "geschrieben": [lines[i] for i in g["zeilen"]], "gesprochen": laut, "innen": g["innen"], "danach": g["danach"],
+                        "seed": seed, "start": a, "ende": b, "roh": [pos, pos + len(audio)]})
+        pos += len(audio)
+    (tmp / "takes.json").write_text(json.dumps({
+        "fassung": aufnahme.FASSUNG, "dateien": {f: kennung(tmp / f) for f in ("voice.wav", "roh.wav")}, "einstellungen": jetzt,
+        "aussprache": say, "gruppen": gruppen}, indent=1, ensure_ascii=False), encoding="utf-8")
+    shutil.rmtree(neu, ignore_errors=True)
+    tmp.rename(neu)
+    n = sum(len(l.split()) for l in lines)
+    print(f"{len(plan)} Gruppen, {zeiten[-1][1]:.1f} s, {n} Wörter, {n / zeiten[-1][1]:.2f} Wörter/s -> {neu}")
+    hinweise = sorted({k for g in plan for k in g["hinweise"]})
+    if hinweise:
+        print(f"nur Hinweis, nicht an die Stimme übergeben: {', '.join(hinweise)}")
+    print("noch nicht übernommen, weiter mit: " + (f"anhören in {neu}" if args.variante else f"python3 scripts/words.py {args.out}"))
 
 
 if __name__ == "__main__":

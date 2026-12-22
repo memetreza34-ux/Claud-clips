@@ -1,4 +1,4 @@
-"""Vom geschriebenen zum gesprochenen Text. Einzige Stelle dafür: script_check.py (Freigabe) und tts.py (Stimme) nutzen dieselbe Fassung."""
+"""Vom geschriebenen zum gesprochenen Text. Einzige Stelle dafür: script_check.py (Freigabe), tts.py (Stimme) und words.py (Zeitmarken) nutzen dieselbe Fassung."""
 from __future__ import annotations
 
 import re
@@ -17,12 +17,10 @@ def de_two(n: int) -> str:
     return (ONES[o] + "und" if o else "") + TENS[t]
 
 
-def de_years(text: str) -> str:
+def jahr(m: re.Match) -> str:
     """1100-1999 as spoken years; espeak would read 1943 as 'eintausendneunhundert...'"""
-    def year(m: re.Match) -> str:
-        n = int(m.group(0))
-        return de_two(n // 100) + "hundert" + (de_two(n % 100) if n % 100 else "")
-    return re.sub(r"\b1[1-9]\d\d\b", year, text)
+    n = int(m.group(0))
+    return de_two(n // 100) + "hundert" + (de_two(n % 100) if n % 100 else "")
 
 
 def pronunciation(script: str) -> dict[str, str]:
@@ -32,12 +30,38 @@ def pronunciation(script: str) -> dict[str, str]:
     return {a.strip(): b.strip() for a, b in pairs if a.strip()}
 
 
-def respell(text: str, say: dict[str, str]) -> str:
-    for word, spoken in say.items():
-        text = re.sub(rf"\b{re.escape(word)}\b", lambda _: spoken, text)
-    return text
+def zuordnung(line: str, say: dict[str, str], sprache: str) -> list[tuple[list[str], list[str]]]:
+    """[(geschriebene Wörter, gesprochene Wörter), ...] der Reihe nach. Meist 1:1, sonst was zusammengehört: „New York = Nju Jork“,
+    „Kap = Kap der Hoffnung“. Jedes Zeichen merkt sich, aus welchem geschriebenen Wort es kommt."""
+    text, von = "", []
+    for i, w in enumerate(line.split()):
+        text, von = text + w + " ", von + [(i, i)] * (len(w) + 1)
+    if sprache == "de":
+        regeln = [(rf"\b{re.escape(a)}\b", lambda _, b=b: b) for a, b in say.items()] + [(r"\b1[1-9]\d\d\b", jahr)]
+        for muster, ersatz in regeln:
+            neu, neu_von, k = "", [], 0
+            for m in re.finditer(muster, text):
+                laut, spanne = ersatz(m), von[m.start():m.end()]
+                neu += text[k:m.start()] + laut
+                neu_von += von[k:m.start()] + [(min(a for a, _ in spanne), max(b for _, b in spanne))] * len(laut)
+                k = m.end()
+            text, von = neu + text[k:], neu_von + von[k:]
+    gruppen: list[list] = []  # [erstes, letztes geschriebenes Wort, gesprochene Wörter]
+    for m in re.finditer(r"\S+", text):
+        a, b = min(x for x, _ in von[m.start():m.end()]), max(x for _, x in von[m.start():m.end()])
+        if gruppen and a <= gruppen[-1][1]:
+            gruppen[-1][1] = max(gruppen[-1][1], b)
+            gruppen[-1][2].append(m.group(0))
+        else:
+            gruppen.append([a, b, [m.group(0)]])
+    woerter = line.split()
+    for g, n in zip(gruppen, gruppen[1:] + [[len(woerter)]]):
+        g[1] = n[0] - 1  # ein Wort, das gesprochen wegfällt, gehört zum vorigen
+    if gruppen:
+        gruppen[0][0] = 0
+    return [(woerter[a:b + 1], laut) for a, b, laut in gruppen]
 
 
 def sprechfassung(line: str, say: dict[str, str], sprache: str) -> str:
     """genau das, was das Sprachmodell für diese Zeile bekommt"""
-    return de_years(respell(line, say)) if sprache == "de" else line
+    return " ".join(w for _, laut in zuordnung(line, say, sprache) for w in laut)

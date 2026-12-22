@@ -31,3 +31,9 @@ public/*_plates/
 
 # Blender renders of whole shots (scripts/blender/render.py), rebuilt from the export
 public/blender/
+
+# Unfinished and previous recordings (scripts/aufnahme.py)
+projects/*/voice/neu/
+projects/*/voice/neu.tmp/
+projects/*/voice/vorher/
+projects/*/voice/vorher.tmp/

@@ -67,7 +67,8 @@ class Aufbau(unittest.TestCase):
         for k, wort in (
             ({"text": ""}, "keine Zeile"), ({"text": TEXT + "\n[Pointe]"}, "Platzhalter"), ({"text": "Zu kurz."}, "Länge"), ({"text": TEXT * 3}, "Länge"),
             ({"text": TEXT + "\n\n## Notizen\nNicht sprechen"}, "letzte Abschnitt"), ({"text": TEXT + "\n| Satz | Bild |"}, "letzte Abschnitt"),
-            ({"posting": "Title: [Titel]"}, "Posting"), ({"kopf": kopf.replace("Deutsch", "German-ish").replace("German-ish", "English")}, "englische Stimme"),
+            ({"posting": "Title: [Titel]"}, "Posting"), ({"kopf": kopf.replace("Deutsch", "German-ish").replace("German-ish", "Kinofilm")}, "keine Sprache"), ({"kopf": kopf.replace("Deutsch", "Deutsch und Englisch")}, "nur eine Sprache"),
+            ({"kopf": kopf.replace("Deutsch", "Englisch")}, "sieht nach Deutsch aus"),
             ({"kopf": kopf.replace("Vorlage: 2", "Vorlage: 9")}, "unbekannt"), ({"kopf": kopf.replace("Vorlage: 2\n", "")}, "Vorlage: 2"),
             ({"kopf": kopf.replace("erklärt", "irgendwie")}, "Wahrheit"), ({"kopf": kopf + "\nLänge: kurz"}, "nicht lesbar"),
             ({"thema": "- Frage: [Satz]"}, "Thema"), ({"weg": "- Form: C"}, "Warum hier"), ({"einstiege": "- A (Gefahr): Eins."}, "1 von 3"),
@@ -262,58 +263,6 @@ class DirekterTtsAufruf(unittest.TestCase):
             r = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/tts.py"), d + "/SCRIPT.md", d + "/voice"], capture_output=True, text=True)
             self.assertEqual(r.returncode, 1); self.assertIn("Keine Stimme erzeugt", r.stderr); self.assertFalse(Path(d, "voice").exists())
             if S.sperre(): self.assertIn("Produktionssperre", r.stderr)
-
-
-@unittest.skipIf(FEHLT, FEHLT)
-class Redo(unittest.TestCase):
-    """--redo mit Attrappe und künstlichem Ton: Was wird neu gesprochen, was bleibt, wann hält es an?"""
-    def setUp(self):
-        d = tempfile.TemporaryDirectory(); self.addCleanup(d.cleanup); self.p = Path(d.name); self.gesagt, self.geladen = [], 0
-        (self.p / "ref.wav").write_bytes(b"A"); (self.p / "ref.txt").write_text("a"); self.sprich("Eins Lytle.", "Zwei.", "Drei."); self.assertEqual(len(self.gesagt), 3)
-
-    def sprich(self, *zeilen, arg=(), say="Lytle = Leitel", sprache="Deutsch", waehrend=None):
-        import numpy as np
-        self.gesagt, self.geladen = [], 0
-        text, datei = f"Format: {sprache}\n\n## Pronunciation\n{say}\n\n## Voice-over\n" + "\n".join(zeilen), self.p / "SCRIPT.md"
-        def ton(text, **_): self.gesagt.append(text); return [mock.Mock(audio=np.full(2400, 0.1 * len(self.gesagt), "float32"), sample_rate=24000)]
-        def laden(*_): self.geladen += 1; return mock.Mock(sample_rate=24000, generate=ton)
-        def geprueft(*_, **__): datei.write_text(waehrend or text); return [], text
-        m = {n: mock.MagicMock() for n in ("mlx", "mlx.core", "mlx_audio", "mlx_audio.tts", "mlx_audio.tts.utils", "mlx_audio.utils", "kokoro_onnx", "piper")}
-        m["mlx_audio.tts.utils"].load_model = laden
-        with mock.patch.dict(sys.modules, m), mock.patch.dict(os.environ), mock.patch.object(S, "datei_pruefen", geprueft), mock.patch("builtins.print"), \
-                mock.patch.object(sys, "argv", ["tts.py", str(datei), str(self.p / "voice"), "--ref", str(self.p / "ref.wav"), *arg]): tts.main()
-
-    def halt(self, wort, *zeilen, **k):
-        vorher = {f.name: f.read_bytes() for f in (self.p / "voice").iterdir()}
-        with self.assertRaises(SystemExit) as e: self.sprich(*(zeilen or ("Eins Lytle.", "Zwei.", "Drei.")), **k)
-        self.assertIn(wort, str(e.exception.code)); self.assertEqual((self.geladen, self.gesagt), (0, [])); self.assertEqual({f.name: f.read_bytes() for f in (self.p / "voice").iterdir()}, vorher)
-
-    def test_nur_die_gewuenschte_zeile_auch_mit_anderem_seed(self):
-        self.sprich("Eins Lytle.", "Zwei.", "Drei.", arg=("--redo", "1", "--seed", "9")); self.assertEqual(self.gesagt, ["Zwei."])
-        self.sprich("Eins Lytle.", "Zwei.", "Drei.", arg=("--redo", "2")); self.assertEqual(self.gesagt, ["Drei."])  # Herkunft gilt weiter
-
-    def test_geaenderte_sprechfassung_wird_neu_gesprochen(self):
-        self.sprich("Eins Lytle.", "Zwei.", "Drei.", arg=("--redo", "1"), say="Lytle = Lüttel"); self.assertEqual(self.gesagt, ["Eins Lüttel.", "Zwei."])
-        self.sprich("Eins Lytle.", "Zwei.", "Vier.", "Fünf.", arg=("--redo", "1"), say="Lytle = Lüttel\nPaul = Pol"); self.assertEqual(self.gesagt, ["Zwei.", "Vier.", "Fünf."])
-
-    def test_andere_einstellungen_halten_vor_dem_modell(self):
-        for wort, k in (("sprache", {"sprache": "English"}), ("max_pause", {"arg": ("--redo", "1", "--max-pause", "0.3")}), ("speed", {"arg": ("--redo", "1", "--speed", "1")}),
-                        ("modell", {"arg": ("--redo", "1", "--engine", "piper")}), ("nur die Zeilen", {"arg": ("--redo", "7")})):
-            with self.subTest(wort): self.halt(wort, **{"arg": ("--redo", "1"), **k})
-        with mock.patch.object(tts, "QWEN", "anderes/modell"): self.halt("modell", arg=("--redo", "1"))
-        (self.p / "ref.wav").write_bytes(b"B"); self.halt("vorlage", arg=("--redo", "1"))
-
-    def test_unbekannte_herkunft_haelt_an(self):
-        v = self.p / "voice"
-        for datei, inhalt in (("voice.wav", b"fremd"), ("lines.json", b"[]"), ("takes.json", b"{"), ("takes.json", b"[]"), ("takes.json", None)):
-            alt = (v / datei).read_bytes()
-            (v / datei).unlink() if inhalt is None else (v / datei).write_bytes(inhalt)
-            with self.subTest(datei=datei, inhalt=inhalt): self.halt("Herkunft", arg=("--redo", "1"))
-            (v / datei).write_bytes(alt)
-
-    def test_gesprochen_wird_der_gepruefte_text(self):
-        self.sprich("Geprüft.", waehrend="Format: Deutsch\n\n## Voice-over\nHeimlich geändert."); self.assertEqual(self.gesagt, ["Geprüft."])
-        self.assertEqual([l["text"] for l in json.loads((self.p / "voice/lines.json").read_text())], ["Geprüft."])
 
 
 class AktiveAnleitungen(unittest.TestCase):

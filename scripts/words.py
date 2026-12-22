@@ -1,19 +1,36 @@
-"""Word timings for the narration: whisper-cli on one clip per line, spelled like SCRIPT.md.
+"""Wortzeiten und Zeilengrenzen der Aufnahme, dann die Übernahme von voice/neu nach voice (scripts/aufnahme.py).
 
-usage: .venv/bin/python scripts/words.py <voice_dir> [--model <ggml-model.bin>] [--lang de]
---model defaults to $CLIPS_HOME/whisper/ggml-large-v3-turbo.bin (CLIPS_HOME defaults to ~/claud-clips-work); --lang defaults to de when lines.json has German.
-Reads voice.wav and lines.json from voice_dir, writes words.json: [{"w": word, "s": start, "e": end}, ...]
-Whole-file transcription was up to 0.66 s off at line starts, so every line is transcribed alone.
-Words whisper spells differently ("$25,000") get times by length between their matched neighbours.
+usage: python3 scripts/words.py projects/<name>/voice [--model <ggml-model.bin>]
+Jede Sprechgruppe wird einzeln mit whisper-cli erkannt (ganze Dateien lagen an Zeilenanfängen bis zu 0,66 s daneben) und mit dem
+verglichen, was wirklich gesprochen wurde. Schreibt
+  words.json: [{"w": geschriebenes Wort, "s": Beginn, "e": Ende}, ...]
+  lines.json: [{"id", "text", "start", "end"}, ...], Grenzen innerhalb einer Gruppe aus den Wortzeiten
+Wo die Zeit nicht belegt ist, steht zusätzlich "unsicher": {"grund", "von", "bis"} = darin liegt der Beginn. Gründe: „geschätzt“ (nicht erkannt),
+„mehrdeutig“ (passt an mehreren Stellen), „geteilt“ (nur zusammen mit dem Nachbarwort erkannt), bei Zeilen auch „ohne Pause“ (keine messbare Stille an der Grenze, nur Worterkennung).
+Ist zu wenig wiedererkannt, hält es an, und die bisherige Aufnahme bleibt.
 """
+from __future__ import annotations
+
 import argparse
-import os
+import array
 import difflib
 import json
+import os
 import re
+import shutil
 import subprocess
+import sys
 import tempfile
+import wave
+from functools import lru_cache
 from pathlib import Path
+
+import aufnahme
+from sprechtext import zuordnung
+
+GENAU, AEHNLICH, WORT_FEHLT, ZUVIEL = 10, 5, -2, -1  # Punkte der Zuordnung
+LUECKE = 0.02  # so viel liegt das erste Wort einer Zeile mindestens nach dem letzten der vorigen (Q-31)
+Gehoert = tuple[str, float, float]
 
 
 def norm(word: str) -> str:
@@ -30,64 +47,231 @@ def transcribe(wav: Path, start: float, dur: float, model: Path, tmp: Path, lang
     return [(s["text"].strip(), s["offsets"]["from"] / 1000, s["offsets"]["to"] / 1000) for s in segs if norm(s["text"])]
 
 
-def align(script: list[str], heard: list[tuple[str, float, float]], dur: float) -> tuple[list[dict], int]:
-    """Copy times of matched words, spread the rest by word length between the known neighbours."""
-    times: list[tuple[float, float] | None] = [None] * len(script)
-    matcher = difflib.SequenceMatcher(a=[norm(w) for w in script], b=[norm(h[0]) for h in heard], autojunk=False)
-    for block in matcher.get_matching_blocks():
-        for k in range(block.size):
-            _, s, e = heard[block.b + k]
-            times[block.a + k] = (s, e)
+@lru_cache(maxsize=None)
+def passt(formen: tuple[str, ...], gehoert: str) -> int:
+    if gehoert in formen:
+        return GENAU
+    return AEHNLICH if any(difflib.SequenceMatcher(None, f, gehoert, autojunk=False).ratio() >= 0.7 for f in formen) else 0
 
+
+def vergleichen(einheiten: list[tuple[list[str], list[str]]], gehoert: list[Gehoert]) -> list[set[tuple[int, int, int, int]]]:
+    """Beste Zuordnung in der richtigen Reihenfolge. Je Einheit alle Stellen (erstes, letztes gehörtes Wort + 1, erste, letzte
+    Einheit + 1), die in einer gleich guten besten Lösung vorkommen; (-1, ...) = nicht gehört. Genau eine Stelle = eindeutig.
+    Eine Einheit darf aus mehreren gehörten Wörtern bestehen und als Schreib- oder als Sprechfassung erkannt sein."""
+    formen = [tuple(dict.fromkeys(f for f in (norm("".join(b)), norm("".join(a))) if f)) for a, b in einheiten]
+    ton, n, m = [norm(h[0]) for h in gehoert], len(einheiten), len(gehoert)
+
+    def schritte(i: int, j: int):
+        """(neues i, neues j, Punkte) ab Einheit i und gehörtem Wort j"""
+        if i < n:
+            yield i + 1, j, WORT_FEHLT
+        if j < m:
+            yield i, j + 1, ZUVIEL
+        if i < n and j < m and formen[i]:
+            for k in range(1, min(m - j, max(map(len, einheiten[i])) + 2) + 1):
+                if p := passt(formen[i], "".join(ton[j:j + k])):
+                    yield i + 1, j + k, p
+            if i + 1 < n and formen[i + 1] and "".join(f[0] for f in formen[i:i + 2]) == ton[j]:  # „auf dem“ als „aufdem“ gehört
+                yield i + 2, j + 1, 2 * GENAU
+
+    nie = -10 ** 9
+    vor = [[nie] * (m + 1) for _ in range(n + 1)]
+    vor[0][0] = 0
+    alle = {}
+    for i in range(n + 1):
+        for j in range(m + 1):
+            alle[i, j] = list(schritte(i, j))
+            for a, b, p in alle[i, j]:
+                vor[a][b] = max(vor[a][b], vor[i][j] + p)
+    nach = [[nie] * (m + 1) for _ in range(n + 1)]
+    nach[n][m] = 0
+    for i in range(n, -1, -1):
+        for j in range(m, -1, -1):
+            nach[i][j] = max([nach[i][j]] + [nach[a][b] + p for a, b, p in alle[i, j]])
+    stellen: list[set] = [set() for _ in range(n)]
+    for (i, j), ziele in alle.items():
+        for a, b, p in ziele:
+            if a > i and vor[i][j] + p + nach[a][b] == vor[n][m]:
+                for u in range(i, a):
+                    stellen[u].add((j, b, i, a) if b > j else (-1, -1, u, u + 1))
+    return stellen
+
+
+def verteilen(woerter: list[str], a: float, b: float) -> list[list[float]]:
+    summe, t, out = sum(max(1, len(w)) for w in woerter), a, []
+    for w in woerter:
+        d = (b - a) * max(1, len(w)) / summe
+        out.append([t, t + d])
+        t += d
+    return out
+
+
+def zeiten(einheiten: list[tuple[list[str], list[str]]], gehoert: list[Gehoert], dauer: float) -> tuple[list[dict], dict]:
+    """Zeit für jedes geschriebene Wort einer Sprechgruppe, dazu {"fehlt": [...], "zusätzlich": [...]}"""
+    stellen, roh, belegt = vergleichen(einheiten, gehoert), [], set()
+    for u, (da, moeglich) in enumerate(zip(einheiten, stellen)):
+        treffer = sorted(x for x in moeglich if x[0] >= 0 and x[0] >= (max(belegt) + 1 if belegt and x[2] == u else 0))
+        if not treffer:
+            roh.append(None)
+            continue
+        j, k, von, bis = treffer[0]
+        belegt |= set(range(j, k))
+        s, e, geschrieben, unsicher = gehoert[j][1], max(h[2] for h in gehoert[j:k]), da[0], None
+        if len(moeglich) > 1:
+            unsicher = {"grund": "mehrdeutig", "von": min(gehoert[x[0]][1] for x in treffer), "bis": max(gehoert[x[1] - 1][2] for x in treffer)}
+        if bis - von > 1:  # zwei Einheiten als ein Wort gehört
+            teile = verteilen(["".join(x[1]) for x in einheiten[von:bis]], s, e)
+            s, e = teile[u - von]
+            unsicher = unsicher or {"grund": "geteilt", "von": teile[0][0], "bis": teile[-1][1]}
+        if len(geschrieben) == k - j:
+            paare = [[h[1], h[2]] for h in gehoert[j:k]]
+        else:
+            paare = verteilen(geschrieben, s, e)
+            if len(geschrieben) > 1:
+                unsicher = unsicher or {"grund": "geteilt", "von": s, "bis": e}
+        roh.append([{"w": w, "s": a, "e": b, **({"unsicher": dict(unsicher)} if unsicher else {})} for w, (a, b) in zip(geschrieben, paare)])
+
+    fehlt = [" ".join(einheiten[u][0]) for u, x in enumerate(roh) if x is None]
     i = 0
-    while i < len(script):
-        if times[i] is not None:
+    while i < len(roh):  # nicht Erkanntes liegt irgendwo zwischen den erkannten Nachbarn
+        if roh[i] is not None:
             i += 1
             continue
-        j = i
-        while j < len(script) and times[j] is None:
-            j += 1
-        a = times[i - 1][1] if i else 0.0
-        b = times[j][0] if j < len(script) else dur
-        total = sum(len(w) for w in script[i:j])
-        t = a
+        j = next((k for k in range(i, len(roh)) if roh[k] is not None), len(roh))
+        links, rechts = roh[i - 1][-1] if i else None, roh[j][0] if j < len(roh) else None
+        a = links["e"] if links else 0.0
+        b = max(a, rechts["s"] if rechts else dauer)
+        spanne = {"grund": "geschätzt", "von": links["s"] if links else 0.0, "bis": max(b, rechts["e"] if rechts else dauer)}
+        woerter = [w for x in einheiten[i:j] for w in x[0]]
+        neu = iter([{"w": w, "s": s, "e": e, "unsicher": dict(spanne)} for w, (s, e) in zip(woerter, verteilen(woerter, a, b))])
         for k in range(i, j):
-            step = (b - a) * len(script[k]) / total
-            times[k] = (t, t + step)
-            t += step
+            roh[k] = [next(neu) for _ in einheiten[k][0]]
         i = j
+    return [w for x in roh for w in x], {"fehlt": fehlt, "zusätzlich": [h[0] for i, h in enumerate(gehoert) if i not in belegt]}
 
-    missed = len(script) - sum(b.size for b in matcher.get_matching_blocks())
-    words, prev = [], 0.0
-    for word, (s, e) in zip(script, times):
-        s = min(max(s, prev), dur)
-        e = min(max(e, s), dur)
-        words.append({"w": word, "s": s, "e": e})
-        prev = e
-    return words, missed
+
+def stille(ton: array.array, rate: int, von: float, bis: float, grenze: float) -> tuple[float, float] | None:
+    """Stille ab 0,06 s zwischen zwei Zeitpunkten, die der vermuteten Wortgrenze am nächsten liegt (nicht die längste: das kann
+    eine Pause innerhalb der Zeile sein). Leise = 38 dB unter dem lautesten Moment der Gruppe, wie in tts.py."""
+    h = int(0.01 * rate)
+    def pegel(k: int) -> float: return sum(x * x for x in ton[k * h:(k + 1) * h]) / h
+    leise, laeufe, lauf = max((pegel(k) for k in range(len(ton) // h)), default=0) * 10 ** -3.8, [], None
+    for k in range(int(von * 100), min(int(bis * 100) + 1, len(ton) // h) + 1):
+        if k < len(ton) // h and k <= int(bis * 100) and pegel(k) < leise:
+            lauf = k if lauf is None else lauf
+        elif lauf is not None:
+            laeufe += [(lauf / 100, k / 100)] * (k - lauf >= 6)
+            lauf = None
+    return min(laeufe, key=lambda x: (max(0.0, x[0] - grenze, grenze - x[1]), x[0] - x[1]), default=None)
+
+
+def gruppe(zeilen: list[tuple[int, str]], say: dict[str, str], sprache: str, gehoert: list[Gehoert], dauer: float,
+           ton: array.array | None = None, rate: int = 0) -> tuple[list[dict], list[dict], dict]:
+    """(Zeilen, Wörter, Bericht) einer Sprechgruppe, Zeiten ab Gruppenbeginn"""
+    einheiten, anfang = [], []
+    for _, text in zeilen:
+        anfang.append(sum(len(a) for a, _ in einheiten))
+        einheiten += zuordnung(text, say, sprache)
+    woerter, bericht = zeiten(einheiten, gehoert, dauer)
+    ohne_pause: dict[int, dict] = {}
+    for k in anfang[1:]:
+        letztes, erstes = woerter[k - 1], woerter[k]
+        if ton is None or "unsicher" in letztes or "unsicher" in erstes:
+            continue
+        # beide Wörter sicher: die gemessene Pause dazwischen ist genauer als die Worterkennung
+        if pause := stille(ton, rate, (letztes["s"] + letztes["e"]) / 2, (erstes["s"] + erstes["e"]) / 2, (letztes["e"] + erstes["s"]) / 2):
+            letztes["e"], erstes["s"], erstes["e"] = pause[0], pause[1], max(erstes["e"], pause[1])
+        else:
+            ohne_pause[k] = {"grund": "ohne Pause", "von": (letztes["s"] + letztes["e"]) / 2, "bis": (erstes["s"] + erstes["e"]) / 2}
+    t = 0.0
+    for i, w in enumerate(woerter):
+        w["s"] = max(w["s"], t + (LUECKE if i in anfang[1:] else 0))
+        w["e"] = max(w["e"], w["s"])
+        t = w["s"]
+    grenze = dauer
+    for i in range(len(woerter) - 1, -1, -1):  # nichts reicht über das Gruppenende oder in das nächste Wort
+        w = woerter[i]
+        w["s"], w["e"] = min(w["s"], grenze), min(w["e"], grenze)
+        grenze = w["s"] - (LUECKE if i in anfang[1:] else 0)
+    if grenze < -1e-9:
+        raise ValueError("Aufnahme ist kürzer als ihre Zeilen")
+    out = []
+    for n, (nr, text) in enumerate(zeilen):
+        a, b = anfang[n], anfang[n + 1] - 1 if n + 1 < len(zeilen) else len(woerter) - 1
+        out.append({"id": nr, "text": text, "start": woerter[a]["s"] if n else 0.0, "end": woerter[b]["e"] if n + 1 < len(zeilen) else dauer,
+                    **({"unsicher": dict(u)} if n and (u := woerter[a].get("unsicher") or ohne_pause.get(a)) else {})})
+    return out, woerter, bericht
+
+
+def verschieben(x: dict, t: float) -> dict:
+    x = {k: round(v + t, 3) if k in ("s", "e", "start", "end") else v for k, v in x.items()}
+    if "unsicher" in x:
+        x["unsicher"] = {k: round(v + t, 3) if k != "grund" else v for k, v in x["unsicher"].items()}
+    return x
+
+
+def ausrichten(d: Path, model: Path) -> None:
+    """lines.json und words.json für die Aufnahme in d, danach das Siegel"""
+    t = aufnahme.takes(d)
+    sprache, say, lines, words, schlecht, n_unsicher = t["einstellungen"]["sprache"], t["aussprache"], [], [], [], 0
+    with wave.open(str(d / "voice.wav")) as w:
+        rate = w.getframerate()
+        ton = array.array("h", w.readframes(w.getnframes()))
+    with tempfile.TemporaryDirectory() as tmp:
+        for nr, g in enumerate(t["gruppen"], 1):
+            a, b = g["start"], g["ende"]
+            gehoert = transcribe(d / "voice.wav", a, b - a, model, Path(tmp), sprache)
+            try:
+                l, w, bericht = gruppe(list(zip(g["zeilen"], g["geschrieben"])), say, sprache, gehoert, b - a, ton[int(a * rate):int(b * rate)], rate)
+            except ValueError as e:
+                schlecht.append(f"Gruppe {nr}: {e}")
+                continue
+            lines += [verschieben(x, a) for x in l]
+            words += [verschieben(x, a) for x in w]
+            unsicher = [x["w"] for x in w if "unsicher" in x]
+            n_unsicher += len(unsicher)
+            print(f"Gruppe {nr}, Zeilen {g['zeilen'][0]}-{g['zeilen'][-1]}: {len(w)} Wörter, {len(unsicher)} unsicher" + (f" ({', '.join(unsicher[:8])})" if unsicher else "")
+                  + (f", zusätzlich gehört: {' '.join(bericht['zusätzlich'][:8])}" if bericht["zusätzlich"] else ""), flush=True)
+            for x in l:
+                if "unsicher" in x:
+                    print(f"  Beginn von Zeile {x['id']} unsicher ({x['unsicher']['grund']}), bitte anhören: „{x['text'][:50]}“")
+            if len(w) > 2 and len(bericht["fehlt"]) > len(w) / 2:
+                schlecht.append(f"Gruppe {nr}: nur {len(w) - len(bericht['fehlt'])} von {len(w)} Wörtern wiedererkannt")
+    if schlecht:
+        sys.exit("; ".join(schlecht) + ". Nichts übernommen, die bisherige Aufnahme bleibt. Anhören und mit tts.py --redo <Zeile> --seed <n> neu sprechen.")
+    (d / "lines.json").write_text(json.dumps(lines, indent=1, ensure_ascii=False), encoding="utf-8")
+    (d / "words.json").write_text(json.dumps(words, indent=0, ensure_ascii=False), encoding="utf-8")
+    t["dateien"] = {f: aufnahme.kennung(d / f) for f in aufnahme.SATZ}
+    (d / "takes.tmp").write_text(json.dumps(t, indent=1, ensure_ascii=False), encoding="utf-8")
+    (d / "takes.tmp").replace(d / "takes.json")
+    print(f"{len(lines)} Zeilen, {len(words)} Wörter, davon {n_unsicher} mit unsicherer Zeit")
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("voice_dir", type=Path)
     ap.add_argument("--model", type=Path, default=Path(os.environ.get("CLIPS_HOME", Path.home() / "claud-clips-work")) / "whisper/ggml-large-v3-turbo.bin")
-    ap.add_argument("--lang", default=None)
-    args = ap.parse_args()
-
-    lines = json.loads((args.voice_dir / "lines.json").read_text(encoding="utf-8"))
-    lang = args.lang or ("de" if re.search(r"[äöüß]| und | der | die ", " ".join(l["text"] for l in lines)) else "en")
-    out, spread = [], 0
-    with tempfile.TemporaryDirectory() as d:
-        for line in lines:
-            dur = line["end"] - line["start"]
-            heard = transcribe(args.voice_dir / "voice.wav", line["start"], dur, args.model, Path(d), lang)
-            words, missed = align(line["text"].split(), heard, dur)
-            spread += missed
-            out += [{"w": w["w"], "s": round(line["start"] + w["s"], 3), "e": round(line["start"] + w["e"], 3)} for w in words]
-            print(f"{line['id']:2d} {len(words):2d} words, {missed} spread  {line['text'][:60]}", flush=True)
-
-    (args.voice_dir / "words.json").write_text(json.dumps(out, indent=0), encoding="utf-8")
-    print(f"total {len(out)} words, {spread} spread by length")
+    a = ap.parse_args()
+    d, neu = a.voice_dir, a.voice_dir / "neu"
+    if not neu.exists():
+        if aufnahme.siegel(d) == "ohne":
+            sys.exit(f"{d}: keine neue Aufnahme in neu/. Alte Aufnahmen ohne takes.json behalten ihre Zeitmarken.")
+        if s := aufnahme.siegel(d, ("voice.wav", "roh.wav")):
+            sys.exit(f"{d}: {s}. Bitte neu sprechen.")
+        shutil.rmtree(d / "neu.tmp", ignore_errors=True)
+        (d / "neu.tmp").mkdir()
+        for f in ("takes.json", "voice.wav", "roh.wav"):
+            shutil.copy2(d / f, d / "neu.tmp" / f)
+        (d / "neu.tmp").rename(neu)
+        t = aufnahme.takes(neu)
+        t["dateien"] = {f: t["dateien"][f] for f in ("voice.wav", "roh.wav")}
+        (neu / "takes.json").write_text(json.dumps(t, indent=1, ensure_ascii=False), encoding="utf-8")
+    if aufnahme.siegel(neu):  # sonst ist sie fertig ausgerichtet, nur die Übernahme wurde unterbrochen
+        if s := aufnahme.siegel(neu, ("voice.wav", "roh.wav")):
+            sys.exit(f"{neu}: {s}. Bitte neu sprechen.")
+        ausrichten(neu, a.model)
+    aufnahme.uebernehmen(d)
+    print(f"übernommen nach {d}")
 
 
 if __name__ == "__main__":

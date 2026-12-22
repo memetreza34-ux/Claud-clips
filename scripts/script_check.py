@@ -25,6 +25,8 @@ import unicodedata
 from datetime import date
 from pathlib import Path
 
+import aufnahme
+import sprachplan
 from sprechtext import pronunciation, sprechfassung
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,8 +95,22 @@ def is_long(text: str) -> bool:
     return bool(re.search(r"long video|langes video|langvideo", kopf(text, "Format"), re.I))
 
 
+def sprachwahl(text: str) -> tuple[str | None, str]:
+    """(Sprache, Fehler) aus der Kopfzeile „Format:“. Es wird nie geraten: ohne eindeutige Angabe keine Stimme (Q-01)."""
+    f, body = kopf(text, "Format"), f" {' '.join(voice_lines(text)).lower()} "
+    de, en = bool(re.search(r"\b(German|Deutsch)\b", f, re.I)), bool(re.search(r"\b(English|Englisch)\b", f, re.I))
+    if de == en:
+        return None, "Zeile „Format:“ nennt " + ("Deutsch und Englisch, es darf nur eine Sprache sein" if de else "keine Sprache, erwartet „Deutsch“ (oder ausdrücklich „Englisch“)")
+    zaehl = {s: len(re.findall(rf"(?<= )(?:{w})(?= )", body)) for s, w in (("de", "der|die|das|und|ist|nicht|ein|eine|sie|er"), ("en", "the|and|is|of|to|was|it|they|he|you"))}
+    s, a = ("de", "en") if de else ("en", "de")
+    if zaehl[a] >= 3 and zaehl[a] > 3 * zaehl[s]:
+        return None, f"Zeile „Format:“ sagt {'Deutsch' if de else 'Englisch'}, der Sprechertext sieht nach {'Englisch' if de else 'Deutsch'} aus"
+    return s, ""
+
+
 def language(text: str) -> str:
-    return "de" if re.search(r"German|Deutsch", kopf(text, "Format")) else "en"  # dieselbe Regel wie tts.py
+    """nur zum Auswerten alter Skripte; ob gesprochen werden darf, entscheidet sprachwahl()"""
+    return "de" if re.search(r"German|Deutsch", kopf(text, "Format")) else "en"
 
 
 def saetze(lines: list[str]) -> list[str]:
@@ -267,8 +283,6 @@ def aufbau(text: str, streng: bool) -> list[Befund]:
         fehlt = [k for k in keys if leer(f.get(k, ""))]
         if fehlt:
             out.append((FAIL, name, f"leer oder Platzhalter: {', '.join(fehlt)}"))
-    if language(text) != "de":
-        out.append((FAIL, "Format", "Zeile „Format:“ ohne „Deutsch“: tts.py nähme die englische Stimme"))
     out += einstiege(text)
     g = felder(section(text, "Gegenlesen"))
     offen = [k for k in FRAGEN if leer(g.get(k, ""))]
@@ -442,6 +456,16 @@ def pruefen(text: str, andere: dict[str, list[str]] | None = None, dauer: float 
     else:
         out.append((INFO, "Vorlage", "älteres Skript: Thema, Erzählweg, Einstiege und Szenen NICHT GEPRÜFT"))
         out += fakten_alt(text, streng)
+    wahl, fehler = sprachwahl(text)
+    if fehler and (streng or vorlage == "2"):
+        out.append((FAIL, "Format", fehler))
+    elif wahl == "en" and vorlage == "2":
+        out.append((REVIEW, "Format", "englische Produktion mit der fremden Kokoro-Stimme, nicht mit Armans Stimme. Ist das gewollt?"))
+    plan, planfehler, planwarn = sprachplan.lesen(text, lines)
+    out += [(FAIL, "Sprachregie", x) for x in planfehler] + [(WARN, "Sprachregie", x) for x in planwarn]
+    if any(len(g["zeilen"]) > 1 or g["hinweise"] or g["danach"] is not None for g in plan):
+        out.append((INFO, "Sprachregie", f"{len(plan)} Sprechgruppen, {sum(g['danach'] is not None for g in plan)} geplante Pausen. Nur Hinweis, steuert die Stimme nicht: "
+                    + (", ".join(sorted({k for g in plan for k in g["hinweise"]})) or "nichts eingetragen")))
     out += freigabe(text, zusatz, lines, streng)
     say = pronunciation(text)
     anders = [f"{a} = {b}" for a, b in say.items() if any(re.search(rf"\b{re.escape(a)}\b", l) for l in lines)] if language(text) == "de" else []
@@ -472,6 +496,8 @@ def gesprochen(projekt: Path, lines: list[str]) -> float | None:
     """Dauer der vorhandenen Aufnahme, aber nur wenn sie zu genau diesem Text gehört"""
     try:
         l = json.loads((projekt / "voice/lines.json").read_text(encoding="utf-8"))
+        if aufnahme.siegel(projekt / "voice") not in ("", "ohne"):
+            return None
         return l[-1]["end"] if [x["text"].strip() for x in l] == lines else None
     except (OSError, ValueError, KeyError, IndexError, TypeError):
         return None
