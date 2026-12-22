@@ -53,7 +53,7 @@ soundfile`, model files in `models/kokoro/`), but it is not the standard.
 
 ## Checks
 ```bash
-npx tsc --noEmit -p .
+npm test   # all checks incl. TypeScript, no render
 ```
 
 Known old errors: `docs/QUALITY_ISSUES.md` Q-20.

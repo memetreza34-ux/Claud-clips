@@ -46,9 +46,32 @@ def schnitt_soll():
 
 
 def tabelle(text, marke):
-    t = text.split(f"<!-- {marke} -->")[1].split("\n\n")[0]
-    zeilen = [[c.strip().replace("**", "") for c in z.strip("|").split("|")] for z in t.strip().splitlines()[2:]]
-    return {z[0]: z[1:] for z in zeilen}
+    """(Zeilen als Listen, erste Zelle ist der Name; Mängel am Aufbau)"""
+    teile = text.split(f"<!-- {marke} -->")
+    if len(teile) != 2: return [], [f"{marke}: Marke {len(teile) - 1}-mal gefunden statt einmal"]
+    roh = [z.strip() for z in teile[1].strip("\n").split("\n\n")[0].splitlines()]
+    if len(roh) < 3 or not re.fullmatch(r"\|(\s*:?-+:?\s*\|)+", roh[1]): return [], [f"{marke}: keine Tabelle mit Kopf, Trennzeile und Daten"]
+    f = [f"{marke}: Zeile ohne | am Anfang oder Ende: {z}" for z in roh if len(z) < 2 or z[0] != "|" or z[-1] != "|"]
+    zeilen = [[c.strip().replace("**", "") for c in z[1:-1].split("|")] for z in roh]  # nicht strip("|"): leere Randzellen zählen mit
+    f += [f"{marke} {z[0]}: {len(z)} Spalten statt {len(zeilen[0])}" for z in zeilen[1:] if len(z) != len(zeilen[0])]
+    return zeilen[2:], f
+
+
+def vergleich(text, marke, ist):
+    """(verglichene Werte, Fehler) einer Tabelle gegen die Daten; meldet auch fehlende, zusätzliche und doppelte Zellen und Zeilen"""
+    zeilen, f = tabelle(text, marke); n = 0
+    if not zeilen: return 0, f
+    namen = [z[0] for z in zeilen]
+    f += [f"{marke}: Zeile {x} steht {namen.count(x)}-mal da" for x in sorted({x for x in namen if namen.count(x) > 1})]
+    f += [f"{marke}: Zeile {x} fehlt" for x in ist if x not in namen] + [f"{marke}: Zeile {x} hat keine Daten" for x in namen if x not in ist]
+    for name, *doc in zeilen:
+        soll = ist.get(name)
+        if soll is None: continue
+        if len(doc) != len(soll): f.append(f"{marke} {name}: {len(doc)} Werte im Dokument, {len(soll)} in den Daten"); continue
+        for d, e in zip(doc, soll):
+            n += 1
+            if d != e: f.append(f"{marke} {name}: Dokument {d or '(leer)'}, Daten {e}")
+    return n, f
 
 
 def main():
@@ -75,9 +98,7 @@ def main():
         return
     text = (ROOT / "docs/REFERENCE_ANALYSIS.md").read_text(encoding="utf-8"); n = 0
     for marke, ist in (("bildwerte", bild_soll()), ("schnittwerte", schnitt_soll())):
-        doc = tabelle(text, marke); soll(set(doc) == set(ist), f"{marke}: Zeilen {set(doc) ^ set(ist)}")
-        for z in ist:
-            for d, e in zip(doc.get(z, []), ist[z]): n += 1; soll(d == e, f"{marke} {z}: Dokument {d}, Daten {e}")
+        k, mangel = vergleich(text, marke, ist); n += k; f += mangel
     print("\n".join("FEHLER " + x for x in f) or f"ok: {n} Tabellenwerte stimmen mit den JSON-Daten überein")
     sys.exit(bool(f))
 

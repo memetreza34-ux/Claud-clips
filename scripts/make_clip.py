@@ -36,12 +36,11 @@ def run(*cmd: str, ok_fail: bool = False) -> None:
 
 
 def shot_frames(name: str) -> list[int]:
-    proj = ROOT / "projects" / name
-    lines = json.loads((proj / "voice/lines.json").read_text())
-    plan = json.loads((proj / "shots.json").read_text())["shots"]
-    starts = [0 if i == 0 else round(lines[s["lines"][0]]["start"] * 30) for i, s in enumerate(plan)]
-    ends = starts[1:] + [round(lines[-1]["end"] * 30)]
-    return [int(a + (b - a) * 0.65) for a, b in zip(starts, ends)]
+    """one frame at 65 % of every shot, from the shots the film really uses"""
+    p = subprocess.run(["node", "scripts/export_shots.mjs", name], cwd=ROOT, capture_output=True, text=True)
+    if p.returncode:
+        sys.exit(p.stderr.strip() or "export_shots.mjs failed")
+    return [int(s["a"] + (s["b"] - s["a"]) * 0.65) for s in json.loads(p.stdout)["shots"]]
 
 
 def opt(rest: list[str], key: str, default: str) -> str:

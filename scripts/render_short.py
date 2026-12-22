@@ -51,6 +51,23 @@ def short_of(name: str) -> tuple[str, str, str]:
     return m["comp"], m.get("out", f"out/{name}"), m.get("shots", f"projects/{name}/shots_render.json")
 
 
+def shots_of(short: str, stored: Path, target: Path) -> Path:
+    """shot list for repair and QA: clips made by new_short.py are exported fresh from their own code on every run, so the
+    list can never be out of date; older clips keep their stored file"""
+    if short in SHORTS or not (ROOT / "src/videos" / short / "shots.ts").exists():
+        return stored
+    target.unlink(missing_ok=True)
+    p = subprocess.run(["node", "scripts/export_shots.mjs", short, str(target)], cwd=ROOT, capture_output=True, text=True)
+    if p.returncode:
+        sys.exit(p.stderr.strip() or f"export_shots.mjs failed for {short}")
+    if stored.is_file():  # hand-written flash windows live only in the stored file; they count while its shots still match
+        old, new = json.loads(stored.read_text()), json.loads(target.read_text())
+        ab = lambda d: [(s["a"], s["b"]) for s in d.get("shots", [])]
+        if ab(old) == ab(new):
+            target.write_text(json.dumps({**{k: old[k] for k in ("planned", "flash") if k in old}, **new}))
+    return target
+
+
 def run(label: str, cmd: list[str], times: dict) -> None:
     t0 = time.time()
     print(f"-- {label}", flush=True)
@@ -71,12 +88,10 @@ def frames_of(video: Path) -> int:
 
 
 def comp_frames(comp: str, short: str) -> int:
-    """duration of a composition in frames: from the voice for clips made by new_short.py (same formula as
-    src/lib/timing.ts), else from `remotion compositions`"""
-    lines = ROOT / "projects" / short / "voice/lines.json"
-    if (ROOT / "projects" / short / "short.json").exists() and lines.exists():
-        import math
-        return math.ceil(json.loads(lines.read_text())[-1]["end"] * 30) + 10
+    """duration of a composition in frames: from the clip's own code for clips made by new_short.py, else from
+    `remotion compositions`"""
+    if short not in SHORTS and (ROOT / "src/videos" / short / "shots.ts").exists():
+        return json.loads(shots_of(short, TMP, TMP / f"shots_{short}.json").read_text())["total"]
     p = subprocess.run(["npx", "remotion", "compositions", "src/index.ts", f"--browser-executable={CHROME}"],
                        cwd=ROOT, env={**os.environ, "TMPDIR": f"{TMP}/"}, capture_output=True, text=True)
     for line in p.stdout.splitlines():
@@ -152,6 +167,7 @@ def main() -> None:
     OUT, SHOTS = ROOT / out, ROOT / shots
     OUT.mkdir(parents=True, exist_ok=True)
     TMP.mkdir(parents=True, exist_ok=True)
+    SHOTS = shots_of(a.short, SHOTS, TMP / f"shots_{a.short}_{a.name}.json")
     times: dict[str, float] = {}
     raw = OUT / f"{a.short}_{a.name}_raw.mp4"
     final = OUT / f"{a.short}_{a.name}.mp4"

@@ -1,6 +1,19 @@
 # Änderungen im Qualitätsprojekt
 
-## Phase 02, Korrektur nach Gegenprüfung (2026-12-22, REVIEW_REQUIRED)
+## Phase 18a: Technische Absicherung (2026-12-22, REVIEW_REQUIRED)
+
+- `npm test` startet alles: künstliche Tests, vorhandene Clips, Tabellen, TypeScript. Kein Render, kein Netz, keine T7, keine neue Bibliothek
+- Q-31: `timing.ts` ordnet jedes Wort genau einer Einstellung zu, `shot_timing.py` spiegelt die Regel für Python. Ungültige Eingaben melden sich
+- `mix_audio.py`: genaues Wort vor Wortanfang, wie im Bild
+- Q-15: `export_shots.mjs`, genutzt von `render_short.py`, `make_clip.py` und `short_qa.py`. `new_short.py` legt keine leere Liste mehr an
+- Q-14: `code_check.py` mit PASS, FAIL, SKIPPED, NOT_CHECKED
+- Q-20: `bridge` ohne Typfehler, Effektkette gleich
+- `phase02_check.py`: `zip()` übersah fehlende und zusätzliche Zellen. Jetzt werden Spalten, Zeilen, Doppelte und Aufbau geprüft
+- neu gefunden: Q-32, Q-33, Q-34 (nicht behoben)
+- nur mit Projektdateien aus dem Git: `*.projekt.test.mjs` und der Render-Listen-Test. Ohne numpy werden die Tests für Pausen, Videomessung und QA-Liste übersprungen oder schlagen fehl
+- keine Clips, Lichter, Kameras oder Aufnahmen geändert, nichts gerendert
+
+## Phase 02, Korrektur nach Gegenprüfung (2026-12-22, VERIFIED durch ChatGPT)
 
 - `video_measure.py`: Stichprobe deckt jetzt das ganze Video ab, Bildrate wird gelesen, Kamera und Schnitte nur bei konstant 30 Bildern/s
 - neue Messwerte `phase02_messung_v2.json` (nur Farbe und Bildunterschied), Fassung 1 unverändert
@@ -11,7 +24,7 @@
 - neu: Q-31, `PHASE_18A_PLAN.md`, Entscheidungen in der Roadmap
 - Engine, Clips und `rattenwal` nicht geändert
 
-## Phase 02: Referenzanalyse und Qualitätsmaßstab (2026-12-22, REVIEW_REQUIRED)
+## Phase 02: Referenzanalyse und Qualitätsmaßstab (2026-12-22, VERIFIED mit der Korrektur)
 
 Neu:
 - `docs/REFERENCE_ANALYSIS.md`, `docs/QUALITY_STANDARD.md`, `docs/QUALITY_GAP_ANALYSIS.md`

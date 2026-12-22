@@ -1,0 +1,56 @@
+// Einstellungen eines Clips so, wie der Film sie benutzt: gelesen aus src/videos/<name>/shots.ts (PSHOTS), nicht neu gerechnet. Kein Render.
+//
+// usage: node scripts/export_shots.mjs <name> [ziel.json]     (ohne Ziel: Ausgabe auf stdout)
+// Ergebnis: {"clip", "total", "shots": [{"id", "a", "b"}], "xfade": [[a, b], ...] | null}; xfade null = nicht bestimmbar.
+// Fehlt etwas oder passt es nicht zusammen: Meldung, Ende mit 1, und es wird nichts geschrieben.
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { ROOT, laden } from "./ts_bundle.mjs";
+
+/** Liste der Mängel; leer = gültig */
+export const pruefen = (shots, total) => {
+  if (!Array.isArray(shots) || !shots.length) return ["keine Einstellungen (PSHOTS leer oder nicht exportiert)"];
+  const f = [];
+  if (!Number.isInteger(total)) f.push(`Gesamtlänge ungültig: ${total}`);
+  if (shots[0].a !== 0) f.push(`erste Einstellung beginnt bei ${shots[0].a} statt 0`);
+  shots.forEach((s, i) => {
+    if (s.id !== i + 1) f.push(`Einstellung ${i + 1} hat die Nummer ${s.id}`);
+    if (!Number.isInteger(s.a) || !Number.isInteger(s.b) || s.b <= s.a) f.push(`Einstellung ${s.id}: Bilder ${s.a}-${s.b} ungültig`);
+    if (i && shots[i - 1].b !== s.a) f.push(`zwischen Einstellung ${i} (Ende ${shots[i - 1].b}) und ${i + 1} (Beginn ${s.a}) passt es nicht`);
+  });
+  const ende = shots[shots.length - 1].b;
+  if (Number.isInteger(total) && ende !== total) f.push(`letzte Einstellung endet bei ${ende}, der Film bei ${total}`);
+  return f;
+};
+
+/** Länge der Überblendung steht nur in CodeShort.tsx; von dort lesen statt hier wiederholen */
+const fade = () => {
+  const m = readFileSync(path.join(ROOT, "src/lib/CodeShort.tsx"), "utf8").match(/const FADE = (\d+)/);
+  if (!m) throw new Error("FADE in src/lib/CodeShort.tsx nicht gefunden");
+  return Number(m[1]);
+};
+
+export const einstellungen = async (name, o = {}) => {
+  const dir = `src/videos/${name}`;
+  if (!existsSync(path.join(ROOT, dir, "shots.ts"))) throw new Error(`${dir}/shots.ts fehlt`);
+  const S = await laden(`export * from "./${dir}/shots.ts";`, o), total = S.TOTAL ?? S.END;
+  const mangel = pruefen(S.PSHOTS, total);
+  if (mangel.length) throw new Error(mangel.join("; "));
+  let XF = S.XF, hinweis;
+  if (!XF && existsSync(path.join(ROOT, dir, "sets.ts"))) {
+    try { XF = (await laden(`export { XF } from "./${dir}/sets.ts";`, o)).XF; } catch (e) { hinweis = `Überblendungen nicht bestimmbar: ${String(e.message ?? e).split("\n")[0]}`; }
+  }
+  const F = fade(), shots = S.PSHOTS.map(({ id, a, b }) => ({ id, a, b }));
+  const xfade = XF ? shots.filter((s) => XF.has(s.id)).map((s) => [Math.max(0, s.a - F), s.a]) : null;
+  return { clip: name, total, shots, xfade, ...(hinweis ? { hinweis } : {}) };
+};
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const [name, ziel] = process.argv.slice(2);
+  if (!name) { console.error("usage: node scripts/export_shots.mjs <name> [ziel.json]"); process.exit(1); }
+  try {
+    const text = JSON.stringify(await einstellungen(name));
+    if (ziel) writeFileSync(ziel, text); else console.log(text);
+  } catch (e) { console.error(`FEHLER Einstellungen von ${name}: ${e.message}`); process.exit(1); }
+}

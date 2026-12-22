@@ -76,8 +76,9 @@ Lautheit: −15 LUFS, Spitze höchstens −1,2 dBTP (`mix_audio.py`).
 
 ## 7. Technische Mindestanforderungen
 
-- `npx tsc --noEmit -p .` bringt keine **neuen** Fehler (Altbestand: Q-20).
-- `code_check.py` ohne ERROR. „clean“ ist kein Qualitätsbeweis, der Prüfer sieht viele Fälle nicht (Q-14).
+- `npm test` ist grün, `npx tsc --noEmit -p .` ohne Fehler.
+- `code_check.py` ohne FAIL. NOT_CHECKED heißt: selbst ansehen. Auch ein PASS ist keine Qualitätsfreigabe (Q-14).
+- Wortmarken nur mit `beat(einstellung, wort)`, nicht über den ganzen Clip zählen (Q-34).
 - Wichtiges liegt innerhalb der Sicherheitszone (`scripts/safezone.py`).
 - Animierte Canvas-Flächen nur über `LiveCanvas`.
 - Den fertigen Film ansehen, nicht nur Standbilder.

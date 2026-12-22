@@ -36,12 +36,13 @@ the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles
 | Check the script | `python3 scripts/script_check.py projects/<name>` (binding: length, placeholders, facts, posting; the rest are hints) |
 | Voice, word timings, shots | `~/claud-clips-work/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, `python3 scripts/words.py projects/<name>/voice`, `python3 scripts/new_short.py <name> --shots` |
 | Look check (numbers vs. Ricks Clips) | `python3 scripts/look_check.py <bild.jpg> --light warm` |
-| Code check (before render) | `python3 scripts/code_check.py <name>` (catches frozen CanvasTextures, zig-zag cams, lens-blocking props, late beats) |
+| Code check (before render) | `python3 scripts/code_check.py <name>` (frozen CanvasTextures, voice data, shots, beats, plain-number cameras; prints PASS / FAIL / SKIPPED / NOT_CHECKED per area) |
 | Stills (bundle cached) | `WITH_PUBLIC=1 node scripts/stills.mjs <Comp> out/<name>_test/sb_ <frames> 0.3` |
 | Sound | `~/claud-clips-work/venv-qwen/bin/python scripts/mix_audio.py <name>` |
 | Draft / final | `python3 scripts/render_short.py v1 --short <name> --draft` / `... final --short <name> --detach` (long: `--chunk 3000`) |
 | Blender route (experimental, not the standard) | `scripts/blender/README.md`; also `make_clip.py <name> look` and `final --blender` |
 | Types | `npx tsc --noEmit -p .` |
+| All tests (no render, no network) | `npm test`; `npm test -- --schnell` = synthetic data only |
 | To the T7 | `python3 scripts/to_t7.py <name>` (then `--clean` after asking) |
 
 ## Code map

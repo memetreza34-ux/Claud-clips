@@ -61,17 +61,14 @@ const Inner: React.FC<{ id: number; kit: Kit }> = ({ id, kit }) => {
     grain: new GrainEffect({ amount: 0.025, cellPx: 1.5 }), // film grain, OFF by default (inputProps post.grain): the reference measures no grain and it quadruples the file size
   }), [camera, scene]);
   useEffect(() => () => fx.ink.dispose(), [fx]);
-  const post = useMemo(() => (
-    <EffectComposer multisampling={4}>
-      {on.ink ? <primitive object={fx.ink} dispose={null} /> : null}
-      {on.lens && on.pre ? <primitive object={fx.lens.pre} dispose={null} /> : null}
-      {on.lens ? <primitive object={fx.lens.main} dispose={null} /> : null}
-      {on.bloom ? <primitive object={fx.bloom} dispose={null} /> : null}
-      <primitive object={fx.tone} dispose={null} />
-      {on.grade ? <primitive object={fx.grade} dispose={null} /> : null}
-      {on.grain ? <primitive object={fx.grain} dispose={null} /> : null}
-    </EffectComposer>
-  ), [fx, on]);
+  const post = useMemo(() => {
+    const chain = [on.ink && fx.ink, on.lens && on.pre && fx.lens.pre, on.lens && fx.lens.main, on.bloom && fx.bloom, fx.tone, on.grade && fx.grade, on.grain && fx.grain];
+    return (
+      <EffectComposer multisampling={4}>
+        {chain.filter((e) => !!e).map((e, i) => <primitive key={i} object={e} dispose={null} />)}
+      </EffectComposer>
+    );
+  }, [fx, on]);
   const cam = camera as THREE.PerspectiveCamera;
   target.copy(world.update(id, f, cam, scene));
   noInkFallback(world.root);

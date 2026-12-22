@@ -2,16 +2,25 @@
 # motion, black-white-frozen-pop detection (ignoring planned flashes and crossfades), per-shot colour stats and 2 s
 # contact sheets (60 frames each, frame numbers burned in for the reviewer only).
 # Usage: python scripts/short_qa.py <video.mp4> <outdir> [shots.json]
-#   shots.json: [{"id":1,"a":0,"b":130}, ...] plus optional {"flash":[130,134], "xfade":[[1131,1137], ...]}
+#   shots.json: {"shots": [{"id":1,"a":0,"b":130}, ...]} plus optional {"flash":[130,134], "xfade":[[1131,1137], ...]}
+#   (scripts/export_shots.mjs writes it). A given but missing or empty list stops here; a list that does not end with the
+#   video is reported and the exit code is 1. Without the argument the shot checks are NOT_CHECKED.
 import json, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw
 
 vid, out = sys.argv[1], sys.argv[2]
-meta = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else {}
+meta = {}
+if len(sys.argv) > 3:
+    try:
+        meta = json.load(open(sys.argv[3]))
+    except (OSError, ValueError) as e:
+        sys.exit(f"FEHLER Einstellungen: {sys.argv[3]} nicht lesbar ({e})")
+    if not meta.get("shots"):
+        sys.exit(f"FEHLER Einstellungen: {sys.argv[3]} ist leer (scripts/export_shots.mjs <name> {sys.argv[3]})")
 shots = meta.get("shots", [])
 planned = set()
-for a, b in meta.get("xfade", []) + meta.get("planned", []) + ([meta["flash"]] if "flash" in meta else []):
+for a, b in (meta.get("xfade") or []) + meta.get("planned", []) + ([meta["flash"]] if "flash" in meta else []):
     planned.update(range(a - 1, b + 1))
 for s in shots:
     planned.update((s["a"] - 1, s["a"]))
@@ -80,6 +89,10 @@ for t in range(1, n - 1):
     dc = float(np.mean(np.abs(g_sub[t + 1] - g_sub[t - 1])))
     if da > 0.012 and db > 0.012 and dc < 0.72 * min(da, db):
         strobes.append(t)
+plan_ok = not shots or shots[-1]["b"] == n
+R.append("SHOTS " + ("NOT_CHECKED (keine Einstellungen angegeben)" if not shots else f"PASS {len(shots)} Einstellungen" if plan_ok
+                     else f"FAIL Plan endet bei {shots[-1]['b']}, Video hat {n} Bilder: Einstellungen passen nicht zu diesem Video")
+         + ("; Überblendungen NOT_CHECKED (unbekannt)" if shots and meta.get("xfade") is None else ""))
 R.append(f"FRAMES {n}; black {black[:20]}; unplanned white {white[:20]}; frozen spans >=12f {frozen[:20]}")
 R.append(f"GLITCHES split_tiled {splits[:20]}; stagnant >=8f(diff<0.7) {stagnant[:20]}; strobe/pingpong {strobes[:20]}")
 R.append(f"POPS (unplanned frame-diff spikes > 3x local median): {pops[:40]}")
@@ -103,3 +116,4 @@ for k in range(0, n, 60):
     S.save(os.path.join(out, f"sheet_{k:04d}.jpg"), quality=85)
 open(os.path.join(out, "report.md"), "w", encoding="utf-8").write("\n".join(R) + "\n")
 print("\n".join(R))
+sys.exit(0 if plan_ok else 1)

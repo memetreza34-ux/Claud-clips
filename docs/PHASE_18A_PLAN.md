@@ -1,6 +1,6 @@
 # Plan Phase 18a: kleine Absicherung
 
-Stand 2026-12-22. **Nur Plan, nicht begonnen.** Ziel: Zeit und Kamera absichern, bevor jemand die Engine ändert. Keine neue Testbibliothek, kein Render.
+Stand 2026-12-22. **Umgesetzt, REVIEW_REQUIRED.** Ergebnis: [CHANGELOG_QUALITY.md](CHANGELOG_QUALITY.md). Der Text unten ist der ursprüngliche Plan; überholt sind darin die Lösung für `bridge` (jetzt gefilterte Liste statt `<></>`) und die Zahl der Q-31-Fälle. Alles starten: `npm test`. Ziel: Zeit und Kamera absichern, bevor jemand die Engine ändert. Keine neue Testbibliothek, kein Render.
 
 ## 1. Die zehn Testfälle
 

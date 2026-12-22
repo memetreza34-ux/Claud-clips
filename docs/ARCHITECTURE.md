@@ -13,6 +13,9 @@ SCRIPT.md ──tts.py──> voice.wav, lines.json ──words.py──> words.
 mix_audio.py: voice + shots.json (mood, ambience) + cues.json ──> mix.wav ──┘             └─> repair_frames, short_qa
 ```
 
+Einstellungen für Render und QA liest `scripts/export_shots.mjs` aus dem Clip-Code (`PSHOTS`). Welches Wort zu welcher Einstellung gehört,
+steht in `src/lib/timing.ts`, gespiegelt in `scripts/shot_timing.py`; die Tests vergleichen beide.
+
 ## 2. Schichten
 
 | Schicht | Ort | Aufgabe |

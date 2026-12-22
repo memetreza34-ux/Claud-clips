@@ -50,7 +50,7 @@ Claude writes only SCRIPT.md and shots.json. The detailed steps below are what m
    + boards), add it to `src/sets/index.ts`, check stills of every angle, run `node scripts/library_md.mjs`. Then every
    later clip can use it for free. A one-off gag for one clip: `extend(LIBRARY.<place>, { extra, tick })` passed as
    `places` in the clip's `sets.ts` (see `src/sets/clip.ts`); keep it small.
-6. **Pre-flight & Storyboard**: run `python3 scripts/code_check.py <name>` first (checks `CanvasTexture.needsUpdate`, foreground occlusion, zig-zag cameras, and `beat()` timing). Then one still per shot in ONE call (the bundle is cached):
+6. **Pre-flight & Storyboard**: run `python3 scripts/code_check.py <name>` first (fix every FAIL; look at everything it lists as NOT_CHECKED yourself). Then one still per shot in ONE call (the bundle is cached):
    `WITH_PUBLIC=1 node scripts/stills.mjs <Comp> out/<name>_test/sb_ <frame,frame,...> 0.3`. Then role
    look at the sheet yourself and fix weak shots in shots.json (other angle, mark, word). `roles/shot-judge.md` only
    for a brand-new place. Small fixes directly, not by an agent.

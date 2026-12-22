@@ -23,15 +23,15 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-11 | Eine Einstellung pro Sprachzeile als Vorgabe | P1 (war P2) | M | niedrig | 06 | Code | OPEN |
 | Q-12 | Mimik: 14 feste Gesichter, kein Übergang, kein Sprechen | P1 | L | mittel | 08 | Code | OPEN |
 | Q-13 | Leerlauf der Figuren fast abgeschaltet | P3 (war P2) | S | niedrig | 08 | Code | OPEN |
-| Q-14 | `code_check` meldet „clean“, ohne viel zu prüfen | P2 | M | niedrig | 18 | Code | OPEN |
-| Q-15 | QA kennt die Einstellungen neuer Clips nicht | P2 | S | niedrig | 18 | Code + Messung | OPEN |
+| Q-14 | `code_check` meldet „clean“, ohne viel zu prüfen | P2 | M | niedrig | 18 | Code | REVIEW_REQUIRED |
+| Q-15 | QA kennt die Einstellungen neuer Clips nicht | P2 | S | niedrig | 18 | Code + Messung | REVIEW_REQUIRED |
 | Q-16 | Jeder Ort wird pro Einstellung neu gebaut | P2 | L | hoch | 17 | Code | OPEN |
 | Q-17 | Figuren reagieren nur schwach auf Szenenschatten | P1 | M | mittel | 07, 10 | Code | OPEN |
 | Q-18 | Geräusche hängen still an der T7 | P2 | S | niedrig | 15 | Code | OPEN |
 | Q-19 | Musik mit festem Tempo und fester Tonart im Ersatzweg | P3 | M | niedrig | 15 | Code | OPEN |
-| Q-20 | 6 alte TypeScript-Fehler in `bridge` | P3 | S | niedrig | 18 | Messung | OPEN |
+| Q-20 | 6 alte TypeScript-Fehler in `bridge` | P3 | S | niedrig | 18 | Messung | REVIEW_REQUIRED |
 | Q-21 | Render-Kern liegt im Clip-Ordner `pigeon` | P3 | M | mittel | 19 | Code | OPEN |
-| Q-22 | Keine automatischen Tests | P2 | M | niedrig | 18 | Messung | OPEN |
+| Q-22 | Keine automatischen Tests | P2 | M | niedrig | 18 | Messung | REVIEW_REQUIRED |
 | Q-23 | Bibliothek: Look auf Blender abgestimmt, wenige Orte | P2 | L | mittel | 09 | Code | OPEN |
 | Q-24 | Zeilen werden einzeln gesprochen, Satzmelodie beginnt immer neu | P2 | M | mittel | 14 | Code, Wirkung vermutet | OPEN |
 | Q-25 | Falsche Aussage in `TUTORIAL_ANALYSE_2.md` | P3 | S | niedrig | 01 | Code | VERIFIED |
@@ -40,7 +40,10 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-28 | Kein Lernkreislauf: keine Zuschauerdaten, zu viele Änderungen auf einmal | P1 | S | niedrig | 21 | Messung | OPEN |
 | Q-29 | Referenzbasis lückenhaft und einseitig | P2 | S | niedrig | 02 | Messung | OPEN |
 | Q-30 | Untertitel hinkt bei schnellen Wörtern nach | P3 | S | niedrig | 16 | Code + Messung | OPEN |
-| Q-31 | Wortsuche greift ins erste Wort der nächsten Einstellung | P2 | S | mittel | 18a | Code + Messung | OPEN |
+| Q-31 | Wortsuche greift ins erste Wort der nächsten Einstellung | P2 | S | mittel | 18a | Code + Messung | REVIEW_REQUIRED |
+| Q-32 | Ton und Bild rechnen Einstellungen getrennt | P3 | S | niedrig | 15 | Code + Messung | OPEN |
+| Q-33 | `flight` verliert geplante Schnitte ohne Meldung | P2 | S | mittel | 06, 11, 13 | Code + Test | OPEN |
+| Q-34 | Wort über den ganzen Clip gezählt, Einsatz landet am falschen Ort | P2 | S | niedrig | 06, 11, 13 | Code + Messung | OPEN |
 
 ## Details
 
@@ -128,16 +131,19 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Lösung:** Werte ins Look-Profil. Kosten: Kopfneigung zeichnet die Figur öfter neu.
 
 ### Q-14 `code_check` prüft wenig
-- **Ort:** `scripts/code_check.py` `check_clip()`
-- **Ursache:** Textsuche nach `const CAMS`, `P("…")` und `beat(1, "…")` mit festen Zahlen. `flight()`, berechnete Werte, `shots.json`-Clips und fehlende Sprachdateien bleiben ungeprüft.
-- **Auswirkung:** `rattenwal` und `rattenschwanz` gelten als „clean“, obwohl Kameras und Wörter nie geprüft wurden.
-- **Lösung:** ausgeben, was geprüft und was übersprungen wurde. Kamera und Verdeckung an den echten Werten prüfen (Node-Skript ohne Render).
+- **Ort:** `scripts/code_check.py`
+- **Ursache:** Textsuche mit festen Zahlen. Berechnete Kameras, eigene Zeitrechnungen und fehlende Sprachdateien blieben ungeprüft, die Ausgabe hieß trotzdem „clean“.
+- **Erledigt in 18a:** je Bereich PASS, FAIL, SKIPPED oder NOT_CHECKED. Fehlende Pflichtdaten sind FAIL. Ohne vollständige Prüfung heißt es „TEILPRÜFUNG, keine Freigabe“ (Ende 2). Der Aufruf vor dem Render (`--strict-tex`) hält nur bei FAIL an.
+- **Folge:** Für heutige Clips ist die Kamera immer NOT_CHECKED. Ein volles PASS gibt es erst mit 18b.
+- **Offen (18b):** Verdeckung und Kamera an echten Werten.
 
 ### Q-15 QA kennt neue Clips nicht
-- **Ort:** `scripts/new_short.py` (legt `shots_render.json` leer an), `scripts/short_qa.py`
-- **Ursache:** Niemand füllt die Datei. Leer sind unter anderem `rattenschwanz`, `toastrick`, `rattenwal`.
-- **Auswirkung:** Keine Werte je Einstellung, geplante Schnitte erscheinen als Fehler („POPS“). Echte Fehler gehen unter.
-- **Lösung:** Datei aus `lines.json` + `shots.json` erzeugen, bei eigenen `shots.ts` aus dem Code exportieren.
+- **Ort:** `scripts/export_shots.mjs`, `scripts/render_short.py` `shots_of()`, `scripts/short_qa.py`
+- **Ursache:** `shots_render.json` wurde leer angelegt und nie gefüllt. Schnitte erschienen als Fehler („POPS“).
+- **Erledigt in 18a:** Quelle ist `PSHOTS` aus dem Clip-Code. Der Export läuft vor jedem Render neu, eine alte Liste kann also nicht mehr gelten. `short_qa` hält bei leerer Liste an und meldet eine Liste, die nicht zum Video passt. Auch `make_clip.py sheet` und die Längenberechnung nutzen den Export.
+- **Beleg:** Bei `ratten` und `gestank` stimmt der Export mit den früher gespeicherten Listen überein, samt Überblendungen. Die gespeicherte Liste von `millenium` weicht an zwei Stellen um ein Bild ab.
+- **Nebenbefund:** Die alte Längenformel war bei `rattenschwanz` 4 und bei `toastrick` 1 Bild zu kurz (nur bei `--chunk`).
+- **Offen (18b):** „POPS“ gegen Plan auswerten. Blitze (`FLASHES`) stehen nur im Clip-Code und fehlen im Export.
 
 ### Q-16 Orte werden pro Einstellung neu gebaut
 - **Ort:** `src/lib/CodeShort.tsx` `Inner` (`useMemo(() => set.make(kit))`), `ShotView`
@@ -163,9 +169,11 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Lösung:** Tempo, Tonart und Stille-Marken je Clip.
 
 ### Q-20 TypeScript-Fehler
-- **Ort:** `src/videos/bridge/Bridge.tsx` 66–72
-- **Ursache:** `Element | null` als Kind von `EffectComposer`. Nur Typen, kein Laufzeitfehler bekannt.
-- **Lösung:** `<></>` statt `null`. Nicht in Phase 01, weil es Clip-Code ist.
+- **Ort:** `src/videos/bridge/Bridge.tsx`
+- **Ursache:** `Element | null` als Kind von `EffectComposer`.
+- **Erledigt in 18a:** gefilterte Liste der aktiven Effekte. `tsc` hat 0 Fehler.
+- **Beleg:** Installiert ist `@react-three/postprocessing` 3.0.4. Es liest nur echte Objekte aus der Gruppe, `null` und leere Fragmente erzeugen keines. `tests/bridge.test.mjs` vergleicht alle 64 Schalterstellungen: gleiche Durchgänge in gleicher Reihenfolge.
+- **Restrisiko:** Bild nicht verglichen.
 
 ### Q-21, Q-22 Struktur und Tests
 - Render-Kern in `src/videos/pigeon/`: siehe [ARCHITECTURE.md](ARCHITECTURE.md) Abschnitt 2 und 5.
@@ -217,8 +225,27 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Lösung:** kurze Wörter mit dem nächsten zusammen zeigen, wie die Referenz (1–3 Wörter).
 
 ### Q-31 Wortsuche greift in die nächste Einstellung
-- **Ort:** `src/lib/timing.ts` `beat()`, `phrases()`, `wordStarts()`; gleiche Grenze in `scripts/code_check.py` und `scripts/mix_audio.py`
-- **Ursache:** Das Suchfenster reicht 0,05 s über das Zeilenende hinaus, der Zeilenabstand ist aber nur 0,04 s (`tts.py --gap`).
-- **Beleg:** ohne Render nachgerechnet: `wordStarts` liefert in 6 Einstellungen ein Wort, das erst nach deren Ende beginnt (Ratten 2, Toastrick 2, Millenium 1, Rattenschwanz 1). `phrases` ebenso.
-- **Auswirkung:** Kamera-Automatik oder Einsatz kann auf ein fremdes Wort fallen. Sichtbare Folge nicht geprüft.
-- **Lösung:** Wörter bis zum Beginn der nächsten Zeile zuordnen. Vorher prüfen, ob sich Einsätze alter Clips verschieben.
+- **Ort:** `src/lib/timing.ts`, `scripts/shot_timing.py` (dieselbe Regel für `mix_audio.py` und `code_check.py`), `scripts/script_check.py --at`
+- **Ursache:** Das Suchfenster reichte auf beiden Seiten 0,05 s über die Zeile hinaus, der Zeilenabstand ist aber nur 0,04 s (`tts.py --gap`).
+- **Erledigt in 18a:** Ein Wort gehört zu der Einstellung, in deren Zeit es beginnt: Beginn einschließlich, Beginn der nächsten ausschließlich. Das Bild eines Einsatzes bleibt immer in seiner Einstellung.
+- **Beleg:** 15 Clips, 159 Einstellungen, 2282 Wörter ([phase18a_q31.json](data/phase18a_q31.json)). Vorher 5 fremde Wörter, jetzt 0, keines fehlt. Die Zuordnung stimmt mit der Wortzahl im Skripttext überein. Geändert haben sich nur 5 Phrasenlisten: `ratten` 5 und 11, `millenium` 11, `bibtest` 11, `toastlang` 4. Kein Einsatz, keine Tonmarke, keine Kamera.
+- **Berichtigung:** Phase 02 nannte 6 Einstellungen, auch in `toastrick` und `rattenschwanz`. Das war je Zeile gerechnet. Diese Clips nutzen `timing.ts` nicht, dafür fehlten `toastlang` und `bibtest`.
+- **Nicht geändert:** `whale/timing.ts`, `whale_audio.py` (historisch, alte Grenze, aber kein Wort betroffen) und `millenium/thames.ts` (eigene Suche innerhalb der Einstellung).
+
+### Q-32 Ton und Bild rechnen Einstellungen getrennt
+- **Ort:** `scripts/mix_audio.py` (`shots.json`), Clips mit eigener `shots.ts`
+- **Beleg:** `rattenschwanz` hat im Film 8 Einstellungen, im Tonplan 7. Bei `toastrick` und `toastprobe` weichen die Grenzen um 1–5 Bilder ab.
+- **Auswirkung:** Musikstimmung und Geräuschbett wechseln etwas neben dem Bild. Hörbarkeit nicht geprüft.
+- **Lösung:** `mix_audio.py` nimmt die Grenzen aus `export_shots.mjs`.
+
+### Q-33 `flight` verliert geplante Schnitte
+- **Ort:** `src/lib/flight.ts`, Schleife über `cuts`
+- **Ursache:** Ein Schnitt fällt weg, wenn er höchstens 14 Bilder nach dem ersten Halt liegt, wenn danach kein Halt mehr kommt oder wenn zwei Schnitte denselben Halt treffen. Es gibt keine Meldung.
+- **Beleg:** Test in `tests/kamera.test.mjs`, als offen markiert. Ob ein fertiger Clip dadurch einen sichtbaren Schnitt verloren hat, ist nicht einzeln geprüft.
+- **Lösung:** Schnitt immer ausführen oder Fehler melden. Entscheidung mit der Kamera-Phase.
+
+### Q-34 Einsatz auf dem falschen Vorkommen eines Worts
+- **Ort:** `at(wort, n)` in `rattenschwanz`, `rattenwal`, `toastrick`: `n` zählt über den ganzen Clip
+- **Beleg:** `rattenschwanz/gasse.ts` nutzt `at("sie", 3)`, das ist Bild 705. Der Satz „Doch dann sieht er sie“ liegt bei Bild 1199, also beim vierten „sie“. Die Kamerabewegung der Straßenszene (ab Bild 1174) ist da längst vorbei.
+- **Auswirkung:** Die geplante Bewegung auf „sie“ fehlt, `rattenwal` hat dieselbe Stelle. Im Film nicht angesehen.
+- **Lösung:** Neue Clips nur mit `beat(einstellung, wort)`. Alte Clips nicht automatisch ändern.

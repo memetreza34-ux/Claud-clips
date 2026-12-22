@@ -101,12 +101,11 @@ def main() -> None:
     tpl = ROOT / "projects" / ("_template_long" if a.long else "_template")
     for f in ("SCRIPT.md", "SHOTS.md", "RESULTS.md"):
         write(proj / f, (tpl / f).read_text(encoding="utf-8").replace("[Title]", a.title or name))
-    write(meta_path, json.dumps({"comp": comp, "out": f"out/{name}", "shots": f"projects/{name}/shots_render.json",
+    write(meta_path, json.dumps({"comp": comp, "out": f"out/{name}",
                                  "format": fmt, "width": w, "height": h}, indent=1))
     write(proj / "voice/lines.json", json.dumps([{"id": 0, "text": "(placeholder)", "start": 0.0, "end": 3.0}], indent=1))
     write(proj / "voice/words.json", json.dumps([{"w": "(placeholder)", "s": 0.0, "e": 3.0}], indent=1))
     write(proj / "shots.json", json.dumps({"shots": [{"lines": [0], "place": "labor", "light": "warm", "cam": ["weit"]}]}, indent=1))
-    write(proj / "shots_render.json", json.dumps({"shots": []}))
     mix = proj / "audio/mix.wav"
     if not mix.exists():
         mix.parent.mkdir(parents=True, exist_ok=True)
