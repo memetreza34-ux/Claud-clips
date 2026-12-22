@@ -42,10 +42,10 @@ Claude writes only the IDEAS.md card, SCRIPT.md and shots.json. The detailed ste
    `python3 scripts/words.py projects/<name>/voice` (takes the recording over; without it the old one stays), then `python3 scripts/new_short.py <name> --shots`.
    Speech groups and pauses: table `## Sprachregie` in SCRIPT.md, never inside the spoken text. After any change: `tts.py ... --redo`, then `words.py` (`docs/STIMME.md`).
 4. **Shot plan = the whole clip** (no set code): start from `## Szenen` in SCRIPT.md (what happens), then read ONLY `src/sets/LIBRARY.md` (places, angles, marks, people,
-   boards), then fill `projects/<name>/shots.json`: per shot `place`, `light`, `mood`, `ambience`, `cam`
-   (`["weit", "pult_nah@Wort", "maschine@Wort|cut"]`), `punch`/`kick` words, `cast` (who on which mark, face/arms,
-   `on` word changes, `walk` to a mark), `crowd`, `text` for boards. Own people under top-level `"people"`.
-   Mix angles: >= 20% inserts/close-ups, never the same angle twice in a row. A wrong name or word stops the render
+   boards) and `docs/REGIE.md`, then fill `projects/<name>/shots.json` (`"fassung": 2`): first `ereignisse` (what happens
+   when), then per shot `ab` or `lines`, `place`, `light`, `mood`, `ambience`, `kamera` (steps), `motive`, `cast` (who on
+   which mark, face/arms, `on` changes, `walk` to a mark), `crowd`, `text` for boards. Own people under top-level `"people"`.
+   Cut because something happens, not on a quota. Check: `node scripts/kamera_pruefen.mjs <name>`. A wrong name or word stops the render
    with one clear list: fix exactly those lines. Do NOT read set files or `src/lib/room.ts` for a normal clip.
 5. **Only if the story needs it**: a place the library lacks -> build it ONCE into the library (role
    `roles/set-builder.md`): `src/sets/<place>.ts` exporting a `PlaceDef` (build + 5-8 tested angles + marks with notes
@@ -64,7 +64,8 @@ Claude writes only the IDEAS.md card, SCRIPT.md and shots.json. The detailed ste
 10. **To the T7**: `python3 scripts/to_t7.py <name>`; write the lesson of this clip into `CHECKLIST.md`.
 
 ## Camera and motion
-Mix wide/full establishing shots (`cInf: 0`), diagonal/low/high MS (`cInf: 8-12` + blurred edge foreground props at 0.35-0.55x focus distance), and tactile Close-Up/Insert shots (`fov 28-36`, `cInf: 12-16` with `focus: [x,y,z]`). Use `cut: true` for sharp angle/insert jumps inside a set, `whip: true` for fast Whip-Pan blur sweeps, `glide` moves (`~18-28 f`), push-ins on emphasis words, and smooth `kicks` on impacts — NEVER flat frontal theater-stage cameras every shot. Change places via crossfade, whip, or fly-through.
+Library clips: `docs/REGIE.md` sections 5 and 6 (only planned moves, hard cut by default). The rest here is for hand-built sets; `docs/REGIE.md` wins.
+Mix wide/full establishing shots (`cInf: 0`), diagonal/low/high MS (`cInf: 8-12` + blurred edge foreground props at 0.35-0.55x focus distance), and tactile Close-Up/Insert shots (`fov 28-36`, `cInf: 12-16` with `focus: [x,y,z]`). Use `cut: true` for sharp angle/insert jumps inside a set, `whip: true` for fast Whip-Pan blur sweeps, `glide` moves (`~18-28 f`), push-ins on emphasis words, and smooth `kicks` on impacts — NEVER flat frontal theater-stage cameras every shot. Change places with a hard cut unless a crossfade, whip or fly-through tells something.
 Characters: deadpan `neutral`/`stern` base eyes, 4-frame blinks on expression swaps via `blinkAt(f, seed, [beatFrames])`, `personSide` for side/3-4 walks (`bodySide`) and multi-level vertical placement (`y`), props attached to hands (no floating comic badges over faces!), `LiveCanvas` for animated boards, wind-up -> strike -> hit -> settle cleanly ahead of spoken words (`LEAD = 2`). Call `this.seedSun(id, az, el)` ONLY when key hits back of subject — preserve dramatic side (`day` 72°) or backlit sunset (`golden` 15°/9°) lighting!
 
 ## Cost and speed

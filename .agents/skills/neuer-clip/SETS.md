@@ -5,7 +5,7 @@
 
 All in `src/videos/whalefull/` (the whale short, 2026-11). They use the older per-clip `./room` (no shot table in the
 constructor). To reuse one: copy it to `src/videos/<name>/<place>.ts`, import from `../../lib/room` instead of `./room`,
-pass the clip's table (`super(cam, PSHOTS)`, `camOf(CAMS, PSHOTS)`), replace `A()`/`beat()` with the clip's
+pass the clip's table (`super(cam, PSHOTS)`; camera from `planKameras(plan, T, "<place>")`, see `docs/REGIE.md` 5; `camOf(CAMS, PSHOTS)` turns planned angles and is for old clips), replace `A()`/`beat()` with the clip's
 `./shots`, delete the whale-specific stage code and write the new beats. Keep the place building code (constructor).
 
 | Place | File | What is built | Light | Good for |

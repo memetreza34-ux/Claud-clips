@@ -9,12 +9,16 @@ SCRIPT.md ──tts.py──> voice/neu ──words.py──> voice.wav, lines.j
                                   │                          │
              new_short.py --shots └──> shots.json ───────────┤
                                                              v
-              src/lib/timing.ts (beat, A, B) ──> src/videos/<clip>/ ──> CodeShort ──> Remotion ──> MP4
+   src/lib/regie.ts (neu) | timing.ts (alt) ──> src/videos/<clip>/ ──> CodeShort ──> Remotion ──> MP4
 mix_audio.py: voice + shots.json (mood, ambience) + cues.json ──> mix.wav ──┘             └─> repair_frames, short_qa
 ```
 
 Einstellungen für Render und QA liest `scripts/export_shots.mjs` aus dem Clip-Code (`PSHOTS`). Welches Wort zu welcher Einstellung gehört,
 steht in `src/lib/timing.ts`, gespiegelt in `scripts/shot_timing.py`; die Tests vergleichen beide.
+
+**Neue Clips** (`"fassung": 2`, [REGIE.md](REGIE.md)): `regie.ts` rechnet Ereignisse, Einstellungen, Blenden, Töne und Länge. Python rechnet nichts nach, `mix_audio.py` und `code_check.py`
+lesen das Ergebnis von `export_shots.mjs`. `kamera.ts` macht aus dem Plan die Kamera, `schnitt.ts` bestimmt, was wann zu sehen ist, `bildfeld.ts` und `kamera_pruefen.mjs` rechnen Motive ins Bild.
+Einstellungen im selben Ort ohne Blende teilen sich Bühne und Zeichenfläche (Q-16).
 
 Ob Ton und Zeiten zusammengehören, entscheidet nur `scripts/aufnahme.py`; alle Werkzeuge fragen dort nach. Sprachaufbau: [STIMME.md](STIMME.md).
 
@@ -89,8 +93,8 @@ Bewusst ersetzt wurde der alte Ruck (`kicks`), weil er flackerte.
 | Schritt | Phase | Risiko |
 |---|---|---|
 | Look-Profil in `src/lib` (Licht, Farbe, Leerlauf, Kamera), Wal-Werte als erstes Profil | 10 | mittel, alte Clips behalten ihr Profil |
-| `direct` und `seedSun`-Grenze pro Clip abschaltbar | 11 | niedrig |
+| `seedSun`-Grenze pro Clip abschaltbar (`direct` spielt in neuen Plänen keine Rolle mehr) | 10 | niedrig |
 | `TONE`/`CHAR` pro Szene statt global (Q-06) | 10 | mittel, betrifft alle Materialien |
-| Orte pro Clip nur einmal bauen statt je Einstellung (Q-16) | 17 | hoch |
+| Orte pro Clip nur einmal bauen (Q-16): neue Clips im selben Ort erledigt, Rückkehr nach einem Ortswechsel offen | 17 | hoch |
 | Render-Kern aus `pigeon/` nach `src/engine/` mit Weiterleitungen | 19 | mittel, rein mechanisch |
 | `toastrick/puppet.ts` und `toastprobe/toast.ts` nach `src/lib` | 07/19 | niedrig |

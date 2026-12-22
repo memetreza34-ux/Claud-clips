@@ -6,7 +6,7 @@ description: Make a new animated story clip (short or long video) in the Ricks C
 3. Run `python3 scripts/new_short.py <name> --title "<title>"` (add `--long` for a long video).
 4. Fill `projects/<name>/SCRIPT.md` following `.agents/skills/neuer-clip/roles/story-writer.md` and `docs/SKRIPT_HANDBUCH.md`; run `python3 scripts/script_check.py projects/<name>` until there is no FAIL, look at WARN, answer REVIEW. Arman approves the script; only after his yes to exactly this text add `Freigabe: Arman, YYYY-MM-DD` and `Freigabe-Text:` (fingerprint from the check); `--vor-stimme` must pass.
 5. Make the voice and timings: `~/claud-clips-work/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, `python3 scripts/words.py projects/<name>/voice`, `python3 scripts/new_short.py <name> --shots` (details: `docs/STIMME.md`).
-6. From `## Szenen` in SCRIPT.md plan the shots in `projects/<name>/SHOTS.md` and `projects/<name>/shots.json` (place, light, mood, ambience).
+6. From `## Szenen` in SCRIPT.md plan events, shots, camera and cuts in `projects/<name>/shots.json` following `docs/REGIE.md`. Check with `node scripts/kamera_pruefen.mjs <name>` and `python3 scripts/code_check.py <name>`.
 7. Build each place following `.agents/skills/neuer-clip/roles/set-builder.md`, starting from `.agents/skills/neuer-clip/SETS.md`; register them in `src/videos/<name>/sets.ts`.
 8. Render a storyboard (`WITH_PUBLIC=1 node scripts/stills.mjs <Comp> out/<name>_test/sb_ <frames> 0.3`), judge it with `.agents/skills/neuer-clip/roles/shot-judge.md`, fix shots under 8/10.
 9. Write `projects/<name>/cues.json` and run `~/claud-clips-work/venv-qwen/bin/python scripts/mix_audio.py <name>`.

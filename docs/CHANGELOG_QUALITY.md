@@ -1,5 +1,19 @@
 # Änderungen im Qualitätsprojekt
 
+## Phasen 06 + 11 + 13: Regie, Kamera, Schnitt (2026-12-22, REVIEW_REQUIRED)
+
+Ohne Bild, Video oder Ton. Anleitung: [REGIE.md](REGIE.md). Eigener Branch `feat/regie-kamera-schnitt`, Basis `ea89bd5`.
+
+- neuer Plan `"fassung": 2`: Ereignisse, Schnitte mitten im Satz, stumme Handlung, eigenes Ende, Vorlauf (`regie.ts`; Q-11, Q-34)
+- neue Kamera aus kombinierbaren Schritten, nichts bewegt sich ungefragt (`kamera.ts`; Q-07, Q-09)
+- harter Schnitt als Standard, Blende mit eigener Dauer, gemeinsame Bühne im selben Ort (`schnitt.ts`, `CodeShort.tsx`; Q-10, Q-16 teilweise)
+- `flight` verliert keinen Schnitt mehr still (Q-33); Untertitel bleiben in der Stille nicht stehen (Q-37)
+- neu `kamera_pruefen.mjs`: Motive im Bild für 9:16 und 16:9, Achse, Anschluss
+- `new_short.py` legt neue Clips mit Regieplan an; `mix_audio.py`, `code_check.py`, `export_shots.mjs` lesen dasselbe Ergebnis
+- Tests vergleichen 14 alte Clips Bild für Bild mit der Basis
+
+Nicht geändert: alte Clips und ihre Pläne, Aufnahmen, Skripte, Produktionssperre.
+
 ## Phase 14a: Spracharchitektur (2026-12-22, REVIEW_REQUIRED)
 
 Ohne Modell, ohne Aufnahme, ohne Hörprobe. Aufbau und Bedienung: [STIMME.md](STIMME.md).

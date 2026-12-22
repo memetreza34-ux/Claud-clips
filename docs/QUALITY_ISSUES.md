@@ -16,16 +16,16 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-04 | Alle Pausen werden auf 0,10 s gekürzt | P2 (war P1) | M | mittel | 14 | Code + Messung | REVIEW_REQUIRED (14a), Klang ungeprüft |
 | Q-05 | Schalter `wal` stellt den Wal-Look nicht her | P1 | M | mittel | 10 | Code | OPEN |
 | Q-06 | Licht-Uniforms sind global, Überblendungen teilen sich das Licht | P1 | M | mittel | 10 | Vermutung | OPEN |
-| Q-07 | Kamera wird ungefragt gedreht | P1 | S | niedrig | 11 | Code | OPEN |
+| Q-07 | Kamera wird ungefragt gedreht | P1 | S | niedrig | 11 | Code | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
 | Q-08 | Sonnenwinkel über 105° werden still gekappt | P2 | S | mittel | 10 | Code | OPEN |
-| Q-09 | Kamera-Automatik aus festen Tabellen | P2 | M | mittel | 11 | Code | OPEN |
-| Q-10 | Immer dieselbe 8-Bild-Überblendung | P2 | M | niedrig | 13 | Code | OPEN |
-| Q-11 | Eine Einstellung pro Sprachzeile als Vorgabe | P1 (war P2) | M | niedrig | 06 | Code | OPEN |
+| Q-09 | Kamera-Automatik aus festen Tabellen | P2 | M | mittel | 11 | Code | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
+| Q-10 | Immer dieselbe 8-Bild-Überblendung | P2 | M | niedrig | 13 | Code | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
+| Q-11 | Eine Einstellung pro Sprachzeile als Vorgabe | P1 (war P2) | M | niedrig | 06 | Code | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
 | Q-12 | Mimik: 14 feste Gesichter, kein Übergang, kein Sprechen | P1 | L | mittel | 08 | Code | OPEN |
 | Q-13 | Leerlauf der Figuren fast abgeschaltet | P3 (war P2) | S | niedrig | 08 | Code | OPEN |
 | Q-14 | `code_check` meldet „clean“, ohne viel zu prüfen | P2 | M | niedrig | 18 | Code | VERIFIED (18a) |
 | Q-15 | QA kennt die Einstellungen neuer Clips nicht | P2 | S | niedrig | 18 | Code + Messung | VERIFIED (18a) |
-| Q-16 | Jeder Ort wird pro Einstellung neu gebaut | P2 | L | hoch | 17 | Code | OPEN |
+| Q-16 | Jeder Ort wird pro Einstellung neu gebaut | P2 | L | hoch | 17 | Code | IN_PROGRESS (selber Ort in neuen Clips erledigt) |
 | Q-17 | Figuren reagieren nur schwach auf Szenenschatten | P1 | M | mittel | 07, 10 | Code | OPEN |
 | Q-18 | Geräusche hängen still an der T7 | P2 | S | niedrig | 15 | Code | OPEN |
 | Q-19 | Musik mit festem Tempo und fester Tonart im Ersatzweg | P3 | M | niedrig | 15 | Code | OPEN |
@@ -42,10 +42,11 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-30 | Untertitel hinkt bei schnellen Wörtern nach | P3 | S | niedrig | 16 | Code + Messung | OPEN |
 | Q-31 | Wortsuche greift ins erste Wort der nächsten Einstellung | P2 | S | mittel | 18a | Code + Messung | VERIFIED (18a) |
 | Q-32 | Ton und Bild rechnen Einstellungen getrennt | P3 | S | niedrig | 15 | Code + Messung | OPEN |
-| Q-33 | `flight` verliert geplante Schnitte ohne Meldung | P2 | S | mittel | 06, 11, 13 | Code + Test | OPEN |
-| Q-34 | Wort über den ganzen Clip gezählt, Einsatz landet am falschen Ort | P2 | S | niedrig | 06, 11, 13 | Code + Messung | OPEN |
+| Q-33 | `flight` verliert geplante Schnitte ohne Meldung | P2 | S | mittel | 06, 11, 13 | Code + Test | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
+| Q-34 | Wort über den ganzen Clip gezählt, Einsatz landet am falschen Ort | P2 | S | niedrig | 06, 11, 13 | Code + Messung | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
 | Q-35 | Alte Zeitmarken konnten mit neuer Stimme weiterlaufen | P1 | M | mittel | 14 | Code + Test | REVIEW_REQUIRED (14a) |
 | Q-36 | Alter Mix und alte Renderteile konnten zu neuer Stimme gelangen | P2 | S | niedrig | 14, 17 | Code | REVIEW_REQUIRED (14a) |
+| Q-37 | Letzter Untertitel blieb in der Stille stehen | P3 | S | niedrig | 13 | Code + Test | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
 
 ## Details
 
@@ -99,6 +100,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** Ohne `direct: false` dreht die Engine jede geplante Kamera nach einer 8er-Tabelle um bis zu 27° seitlich und 12° in der Höhe und rückt 7 % näher. Die Tabelle hängt an der Nummer der Einstellung.
 - **Auswirkung:** Bildausschnitte sind nicht planbar. Eine eingefügte Einstellung ändert alle folgenden. Verdeckte Gesichter und leere Ecken sind möglich. `flight` und die Bibliothek sind nicht betroffen, handgebaute `camOf`-Orte schon (`gestank`, `ratten`, `looktest`).
 - **Lösung:** Standard umdrehen: `direct` nur auf Wunsch. Alte Clips behalten den heutigen Wert ausdrücklich.
+- **Umgesetzt (06 + 11 + 13):** Neue Pläne übergeben die Kamera unverändert, geprüft an der three.js-Kamera nach `update()`. Alte Clips behalten die Drehung.
 
 ### Q-08 Sonnenwinkel werden still gekappt
 - **Ort:** `src/lib/room.ts` `seedSun()` (Zeile 335)
@@ -111,6 +113,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** Auf Satzteilen schwenkt die Kamera nach festen 6er-Tabellen, immer 32 Bilder lang. Winkel über 42° werden umgerechnet. Punch ist immer 14 % in 20 Bildern. Alle Gleitfahrten nutzen dieselbe Kurve `glide`.
 - **Auswirkung:** Bewegung ohne erzählerischen Grund, gleiches Gefühl in jedem Clip.
 - **Lösung:** Stärke, Dauer und Kurve pro Einstellung, Automatik nur als Rückfall. Abschalten geht heute schon mit `beats: false`.
+- **Umgesetzt (06 + 11 + 13):** In neuen Plänen bewegt sich nur, was in `kamera` steht. `cam`, `beats`, `punch`, `kick` werden dort abgewiesen.
 
 ### Q-10 Immer dieselbe Überblendung
 - **Ort:** `src/lib/CodeShort.tsx` `FADE = 8`; `src/sets/clip.ts` `XF`
@@ -118,12 +121,14 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Auswirkung:** Kein Schnitt-Rhythmus, der Knall verliert Wucht.
 - **Einordnung (Phase 02):** Nicht die Zahl der Blenden ist das Problem, sondern die fehlende Auswahl. Der Wal hat 14 und gefiel Arman.
 - **Lösung:** Feld `in: "cut" | "fade" | "whip" | "push"` mit Dauer.
+- **Umgesetzt (06 + 11 + 13):** Harter Schnitt ist Standard, `uebergang: {blende: n}` auf Wunsch.
 
 ### Q-11 Eine Einstellung pro Sprachzeile
 - **Ort:** `scripts/new_short.py` `make_shots()`
 - **Ursache:** Shorts bekommen je Sprachzeile eine Einstellung, Ort `labor`, Licht `warm`. Erneutes `--shots` setzt eine Gruppierung mehrerer Zeilen zurück.
 - **Auswirkung:** Bildrhythmus folgt dem Zeilenumbruch. `timing.ts` kann Gruppen, aber keine Einstellung, die mitten in einer Zeile beginnt.
 - **Lösung:** Einstellungen an Wörter statt an Zeilen binden, wie `rattenwal/shots.ts` (`CUTS`) es schon macht. Gute Vorlage für die Engine.
+- **Umgesetzt (06 + 11 + 13):** Einstellungen beginnen an jedem Zeitpunkt, auch im Satz oder in der Stille. `--shots` überschreibt keinen bearbeiteten Plan.
 
 ### Q-12 Mimik
 - **Ort:** `src/videos/pigeon/toon.ts` `Expr`, `FACE`; `src/sets/place.ts` `castState()`
@@ -158,6 +163,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** Jede Einstellung hat eine eigene Zeichenfläche mit eigener Szene, eigenen Shadern und Texturen.
 - **Auswirkung:** Aufwärmzeit bei jedem Schnitt, mehr Speicher. Bestraft genau die kurzen Einstellungen, die wir wollen. Größe nicht gemessen.
 - **Lösung:** eine Zeichenfläche je Ort. Erst messen, dann umbauen.
+- **Umgesetzt (06 + 11 + 13):** Harte Schnitte im selben Ort teilen sich in neuen Clips eine Bühne. Kommt ein Ort später wieder, wird er neu gebaut. Speicher und Renderzeit nicht gemessen.
 
 ### Q-17 Figuren reagieren schwach auf Szenenschatten
 - **Ort:** `src/videos/pigeon/cardshade.ts`, `cast.ts` `Actor`, `src/lib/room.ts` `charLook`
@@ -252,12 +258,14 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** Ein Schnitt fällt weg, wenn er höchstens 14 Bilder nach dem ersten Halt liegt, wenn danach kein Halt mehr kommt oder wenn zwei Schnitte denselben Halt treffen. Es gibt keine Meldung.
 - **Beleg:** Test in `tests/kamera.test.mjs`, als offen markiert. Ob ein fertiger Clip dadurch einen sichtbaren Schnitt verloren hat, ist nicht einzeln geprüft.
 - **Lösung:** Schnitt immer ausführen oder Fehler melden. Entscheidung mit der Kamera-Phase.
+- **Umgesetzt (06 + 11 + 13):** Jeder Schnitt sitzt auf seinem Bild oder steht in `verworfen`; `streng` bricht ab. In `rattenwal` fehlt dadurch belegbar ein geplanter Schnitt (Farm, Bild 1381). Der Clip bleibt unverändert.
 
 ### Q-34 Einsatz auf dem falschen Vorkommen eines Worts
 - **Ort:** `at(wort, n)` in `rattenschwanz`, `rattenwal`, `toastrick`: `n` zählt über den ganzen Clip
 - **Beleg:** `rattenschwanz/gasse.ts` nutzt `at("sie", 3)`, das ist Bild 705. Der Satz „Doch dann sieht er sie“ liegt bei Bild 1199, also beim vierten „sie“. Die Kamerabewegung der Straßenszene (ab Bild 1174) ist da längst vorbei.
 - **Auswirkung:** Die geplante Bewegung auf „sie“ fehlt, `rattenwal` hat dieselbe Stelle. Im Film nicht angesehen.
 - **Lösung:** Neue Clips nur mit `beat(einstellung, wort)`. Alte Clips nicht automatisch ändern.
+- **Umgesetzt (06 + 11 + 13):** Neue Pläne zählen nur innerhalb einer Zeile oder Szene, Mehrdeutiges bricht ab. Alte Clips unverändert.
 
 ### Q-35 Alte Zeitmarken zu neuer Stimme
 - **Ort:** `scripts/tts.py`, alle Verbraucher von `words.json`
@@ -269,3 +277,8 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ort:** `scripts/render_short.py`
 - **Ursache:** Ein direkter Aufruf nahm jedes vorhandene `mix.wav`. `--chunk` setzte mit alten Teilen fort, auch nach einer neuen Aufnahme.
 - **Erledigt in 14a:** Beides hält an, wenn die Aufnahme nicht passt. Offen: Änderungen am Clip-Code bemerkt `--chunk` weiterhin nicht.
+
+### Q-37 Letzter Untertitel blieb stehen
+- **Ort:** `src/lib/Captions.tsx`
+- **Ursache:** Ein Untertitel blieb bis zum nächsten Wort stehen, am Schluss bis zum Ende des Films. Bei einer stummen Schlussreaktion fällt das auf.
+- **Umgesetzt (06 + 11 + 13):** Neue Clips blenden ihn 0,4 s nach dem Wort aus. Alte Clips unverändert.

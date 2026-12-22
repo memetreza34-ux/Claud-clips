@@ -26,7 +26,7 @@ Animated story clips for YouTube, TikTok and Instagram, built entirely in code: 
 - Ask before deleting files, pushing, posting or spending money.
 
 ## How to make a clip (only when the production lock is lifted)
-Topic: `docs/THEMEN.md` and `IDEAS.md`. Script: `docs/SKRIPT_HANDBUCH.md`. Picture: `docs/WAL_REZEPT.md`. Steps: follow the skill `.agents/skills/neuer-clip/SKILL.md` (Claude: `/neuer-clip`, Codex: `$neuer-clip`, Antigravity:
+Topic: `docs/THEMEN.md` and `IDEAS.md`. Script: `docs/SKRIPT_HANDBUCH.md`. Directing, camera, cuts: `docs/REGIE.md`. Picture: `docs/WAL_REZEPT.md`. Steps: follow the skill `.agents/skills/neuer-clip/SKILL.md` (Claude: `/neuer-clip`, Codex: `$neuer-clip`, Antigravity:
 the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles/`. Reusable places:
 `.agents/skills/neuer-clip/SETS.md`. Lessons from every clip: `CHECKLIST.md` (archive, not binding).
 
@@ -38,6 +38,7 @@ the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles
 | Voice, word timings, shots | `~/claud-clips-work/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, `python3 scripts/words.py projects/<name>/voice`, `python3 scripts/new_short.py <name> --shots` (details: `docs/STIMME.md`) |
 | Look check (numbers vs. Ricks Clips) | `python3 scripts/look_check.py <bild.jpg> --light warm` |
 | Code check (before render) | `python3 scripts/code_check.py <name>` (frozen CanvasTextures, voice data, shots, beats, plain-number cameras; prints PASS / FAIL / SKIPPED / NOT_CHECKED per area) |
+| Camera check (no render) | `node scripts/kamera_pruefen.mjs <name>` (are the planned subjects in frame, on every frame; `docs/REGIE.md` 7) |
 | Stills (bundle cached) | `WITH_PUBLIC=1 node scripts/stills.mjs <Comp> out/<name>_test/sb_ <frames> 0.3` |
 | Sound | `~/claud-clips-work/venv-qwen/bin/python scripts/mix_audio.py <name>` |
 | Draft / final | `python3 scripts/render_short.py v1 --short <name> --draft` / `... final --short <name> --detach` (long: `--chunk 3000`) |
