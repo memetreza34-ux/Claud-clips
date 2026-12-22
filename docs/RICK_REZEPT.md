@@ -1,5 +1,9 @@
 # Rezept: ein Short wie Ricks Clips
 
+> **Seit 2026-12-22 nicht mehr bindend für Thema und Skript** (Abschnitte 1, 2 und 6). Es gelten [THEMEN.md](THEMEN.md) und [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md).
+> Der Aufbau unten ist **eine** mögliche Form, abgeleitet aus nur zwei Erfolgsvideos. „Taugt nur, wenn alle fünf Punkte erfüllt sind“ gilt nicht mehr.
+> Die Abschnitte 3 bis 5 bleiben Ideen für die Phasen 06, 14 und 15.
+
 Stand 2026-12-18. Grundlage: Ricks meistgesehene Shorts (Kanal @RicksClips3000, Reiter „Beliebt“) und zwei davon Satz für Satz gelesen:
 - „Das antike Gefäß, das ein Imperium warnte“ (36 Mio.)
 - „Warum perfekte Eisenbahnen nicht funktionieren“ (34 Mio.)

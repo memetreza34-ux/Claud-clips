@@ -1,13 +1,46 @@
-# Ideas for the next shorts
+# Themenliste
 
-> Ideensammlung, nicht bindend. Die Punkte stammen aus der alten Skriptformel. Für die Auswahl gilt
-> `docs/RICK_REZEPT.md` Abschnitt 1. Überarbeitung in Phase 03.
+Geführt nach [docs/THEMEN.md](docs/THEMEN.md). Keine Punkte. Arman wählt.
+**Fakten hier sind ungeprüft**, wenn kein Clip mit Quellen existiert. Vor „weiter“ den Kern an einer Quelle prüfen.
 
-Pick the next short from this list: the highest score, then the one whose places are cheapest to build.
-Facts below are from memory or Wikipedia level and **not checked**. Check them against a primary source before
-writing the script (`projects/_template/SCRIPT.md`). Remove a topic when a check breaks it.
+## Schon erzählt
 
-## Score (0-2 each, 12 max)
+| Clip | Frage | Heldengegenstand | Form (rückblickend) | Art der Pointe |
+|---|---|---|---|---|
+| pigeon | Können Tauben eine Bombe lenken? | Pickscheibe | Vorführung + Eskalation | späte Ehrung |
+| bats | Was passiert mit Fledermäusen als Waffe? | Fledermaus mit Bombe | Vom Ende her + Eskalation | trifft die Erfinder |
+| whale | Wie wird man einen toten Wal los? | Wal, Auto | Vom Ende her + Eskalation | trifft den, der warnte |
+| gestank | Warum baute London Kanäle? | Themse, Vorhänge | Vom Ende her + Erwartungsbruch | richtig aus falschem Grund |
+| ratten, rattenschwanz, rattenwal | Warum werden es trotz Prämie mehr Ratten? | Rattenschwanz | Eskalation, bei rattenschwanz mit Rätsel am Anfang | Prämie erzeugt das Problem |
+| toast, toastlang, toastrick | Warum fällt Toast auf die Butter? | Toast | Erwartungsbruch + Vorführung | absurder Ratschlag oder „das Universum“ |
+| gertie, millenium | Warum schaukelt eine Brücke? | Brücke | Rätsel + Vorführung | Hund beißt / Spitzname bleibt |
+
+**Noch nie benutzt:** Perspektive, Gedankenexperiment, reine Figurengeschichte. Auch noch nie: Psychologie, Körper, Alltag, offene Unterhaltung.
+
+## Offene Themen, neu beurteilt am 2026-12-22
+
+| Thema | Bild und Frage | Stärkster Grund dagegen | Denkbare Formen | Urteil |
+|---|---|---|---|---|
+| Emu-Krieg, Australien 1932 | Soldaten fahren Vögeln hinterher, die Vögel bleiben. Warum gewinnt man so nicht? | sehr oft erzählt, wieder „Behörde gegen Tier“ | Perspektive eines Emus, Eskalation | **umbauen:** nur mit eigenem Blickwinkel |
+| Huhn ohne Kopf, Colorado 1945 | Ein Huhn läuft weiter und wird gefüttert. Wie geht das? | Tierleid, Grusel. Der Witz darf nicht das Leiden sein | Vorführung (was der Hirnstamm noch steuert), Perspektive des Bauern | **umbauen:** Schwerpunkt Körper, nicht Jahrmarkt |
+| Bierflut, London 1814 | Ein Fass platzt, die Straße steht unter Bier. Woher kommt die Kraft? | Menschen starben | Vorführung des Drucks, ernst erzählt | **parken:** nur ohne Pointe auf Kosten der Opfer |
+| Katze als Spion, CIA 1960er | Katze soll lauschen und geht einfach weg. | Das bekannte Taxi-Ende ist umstritten | Figurengeschichte: Mensch mit Plan gegen Katze mit eigenem | **umbauen:** ohne das Ende oder hörbar als umstritten |
+
+Gegenprobe mit bekannten Fällen: Nach diesen Fragen wäre **Toast** „umbauen“ gewesen (Bild und Quelle gut, aber kaum Interesse und nichts verändert sich für jemanden).
+**Wal** und **Rattenschwanz** wären „weiter“. Das ist im Nachhinein leicht gesagt und beweist die Methode nicht.
+
+## Neue Karte
+
+```
+| Thema | Bild und Frage | Stärkster Grund dagegen | Denkbare Formen | Urteil: weiter / umbauen / parken / nein, weil ... |
+```
+
+## Archiv: alte Bewertung bis 2026-12-22 (nicht mehr anwenden)
+
+Unverändert aufbewahrt. Die Punkte belohnten die alte Skriptformel („You see“-Vergleich, viele Orte, Pointe in den letzten Worten).
+Der Toast tauchte in dieser Liste nie auf.
+
+### Score (0-2 each, 12 max)
 | Column | 0 | 1 | 2 |
 |---|---|---|---|
 | Hook | needs setup | surprising | a paradox you can say as a fact in one line |
@@ -17,7 +50,7 @@ writing the script (`projects/_template/SCRIPT.md`). Remove a topic when a check
 | Places | 1-3 | 4-5 | 6+ different places, each easy to draw |
 | Facts | hearsay | one secondary source | a primary source exists and the key numbers agree |
 
-## Topics
+### Topics
 | Topic | Hook draft | Big scene | "You see," | Payoff draft | Places | Score | Note |
 |---|---|---|---|---|---|---|---|
 | Bat bomb, Project X-Ray (USA, 1943) | America strapped tiny firebombs to bats, and the first thing they burned down was American. | Armed bats escape at the test base and set it on fire | Bats crawl into dark corners to sleep, like a cat under the bed | They burned a general's car (check) | dentist's office, White House, bat cave, fridge, airfield, burning hangar | 11 | Sequel to the pigeons: "animals in war" series |
