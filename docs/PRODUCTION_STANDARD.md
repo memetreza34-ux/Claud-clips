@@ -52,7 +52,9 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
 3. `SCRIPT.md` ausfüllen nach [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md) Abschnitt 1. Fakten gegen eine Hauptquelle prüfen. **Arman gibt das Skript frei.**
    Eine Freigabe des Textes sagt nichts über den fertigen Film.
 4. `scripts/script_check.py`: **FAIL** blockiert, **WARN** ansehen, **REVIEW** beurteilt ein Mensch. Vor der Stimme `--vor-stimme`:
-   offene Fakten, offenes Gegenlesen und fehlende Freigabe sind dann FAIL. Ein freigegebenes Skript wird nicht für eine WARN umgeschrieben.
+   offene Fakten, offenes Gegenlesen, fehlende oder veraltete Freigabe und die Produktionssperre sind dann FAIL. `tts.py` prüft das
+   bei jedem Aufruf selbst. Die Freigabe gilt nur für genau den Text, dem Arman zugestimmt hat (`Freigabe-Text:`), und wird nie
+   ohne sein Ja eingetragen. Alte Projekte: dieselben zwei Zeilen in `projects/<name>/FREIGABE.txt`. Ein freigegebenes Skript wird nicht für eine WARN umgeschrieben.
 5. Hörproben, Arman gibt die Stimme frei, dann `tts.py` und `words.py`.
 6. Einstellungen planen (`shots.json`), Code prüfen (`code_check.py`), ein Standbild pro Einstellung.
 7. Ton (`mix_audio.py`), Draft, Arman schaut, Final mit QA.

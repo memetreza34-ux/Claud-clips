@@ -11,5 +11,5 @@ Read first: `docs/PRODUCTION_STANDARD.md` (stop if the production lock is AKTIV)
 - **Facts:** one table row per claim that could be wrong. Say loudly when the ending rests on a secondary source.
 - **Truth:** true, explained, hypothetical or openly fictional: say which. Never present an invented line or gag as history.
 - Run `python3 scripts/script_check.py projects/<name>`: fix FAIL, look at WARN, answer REVIEW in `## Gegenlesen` with the real
-  weaknesses. Never bend a good sentence to silence a WARN. Never set `Freigabe:` yourself.
+  weaknesses. Never bend a good sentence to silence a WARN. Never set or update `Freigabe:` or `Freigabe-Text:` yourself.
 - Report in under 150 words: title, form and why, chosen opening, weakest point, open facts, checker output.

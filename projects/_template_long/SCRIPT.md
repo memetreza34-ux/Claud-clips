@@ -7,7 +7,7 @@ Freigabe: offen
 
 Handbuch: `docs/SKRIPT_HANDBUCH.md` (Reihenfolge: Abschnitt 1). `Format:` muss "Deutsch" enthalten, sonst nimmt `scripts/tts.py` die englische Stimme.
 Andere Länge als im Standard nur mit Armans Ja: Kopfzeile `Länge: 30-45 s`. Prüfen: `python3 scripts/script_check.py projects/<name>`.
-Nach Armans Ja: `Freigabe: Arman, JJJJ-MM-TT`.
+Erst nach Armans Ja zu genau diesem Text: `Freigabe: Arman, JJJJ-MM-TT`, darunter `Freigabe-Text:` mit dem Fingerabdruck, den die Prüfung anzeigt.
 
 ## Thema
 - Frage: [der eine Satz, den ein Freund stellen würde]

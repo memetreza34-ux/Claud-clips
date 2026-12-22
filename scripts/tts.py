@@ -3,6 +3,7 @@
 usage: $CLIPS_HOME/venv-qwen/bin/python scripts/tts.py <SCRIPT.md> <out_dir> [--gap 0.04] [--max-pause 0.10] [--redo 3 7]
 The voice follows the "Format:" line of SCRIPT.md. With German/Deutsch in it: the channel voice, Arman's own voice cloned
 with Qwen3-TTS (mlx-audio) from voice-ref/meine-stimme.wav + .txt. WITHOUT it: English Kokoro (am_fenrir), no warning.
+Stops before any model is loaded unless script_check.py --vor-stimme passes (production lock, facts, Arman's approval of this text).
 CLIPS_HOME defaults to ~/claud-clips-work, on the Mac.
 Reads the lines under the "## Voice-over" heading of SCRIPT.md.
 Writes voice.wav and lines.json (start/end of every line, used to time the shots).
@@ -15,10 +16,13 @@ import argparse
 import json
 import os
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
 import soundfile as sf
+
+import script_check
 
 ONES = ["", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"]
 TEENS = ["zehn", "elf", "zwölf", "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"]
@@ -53,17 +57,6 @@ def respell(text: str, say: dict[str, str]) -> str:
     for word, spoken in say.items():
         text = re.sub(rf"\b{re.escape(word)}\b", spoken, text)
     return text
-
-
-def is_german(path: Path) -> bool:
-    fmt = re.search(r"^Format:.*$", path.read_text(encoding="utf-8"), re.M)
-    return bool(fmt and re.search(r"German|Deutsch", fmt.group(0)))
-
-
-def read_lines(path: Path) -> list[str]:
-    text = path.read_text(encoding="utf-8")
-    body = text.split("## Voice-over", 1)[1]
-    return [line.strip() for line in body.splitlines() if line.strip() and not line.startswith("#")]
 
 
 def squeeze(audio: np.ndarray, rate: int, max_pause: float, edge: float = 0.02, floor_db: float = -38.0) -> np.ndarray:
@@ -107,9 +100,11 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=2)
     ap.add_argument("--redo", type=int, nargs="+", help="only regenerate these line ids, keep the rest of voice.wav")
     args = ap.parse_args()
-    say = pronunciation(args.script)
-
-    german = is_german(args.script)
+    offen = [f"FAIL  {b}: {m}" for s, b, m in script_check.datei_pruefen(args.script, streng=True) if s == script_check.FAIL]
+    if offen:
+        sys.exit("\n".join(offen) + "\nKeine Stimme erzeugt.")
+    text = args.script.read_text(encoding="utf-8")
+    say, german = pronunciation(args.script), script_check.language(text) == "de"
     if german and args.engine == "qwen":
         # model and venv live on the internal SSD: loading 2 GB from the USB T7 stalls for minutes
         os.environ.setdefault("HF_HOME", str(Path(os.environ.get("CLIPS_HOME", Path.home() / "claud-clips-work")) / "hf"))
@@ -148,7 +143,7 @@ def main() -> None:
             old[m["id"]] = (m["text"], prev[round(m["start"] * rate):round(m["end"] * rate)])
 
     chunks, meta, t, rate = [], [], 0.0, 24000
-    for i, line in enumerate(read_lines(args.script)):
+    for i, line in enumerate(script_check.voice_lines(text)):
         if args.redo and i not in args.redo and old.get(i, ("",))[0] == line:
             audio = old[i][1]
         else:

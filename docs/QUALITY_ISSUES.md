@@ -52,13 +52,14 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** Die Vorlage sagte „English … Kokoro“. `tts.py` wählt die Stimme allein nach dieser Zeile. Fehlt „Deutsch“, kommt ohne Warnung Kokoro.
 - **Auswirkung:** falsche Sprache und Stimme, falsches Soll-Tempo in `script_check.py`.
 - **Lösung:** Vorlage auf Deutsch (erledigt). Offen: `tts.py` soll bei fehlender oder englischer Angabe abbrechen, außer mit `--lang en`.
+- **Teilweise erledigt (04, Korrektur):** `tts.py` prüft vor dem Modell. Neue Skripte ohne „Deutsch“ sind FAIL, nur der Altbestand darf Englisch sein.
 
 ### Q-02 Skriptprüfer verlangt das Gegenteil des Rick-Rezepts
 - **Ort:** `scripts/script_check.py` `script_rules()`, `shot_rules()`
 - **Ursache:** Feste Regeln aus der ersten Studie: Hook 10–16 Wörter, „Die Sache ist“ erst bei 45–80 %, Pflichtfrage „Moment, …?“, Pflicht-Analogie, zwei Zitate, mittlere Satzlänge 9–16.
   Das spätere `RICK_REZEPT.md` setzt „Die Sache ist“ an Stelle 2 und verlangt kurze Sätze.
 - **Auswirkung:** Das von Arman freigegebene Rattenschwanz-Skript verfehlt 8 von 13 Regeln, `gestank` und `millenium` erfüllen alle. Der Prüfer belohnt also die alte Formel und macht Skripte gleichförmig.
-- **Gegenprobe (Phase 02):** Toastrick, von Arman abgelehnt, erfüllt alle 12 Regeln. Der Prüfer trennt gute und schlechte Clips nicht.
+- **Gegenprobe (Phase 02):** Toastrick (Text freigegeben, fertiger Film von Arman abgelehnt) erfüllt alle 12 Regeln. Der Prüfer trennt gute und schlechte Clips nicht.
 - **Lösung:** harte Fehler (Fakten, Platzhalter, Länge) von Hinweisen trennen, Aufbau an das Rezept anpassen. Bis dahin gilt PRODUCTION_STANDARD 4.4.
 - **Erledigt in 03–05:** Der Prüfer kennt nur noch FAIL, WARN und REVIEW. Hook-Länge, Formeln, Zitate, Satzlängen, Orte und Lage der Erklärung sind keine Pflicht mehr. Wiederkehrende Formeln sind jetzt eine WARN. Rezept, Skill, Rolle, Workflow und Vorlagen sind umgestellt.
 - **Beleg:** [SKRIPT_ANALYSE.md](SKRIPT_ANALYSE.md) Abschnitt 2, `tests/test_skript.py`. Offen: Das neue Format wurde noch an keinem echten Clip benutzt.

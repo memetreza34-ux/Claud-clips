@@ -36,7 +36,8 @@ Claude writes only the IDEAS.md card, SCRIPT.md and shots.json. The detailed ste
    `projects/<name>/SCRIPT.md` in the order of `docs/SKRIPT_HANDBUCH.md` section 1: action first, a narrative form chosen for this
    topic (with one rejected), three different openings, then the text. No fixed formula, no required phrases.
    `python3 scripts/script_check.py projects/<name>`: fix every FAIL; WARN are places to look at; REVIEW is answered by reading
-   (`## Gegenlesen`). Arman approves the script; only then set `Freigabe:` and run the check with `--vor-stimme`.
+   (`## Gegenlesen`). Arman approves the script; only after his explicit yes in chat to exactly this text
+   set `Freigabe:` and `Freigabe-Text:` (fingerprint from the check). Any later change of the spoken text needs a new yes.
 3. **Voice** (only after `script_check.py projects/<name> --vor-stimme` passes): `$CLIPS_HOME/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, then
    `python3 scripts/words.py projects/<name>/voice`, then `python3 scripts/new_short.py <name> --shots`.
 4. **Shot plan = the whole clip** (no set code): start from `## Szenen` in SCRIPT.md (what happens), then read ONLY `src/sets/LIBRARY.md` (places, angles, marks, people,

@@ -1,6 +1,14 @@
 # Änderungen im Qualitätsprojekt
 
-## Phasen 03 + 04 + 05: Themen, Skript, Humor (2026-12-22, REVIEW_REQUIRED)
+## Phase 04, Korrektur nach Gegenprüfung (2026-12-22, REVIEW_REQUIRED)
+
+- Freigabe: nur noch genau „Freigabe: Arman, JJJJ-MM-TT“ mit echtem Datum. Verneinte, doppelte und zukünftige Angaben gelten nicht
+- neu `Freigabe-Text:`, Fingerabdruck des Sprechertexts. Ändert sich ein Wort oder Satzzeichen, gilt die Freigabe nicht mehr
+- Altbestand ist eine feste Liste von 14 Projekten. Andere Skripte ohne „Vorlage: 2“ sind FAIL. Freigabe alter Projekte: `FREIGABE.txt`, Skript bleibt unverändert
+- `tts.py` ruft dieselbe Prüfung selbst auf, vor dem Modell. Es liest jetzt auch die Produktionssperre
+- keine Umgehung per Schalter. Ein Hörprobenmodus gehört zu 14a
+
+## Phasen 03 + 04 + 05: Themen, Skript, Humor (2026-12-22, 03 und 05 VERIFIED, 04 siehe Korrektur)
 
 Neu:
 - `docs/THEMEN.md`, `docs/SKRIPT_HANDBUCH.md`, `docs/SKRIPT_ANALYSE.md`, `tests/test_skript.py`

@@ -2,23 +2,32 @@
 entscheiden muss (REVIEW). Es gibt keine Punktzahl: Ein Lauf ohne FAIL heißt nur „technisch brauchbar“, nicht „gut“.
 
 usage: python3 scripts/script_check.py projects/<name> [--vor-stimme] [--at 12.5 31 ...]
-  --vor-stimme  letzte Schranke vor tts.py (ruft make_clip.py auf): offene Fakten, offenes Gegenlesen, fehlende Freigabe sind dann FAIL
+  --vor-stimme  letzte Schranke vor der Stimme: Produktionssperre, offene Fakten, offenes Gegenlesen, fehlende oder veraltete Freigabe
+                sind dann FAIL. tts.py ruft dieselbe Prüfung (datei_pruefen) selbst auf, auch bei direktem Aufruf
   --at          Zeile, die zu diesen Sekunden gesprochen wird (voice/lines.json), um Abspringer im Video zuzuordnen
 Ende: 0 = kein FAIL, 1 = FAIL. WARN und REVIEW ändern den Rückgabewert nie.
 
 Liest projects/<name>/SCRIPT.md. „Vorlage: 2“ im Kopf (projects/_template) schaltet die Prüfung von Thema, Erzählweg, Einstiegen,
 Fakten, Szenen, Welt und Gegenlesen ein; ältere Skripte ohne diese Zeile werden nur geprüft, soweit ihre Form es hergibt.
+Freigabe, nur nach Armans Ja zu genau diesem Text: „Freigabe: Arman, JJJJ-MM-TT“ und „Freigabe-Text: <Fingerabdruck>“, bei alten
+Projekten in projects/<name>/FREIGABE.txt, damit ihr Skript unverändert bleibt.
 Handbuch: docs/SKRIPT_HANDBUCH.md. Vergleich mit früheren Skripten: projects/*/SCRIPT.md, ohne Netz und ohne Sprachmodell.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import statistics
 import sys
+import unicodedata
+from datetime import date
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+# Skripte von vor „Vorlage: 2“. Abgeschlossene Liste: Alles andere ohne Kennzeichnung ist ein Fehler, kein Altprojekt.
+ALTBESTAND = frozenset("bats bibtest gertie gestank kprobe looktest millenium pigeon ratten rattenschwanz toast toastlang toastrick whale".split())
 FAIL, WARN, REVIEW, INFO = "FAIL", "WARN", "REVIEW", "INFO"
 TEMPO = {"de": (2.9, 3.7), "en": (3.5, 4.1)}  # Wörter/s: eigene deutsche Clips gemessen (PRODUCTION_STANDARD 5), Englisch aus der Style Bible
 DAUER = {"short": (51, 70), "long": (360, 720)}  # Sekunden, PRODUCTION_STANDARD 6; eine Zeile „Länge: 30-45 s“ im Skript geht vor
@@ -263,9 +272,50 @@ def aufbau(text: str, streng: bool) -> list[Befund]:
     offen = [k for k in FRAGEN if leer(g.get(k, ""))]
     if streng and offen:
         out.append((FAIL, "Gegenlesen", f"noch offen: {', '.join(offen)}"))
-    if streng and not re.match(r"(Arman|ja)\b.*\d{4}-\d{2}-\d{2}", kopf(text, "Freigabe")):
-        out.append((FAIL, "Freigabe", "Arman hat das Skript noch nicht freigegeben („Freigabe: Arman, JJJJ-MM-TT“)"))
     return out
+
+
+def fingerabdruck(lines: list[str]) -> str:
+    """Kennung des Sprechertexts. Jedes geänderte Wort oder Satzzeichen ändert sie, neue Zeilenumbrüche nicht."""
+    return hashlib.sha256(unicodedata.normalize("NFC", " ".join(" ".join(lines).split())).encode()).hexdigest()[:12]
+
+
+def freigabe(text: str, zusatz: str, lines: list[str], streng: bool) -> list[Befund]:
+    """zusatz = Inhalt von FREIGABE.txt. Es zählt genau eine Freigabe, egal in welcher der beiden Dateien."""
+    quelle = text.split("## Voice-over", 1)[0] + "\n" + zusatz
+    zeile, bindung = (re.findall(rf"^(?:[^\w\n]|_)*{n}(?:[^\w\n]|_)*:.*$", quelle, re.M | re.I) for n in ("Freigabe", "Freigabe-Text"))
+    soll = fingerabdruck(lines)
+    m = re.fullmatch(r"Freigabe: Arman, ([0-9]{4}-[0-9]{2}-[0-9]{2})", zeile[0].strip()) if len(zeile) == 1 else None
+    try:
+        tag = date.fromisoformat(m[1]) if m else None
+    except ValueError:
+        tag = None
+    if not zeile or [z.strip() for z in zeile] == ["Freigabe: offen"]:
+        return [(FAIL if streng else INFO, "Freigabe", f"noch offen, Fingerabdruck dieses Textes: {soll}")]
+    if len(zeile) > 1 or len(bindung) > 1:
+        fehler = "mehrere Freigabe-Zeilen, es darf nur eine geben"
+    elif not m:
+        fehler = f"„{kurz(zeile[0].strip(), 50)}“ ist keine Freigabe, erwartet genau „Freigabe: Arman, JJJJ-MM-TT“"
+    elif not tag or tag > date.today():
+        fehler = f"Datum {m[1]} gibt es nicht oder liegt in der Zukunft"
+    elif not bindung:
+        fehler = "Zeile „Freigabe-Text:“ fehlt, die Freigabe gehört zu keinem bestimmten Text"
+    elif bindung[0].strip() != f"Freigabe-Text: {soll}":
+        fehler = f"Sprechertext passt nicht zur Freigabe vom {m[1]}, Arman muss ihn neu freigeben (jetzt {soll})"
+    else:
+        return []
+    return [(FAIL if streng else WARN, "Freigabe", fehler)]
+
+
+def sperre() -> list[Befund]:
+    """Produktionssperre aus PRODUCTION_STANDARD Abschnitt 0. Unklarer oder fehlender Status zählt als gesperrt."""
+    try:
+        status = re.findall(r"^\*\*Status: (.*?)\*\*", (ROOT / "docs/PRODUCTION_STANDARD.md").read_text(encoding="utf-8"), re.M)
+    except OSError:
+        status = []
+    if len(status) == 1 and re.fullmatch(r"AUFGEHOBEN \([0-9]{4}-[0-9]{2}-[0-9]{2}\)", status[0]):
+        return []
+    return [(FAIL, "Produktionssperre", "aktiv, keine neue Sprachaufnahme (docs/PRODUCTION_STANDARD.md Abschnitt 0)")]
 
 
 # ---------- WARN: Auffälligkeiten im Text ----------
@@ -352,7 +402,9 @@ def gegenlesen(text: str, lines: list[str]) -> list[Befund]:
     return [(REVIEW, k, (f"Notiz: {kurz(g[k], 90)}" if not leer(g.get(k, "")) else q + zeig.get(k, ""))) for k, q in FRAGEN.items()]
 
 
-def pruefen(text: str, andere: dict[str, list[str]] | None = None, dauer: float | None = None, streng: bool = False) -> list[Befund]:
+def pruefen(text: str, andere: dict[str, list[str]] | None = None, dauer: float | None = None, streng: bool = False,
+            alt: bool = False, zusatz: str = "") -> list[Befund]:
+    """alt: Projekt steht im ALTBESTAND"""
     lines = voice_lines(text)
     if not lines:
         return [(FAIL, "Voice-over", "keine Zeile unter „## Voice-over“")]
@@ -369,13 +421,15 @@ def pruefen(text: str, andere: dict[str, list[str]] | None = None, dauer: float 
         out += aufbau(text, streng) + fakten(text, lines, streng) + szenen(text, lines)
     elif vorlage:
         out.append((FAIL, "Vorlage", f"„Vorlage: {vorlage}“ unbekannt, aktuell ist 2"))
-    elif re.search(r"^## (Szenen|Erzählweg|Einstiege)", text, re.M):
+    elif not alt:
         out.append((FAIL, "Vorlage", "Kopfzeile „Vorlage: 2“ fehlt, sonst bliebe das meiste ungeprüft"))
     else:
         out.append((INFO, "Vorlage", "älteres Skript: Thema, Erzählweg, Einstiege und Szenen NICHT GEPRÜFT"))
         out += fakten_alt(text, streng)
-        if streng:
-            out.append((REVIEW, "Freigabe", "steht in alten Skripten nicht prüfbar im Kopf: Hat Arman genau diesen Text freigegeben?"))
+    out += freigabe(text, zusatz, lines, streng)
+    anders = [z.lstrip("- ").strip() for z in section(text, "Pronunciation").splitlines() if "=" in z and "[" not in z]
+    if streng and anders:
+        out.append((REVIEW, "Aussprache", f"wird anders gesprochen als geschrieben, nicht Teil der Freigabe: {'; '.join(anders)}"))
     out += sprache(lines) + absaetze(text) + vergleich(lines, andere or {}) + gegenlesen(text, lines)
     return out
 
@@ -406,6 +460,17 @@ def gesprochen(projekt: Path, lines: list[str]) -> float | None:
         return None
 
 
+def datei_pruefen(skript: Path, streng: bool = False) -> list[Befund]:
+    """Der eine Weg für Kommandozeile und tts.py"""
+    p = skript.resolve().parent
+    try:
+        text = skript.read_text(encoding="utf-8")
+        zusatz = (p / "FREIGABE.txt").read_text(encoding="utf-8") if (p / "FREIGABE.txt").exists() else ""
+    except (OSError, UnicodeDecodeError) as e:
+        return [(FAIL, "Datei", f"{skript} nicht lesbar: {e}")]
+    return (sperre() if streng else []) + pruefen(text, fruehere(p, language(text)), gesprochen(p, voice_lines(text)), streng, p.name in ALTBESTAND, zusatz)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("project", type=Path)
@@ -421,12 +486,7 @@ def main() -> None:
             print(f"{t:6.1f} s  " + (f"line {hit['id']} ({hit['start']:.1f}-{hit['end']:.1f} s): {hit['text']}" if hit else "no line"))
         return
 
-    try:
-        text = (a.project / "SCRIPT.md").read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as e:
-        sys.exit(f"FAIL    Datei         {a.project}/SCRIPT.md nicht lesbar: {e}")
-    lines = voice_lines(text)
-    funde = pruefen(text, fruehere(a.project, language(text)), gesprochen(a.project, lines), a.vor_stimme)
+    funde = datei_pruefen(a.project / "SCRIPT.md", a.vor_stimme)
     for stufe in (FAIL, WARN, INFO, REVIEW):
         for s, bereich, m in funde:
             if s == stufe:

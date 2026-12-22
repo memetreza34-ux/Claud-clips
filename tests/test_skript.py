@@ -11,6 +11,13 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import make_clip as M  # noqa: E402
 import script_check as S  # noqa: E402
 
+try:
+    import tts
+except ModuleNotFoundError as e:
+    FEHLT = f"{e.name} fehlt in diesem Python"
+else:
+    FEHLT = ""
+
 # Sinnfreier Text ohne jede alte Pflichtformel: 24 kurze und lange Sätze in 12 Zeilen, rund 190 Wörter
 TEXT = "\n".join(f"Der {a} schiebt seine Kiste quer durch den engen Flur, bis sie an der hellen Tür hängen bleibt. {b} zieht."
                  for a, b in zip(("Bäcker", "Lotse", "Maler", "Gärtner", "Pförtner", "Weber", "Fischer", "Glaser", "Kurier", "Imker", "Müller"),
@@ -23,8 +30,11 @@ def szene(i, zeile, **k):
     return f"### Szene {i} · {zeile}\n" + "".join(f"- {a}: {b}\n" for a, b in f.items())
 
 
+def frei(text, zeile="Freigabe: Arman, 2026-12-01"): return f"{zeile}\nFreigabe-Text: {S.fingerabdruck(text.splitlines())}"
+
+
 def skript(**k):
-    t = {"kopf": "Format: Short 9:16, Deutsch\nVorlage: 2\nWahrheit: erklärt\nFreigabe: Arman, 2027-01-02",
+    t = {"kopf": "Format: Short 9:16, Deutsch\nVorlage: 2\nWahrheit: erklärt\n" + frei(k.get("text", TEXT)),
          "thema": "".join(f"- {x}: gesetzt\n" for x in S.FELDER["Thema"]), "weg": "".join(f"- {x}: gesetzt\n" for x in S.FELDER["Erzählweg"]),
          "welt": "".join(f"- {x}: gesetzt\n" for x in S.FELDER["Welt"]),
          "einstiege": "- A (Gefahr): Eins.\n- B (einfache Frage): Zwei?\n- C (laufende Handlung): Drei.\n- Gewählt: B, weil die Frage trägt\n",
@@ -67,7 +77,7 @@ class Aufbau(unittest.TestCase):
 
     def test_schranke_vor_der_stimme(self):
         offen = skript().split("## Fakten\n")[1].split("\n## Szenen")[0].replace("| ja |", "| offen |")
-        for k, wort in (({"gegen": ""}, "Gegenlesen"), ({"kopf": skript().split("\n\n")[1].replace("Arman, 2027-01-02", "offen")}, "Freigabe"), ({"fakten": offen}, "noch nicht"),
+        for k, wort in (({"gegen": ""}, "Gegenlesen"), ({"kopf": skript().split("\n\n")[1].replace("Arman, 2026-12-01", "offen")}, "Freigabe"), ({"fakten": offen}, "noch nicht"),
                         ({"text": TEXT.replace("Niemand zieht.", "„Das klappt nie!“")}, "Zitat")):
             with self.subTest(wort): self.assertEqual(self.fails(**k), ""); self.assertIn(wort, self.fails(True, **k))
 
@@ -126,7 +136,7 @@ class Ablauf(unittest.TestCase):
             return r.returncode, r.stdout + r.stderr
 
     def test_rueckgabewerte(self):
-        self.assertEqual(self.lauf(skript())[0], 0); self.assertEqual(self.lauf(skript(gegen=""), "--vor-stimme")[0], 1)
+        self.assertEqual(self.lauf(skript())[0], 0); self.assertIn("FAIL    Gegenlesen", self.lauf(skript(gegen=""), "--vor-stimme")[1])
         code, aus = self.lauf(skript(text=TEXT.replace("Niemand zieht", "Ein unglaublicher, gigantischer Ruck")))
         self.assertEqual(code, 0); self.assertIn("WARN", aus); self.assertNotRegex(aus, r"\d+ ?(%|von \d+ Regeln|Punkte)")
         for kaputt in (None, b"\xff\xfe\x00"):
@@ -136,6 +146,90 @@ class Ablauf(unittest.TestCase):
         with mock.patch.object(M, "run", side_effect=SystemExit("stopp")) as run, mock.patch.object(sys, "argv", ["make_clip.py", "x", "voice"]):
             with self.assertRaises(SystemExit): M.main()
         self.assertEqual(run.call_count, 1); self.assertIn("--vor-stimme", run.call_args.args); self.assertFalse(run.call_args.kwargs.get("ok_fail"))
+
+
+class Freigabe(unittest.TestCase):
+    ALT = "# x\n\nFormat: Short, Deutsch\n\n## Facts\n- [x] primary: http://a\n\n## Posting\nTitle: Kiste\n\n## Voice-over\n" + TEXT
+
+    def stufe(self, zeilen, streng=True, text=TEXT):
+        return [s for s, b, _ in S.pruefen(skript(kopf="Format: Deutsch\nVorlage: 2\nWahrheit: erklärt\n" + zeilen, text=text), streng=streng) if b == "Freigabe"]
+
+    def test_nur_das_eine_format_gilt(self):
+        self.assertEqual(self.stufe(frei(TEXT)), [])
+        for z in ("Freigabe: Arman hat abgelehnt, 2026-12-01", "Freigabe: ja aber noch nicht, 2026-12-01", "Freigabe: ja, 2026-12-01", "Freigabe: Arman, nein, 2026-12-01",
+                  "Freigabe: Arman, 2026-12-01 (widerrufen)", "Freigabe: nicht Arman, 2026-12-01", "Freigabe: Arman, 2026-99-99", "Freigabe: Arman, 2026-02-31",
+                  "Freigabe: Arman, 2999-01-01", "Freigabe: Arman, 1.12.2026", "Freigabe: Arman", "Freigabe:", "Freigabe: [Datum]", "**Freigabe:** Arman, 2026-12-01",
+                  "Freigabe: Arman, 2026-12-01\nFreigabe: offen", "Freigabe: Arman, 2026-12-01\n- freigabe: widerrufen", "Freigabe: Arman, 2026-12-01\nFreigabe: Arman, 2026-12-01"):
+            with self.subTest(z): self.assertEqual(self.stufe(frei(TEXT, z)), [S.FAIL]); self.assertEqual(self.stufe(frei(TEXT, z), False), [S.WARN])
+
+    def test_offen_blockiert_nur_die_stimme(self):
+        self.assertEqual(self.stufe("---\n" + frei(TEXT)), [])
+        for z in ("", "Freigabe: offen"):
+            with self.subTest(z): self.assertEqual(self.stufe(z), [S.FAIL]); self.assertEqual(self.stufe(z, False), [S.INFO])
+
+    def test_freigabe_gilt_nur_fuer_den_genehmigten_text(self):
+        for neu in (TEXT.replace("Kiste", "Leiter", 1), TEXT + " Nicht.", TEXT.replace("zieht.", "zieht?", 1)): self.assertEqual(self.stufe(frei(TEXT), text=neu), [S.FAIL])
+        self.assertEqual(self.stufe(frei(TEXT), text=TEXT.replace(". ", ".  ")), [])
+        self.assertEqual(S.fingerabdruck(["Ein Satz.", "Noch einer."]), S.fingerabdruck(["Ein Satz. Noch einer."]))
+        self.assertEqual(self.stufe("Freigabe: Arman, 2026-12-01"), [S.FAIL]); self.assertEqual(self.stufe(frei(TEXT) + "\n" + frei(TEXT).split("\n")[1]), [S.FAIL])
+
+    def test_altes_projekt(self):
+        f = lambda streng, **k: von(S.pruefen(self.ALT, streng=streng, **k), S.FAIL)
+        self.assertEqual(f(False, alt=True), [])  # lesbar und analysierbar
+        self.assertIn("noch offen", " ".join(f(True, alt=True)))
+        self.assertEqual(f(True, alt=True, zusatz=frei(TEXT)), [])
+        self.assertIn("mehrere", " ".join(von(S.pruefen(self.ALT.replace("\n\n## Facts", "\n" + frei(TEXT) + "\n\n## Facts"), streng=True, alt=True, zusatz=frei(TEXT)), S.FAIL)))
+        for streng in (False, True): self.assertIn("Vorlage: 2", " ".join(f(streng, zusatz=frei(TEXT))))  # neu, ohne Kennzeichnung
+
+    def test_altbestand_ist_vollstaendig_und_abgeschlossen(self):
+        ohne = {p.parent.name for p in (ROOT / "projects").glob("*/SCRIPT.md") if not S.kopf(p.read_text(), "Vorlage")}
+        self.assertEqual(ohne, set(S.ALTBESTAND))
+
+    def test_sperre_gilt_auch_bei_unklarem_status(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(S, "ROOT", Path(d)):
+            self.assertTrue(S.sperre()); (Path(d) / "docs").mkdir()
+            for t, frei_ in (("**Status: AKTIV** (x)", 0), ("", 0), ("**Status: AUFGEHOBEN**", 0), ("**Status: AUFGEHOBEN (2027-01-05)**", 1), ("**Status: AUFGEHOBEN (2027-01-05)**\n**Status: AKTIV**", 0)):
+                (Path(d) / "docs/PRODUCTION_STANDARD.md").write_text(t)
+                with self.subTest(t): self.assertEqual(not S.sperre(), bool(frei_))
+
+
+class ModellGeladen(Exception): pass
+
+
+@unittest.skipIf(FEHLT, FEHLT)
+class DirekterTtsAufruf(unittest.TestCase):
+    """tts.py mit Attrappen statt mlx: Wer das Modell laden will, löst ModellGeladen aus. Es entsteht nie Ton."""
+    def tts(self, text, gesperrt=False, zusatz=None, name="x"):
+        laden = mock.Mock(side_effect=ModellGeladen)
+        attrappen = {n: mock.MagicMock() for n in ("mlx", "mlx.core", "mlx_audio", "mlx_audio.tts", "mlx_audio.tts.utils", "mlx_audio.utils", "piper", "kokoro_onnx")}
+        attrappen["mlx_audio.tts.utils"].load_model = attrappen["piper"].PiperVoice.load = attrappen["kokoro_onnx"].Kokoro = laden
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / name; p.mkdir(); (p / "SCRIPT.md").write_text(text)
+            if zusatz: (p / "FREIGABE.txt").write_text(zusatz)
+            with mock.patch.dict(sys.modules, attrappen), mock.patch.object(S, "sperre", return_value=[(S.FAIL, "Produktionssperre", "aktiv")] if gesperrt else []), \
+                    mock.patch.object(sys, "argv", ["tts.py", str(p / "SCRIPT.md"), str(p / "voice")]):
+                try: tts.main()
+                except ModellGeladen: return "Modell"
+                except SystemExit as e:
+                    self.assertFalse((p / "voice").exists()); laden.assert_not_called(); return str(e.code)
+                self.fail("weder Halt noch Modell")
+
+    def test_haelt_vor_dem_modell(self):
+        for k, wort in (({"kopf": skript().split("\n\n")[1].replace("Arman, 2026-12-01", "offen")}, "Freigabe"), ({"gegen": ""}, "Gegenlesen"), ({"fakten": ""}, "Fakten"),
+                        ({"kopf": skript().split("\n\n")[1], "text": TEXT.replace("Kiste", "Leiter")}, "passt nicht zur Freigabe")):
+            with self.subTest(wort): self.assertIn(wort, self.tts(skript(**k)))
+        self.assertIn("Produktionssperre", self.tts(skript(), gesperrt=True)); self.assertIn("Vorlage", self.tts(Freigabe.ALT, zusatz=frei(TEXT)))
+        self.assertIn("Freigabe", self.tts(Freigabe.ALT, name="whale"))
+
+    def test_mit_gueltiger_freigabe_geht_es_weiter(self):
+        self.assertEqual(self.tts(skript()), "Modell"); self.assertEqual(self.tts(Freigabe.ALT, zusatz=frei(TEXT), name="whale"), "Modell")
+
+    def test_echter_aufruf_haelt_an(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "SCRIPT.md").write_text(skript(gegen=""))  # hält auch nach Aufhebung der Sperre an
+            r = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/tts.py"), d + "/SCRIPT.md", d + "/voice"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1); self.assertIn("Keine Stimme erzeugt", r.stderr); self.assertFalse(Path(d, "voice").exists())
+            if S.sperre(): self.assertIn("Produktionssperre", r.stderr)
 
 
 class AktiveAnleitungen(unittest.TestCase):
@@ -160,7 +254,7 @@ class VorhandeneClips(unittest.TestCase):
     def test_kein_alter_clip_scheitert_an_einer_floskel(self):
         for n in ("whale", "rattenschwanz", "toastrick", "bats", "pigeon", "gestank", "millenium", "ratten"):
             p = ROOT / "projects" / n; text = (p / "SCRIPT.md").read_text(); lines = S.voice_lines(text)
-            funde = S.pruefen(text, S.fruehere(p, S.language(text)), S.gesprochen(p, lines))
+            funde = S.pruefen(text, S.fruehere(p, S.language(text)), S.gesprochen(p, lines), alt=n in S.ALTBESTAND)
             with self.subTest(n): self.assertEqual(von(funde, S.FAIL), []); self.assertGreaterEqual(len(von(funde, S.REVIEW)), len(S.FRAGEN))
 
 
