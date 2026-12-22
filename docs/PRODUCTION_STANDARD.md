@@ -55,7 +55,7 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
    offene Fakten, offenes Gegenlesen, fehlende oder veraltete Freigabe und die Produktionssperre sind dann FAIL. `tts.py` prüft das
    bei jedem Aufruf selbst. Die Freigabe gilt nur für genau den Text, dem Arman zugestimmt hat, samt wirksamer Aussprache (`Freigabe-Text:`), und wird nie
    ohne sein Ja eingetragen. Alte Projekte: dieselben zwei Zeilen in `projects/<name>/FREIGABE.txt`. Ein freigegebenes Skript wird nicht für eine WARN umgeschrieben.
-5. Hörproben, Arman gibt die Stimme frei, dann `tts.py` und `words.py`.
+5. Sprachregie ausfüllen ([STIMME.md](STIMME.md)). Hörproben, Arman gibt die Stimme frei, dann `tts.py` und immer direkt danach `words.py`.
 6. Einstellungen planen (`shots.json`), Code prüfen (`code_check.py`), ein Standbild pro Einstellung.
 7. Ton (`mix_audio.py`), Draft, Arman schaut, Final mit QA.
 8. Auf die T7 schieben. Lehre in `CHECKLIST.md`, neue **Regel** hierher.
@@ -63,9 +63,10 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
 ## 5. Stimme
 
 - Deutsch, Armans geklonte Stimme: Qwen3-TTS lokal, Vorlage `voice-ref/meine-stimme.wav` + `.txt`.
-- **Die Zeile `Format:` in SCRIPT.md muss „Deutsch“ enthalten.** Sonst nimmt `tts.py` ohne Warnung die englische Kokoro-Stimme (Q-01).
-- Kokoro (Englisch) und Piper sind Altbestand und nur auf ausdrücklichen Wunsch zu nutzen.
-- Gemessenes Tempo der deutschen Clips: 2,9–3,7 Wörter/s. `--speed` wirkt bei Qwen nicht (Q-03). Es gibt kein Soll-Tempo.
+- **Die Zeile `Format:` in SCRIPT.md muss „Deutsch“ nennen.** Ohne eindeutige Sprache startet kein Modell. „Englisch“ (Kokoro, fremde Stimme) und Piper nur auf Armans ausdrücklichen Wunsch.
+- Sprechgruppen und Pausen stehen in der Tabelle `## Sprachregie`, nie im Sprechertext. Sie richten sich nach dem Inhalt, nicht nach Kameraschnitten.
+- Zeitmarken gelten nur mit passendem Siegel. Meldet ein Werkzeug „veraltet“ oder „gehört nicht zu dieser Aufnahme“, wird das behoben, nicht umgangen. Bedienung: [STIMME.md](STIMME.md).
+- Gemessenes Tempo der deutschen Clips: 2,9–3,7 Wörter/s. Qwen kann das Tempo nicht steuern, `--speed` bricht deshalb ab (Q-03). Es gibt kein Soll-Tempo.
 
 ## 6. Formate
 

@@ -5,7 +5,7 @@ Vorlage: 2
 Wahrheit: [wahr | erklärt | hypothetisch | fiktional]
 Freigabe: offen
 
-Handbuch: `docs/SKRIPT_HANDBUCH.md` (Reihenfolge: Abschnitt 1). `Format:` muss "Deutsch" enthalten, sonst nimmt `scripts/tts.py` die englische Stimme.
+Handbuch: `docs/SKRIPT_HANDBUCH.md` (Reihenfolge: Abschnitt 1). `Format:` muss "Deutsch" nennen, sonst wird keine Stimme erzeugt.
 Andere Länge als im Standard nur mit Armans Ja: Kopfzeile `Länge: 30-45 s`. Prüfen: `python3 scripts/script_check.py projects/<name>`.
 Erst nach Armans Ja zu genau diesem Text: `Freigabe: Arman, JJJJ-MM-TT`, darunter `Freigabe-Text:` mit dem Fingerabdruck, den die Prüfung anzeigt.
 
@@ -74,5 +74,11 @@ Hashtags: #shorts [Thema]
 ## Pronunciation
 - [Wort] = [gesprochene Schreibweise]
 
+## Sprachregie
+Optional (`docs/STIMME.md`): eine Tabellenzeile je Gruppe, die zusammen gesprochen wird. Ohne Eintrag wird jede Zeile einzeln gesprochen. Zeilen und Pausen wirken, die übrigen Spalten sind nur Hinweise.
+
+| Zeilen | Pause danach | Reaktion in der Pause | Stimmung | Wichtige Wörter |
+|---|---|---|---|---|
+
 ## Voice-over
-[Sprechtext, eine Zeile pro Sprecheinheit. Zusammengehörige kurze Sätze in dieselbe Zeile. Dieser Abschnitt bleibt der letzte.]
+[Sprechtext, eine Zeile pro Gedanke. Was zusammen gesprochen wird, steht in der Sprachregie. Dieser Abschnitt bleibt der letzte.]

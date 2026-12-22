@@ -1,6 +1,6 @@
 # Ausgangsanalyse Phase 14a: Stimme
 
-Stand 2026-12-22. Grundlage für 14a, noch **keine Umsetzung**. Kein Modell wurde geladen, nichts wurde angehört.
+Stand 2026-12-22. Grundlage für 14a, **umgesetzt in [STIMME.md](STIMME.md)**. Abschnitte 3 und 6 bis 8 beschreiben den Stand davor. Kein Modell wurde geladen, nichts wurde angehört.
 Drei Arten von Aussagen: **Gemessen** (an vorhandenen Aufnahmen oder Dateien), **Code** (im installierten Paket oder bei uns gelesen), **Vermutung** (ungeprüft).
 
 ## 1. Modell und Version

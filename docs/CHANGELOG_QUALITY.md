@@ -1,6 +1,20 @@
 # Änderungen im Qualitätsprojekt
 
-## Phase 04b: Letzte Korrektur der Freigaben (2026-12-22, REVIEW_REQUIRED)
+## Phase 14a: Spracharchitektur (2026-12-22, REVIEW_REQUIRED)
+
+Ohne Modell, ohne Aufnahme, ohne Hörprobe. Aufbau und Bedienung: [STIMME.md](STIMME.md).
+
+- neu `aufnahme.py`: Siegel über `voice.wav`, `roh.wav`, `lines.json`, `words.json`. Neue Aufnahmen werden erst nach dem Ausrichten übernommen, der alte Satz bleibt bis dahin gültig (Q-35)
+- neu `sprachplan.py`: Tabelle `## Sprachregie` für Sprechgruppen, Pausen und Hinweise
+- `tts.py`: Gruppen, natürliche und geplante Pausen, Wiederverwendung über den Text statt über die Zeilennummer, Pausen ändern ohne Modell. Entfallen: `--gap`, `--max-pause`
+- `words.py`: Alignment je Gruppe gegen die Sprechfassung, Zeilengrenzen aus Wortzeiten und gemessener Pause, unsichere Stellen markiert
+- Sprache wird nie geraten (Q-01), wirkungsloses `--speed` bricht ab (Q-03)
+- alle aktiven Werkzeuge halten bei veralteten Daten an, `render_short.py` auch bei altem Mix und alten Teilen (Q-36)
+- `--variante A|B|C` für den späteren Hörvergleich vorbereitet
+
+Nicht geändert: `timing.ts`, Engine, Clips, vorhandene Aufnahmen, Skripte, Produktionssperre.
+
+## Phase 04b: Letzte Korrektur der Freigaben (2026-12-22, VERIFIED durch ChatGPT)
 
 - Produktionssperre: nur Abschnitt 0, genau eine vollständige Statuszeile, echtes Datum bis heute. Widerruf, Zusätze und kaputte Datei zählen als gesperrt
 - `Freigabe-Text:` bindet jetzt auch Sprache, benutzte Aussprache und ausgeschriebene Jahreszahlen. Unbenutzte Einträge zählen nicht

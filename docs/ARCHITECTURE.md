@@ -5,7 +5,7 @@ Stand 2026-12-22, Commit-Basis `c1ab5e4`. Regeln: [PRODUCTION_STANDARD.md](PRODU
 ## 1. Datenfluss
 
 ```
-SCRIPT.md ──tts.py──> voice.wav, lines.json (+ takes.json: Herkunft, für --redo) ──words.py──> words.json
+SCRIPT.md ──tts.py──> voice/neu ──words.py──> voice.wav, lines.json, words.json, takes.json (Siegel, siehe STIMME.md)
                                   │                          │
              new_short.py --shots └──> shots.json ───────────┤
                                                              v
@@ -15,6 +15,8 @@ mix_audio.py: voice + shots.json (mood, ambience) + cues.json ──> mix.wav �
 
 Einstellungen für Render und QA liest `scripts/export_shots.mjs` aus dem Clip-Code (`PSHOTS`). Welches Wort zu welcher Einstellung gehört,
 steht in `src/lib/timing.ts`, gespiegelt in `scripts/shot_timing.py`; die Tests vergleichen beide.
+
+Ob Ton und Zeiten zusammengehören, entscheidet nur `scripts/aufnahme.py`; alle Werkzeuge fragen dort nach. Sprachaufbau: [STIMME.md](STIMME.md).
 
 ## 2. Schichten
 

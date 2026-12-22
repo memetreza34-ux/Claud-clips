@@ -33,7 +33,7 @@ the Mac in `~/claud-clips-work/` (`CLIPS_HOME`): loaded from the USB T7 the mode
 python3.12 -m venv ~/claud-clips-work/venv-qwen && ~/claud-clips-work/venv-qwen/bin/pip install mlx-audio soundfile
 ```
 
-Then, once a script is approved (its `Format:` line must say "Deutsch"):
+Then, once a script is approved (its `Format:` line must say "Deutsch", otherwise nothing is spoken):
 
 ```bash
 ~/claud-clips-work/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice
@@ -42,6 +42,9 @@ Then, once a script is approved (its `Format:` line must say "Deutsch"):
 ```bash
 python3 scripts/words.py projects/<name>/voice
 ```
+
+Both steps belong together: `tts.py` writes to `voice/neu/`, `words.py` aligns it and takes it over. Speech groups, pauses and
+re-recording single parts: `docs/STIMME.md`.
 
 Keep Hugging Face models off the exFAT T7: macOS writes `._*` files next to every file there, and they break model loading.
 

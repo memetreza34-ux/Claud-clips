@@ -13,7 +13,7 @@ Alles steht in `projects/<name>/SCRIPT.md` (Vorlage 2):
 2. **Szenen grob:** Was passiert nacheinander? Erst Handlung, noch kein Sprechtext.
 3. **Erzählweg:** Form wählen, begründen und eine verworfene Form nennen (Abschnitt 2).
 4. **Drei Einstiege** mit verschiedenen Mechanismen, einen wählen (Abschnitt 3).
-5. **Sprechtext** schreiben, laut lesen, kürzen (Abschnitt 4).
+5. **Sprechtext** schreiben, laut lesen, kürzen (Abschnitt 4). Dabei Gruppen und Pausen in die Sprachregie eintragen.
 6. **Szenen genau** ausfüllen (Abschnitt 5). Trägt das Bild schon alles, fliegt der Satz raus.
 7. **Fakten** Zeile für Zeile (Abschnitt 9).
 8. `python3 scripts/script_check.py projects/<name>`: FAIL beheben, WARN ansehen.
@@ -118,7 +118,7 @@ Erzähl es einem Freund, der nebenbei Kaffee macht. Verständlich, ohne Vortrag,
 - **Eine Zahl** pro Gedanke, und nur, wenn sie etwas bedeutet. Namen nur, wenn die Person wiederkommt.
 - **Bezüge:** Bei „er“, „sie“, „das“ muss es genau einen Kandidaten geben. Ein Rätsel-„er“ am Anfang ist erlaubt, wenn das Bild ihn zeigt.
 - **Laut lesen.** Wo du stolperst, umschreiben. Wo du etwas anderes sagst als dasteht, gilt das Gesagte.
-- Die Stimme spricht heute jede Zeile einzeln und fast ohne Pausen (Q-04, Q-24). Zusammengehörige Sätze deshalb in **eine** Zeile schreiben und keine Pointe bauen, die eine Pause braucht.
+- **Pausen und Zusammenhang planst du in `## Sprachregie`**, nicht im Text: welche Zeilen in einem Atemzug kommen, wo jemand reagiert, wo die Pointe Luft braucht ([STIMME.md](STIMME.md)). Wie gut das klingt, ist noch nicht angehört. Eine Pointe, die nur mit Pause funktioniert, bleibt ein Risiko.
 
 ## 5. Visuelles Schreiben
 

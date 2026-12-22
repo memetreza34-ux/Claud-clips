@@ -39,7 +39,8 @@ Claude writes only the IDEAS.md card, SCRIPT.md and shots.json. The detailed ste
    (`## Gegenlesen`). Arman approves the script; only after his explicit yes in chat to exactly this text
    set `Freigabe:` and `Freigabe-Text:` (fingerprint from the check). Any later change of the spoken text needs a new yes.
 3. **Voice** (only after `script_check.py projects/<name> --vor-stimme` passes): `$CLIPS_HOME/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, then
-   `python3 scripts/words.py projects/<name>/voice`, then `python3 scripts/new_short.py <name> --shots`.
+   `python3 scripts/words.py projects/<name>/voice` (takes the recording over; without it the old one stays), then `python3 scripts/new_short.py <name> --shots`.
+   Speech groups and pauses: table `## Sprachregie` in SCRIPT.md, never inside the spoken text. After any change: `tts.py ... --redo`, then `words.py` (`docs/STIMME.md`).
 4. **Shot plan = the whole clip** (no set code): start from `## Szenen` in SCRIPT.md (what happens), then read ONLY `src/sets/LIBRARY.md` (places, angles, marks, people,
    boards), then fill `projects/<name>/shots.json`: per shot `place`, `light`, `mood`, `ambience`, `cam`
    (`["weit", "pult_nah@Wort", "maschine@Wort|cut"]`), `punch`/`kick` words, `cast` (who on which mark, face/arms,

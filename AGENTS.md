@@ -35,7 +35,7 @@ the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles
 |---|---|
 | New clip | `python3 scripts/new_short.py <name> --title "..."` (`--long` for 16:9) |
 | Check the script | `python3 scripts/script_check.py projects/<name>` (FAIL blocks, WARN = look, REVIEW = a human decides; `--vor-stimme` before the voice) |
-| Voice, word timings, shots | `~/claud-clips-work/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, `python3 scripts/words.py projects/<name>/voice`, `python3 scripts/new_short.py <name> --shots` |
+| Voice, word timings, shots | `~/claud-clips-work/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, `python3 scripts/words.py projects/<name>/voice`, `python3 scripts/new_short.py <name> --shots` (details: `docs/STIMME.md`) |
 | Look check (numbers vs. Ricks Clips) | `python3 scripts/look_check.py <bild.jpg> --light warm` |
 | Code check (before render) | `python3 scripts/code_check.py <name>` (frozen CanvasTextures, voice data, shots, beats, plain-number cameras; prints PASS / FAIL / SKIPPED / NOT_CHECKED per area) |
 | Stills (bundle cached) | `WITH_PUBLIC=1 node scripts/stills.mjs <Comp> out/<name>_test/sb_ <frames> 0.3` |

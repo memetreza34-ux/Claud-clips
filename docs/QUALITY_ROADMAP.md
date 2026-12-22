@@ -9,7 +9,7 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 01 | Projektstruktur und widersprüchliche Regeln | VERIFIED (ChatGPT, Commit `f3e3747`) | Q-25, Q-26; Schutz aus Q-01 in Phase 14 |
 | 02 | Referenzanalyse und Qualitätsstandards | VERIFIED (ChatGPT, Commit `684fb88`) | [Referenz](REFERENCE_ANALYSIS.md), [Maßstab](QUALITY_STANDARD.md), [Lücken](QUALITY_GAP_ANALYSIS.md); Q-27 bis Q-29 |
 | 03 | Themenauswahl und Ideenfindung | VERIFIED (ChatGPT, Commit `0d70b73`) | [THEMEN.md](THEMEN.md), `IDEAS.md` neu geführt |
-| 04 | Skriptsystem und Storytelling | REVIEW_REQUIRED | Q-02, [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md), [Analyse](SKRIPT_ANALYSE.md) |
+| 04 | Skriptsystem und Storytelling | VERIFIED (ChatGPT, mit 04b, Commit `b57688d`) | Q-02, [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md), [Analyse](SKRIPT_ANALYSE.md) |
 | 05 | Humor, Spannung und Zuschauerbindung | VERIFIED (ChatGPT, Commit `0d70b73`) | Handbuch Abschnitte 5 bis 8 |
 | 06 | Storyboard und visuelle Regie | OPEN | Q-11 |
 | 07 | Charakterdesign | OPEN | Q-17, Arme |
@@ -19,7 +19,7 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 11 | Kameraführung und Perspektiven | OPEN | Q-07, Q-09, Q-33, Q-34 |
 | 12 | Bewegung, Physik und Animation | OPEN | |
 | 13 | Schnitt, Übergänge und Timing | OPEN | Q-10 |
-| 14 | Stimme und Sprachqualität | OPEN | Q-03, Q-04, Q-24, [Ausgangsanalyse](PHASE_14A_ANALYSE.md) |
+| 14 | Stimme und Sprachqualität | 14a REVIEW_REQUIRED (ohne Hörprobe), 14b OPEN | Q-01, Q-03, Q-04, Q-24, Q-35, Q-36, [Aufbau](STIMME.md), [Ausgangsanalyse](PHASE_14A_ANALYSE.md) |
 | 15 | Sounddesign und Musik | OPEN | Q-18, Q-19, Q-32 |
 | 16 | Untertitel und Typografie | OPEN | |
 | 17 | Rendergeschwindigkeit und Creditverbrauch | OPEN | Q-16 |

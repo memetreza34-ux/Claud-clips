@@ -10,10 +10,10 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 
 | ID | Problem | Prio | Aufwand | Risiko | Phase | Beleg | Status |
 |---|---|---|---|---|---|---|---|
-| Q-01 | Neue Clips starteten mit englischer Stimme | P1 | S | niedrig | 01, 14 | Code | VERIFIED (Vorlage), Schutz im Skript OPEN |
+| Q-01 | Neue Clips starteten mit englischer Stimme | P1 | S | niedrig | 01, 14 | Code | REVIEW_REQUIRED (14a) |
 | Q-02 | Skriptprüfer verlangt das Gegenteil des Rick-Rezepts | P1 | M | niedrig | 04 | Messung | REVIEW_REQUIRED |
-| Q-03 | Sprechtempo-Schalter wirkt bei der eigenen Stimme nicht | P1 | M | mittel | 14 | Code | OPEN |
-| Q-04 | Alle Pausen werden auf 0,10 s gekürzt | P2 (war P1) | M | mittel | 14 | Code + Messung | OPEN |
+| Q-03 | Sprechtempo-Schalter wirkt bei der eigenen Stimme nicht | P1 | M | mittel | 14 | Code | REVIEW_REQUIRED (14a), Klang ungeprüft |
+| Q-04 | Alle Pausen werden auf 0,10 s gekürzt | P2 (war P1) | M | mittel | 14 | Code + Messung | REVIEW_REQUIRED (14a), Klang ungeprüft |
 | Q-05 | Schalter `wal` stellt den Wal-Look nicht her | P1 | M | mittel | 10 | Code | OPEN |
 | Q-06 | Licht-Uniforms sind global, Überblendungen teilen sich das Licht | P1 | M | mittel | 10 | Vermutung | OPEN |
 | Q-07 | Kamera wird ungefragt gedreht | P1 | S | niedrig | 11 | Code | OPEN |
@@ -33,7 +33,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-21 | Render-Kern liegt im Clip-Ordner `pigeon` | P3 | M | mittel | 19 | Code | OPEN |
 | Q-22 | Keine automatischen Tests | P2 | M | niedrig | 18 | Messung | VERIFIED (18a) |
 | Q-23 | Bibliothek: Look auf Blender abgestimmt, wenige Orte | P2 | L | mittel | 09 | Code | OPEN |
-| Q-24 | Zeilen werden einzeln gesprochen, Satzmelodie beginnt immer neu | P2 | M | mittel | 14 | Code, Wirkung vermutet | OPEN |
+| Q-24 | Zeilen werden einzeln gesprochen, Satzmelodie beginnt immer neu | P2 | M | mittel | 14 | Code, Wirkung vermutet | REVIEW_REQUIRED (14a), Klang ungeprüft |
 | Q-25 | Falsche Aussage in `TUTORIAL_ANALYSE_2.md` | P3 | S | niedrig | 01 | Code | VERIFIED |
 | Q-26 | Widersprüchliche aktive Regeln | P1 | S | niedrig | 01 | Code | VERIFIED |
 | Q-27 | Licht wechselt über die Geschichte zu wenig | P3 | M | niedrig | 06, 10 | Messung | OPEN |
@@ -44,6 +44,8 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-32 | Ton und Bild rechnen Einstellungen getrennt | P3 | S | niedrig | 15 | Code + Messung | OPEN |
 | Q-33 | `flight` verliert geplante Schnitte ohne Meldung | P2 | S | mittel | 06, 11, 13 | Code + Test | OPEN |
 | Q-34 | Wort über den ganzen Clip gezählt, Einsatz landet am falschen Ort | P2 | S | niedrig | 06, 11, 13 | Code + Messung | OPEN |
+| Q-35 | Alte Zeitmarken konnten mit neuer Stimme weiterlaufen | P1 | M | mittel | 14 | Code + Test | REVIEW_REQUIRED (14a) |
+| Q-36 | Alter Mix und alte Renderteile konnten zu neuer Stimme gelangen | P2 | S | niedrig | 14, 17 | Code | REVIEW_REQUIRED (14a) |
 
 ## Details
 
@@ -53,6 +55,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Auswirkung:** falsche Sprache und Stimme, falsches Soll-Tempo in `script_check.py`.
 - **Lösung:** Vorlage auf Deutsch (erledigt). Offen: `tts.py` soll bei fehlender oder englischer Angabe abbrechen, außer mit `--lang en`.
 - **Teilweise erledigt (04, Korrektur):** `tts.py` prüft vor dem Modell. Neue Skripte ohne „Deutsch“ sind FAIL, nur der Altbestand darf Englisch sein.
+- **Erledigt in 14a:** Fehlende, doppelte oder zum Text unpassende Sprachangabe hält vor dem Modell an, auch bei direktem Aufruf. Englisch nur, wenn `Format:` es ausdrücklich nennt. `words.py` rät die Sprache nicht mehr.
 
 ### Q-02 Skriptprüfer verlangt das Gegenteil des Rick-Rezepts
 - **Ort:** `scripts/script_check.py` `script_rules()`, `shot_rules()`
@@ -69,6 +72,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** Das installierte `mlx_audio` 0.6.5 nimmt `speed` an, benutzt es aber nicht („not directly supported yet“).
 - **Auswirkung:** Das Tempo ist Zufall des Modells: 2,9–3,7 Wörter/s je Clip. Gezieltes Verlangsamen der Pointe ist unmöglich.
 - **Lösung:** Tempo je Zeile nachträglich ändern (ffmpeg `rubberband`/`atempo`) oder über die Vorlage-Aufnahme steuern. Hörprobe nötig.
+- **Erledigt in 14a:** `--speed` und `--voice` brechen mit Qwen ab, statt Wirkung vorzutäuschen. Gewünschtes Tempo ist nur ein Hinweis in der Sprachregie. Steuerbar ist das Tempo damit weiterhin nicht.
 
 ### Q-04 Alle Pausen werden gekürzt
 - **Ort:** `scripts/tts.py` `squeeze()`, `--max-pause 0.10`, `--gap 0.04`
@@ -76,6 +80,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Auswirkung:** Das Rezept fordert etwa 0,4 s vor der Wendung. Gemessen: der Zeilenabstand ist in jedem Clip überall gleich, die längste Wortpause ist 0,37 s. Kein Atmen, keine Spannung.
 - **Einordnung (Phase 02):** Auch für die Referenz sind kaum Pausen dokumentiert. Die 0,4 s sind unbelegt. Erst Hörprobe, dann umbauen.
 - **Lösung:** Pausenzeichen im Skript, zum Beispiel `[pause 0.4]`, das `tts.py`, `script_check.py` und `words.py` gemeinsam verstehen.
+- **Erledigt in 14a, anders als vorgeschlagen:** Tabelle `## Sprachregie` statt Zeichen im Text. Natürliche, begrenzte oder geplante Pausen je Gruppe. Klang ungeprüft.
 
 ### Q-05 Schalter `wal` stellt den Wal-Look nicht her
 - **Ort:** `src/lib/CodeShort.tsx` `Inner`, `ShotView`; `src/lib/room.ts` `WARM`, `EVENING`, `INSIDE`, `lightFor()`
@@ -192,6 +197,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** Jede Zeile wird allein erzeugt, immer mit demselben Startwert und ohne Kontext.
 - **Auswirkung:** vermutlich der Eindruck „Stimme komisch“: jede Zeile beginnt neu. Hörprobe nötig.
 - **Lösung:** zusammengehörige Sätze gemeinsam sprechen, danach mit den Wortzeiten trennen.
+- **Erledigt in 14a:** Sprechgruppen, Zeilengrenzen aus Wortzeiten und gemessener Pause. Ob es natürlicher klingt, zeigt erst die Hörprobe.
 
 ### Q-25 Falsche Aussage in der Tutorial-Analyse
 - `TUTORIAL_ANALYSE_2.md` sagte „geprüft: Schatten fallen nicht auf Figuren, weil kein `receiveShadow` gesetzt ist“. `cast.ts` setzt es seit Commit `ca35c2a`. Richtig ist Q-17: Die Wirkung ist zu schwach. Im Dokument berichtigt.
@@ -252,3 +258,14 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Beleg:** `rattenschwanz/gasse.ts` nutzt `at("sie", 3)`, das ist Bild 705. Der Satz „Doch dann sieht er sie“ liegt bei Bild 1199, also beim vierten „sie“. Die Kamerabewegung der Straßenszene (ab Bild 1174) ist da längst vorbei.
 - **Auswirkung:** Die geplante Bewegung auf „sie“ fehlt, `rattenwal` hat dieselbe Stelle. Im Film nicht angesehen.
 - **Lösung:** Neue Clips nur mit `beat(einstellung, wort)`. Alte Clips nicht automatisch ändern.
+
+### Q-35 Alte Zeitmarken zu neuer Stimme
+- **Ort:** `scripts/tts.py`, alle Verbraucher von `words.json`
+- **Ursache:** `tts.py` überschrieb `voice.wav` und `lines.json` sofort, `words.json` blieb bis zum nächsten `words.py` alt. Bei gleicher Wortzahl merkte das niemand.
+- **Erledigt in 14a:** Zwischenordner, Siegel über alle Dateien, gemeinsame Übernahme. Auch ein nach der Aufnahme geändertes Skript fällt auf. Belege: `tests/test_aufnahme.py`.
+- **Offen:** Remotion Studio und direkte `npx remotion`-Aufrufe fragen nicht nach. `render_short.py --into` übernimmt den Ton des alten Videos ungeprüft.
+
+### Q-36 Alter Mix, alte Renderteile
+- **Ort:** `scripts/render_short.py`
+- **Ursache:** Ein direkter Aufruf nahm jedes vorhandene `mix.wav`. `--chunk` setzte mit alten Teilen fort, auch nach einer neuen Aufnahme.
+- **Erledigt in 14a:** Beides hält an, wenn die Aufnahme nicht passt. Offen: Änderungen am Clip-Code bemerkt `--chunk` weiterhin nicht.
