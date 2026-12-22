@@ -1,10 +1,10 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
-## Stand am 22.12.2026 · 03 und 05 VERIFIED · 04 CHANGES_REQUIRED
+## Stand am 22.12.2026 · 03–05 VERIFIED für Redaktion und Textfreigabe · 14a freigegeben ohne Ton
 
-01, 02, 18a abgeschlossen. Review feat/quality-overhaul bei 8695f75. Neun Tests für Freigabe und direkten TTS-Einstieg bestanden (Modellattrappen, soundfile lokal ersetzt, 14 Alttexte geladen). Aktuelle Sperre AKTIV greift. Toastrick-Text freigegeben, Film abgelehnt.
+01, 02, 18a abgeschlossen. Branch feat/quality-overhaul. Review 0d70b73 bis 8695f75. 14 ausgewählte Python-Tests bestanden, soundfile und Modelle simuliert. Keine volle Testsuite oder Hörprobe. Toastrick-Text freigegeben, Film abgelehnt.
 
-Korrektur 04b vor 14a. In script_check.sperre() wurden AUFGEHOBEN mit 2026-99-99, 2999-12-01 und mit nachgestelltem WIDERRUFEN akzeptiert. Nur eindeutiger Status in Abschnitt 0 mit echtem, erreichtem Datum darf öffnen. Test mit 2027-01-05 als positivem Beispiel durch feste Testuhr ersetzen. Ausspracheersetzungen vor Modellstart transparent an die Freigabe binden, identischen geprüften Text verwenden. --redo darf geänderte Aussprache nicht aus altem Ton übernehmen. Keine echte Freigabe eintragen, keine Medien, keine Änderungen an alten Skripten, zweitem Klon, rattenwal, room.ts oder vendor. Q-32 bis Q-34 behalten. 14a bleibt offen, Bericht aus dem Chat zu Absatzmodus und Pausen im Arbeitsbranch festhalten.
+14a zuerst tatsächliche Sprechfassung einschließlich Pronunciation und Jahreszahlen an Freigabe und Wiederverwendung binden. Dann Q-01/03/04/24, Sprechgruppen und Pausen mit künstlichen Daten planen und testen. Keine TTS, Modell-Downloads, Medien oder Aufhebung der Sperre. Lokale Änderungen rattenwal, room.ts und vendor schützen. Claude soll lokale Versionen und Funktionsgrenzen im Repo festhalten. Danach GitHub-Review vor 06/11/13. Q-32 bis Q-34 behalten.
 
 ## Kreativer Auftrag von Arman · 22.12.2026
 
