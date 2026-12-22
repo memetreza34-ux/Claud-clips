@@ -1,6 +1,7 @@
 // Real 3D arms for flat character cards: an ink-dark noodle from the shoulder to any point in the room, so a hand can
 // actually hold, push, drop or wipe a thing that stands in front of the card. Use with FrontOpts.noArms.
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { NOINK } from "../videos/pigeon/ink";
 import { untone } from "../videos/pigeon/shade";
 import type { V3 } from "./room";
@@ -20,7 +21,8 @@ const N = 18, R = 7;
 export class Noodle {
   mesh: THREE.Mesh; hand: THREE.Mesh;
   private pos: THREE.BufferAttribute;
-  constructor(parent: THREE.Object3D, col = "#3a2836", private w = 0.026, handR = 0.036) {
+  /** glove: a skin colour turns the ball hand into an outlined mitten with a thumb (side -1 / 1 puts the thumb toward the body) */
+  constructor(parent: THREE.Object3D, col = "#3a2836", private w = 0.026, handR = 0.036, private glove?: { skin: string; side: number }) {
     const g = new THREE.BufferGeometry(), idx: number[] = [];
     this.pos = new THREE.BufferAttribute(new Float32Array((N + 1) * R * 3), 3);
     g.setAttribute("position", this.pos);
@@ -28,7 +30,15 @@ export class Noodle {
     g.setIndex(idx);
     const mat = new THREE.MeshBasicMaterial({ color: untone(col), side: THREE.DoubleSide });
     this.mesh = new THREE.Mesh(g, mat);
-    this.hand = new THREE.Mesh(new THREE.SphereGeometry(handR, 16, 12), new THREE.MeshBasicMaterial({ color: untone("#241726") }));
+    if (glove) {
+      const mitten = (pad: number) => { const palm = new THREE.SphereGeometry(handR * 1.05 + pad, 18, 14).scale(1, 1.22, 0.6).translate(0, handR * 0.75, 0);
+        const thumb = new THREE.SphereGeometry(handR * 0.42 + pad, 12, 10).scale(1, 1.5, 0.7).rotateZ(glove.side * 0.7).translate(glove.side * handR * 0.95, handR * 0.55, 0);
+        const cuff = new THREE.CylinderGeometry(handR * 0.62 + pad, handR * 0.7 + pad, handR * 0.38, 14).translate(0, -handR * 0.32, 0);
+        const g = mergeGeometries([palm.toNonIndexed(), thumb.toNonIndexed(), cuff.toNonIndexed()]); g.computeVertexNormals(); return g; };
+      this.hand = new THREE.Mesh(mitten(0), new THREE.MeshLambertMaterial({ color: untone(glove.skin), emissive: untone(glove.skin), emissiveIntensity: 0.32 }));
+      const ol = new THREE.Mesh(mitten(handR * 0.2), new THREE.MeshBasicMaterial({ color: untone("#1c1420"), side: THREE.BackSide }));
+      ol.frustumCulled = false; ol.layers.set(NOINK); this.hand.add(ol);
+    } else this.hand = new THREE.Mesh(new THREE.SphereGeometry(handR, 16, 12), new THREE.MeshBasicMaterial({ color: untone("#241726") }));
     for (const m of [this.mesh, this.hand]) { m.frustumCulled = false; m.castShadow = true; m.layers.set(NOINK); m.renderOrder = 2; parent.add(m); }
   }
   show(v: boolean) { this.mesh.visible = this.hand.visible = v; }
@@ -48,5 +58,10 @@ export class Noodle {
     }
     this.pos.needsUpdate = true;
     this.hand.position.copy(B);
+    if (this.glove) { // the mitten points along the end of the arm, its flat side to the viewer (+z)
+      const up = B.clone().sub(M).normalize(), x = new THREE.Vector3().crossVectors(up, new THREE.Vector3(0, 0, 1));
+      if (x.lengthSq() < 1e-6) x.set(1, 0, 0); x.normalize(); const z = new THREE.Vector3().crossVectors(x, up);
+      this.hand.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, up, z));
+    }
   }
 }

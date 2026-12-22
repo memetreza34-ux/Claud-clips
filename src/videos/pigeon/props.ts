@@ -21,6 +21,17 @@ export const loadProps = () => {
   return propsP;
 };
 
+const modelP = new Map<string, Promise<readonly [string, THREE.Object3D | null]>>();
+/** extra glTF models by kit name (path under public/), each loaded once per page */
+export const loadModels = (map: Record<string, string>) => {
+  const loader = new GLTFLoader();
+  return Promise.all(Object.entries(map).map(([n, path]) => {
+    let p = modelP.get(path);
+    if (!p) { p = loader.loadAsync(staticFile(path)).then((g) => [n, g.scene] as const).catch(() => [n, null] as const); modelP.set(path, p); }
+    return p.then(([, s]) => [n, s] as const);
+  })).then((list) => Object.fromEntries(list.filter((e) => e[1]).map(([n, s]) => [n, s!])) as Kit);
+};
+
 const GLOW = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.2, 0.78) }); // warm shade, just over 1 for a soft bloom
 const boxes = new WeakMap<THREE.Object3D, THREE.Box3>();
 /** size: { h } scales to that height in metres, { w } to that footprint width (rugs) */

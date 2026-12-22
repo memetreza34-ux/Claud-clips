@@ -1,6 +1,6 @@
 // A flat character with two real 3D arms: one call per frame places the card, its shadow and both hands.
 import * as THREE from "three";
-import { Expr, Outfit, FrontOpts, Pen } from "../pigeon/toon";
+import { Expr, Outfit, FrontOpts, Pen, SKIN } from "../pigeon/toon";
 import { Stage, V3, blinkAt, contact, lerp3, personAt } from "../../lib/room";
 import { KID_BODY, Noodle, shoulder } from "../../lib/limbs";
 import { glide, clamp01 } from "../../lib/room";
@@ -17,8 +17,11 @@ export const path = (keys: [number, V3][], f: number): V3 => {
 export type Pose = { expr: Expr; tilt?: number; look?: number; facing?: -1 | 0 | 1; mode?: FrontOpts["mode"]; phase?: number; noShadow?: boolean; hands?: boolean; blink?: boolean };
 export class Puppet {
   private l: Noodle; private r: Noodle;
-  constructor(root: THREE.Object3D, private name: string, private o: Outfit, private seed: number, private k = 1, sleeve = "#3a2836", private draw?: (p: Pen, fo: FrontOpts) => void) {
-    this.l = new Noodle(root, sleeve, 0.027 * Math.max(0.8, k), 0.036 * Math.max(0.82, k)); this.r = new Noodle(root, sleeve, 0.027 * Math.max(0.8, k), 0.036 * Math.max(0.82, k));
+  /** armK: arm thickness factor (1 = the old sleeve noodles) */
+  constructor(root: THREE.Object3D, private name: string, private o: Outfit, private seed: number, private k = 1, sleeve = "#3a2836", private draw?: (p: Pen, fo: FrontOpts) => void, armK = 1, gloves = false) {
+    const glove = gloves ? (o.skin ?? SKIN) : undefined;
+    this.l = new Noodle(root, sleeve, 0.027 * armK * Math.max(0.8, k), 0.036 * Math.max(0.82, k), glove ? { skin: glove, side: -1 } : undefined); this.r = new Noodle(root, sleeve, 0.027 * armK * Math.max(0.8, k), 0.036 * Math.max(0.82, k), glove ? { skin: glove, side: 1 } : undefined);
+    this.hide(); // until the first put(): an unused puppet would leave its hands as dark half-balls at the origin
   }
   hide() { this.l.show(false); this.r.show(false); }
   /** hl / hr: hand points in the room (left / right on screen); without them the arms hang */
@@ -27,7 +30,10 @@ export class Puppet {
     out.places.push(personAt(this.name, this.o, at[0], at[2], { expr: p.expr, mode: p.mode ?? "stand", phase: p.phase, noArms: true, tilt, light, look: p.look ?? 0, facing: p.facing ?? 0, blink: p.expr === "shock" || p.blink === false ? 0 : blinkAt(f, this.seed * 7 + 3), seed: this.seed }, this.draw, at[1], false, k));
     if (!p.noShadow) contact(out, at[0], 0, at[2] + 0.02, 0.62 * k);
     const vis = p.hands !== false; this.l.show(vis); this.r.show(vis); if (!vis) return;
-    const bd = this.o.build === "kid" ? KID_BODY : undefined, a = shoulder(at, c, -1, k, tilt, bd), b = shoulder(at, c, 1, k, tilt, bd), hang = (s: V3, d: number): V3 => [s[0] + d * 0.09 * k, s[1] - 0.42 * k + 0.01 * Math.sin(f / 11 + this.seed), s[2] + 0.06];
+    const kid = this.o.build === "kid", base: [number, number, number] = kid ? KID_BODY : [0.73, 1.13, 0.15];
+    // sitting draws the torso low (legs folded): the shoulders drop with it, by the folded part of the legs
+    const drop = p.mode === "sit" ? base[0] * (kid ? 0.909 : 0.937) : 0, bd: [number, number, number] = [base[0] - drop, base[1] - drop, base[2]];
+    const a = shoulder(at, c, -1, k, tilt, bd), b = shoulder(at, c, 1, k, tilt, bd), hang = (s: V3, d: number): V3 => [s[0] + d * 0.09 * k, s[1] - 0.42 * k + 0.01 * Math.sin(f / 11 + this.seed), s[2] + 0.06];
     this.l.set(a, hl ?? hang(a, -1), hl ? (bl.map((v) => v * k) as V3) : [-0.03 * k, 0, 0.02]); this.r.set(b, hr ?? hang(b, 1), hr ? (br.map((v) => v * k) as V3) : [0.03 * k, 0, 0.02]);
   }
 }

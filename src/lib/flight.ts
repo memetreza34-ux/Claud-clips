@@ -11,7 +11,19 @@ const mix = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (
 const land = (x: number) => { const u = Math.max(0, Math.min(1, x)) ** 0.72; return u * u * u * (u * (6 * u - 15) + 10); };
 const KICK = [1, -0.85, 0.7, -0.5, 0.32, -0.18, 0.08];
 
-export const flight = (stops: Stop[], end: number, kicks: { f: number; k: number }[] = []) => {
+/** cuts (whale grammar, 2026-12-21): at each cut frame the camera jumps to its next framing instead of flying there;
+ *  a stop within 14 frames of a cut is moved onto it, otherwise the next stop is pulled forward to the cut */
+export const flight = (stops0: Stop[], end: number, kicks: { f: number; k: number }[] = [], cuts: number[] = []) => {
+  const stops = stops0.map((s) => ({ ...s }));
+  for (const c of cuts) {
+    if (c <= stops[0].f + 2 || c >= end - 4) continue;
+    const j = stops.findIndex((s) => Math.abs(s.f - c) <= 14);
+    if (j > 0) { stops[j].f = c; stops[j].dur = 0; continue; }
+    if (j === 0) continue;
+    const n = stops.findIndex((s) => s.f > c);
+    if (n > 0) stops.splice(n, 0, { ...stops[n], f: c, dur: 0 });
+  }
+  stops.sort((a, b) => a.f - b.f);
   type S = { pos: V3; look: V3; fov: number; roll: number; focus: V3; blur: number };
   const own = (i: number, f: number): S => {
     const s = stops[i], n = stops[i + 1]?.f ?? end, u = Math.max(0, Math.min(1.15, (f - s.f) / Math.max(1, n - s.f)));

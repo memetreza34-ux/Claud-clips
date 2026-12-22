@@ -6,6 +6,7 @@
 // from the template's pool. Each set subclasses RoomWorld, builds its room in the constructor and returns who stands
 // where per frame from stage().
 import * as THREE from "three";
+import type { AtmosLook } from "./atmos";
 import { Batch, quad, boxGeo, V } from "../videos/pigeon/build";
 import { Pen, fxContact } from "../videos/pigeon/toon";
 import { LIGHTS, LOOK, LightPreset } from "../videos/pigeon/lights";
@@ -322,6 +323,11 @@ export abstract class RoomWorld {
   private fogCustom = false;
   private skyRig: SkyRig | null = null;
   protected sunCache = new Map<number, THREE.Vector3>();
+  /** character cards lit harder by the scene (2026-12-21, TUTORIAL_ANALYSE_2 lever 1): shade = how dark a cast shadow
+   *  makes a card (preset ~.8), grad = side gradient factor, side = tint of the side away from the sun */
+  charLook?: { shade?: number; grad?: number; body?: number; side?: [number, number, number]; tint?: [number, number, number] };
+  /** fixed sun for these shots: dir points from the scene toward the sun, in world space */
+  protected fixSun(ids: number[], dir: V3) { const d = V(...dir).normalize(); for (const id of ids) this.sunCache.set(id, d.clone()); }
   /** turn the key light of shot `id`: az degrees from the shot's first camera direction toward screen right (0 =
    *  backlight, 90 = from the right, 125 = front-right), el degrees up. */
   protected seedSun(id: number, azDeg: number, elDeg: number) {
@@ -381,6 +387,8 @@ export abstract class RoomWorld {
   }
   /** floating dust in the light (interiors) */
   protected dust = true;
+  /** air and light polish (haze, rays, grain), read by CodeShort; off when unset */
+  atmos?: AtmosLook | ((id: number, f: number) => AtmosLook | undefined);
   /** a room (no sky dome): darker interior light, stronger lamps, interior grade */
   get inside() { return !this.skyRig; }
   /** a set's own light on top of the preset (brighter, less saturated rooms) */
@@ -444,6 +452,14 @@ export abstract class RoomWorld {
     TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...K.bounce); TONE.uSat.value = K.sat;
     CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
+    const CL = this.charLook;
+    if (CL) {
+      if (CL.shade !== undefined) CHAR.uCharShade.value = CL.shade;
+      if (CL.grad !== undefined) CHAR.uGrad.value = L.charGrad * CL.grad;
+      if (CL.body !== undefined) CHAR.uBodyGrad.value = L.bodyGrad * CL.body;
+      if (CL.side) CHAR.uSideTint.value.set(...CL.side);
+      if (CL.tint) CHAR.uCharTint.value.set(...CL.tint);
+    }
     if (this.skyRig) {
       const su = this.skyRig.mat.uniforms;
       K.sky.c.forEach((h, i) => untone(h, su["c" + i].value));

@@ -26,6 +26,8 @@ import { ToastlangExport } from "./videos/toastlang/Export";
 import { ToastlangShort, TOASTLANGSHORT_FRAMES } from "./videos/toastlang/ToastlangShort";
 import { ToastprobeShort, TOASTPROBESHORT_FRAMES } from "./videos/toastprobe/ToastprobeShort";
 import { ToastrickShort, TOASTRICKSHORT_FRAMES } from "./videos/toastrick/ToastrickShort";
+import { RattenschwanzShort, RattenschwanzWal, RATTENSCHWANZSHORT_FRAMES } from "./videos/rattenschwanz/RattenschwanzShort";
+import { RattenwalShort, RATTENWAL_FRAMES } from "./videos/rattenwal/RattenwalShort";
 
 export const Root: React.FC = () => (
   <>
@@ -56,5 +58,8 @@ export const Root: React.FC = () => (
     <Composition id="ToastlangExport" component={ToastlangExport} durationInFrames={1} fps={30} width={16} height={16} defaultProps={{ only: [1] }} />
     <Composition id="ToastrickShort" component={ToastrickShort} durationInFrames={TOASTRICKSHORT_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ToastprobeShort" component={ToastprobeShort} durationInFrames={TOASTPROBESHORT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="RattenschwanzShort" component={RattenschwanzShort} durationInFrames={RATTENSCHWANZSHORT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="RattenschwanzWal" component={RattenschwanzWal} durationInFrames={RATTENSCHWANZSHORT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="RattenwalShort" component={RattenwalShort} durationInFrames={RATTENWAL_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

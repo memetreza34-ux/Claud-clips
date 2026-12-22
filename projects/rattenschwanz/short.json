@@ -1,0 +1,8 @@
+{
+ "comp": "RattenschwanzShort",
+ "out": "out/rattenschwanz",
+ "shots": "projects/rattenschwanz/shots_render.json",
+ "format": "short",
+ "width": 1080,
+ "height": 1920
+}

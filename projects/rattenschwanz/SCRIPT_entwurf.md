@@ -14,7 +14,7 @@ Format: 9:16, Deutsch, ca. 55 Sekunden. Noch NICHT freigegeben. Noch keine Stimm
 - Hanoi 1902, französisches Viertel mit neuer Kanalisation, Ratten in den Kanälen und Toiletten, Angst vor der Pest.
 - Fänger in den Kanälen; Rekord 20.114 Ratten an einem Tag (12. Juni 1902).
 - Prämie 1 Cent pro Ratte, Beweis ist der Schwanz; Ratten ohne Schwanz gesichtet; Zucht vor der Stadt; Prämie gestrichen.
-- Pest: Quellen nennen 1903, andere spätere Ausbrüche. Prüfen, ob „ein Jahr später“ stimmt.
+- Pest: Ausbruch 1906 (Saigoneer/Vann), darum „ein paar Jahre später“.
 - Spielszene (erfunden): der Beamte als Figur und sein Satz „Bald ist die Stadt rattenfrei“.
 - Quellen: Michael G. Vann, "Of Rats, Rice, and Race: The Great Hanoi Rat Massacre", French Colonial History 4 (2003); https://en.wikipedia.org/wiki/Great_Hanoi_Rat_Massacre ; https://www.atlasobscura.com/articles/hanoi-rat-massacre-1902
 - [ ] Zahlen und Pest-Jahr im Volltext geprüft
@@ -29,7 +29,7 @@ Die Schwänze kommen eimerweise. Der Beamte reibt sich die Hände. „Bald ist d
 Doch dann sieht er sie: eine Ratte ohne Schwanz, mitten auf der Straße. Dann zehn. Dann hunderte.
 Denn eine tote Ratte bringt genau einen Cent. Eine lebende Ratte aber macht neue Ratten, und jede hat einen neuen Schwanz.
 Vor der Stadt findet man sogar ganze Rattenfarmen.
-Die Prämie wird gestrichen. Doch es ist zu spät. Ein Jahr später ist die Pest in der Stadt.
+Die Prämie wird gestrichen. Doch es ist zu spät. Ein paar Jahre später ist die Pest in der Stadt.
 
 ## Satz | Bild | Geräusch | Musik (grob)
 | Satz | Bild | Geräusch | Musik |
