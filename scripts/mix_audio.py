@@ -8,7 +8,7 @@ shots.json, per shot (optional keys):
   "mood": hook | groove | escalate | suspense | action | night | deadpan | silent   (music section; default groove)
   "ambience": beach | wind | room | crowd | rain | none                           (a quiet bed under the shot)
 cues.json (optional): {"cues": [{"shot": 10, "word": "knallt", "offset": -2, "sfx": "boom", "gain": 0}, ...]}
-  word = first word in that shot starting with it (or "frame": absolute frame instead), offset in frames (sound lands
+  word = first exact match in that shot, else the first word starting with it (or "frame": absolute frame instead), offset in frames (sound lands
   2 frames before the picture by default rule), gain in dB.
   sfx: boom | boom_small | splat | whoosh | whoosh_low | swish | crowd_cheer | crowd_panic | applause | hurrah | oof |
        gasp | timpani | cymbal | pop | tick | click | scratch | thud | wood | metal | glass | bell | paper | step
@@ -32,6 +32,7 @@ import sfx_gen as G  # noqa: E402
 from mix import limiter  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts"))
 import music_gm  # noqa: E402
+import shot_timing  # noqa: E402
 
 SR, FPS = dsp.SR, 30
 SAMPLES = Path("/Volumes/T7/Claud-clips/assets/kenney-audio")
@@ -222,13 +223,13 @@ def main() -> None:
     S = np.zeros((2, n))
     r = dsp.rng(9)
 
+    windows = shot_timing.windows(lines, [s["lines"] for s in plan])
+
     def word_time(shot: int, w: str) -> float:
-        s = plan[shot - 1]["lines"]
-        a, b = lines[s[0]]["start"] - 0.05, lines[s[-1]]["end"] + 0.05
-        hit = next((x for x in words if a <= x["s"] <= b and x["w"].strip("„“\",.:;?!()").lower().startswith(w.lower())), None)
-        if not hit:
+        found, _ = shot_timing.hits(words, windows[shot - 1], w)
+        if not found:
             sys.exit(f"cue: no word '{w}' in shot {shot}")
-        return hit["s"]
+        return found[0]["s"]
 
     for i, s in enumerate(plan):  # ambience beds
         kind = s.get("ambience", "none")

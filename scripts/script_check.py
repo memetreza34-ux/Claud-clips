@@ -151,7 +151,8 @@ def main() -> None:
     if a.at:
         lines = json.loads((a.project / "voice" / "lines.json").read_text(encoding="utf-8"))
         for t in a.at:
-            hit = next((l for l in lines if l["start"] <= t < l["end"] + 0.05), None)
+            # a line owns the time up to the start of the next one (same rule as src/lib/timing.ts); the last one ends with the clip
+            hit = next((l for l, n in zip(lines, lines[1:] + [{"start": lines[-1]["end"] + 0.4}]) if l["start"] <= t < n["start"]), None)
             print(f"{t:6.1f} s  " + (f"line {hit['id']} ({hit['start']:.1f}-{hit['end']:.1f} s): {hit['text']}" if hit else "no line"))
         return
 

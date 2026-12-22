@@ -1,0 +1,419 @@
+{
+ "_hinweis": "Erzeugt von scripts/analysis/q31_vergleich.mjs. Bilder bei 30 B/s, Tonmarken in Sekunden.",
+ "summe": {
+  "clips": 15,
+  "einstellungen": 159,
+  "woerter": 2282,
+  "mehrfach_vorher": 5,
+  "fremdwoerter_vorher": 5,
+  "mehrfach_nachher": 0,
+  "fremdwoerter_nachher": 0,
+  "nicht_zugeordnet_vorher": 0,
+  "nicht_zugeordnet_nachher": 0,
+  "beats": 214,
+  "beats_geaendert": 0,
+  "phrasen_geaendert": 5,
+  "kamera_einstellungen": 88,
+  "kamera_geaendert": 0,
+  "tonmarken": 152,
+  "tonmarken_geaendert": 0,
+  "einsaetze_verloren": 0
+ },
+ "clips_mit_eigener_zeitrechnung": [
+  "bats",
+  "pigeon",
+  "rattenschwanz",
+  "toastprobe",
+  "toastrick",
+  "whale"
+ ],
+ "clips": {
+  "bats": {
+   "einstellungen": 15,
+   "woerter": 203,
+   "nutzt_timing_ts": false,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [],
+   "beats": 0,
+   "beats_geaendert": []
+  },
+  "bibtest": {
+   "einstellungen": 13,
+   "woerter": 202,
+   "nutzt_timing_ts": true,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 1,
+    "fremd": 1,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [
+    {
+     "einstellung": 11,
+     "vorher": [
+      1449,
+      1489,
+      1546,
+      1586
+     ],
+     "nachher": [
+      1449,
+      1489,
+      1546
+     ]
+    }
+   ],
+   "beats": 20,
+   "beats_geaendert": [],
+   "kamera_einstellungen": 13,
+   "kamera_geaendert": []
+  },
+  "gertie": {
+   "einstellungen": 7,
+   "woerter": 82,
+   "nutzt_timing_ts": true,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [],
+   "beats": 17,
+   "beats_geaendert": [],
+   "kamera_einstellungen": 7,
+   "kamera_geaendert": []
+  },
+  "gestank": {
+   "einstellungen": 14,
+   "woerter": 185,
+   "nutzt_timing_ts": true,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [],
+   "beats": 48,
+   "beats_geaendert": [],
+   "kamera_einstellungen": 14,
+   "kamera_geaendert": [],
+   "tonmarken": 51,
+   "tonmarken_geaendert": []
+  },
+  "kprobe": {
+   "einstellungen": 3,
+   "woerter": 30,
+   "nutzt_timing_ts": true,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [],
+   "beats": 10,
+   "beats_geaendert": [],
+   "kamera_einstellungen": 3,
+   "kamera_geaendert": []
+  },
+  "looktest": {
+   "einstellungen": 4,
+   "woerter": 51,
+   "nutzt_timing_ts": true,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [],
+   "beats": 0,
+   "beats_geaendert": [],
+   "kamera_einstellungen": 4,
+   "kamera_geaendert": [],
+   "tonmarken": 14,
+   "tonmarken_geaendert": []
+  },
+  "millenium": {
+   "einstellungen": 13,
+   "woerter": 202,
+   "nutzt_timing_ts": true,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 1,
+    "fremd": 1,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [
+    {
+     "einstellung": 11,
+     "vorher": [
+      1449,
+      1489,
+      1546,
+      1586
+     ],
+     "nachher": [
+      1449,
+      1489,
+      1546
+     ]
+    }
+   ],
+   "beats": 0,
+   "beats_geaendert": [],
+   "kamera_einstellungen": 13,
+   "kamera_geaendert": [],
+   "tonmarken": 24,
+   "tonmarken_geaendert": []
+  },
+  "pigeon": {
+   "einstellungen": 18,
+   "woerter": 220,
+   "nutzt_timing_ts": false,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [],
+   "beats": 0,
+   "beats_geaendert": []
+  },
+  "ratten": {
+   "einstellungen": 14,
+   "woerter": 163,
+   "nutzt_timing_ts": true,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 2,
+    "fremd": 2,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [
+    {
+     "einstellung": 5,
+     "vorher": [
+      547,
+      605,
+      653
+     ],
+     "nachher": [
+      547,
+      605
+     ]
+    },
+    {
+     "einstellung": 11,
+     "vorher": [
+      1218,
+      1263,
+      1297,
+      1339
+     ],
+     "nachher": [
+      1218,
+      1263,
+      1297
+     ]
+    }
+   ],
+   "beats": 52,
+   "beats_geaendert": [],
+   "kamera_einstellungen": 14,
+   "kamera_geaendert": [],
+   "tonmarken": 40,
+   "tonmarken_geaendert": []
+  },
+  "rattenschwanz": {
+   "einstellungen": 7,
+   "woerter": 191,
+   "nutzt_timing_ts": false,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [],
+   "beats": 0,
+   "beats_geaendert": [],
+   "tonmarken": 0,
+   "tonmarken_geaendert": []
+  },
+  "toast": {
+   "einstellungen": 4,
+   "woerter": 34,
+   "nutzt_timing_ts": true,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [],
+   "beats": 14,
+   "beats_geaendert": [],
+   "kamera_einstellungen": 4,
+   "kamera_geaendert": []
+  },
+  "toastlang": {
+   "einstellungen": 16,
+   "woerter": 224,
+   "nutzt_timing_ts": true,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 1,
+    "fremd": 1,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [
+    {
+     "einstellung": 4,
+     "vorher": [
+      401,
+      403
+     ],
+     "nachher": [
+      403
+     ]
+    }
+   ],
+   "beats": 53,
+   "beats_geaendert": [],
+   "kamera_einstellungen": 16,
+   "kamera_geaendert": [],
+   "tonmarken": 23,
+   "tonmarken_geaendert": []
+  },
+  "toastprobe": {
+   "einstellungen": 2,
+   "woerter": 50,
+   "nutzt_timing_ts": false,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [],
+   "beats": 0,
+   "beats_geaendert": [],
+   "tonmarken": 0,
+   "tonmarken_geaendert": []
+  },
+  "toastrick": {
+   "einstellungen": 10,
+   "woerter": 234,
+   "nutzt_timing_ts": false,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [],
+   "beats": 0,
+   "beats_geaendert": [],
+   "tonmarken": 0,
+   "tonmarken_geaendert": []
+  },
+  "whale": {
+   "einstellungen": 19,
+   "woerter": 211,
+   "nutzt_timing_ts": false,
+   "wortzahl_passt_zum_text": true,
+   "vorher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "nachher": {
+    "mehrfach": 0,
+    "fremd": 0,
+    "ohne": 0
+   },
+   "phrasen_geaendert": [],
+   "beats": 0,
+   "beats_geaendert": []
+  }
+ }
+}
