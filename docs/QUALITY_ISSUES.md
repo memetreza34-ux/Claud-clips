@@ -11,7 +11,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | ID | Problem | Prio | Aufwand | Risiko | Phase | Beleg | Status |
 |---|---|---|---|---|---|---|---|
 | Q-01 | Neue Clips starteten mit englischer Stimme | P1 | S | niedrig | 01, 14 | Code | VERIFIED (Vorlage), Schutz im Skript OPEN |
-| Q-02 | Skriptprüfer verlangt das Gegenteil des Rick-Rezepts | P1 | M | niedrig | 04 | Messung | OPEN |
+| Q-02 | Skriptprüfer verlangt das Gegenteil des Rick-Rezepts | P1 | M | niedrig | 04 | Messung | REVIEW_REQUIRED |
 | Q-03 | Sprechtempo-Schalter wirkt bei der eigenen Stimme nicht | P1 | M | mittel | 14 | Code | OPEN |
 | Q-04 | Alle Pausen werden auf 0,10 s gekürzt | P2 (war P1) | M | mittel | 14 | Code + Messung | OPEN |
 | Q-05 | Schalter `wal` stellt den Wal-Look nicht her | P1 | M | mittel | 10 | Code | OPEN |
@@ -23,15 +23,15 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-11 | Eine Einstellung pro Sprachzeile als Vorgabe | P1 (war P2) | M | niedrig | 06 | Code | OPEN |
 | Q-12 | Mimik: 14 feste Gesichter, kein Übergang, kein Sprechen | P1 | L | mittel | 08 | Code | OPEN |
 | Q-13 | Leerlauf der Figuren fast abgeschaltet | P3 (war P2) | S | niedrig | 08 | Code | OPEN |
-| Q-14 | `code_check` meldet „clean“, ohne viel zu prüfen | P2 | M | niedrig | 18 | Code | REVIEW_REQUIRED |
-| Q-15 | QA kennt die Einstellungen neuer Clips nicht | P2 | S | niedrig | 18 | Code + Messung | REVIEW_REQUIRED |
+| Q-14 | `code_check` meldet „clean“, ohne viel zu prüfen | P2 | M | niedrig | 18 | Code | VERIFIED (18a) |
+| Q-15 | QA kennt die Einstellungen neuer Clips nicht | P2 | S | niedrig | 18 | Code + Messung | VERIFIED (18a) |
 | Q-16 | Jeder Ort wird pro Einstellung neu gebaut | P2 | L | hoch | 17 | Code | OPEN |
 | Q-17 | Figuren reagieren nur schwach auf Szenenschatten | P1 | M | mittel | 07, 10 | Code | OPEN |
 | Q-18 | Geräusche hängen still an der T7 | P2 | S | niedrig | 15 | Code | OPEN |
 | Q-19 | Musik mit festem Tempo und fester Tonart im Ersatzweg | P3 | M | niedrig | 15 | Code | OPEN |
-| Q-20 | 6 alte TypeScript-Fehler in `bridge` | P3 | S | niedrig | 18 | Messung | REVIEW_REQUIRED |
+| Q-20 | 6 alte TypeScript-Fehler in `bridge` | P3 | S | niedrig | 18 | Messung | VERIFIED (18a) |
 | Q-21 | Render-Kern liegt im Clip-Ordner `pigeon` | P3 | M | mittel | 19 | Code | OPEN |
-| Q-22 | Keine automatischen Tests | P2 | M | niedrig | 18 | Messung | REVIEW_REQUIRED |
+| Q-22 | Keine automatischen Tests | P2 | M | niedrig | 18 | Messung | VERIFIED (18a) |
 | Q-23 | Bibliothek: Look auf Blender abgestimmt, wenige Orte | P2 | L | mittel | 09 | Code | OPEN |
 | Q-24 | Zeilen werden einzeln gesprochen, Satzmelodie beginnt immer neu | P2 | M | mittel | 14 | Code, Wirkung vermutet | OPEN |
 | Q-25 | Falsche Aussage in `TUTORIAL_ANALYSE_2.md` | P3 | S | niedrig | 01 | Code | VERIFIED |
@@ -40,7 +40,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-28 | Kein Lernkreislauf: keine Zuschauerdaten, zu viele Änderungen auf einmal | P1 | S | niedrig | 21 | Messung | OPEN |
 | Q-29 | Referenzbasis lückenhaft und einseitig | P2 | S | niedrig | 02 | Messung | OPEN |
 | Q-30 | Untertitel hinkt bei schnellen Wörtern nach | P3 | S | niedrig | 16 | Code + Messung | OPEN |
-| Q-31 | Wortsuche greift ins erste Wort der nächsten Einstellung | P2 | S | mittel | 18a | Code + Messung | REVIEW_REQUIRED |
+| Q-31 | Wortsuche greift ins erste Wort der nächsten Einstellung | P2 | S | mittel | 18a | Code + Messung | VERIFIED (18a) |
 | Q-32 | Ton und Bild rechnen Einstellungen getrennt | P3 | S | niedrig | 15 | Code + Messung | OPEN |
 | Q-33 | `flight` verliert geplante Schnitte ohne Meldung | P2 | S | mittel | 06, 11, 13 | Code + Test | OPEN |
 | Q-34 | Wort über den ganzen Clip gezählt, Einsatz landet am falschen Ort | P2 | S | niedrig | 06, 11, 13 | Code + Messung | OPEN |
@@ -60,6 +60,8 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Auswirkung:** Das von Arman freigegebene Rattenschwanz-Skript verfehlt 8 von 13 Regeln, `gestank` und `millenium` erfüllen alle. Der Prüfer belohnt also die alte Formel und macht Skripte gleichförmig.
 - **Gegenprobe (Phase 02):** Toastrick, von Arman abgelehnt, erfüllt alle 12 Regeln. Der Prüfer trennt gute und schlechte Clips nicht.
 - **Lösung:** harte Fehler (Fakten, Platzhalter, Länge) von Hinweisen trennen, Aufbau an das Rezept anpassen. Bis dahin gilt PRODUCTION_STANDARD 4.4.
+- **Erledigt in 03–05:** Der Prüfer kennt nur noch FAIL, WARN und REVIEW. Hook-Länge, Formeln, Zitate, Satzlängen, Orte und Lage der Erklärung sind keine Pflicht mehr. Wiederkehrende Formeln sind jetzt eine WARN. Rezept, Skill, Rolle, Workflow und Vorlagen sind umgestellt.
+- **Beleg:** [SKRIPT_ANALYSE.md](SKRIPT_ANALYSE.md) Abschnitt 2, `tests/test_skript.py`. Offen: Das neue Format wurde noch an keinem echten Clip benutzt.
 
 ### Q-03 Sprechtempo-Schalter wirkt nicht
 - **Ort:** `scripts/tts.py` `speak()` (`speed=args.speed or 1.15`)

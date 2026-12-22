@@ -15,7 +15,7 @@ Kein Gesamtwert, keine Punktzahl. Ein Clip mit null Hinweisen kann schlecht sein
 
 ## 2. Ebene 1: harte Fehler
 
-- Fakt ohne Hauptquelle, Platzhalter im Text, Länge außerhalb des Formats
+- vor der Stimme: Fakt ohne geprüfte Quelle, Platzhalter im Text, Länge außerhalb des Formats
 - falsche Sprache oder Stimme, fehlende oder verschobene Wortzeiten
 - schwarze, eingefrorene oder flackernde Bilder, die nicht geplant sind
 - Text oder Hauptfigur außerhalb der Sicherheitszone, Untertitel verdeckt das Gesicht
@@ -34,7 +34,7 @@ Vergleichswerte sind **keine Ziele**. „Nachsehen“ heißt: Bild öffnen, begr
 | Helligkeitsspanne im Clip | 78, Spanne 37–102 (A) | 63 | unter 45 |
 | Sättigung, Skala `video_measure.py` | 27, Spanne 12–38 (A) | 33 | unter 20 oder über 38 |
 | Wortabstand unter 0,15 s | – | 25 % der Wörter | Wörter zusammen anzeigen |
-| gleiche Floskel wie in den letzten 3 Clips | – | – | immer |
+| gleiche Formel wie in mindestens 2 früheren Clips (`script_check`) | – | – | immer |
 
 **Kein Hinweis mehr:** Schnitte pro Minute, Satzlänge, Stelle der Wendung, Pflichtfrage, Pflichtanalogie, Zahl der Zitate.
 
@@ -66,10 +66,10 @@ Vergleichswerte sind **keine Ziele**. „Nachsehen“ heißt: Bild öffnen, begr
 |---|---|---|---|
 | Wal | Figuren, Animation, Look passen | 0 von 15 verfehlt | nur Wortabstand |
 | Rattenschwanz | **Skript freigegeben**, frühe Bildfassungen (v1/v2) „billiger als Vorbilder“ | **8 von 13 verfehlt** | v7: Sättigung, Wortabstand |
-| Toastrick | Thema und Verständlichkeit abgelehnt | **0 von 12 verfehlt** | Film fehlt |
+| Toastrick | **Text freigegeben** (2026-12-16), fertiger Film am 2026-12-17 abgelehnt: Thema, Verständlichkeit, Stimme | **0 von 12 verfehlt** | Film fehlt |
 | Gestank | kein klares Urteil gefunden | 0 von 15 verfehlt | Bildunterschied 0,20 |
 | Rattenwal v1 | gefällt nicht | gleicher Text | nur Wortabstand, sonst **unauffällig** |
 
-- `script_check` trennt nicht zwischen gut und schlecht: volle Punktzahl für den abgelehnten Toast, schlechteste für das freigegebene Skript.
+- Die Spalte `script_check` zeigt den **alten** Prüfer. Der neue vergibt keine Punkte ([SKRIPT_ANALYSE.md](SKRIPT_ANALYSE.md)). Der alte trennte nicht zwischen gut und schlecht: volle Punktzahl für den abgelehnten Toast, schlechteste für das freigegebene Skript.
 - Auch die neuen Hinweise erkennen Rattenwal v1 nicht. Der Wal hat denselben einzigen Hinweis. Ebene 2 darf deshalb nie freigeben.
 - Wenige Clips, und Thema, Text, Licht und Kamera änderten sich gleichzeitig. Das ist eine Plausibilitätsprobe, kein Beweis.

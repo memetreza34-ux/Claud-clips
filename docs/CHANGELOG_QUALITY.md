@@ -1,6 +1,22 @@
 # Änderungen im Qualitätsprojekt
 
-## Phase 18a: Technische Absicherung (2026-12-22, REVIEW_REQUIRED)
+## Phasen 03 + 04 + 05: Themen, Skript, Humor (2026-12-22, REVIEW_REQUIRED)
+
+Neu:
+- `docs/THEMEN.md`, `docs/SKRIPT_HANDBUCH.md`, `docs/SKRIPT_ANALYSE.md`, `tests/test_skript.py`
+
+Geändert:
+- `script_check.py` neu: FAIL, WARN, REVIEW statt Regelzählung, Vergleich mit früheren Skripten, `--vor-stimme`. Aufruf und `--at` bleiben gleich
+- `make_clip.py voice` hält bei FAIL an. Vorher lief die Stimme trotz Fehlern weiter
+- beide `SCRIPT.md`-Vorlagen (Kopfzeile „Vorlage: 2“) und beide `SHOTS.md`-Vorlagen
+- Skill, Autorenrolle, Workflow, `AGENTS.md`, Produktionsstandard, Checkliste
+- `IDEAS.md`: Urteile mit Gründen, alte Punkte unverändert im Archiv
+- `RICK_REZEPT.md` ist für Thema und Skript nur noch ein Beispiel
+- Toastrick berichtigt: Text freigegeben, Film abgelehnt
+
+Nicht geändert: alte Skripte, Clips, Engine, Stimme, Licht, Kamera. Nichts gerendert.
+
+## Phase 18a: Technische Absicherung (2026-12-22, VERIFIED durch ChatGPT)
 
 - `npm test` startet alles: künstliche Tests, vorhandene Clips, Tabellen, TypeScript. Kein Render, kein Netz, keine T7, keine neue Bibliothek
 - Q-31: `timing.ts` ordnet jedes Wort genau einer Einstellung zu, `shot_timing.py` spiegelt die Regel für Python. Ungültige Eingaben melden sich

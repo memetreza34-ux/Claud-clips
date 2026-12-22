@@ -8,9 +8,9 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 |---|---|---|---|
 | 01 | Projektstruktur und widersprüchliche Regeln | VERIFIED (ChatGPT, Commit `f3e3747`) | Q-25, Q-26; Schutz aus Q-01 in Phase 14 |
 | 02 | Referenzanalyse und Qualitätsstandards | VERIFIED (ChatGPT, Commit `684fb88`) | [Referenz](REFERENCE_ANALYSIS.md), [Maßstab](QUALITY_STANDARD.md), [Lücken](QUALITY_GAP_ANALYSIS.md); Q-27 bis Q-29 |
-| 03 | Themenauswahl und Ideenfindung | OPEN | `IDEAS.md` bewertet nach alter Formel |
-| 04 | Skriptsystem und Storytelling | OPEN | Q-02 |
-| 05 | Humor, Spannung und Zuschauerbindung | OPEN | |
+| 03 | Themenauswahl und Ideenfindung | REVIEW_REQUIRED | [THEMEN.md](THEMEN.md), `IDEAS.md` neu geführt |
+| 04 | Skriptsystem und Storytelling | REVIEW_REQUIRED | Q-02, [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md), [Analyse](SKRIPT_ANALYSE.md) |
+| 05 | Humor, Spannung und Zuschauerbindung | REVIEW_REQUIRED | Handbuch Abschnitte 5 bis 8 |
 | 06 | Storyboard und visuelle Regie | OPEN | Q-11 |
 | 07 | Charakterdesign | OPEN | Q-17, Arme |
 | 08 | Mimik, Gestik und Körperanimation | OPEN | Q-12, Q-13 |
@@ -23,7 +23,7 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 15 | Sounddesign und Musik | OPEN | Q-18, Q-19, Q-32 |
 | 16 | Untertitel und Typografie | OPEN | |
 | 17 | Rendergeschwindigkeit und Creditverbrauch | OPEN | Q-16 |
-| 18 | Automatische Qualitätskontrolle | 18a REVIEW_REQUIRED, 18b OPEN | Q-14, Q-15, Q-20, Q-22, Q-31 |
+| 18 | Automatische Qualitätskontrolle | 18a VERIFIED (ChatGPT, Commit `860850a`), 18b OPEN | Q-14, Q-15, Q-20, Q-22, Q-31 |
 | 19 | Integration des Gesamtsystems | OPEN | Q-21 |
 | 20 | Erstes vollständiges Testvideo | OPEN | |
 | 21 | Videoanalyse und Nachbesserung | OPEN | |
@@ -35,7 +35,7 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 **Korrektur am Vorschlag aus Phase 01:** Dort stand das Licht (10) ganz vorn. Rattenwal v1 bekam mehr Farbe und mehr Schnitte und gefiel trotzdem nicht. Das ist ein Hinweis, kein Beweis.
 Text und Regie kommen deshalb früher. Damit liegt die ursprüngliche Reihenfolge 03 → 06 näher am Befund als mein alter Vorschlag.
 
-- **18a, klein halten:** zehn Testbereiche, siehe [PHASE_18A_PLAN.md](PHASE_18A_PLAN.md). Umgesetzt, wartet auf Prüfung. Absicherung vor jeder Engine-Änderung.
+- **18a, klein halten:** zehn Testbereiche, siehe [PHASE_18A_PLAN.md](PHASE_18A_PLAN.md). Umgesetzt und geprüft. Absicherung vor jeder Engine-Änderung.
 - **03 + 04 + 05 zusammen:** reine Textarbeit, kostet kein Rendern. Humor lässt sich nicht getrennt vom Skript planen.
 - **14a, Entscheidung zur Stimme:** Satzweise sprechen, Pausen, Tempo. Alle Bildzeiten hängen daran. Braucht Armans Freigabe für wenige Hörproben. 14b ist der Ausbau.
 - **06 + 11 + 13 zusammen:** Ausschnitt, Fahrt und Schnitt sind eine Entscheidung (Q-07, Q-09, Q-10, Q-11).
