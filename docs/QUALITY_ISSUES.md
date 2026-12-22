@@ -36,10 +36,11 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-24 | Zeilen werden einzeln gesprochen, Satzmelodie beginnt immer neu | P2 | M | mittel | 14 | Code, Wirkung vermutet | OPEN |
 | Q-25 | Falsche Aussage in `TUTORIAL_ANALYSE_2.md` | P3 | S | niedrig | 01 | Code | VERIFIED |
 | Q-26 | Widersprüchliche aktive Regeln | P1 | S | niedrig | 01 | Code | VERIFIED |
-| Q-27 | Licht wechselt über die Geschichte zu wenig | P2 | M | niedrig | 06, 10 | Messung | OPEN |
+| Q-27 | Licht wechselt über die Geschichte zu wenig | P3 | M | niedrig | 06, 10 | Messung | OPEN |
 | Q-28 | Kein Lernkreislauf: keine Zuschauerdaten, zu viele Änderungen auf einmal | P1 | S | niedrig | 21 | Messung | OPEN |
 | Q-29 | Referenzbasis lückenhaft und einseitig | P2 | S | niedrig | 02 | Messung | OPEN |
 | Q-30 | Untertitel hinkt bei schnellen Wörtern nach | P3 | S | niedrig | 16 | Code + Messung | OPEN |
+| Q-31 | Wortsuche greift ins erste Wort der nächsten Einstellung | P2 | S | mittel | 18a | Code + Messung | OPEN |
 
 ## Details
 
@@ -104,7 +105,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ort:** `src/lib/CodeShort.tsx` `FADE = 8`; `src/sets/clip.ts` `XF`
 - **Ursache:** Ortswechsel = 8 Bilder Überblendung, automatisch. Harte Schnitte beim Ortswechsel oder Durchflüge sind in `shots.json` nicht vorgesehen.
 - **Auswirkung:** Kein Schnitt-Rhythmus, der Knall verliert Wucht.
-- **Einordnung (Phase 02):** Nicht die Zahl der Blenden ist das Problem, sondern die fehlende Auswahl. Der Wal hat 14 und wirkt am besten.
+- **Einordnung (Phase 02):** Nicht die Zahl der Blenden ist das Problem, sondern die fehlende Auswahl. Der Wal hat 14 und gefiel Arman.
 - **Lösung:** Feld `in: "cut" | "fade" | "whip" | "push"` mit Dauer.
 
 ### Q-11 Eine Einstellung pro Sprachzeile
@@ -197,8 +198,8 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Verweis | `new_short.py` nennt `clip-pipeline/SKILL.md` (gibt es nicht) | `neuer-clip/SKILL.md` |
 
 ### Q-27 Zu wenig Lichtwechsel
-- **Beleg:** Helligkeitsspanne im Clip: Referenz 78, Wal 67, Rattenschwanz v7 und Rattenwal v1 je 40, Ratten v2 34.
-- **Auswirkung:** Alle Teile der Geschichte fühlen sich gleich an.
+- **Beleg:** Helligkeitsspanne im Clip: Referenz 78 (37–102), Wal 63, Rattenwal v1 52, Rattenschwanz v7 46, Ratten v2 29. Nur Ratten v2 liegt außerhalb der Referenz (Werte in Phase 02 korrigiert).
+- **Auswirkung (Vermutung):** Alle Teile der Geschichte fühlen sich gleich an.
 - **Lösung:** Lichtplan pro Clip (Tageszeit, Stimmung je Abschnitt) schon im Bildplan.
 
 ### Q-28 Kein Lernkreislauf
@@ -214,3 +215,10 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ort:** `src/lib/Captions.tsx`, Modus `short`
 - **Ursache:** Immer ein Wort, mindestens 4 Bilder. 14–25 % der Wörter folgen in unter 0,15 s.
 - **Lösung:** kurze Wörter mit dem nächsten zusammen zeigen, wie die Referenz (1–3 Wörter).
+
+### Q-31 Wortsuche greift in die nächste Einstellung
+- **Ort:** `src/lib/timing.ts` `beat()`, `phrases()`, `wordStarts()`; gleiche Grenze in `scripts/code_check.py` und `scripts/mix_audio.py`
+- **Ursache:** Das Suchfenster reicht 0,05 s über das Zeilenende hinaus, der Zeilenabstand ist aber nur 0,04 s (`tts.py --gap`).
+- **Beleg:** ohne Render nachgerechnet: `wordStarts` liefert in 6 Einstellungen ein Wort, das erst nach deren Ende beginnt (Ratten 2, Toastrick 2, Millenium 1, Rattenschwanz 1). `phrases` ebenso.
+- **Auswirkung:** Kamera-Automatik oder Einsatz kann auf ein fremdes Wort fallen. Sichtbare Folge nicht geprüft.
+- **Lösung:** Wörter bis zum Beginn der nächsten Zeile zuordnen. Vorher prüfen, ob sich Einsätze alter Clips verschieben.

@@ -1,0 +1,852 @@
+{
+ "referenzboegen": {
+  "short01": {
+   "YAVG_p10_50_90": [
+    70.4,
+    99.9,
+    136.7
+   ],
+   "SAT_p10_50_90": [
+    25.7,
+    37.9,
+    57.4
+   ],
+   "Y10_med": 40.5,
+   "Y90_med": 184.7,
+   "dunkle_bilder": 0.42,
+   "neues_bild_anteil": 0.58,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.53,
+    0.58,
+    0.64
+   ]
+  },
+  "short02": {
+   "YAVG_p10_50_90": [
+    77.9,
+    118.5,
+    153.1
+   ],
+   "SAT_p10_50_90": [
+    14.6,
+    21.8,
+    38.7
+   ],
+   "Y10_med": 56.0,
+   "Y90_med": 187.7,
+   "dunkle_bilder": 0.23,
+   "neues_bild_anteil": 0.56,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.49,
+    0.56,
+    0.64
+   ]
+  },
+  "short03": {
+   "YAVG_p10_50_90": [
+    79.0,
+    129.1,
+    156.6
+   ],
+   "SAT_p10_50_90": [
+    19.5,
+    27.9,
+    39.2
+   ],
+   "Y10_med": 67.2,
+   "Y90_med": 173.6,
+   "dunkle_bilder": 0.22,
+   "neues_bild_anteil": 0.63,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.44,
+    0.63,
+    0.71
+   ]
+  },
+  "short04": {
+   "YAVG_p10_50_90": [
+    66.1,
+    109.0,
+    146.8
+   ],
+   "SAT_p10_50_90": [
+    18.2,
+    23.5,
+    37.9
+   ],
+   "Y10_med": 56.4,
+   "Y90_med": 174.7,
+   "dunkle_bilder": 0.28,
+   "neues_bild_anteil": 0.69,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.66,
+    0.69,
+    0.8
+   ]
+  },
+  "short05": {
+   "YAVG_p10_50_90": [
+    60.8,
+    84.2,
+    155.0
+   ],
+   "SAT_p10_50_90": [
+    12.6,
+    25.6,
+    33.5
+   ],
+   "Y10_med": 38.6,
+   "Y90_med": 165.8,
+   "dunkle_bilder": 0.58,
+   "neues_bild_anteil": 0.54,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.46,
+    0.54,
+    0.68
+   ]
+  },
+  "short06": {
+   "YAVG_p10_50_90": [
+    61.0,
+    104.8,
+    151.7
+   ],
+   "SAT_p10_50_90": [
+    10.5,
+    18.2,
+    32.2
+   ],
+   "Y10_med": 39.8,
+   "Y90_med": 176.4,
+   "dunkle_bilder": 0.42,
+   "neues_bild_anteil": 0.42,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.42,
+    0.42,
+    0.58
+   ]
+  },
+  "short07": {
+   "YAVG_p10_50_90": [
+    67.5,
+    97.3,
+    150.1
+   ],
+   "SAT_p10_50_90": [
+    23.3,
+    28.9,
+    39.6
+   ],
+   "Y10_med": 49.5,
+   "Y90_med": 163.0,
+   "dunkle_bilder": 0.35,
+   "neues_bild_anteil": 0.59,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.46,
+    0.59,
+    0.68
+   ]
+  },
+  "short08": {
+   "YAVG_p10_50_90": [
+    89.0,
+    132.9,
+    175.0
+   ],
+   "SAT_p10_50_90": [
+    20.2,
+    27.6,
+    45.4
+   ],
+   "Y10_med": 65.2,
+   "Y90_med": 204.0,
+   "dunkle_bilder": 0.12,
+   "neues_bild_anteil": 0.46,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.41,
+    0.46,
+    0.56
+   ]
+  },
+  "short09": {
+   "YAVG_p10_50_90": [
+    89.1,
+    143.2,
+    169.3
+   ],
+   "SAT_p10_50_90": [
+    19.2,
+    27.1,
+    37.5
+   ],
+   "Y10_med": 67.5,
+   "Y90_med": 184.2,
+   "dunkle_bilder": 0.13,
+   "neues_bild_anteil": 0.69,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.61,
+    0.69,
+    0.78
+   ]
+  },
+  "short10": {
+   "YAVG_p10_50_90": [
+    91.3,
+    145.4,
+    177.0
+   ],
+   "SAT_p10_50_90": [
+    18.7,
+    28.0,
+    37.2
+   ],
+   "Y10_med": 57.0,
+   "Y90_med": 208.2,
+   "dunkle_bilder": 0.1,
+   "neues_bild_anteil": 0.56,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.44,
+    0.56,
+    0.73
+   ]
+  },
+  "short11": {
+   "YAVG_p10_50_90": [
+    83.9,
+    102.4,
+    148.0
+   ],
+   "SAT_p10_50_90": [
+    13.0,
+    22.5,
+    33.7
+   ],
+   "Y10_med": 60.2,
+   "Y90_med": 158.1,
+   "dunkle_bilder": 0.27,
+   "neues_bild_anteil": 0.61,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.46,
+    0.61,
+    0.71
+   ]
+  },
+  "short12": {
+   "YAVG_p10_50_90": [
+    82.8,
+    131.9,
+    161.5
+   ],
+   "SAT_p10_50_90": [
+    23.6,
+    27.8,
+    33.1
+   ],
+   "Y10_med": 77.5,
+   "Y90_med": 182.3,
+   "dunkle_bilder": 0.13,
+   "neues_bild_anteil": 0.69,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.59,
+    0.69,
+    0.81
+   ]
+  },
+  "short13": {
+   "YAVG_p10_50_90": [
+    118.5,
+    135.1,
+    155.3
+   ],
+   "SAT_p10_50_90": [
+    17.3,
+    28.9,
+    35.0
+   ],
+   "Y10_med": 72.2,
+   "Y90_med": 205.2,
+   "dunkle_bilder": 0.0,
+   "neues_bild_anteil": 0.41,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.31,
+    0.41,
+    0.51
+   ]
+  },
+  "short14": {
+   "YAVG_p10_50_90": [
+    67.8,
+    137.5,
+    169.9
+   ],
+   "SAT_p10_50_90": [
+    16.7,
+    24.3,
+    30.9
+   ],
+   "Y10_med": 81.2,
+   "Y90_med": 183.8,
+   "dunkle_bilder": 0.22,
+   "neues_bild_anteil": 0.22,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.17,
+    0.22,
+    0.31
+   ]
+  },
+  "short15": {
+   "YAVG_p10_50_90": [
+    88.7,
+    100.1,
+    157.8
+   ],
+   "SAT_p10_50_90": [
+    14.6,
+    32.6,
+    47.5
+   ],
+   "Y10_med": 54.7,
+   "Y90_med": 164.1,
+   "dunkle_bilder": 0.17,
+   "neues_bild_anteil": 0.37,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.29,
+    0.37,
+    0.47
+   ]
+  },
+  "short16": {
+   "YAVG_p10_50_90": [
+    61.0,
+    82.9,
+    138.1
+   ],
+   "SAT_p10_50_90": [
+    15.8,
+    21.0,
+    24.1
+   ],
+   "Y10_med": 37.5,
+   "Y90_med": 162.4,
+   "dunkle_bilder": 0.62,
+   "neues_bild_anteil": 0.17,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.1,
+    0.17,
+    0.29
+   ]
+  },
+  "short17": {
+   "YAVG_p10_50_90": [
+    83.9,
+    96.8,
+    161.2
+   ],
+   "SAT_p10_50_90": [
+    24.0,
+    30.3,
+    44.5
+   ],
+   "Y10_med": 35.1,
+   "Y90_med": 197.9,
+   "dunkle_bilder": 0.2,
+   "neues_bild_anteil": 0.29,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.2,
+    0.29,
+    0.41
+   ]
+  },
+  "short18": {
+   "YAVG_p10_50_90": [
+    88.3,
+    140.1,
+    169.1
+   ],
+   "SAT_p10_50_90": [
+    14.4,
+    26.0,
+    38.1
+   ],
+   "Y10_med": 65.5,
+   "Y90_med": 208.3,
+   "dunkle_bilder": 0.12,
+   "neues_bild_anteil": 0.59,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.53,
+    0.59,
+    0.69
+   ]
+  },
+  "short19": {
+   "YAVG_p10_50_90": [
+    115.6,
+    153.4,
+    163.2
+   ],
+   "SAT_p10_50_90": [
+    19.0,
+    24.0,
+    32.6
+   ],
+   "Y10_med": 87.8,
+   "Y90_med": 201.8,
+   "dunkle_bilder": 0.0,
+   "neues_bild_anteil": 0.56,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.44,
+    0.56,
+    0.59
+   ]
+  },
+  "short20": {
+   "YAVG_p10_50_90": [
+    55.9,
+    66.7,
+    107.5
+   ],
+   "SAT_p10_50_90": [
+    9.4,
+    11.5,
+    19.4
+   ],
+   "Y10_med": 30.7,
+   "Y90_med": 137.3,
+   "dunkle_bilder": 0.88,
+   "neues_bild_anteil": 0.24,
+   "paare": 59,
+   "anteil_schwelle_04_05_06": [
+    0.14,
+    0.24,
+    0.29
+   ]
+  }
+ },
+ "wal": {
+  "datei": "whalefull_final.mp4",
+  "bilder": 1893,
+  "fps": 30.0,
+  "letzte_probe_s": 62.57,
+  "dauer_s": 63.1,
+  "YAVG_p10_50_90": [
+   96.0,
+   133.2,
+   158.6
+  ],
+  "SAT_p10_50_90": [
+   25.9,
+   33.4,
+   40.3
+  ],
+  "Y10_med": 70.2,
+  "Y90_med": 191.2,
+  "dunkle_bilder": 0.05,
+  "neues_bild_anteil": 0.61,
+  "abstand_s": 1.05,
+  "paare": 59,
+  "anteil_schwelle_04_05_06": [
+   0.49,
+   0.61,
+   0.71
+  ],
+  "anteil_startpunkt_min_max": [
+   0.58,
+   0.64
+  ],
+  "anteil_als_jpeg_bogen": 0.61,
+  "anteil_alle_paare_09s": 0.55
+ },
+ "pigeon": {
+  "datei": "pigeon_v16.mp4",
+  "bilder": 1795,
+  "fps": 30.0,
+  "letzte_probe_s": 59.33,
+  "dauer_s": 59.83,
+  "YAVG_p10_50_90": [
+   93.7,
+   120.7,
+   174.8
+  ],
+  "SAT_p10_50_90": [
+   15.2,
+   23.6,
+   35.0
+  ],
+  "Y10_med": 60.1,
+  "Y90_med": 190.7,
+  "dunkle_bilder": 0.1,
+  "neues_bild_anteil": 0.36,
+  "abstand_s": 1.0,
+  "paare": 59,
+  "anteil_schwelle_04_05_06": [
+   0.32,
+   0.36,
+   0.37
+  ],
+  "anteil_startpunkt_min_max": [
+   0.32,
+   0.37
+  ],
+  "anteil_als_jpeg_bogen": 0.36,
+  "anteil_alle_paare_09s": 0.31
+ },
+ "bats": {
+  "datei": "bats_v2.mp4",
+  "bilder": 2013,
+  "fps": 30.0,
+  "letzte_probe_s": 66.53,
+  "dauer_s": 67.1,
+  "YAVG_p10_50_90": [
+   71.7,
+   116.0,
+   144.0
+  ],
+  "SAT_p10_50_90": [
+   13.7,
+   25.9,
+   46.6
+  ],
+  "Y10_med": 50.8,
+  "Y90_med": 165.1,
+  "dunkle_bilder": 0.35,
+  "neues_bild_anteil": 0.42,
+  "abstand_s": 1.12,
+  "paare": 59,
+  "anteil_schwelle_04_05_06": [
+   0.34,
+   0.42,
+   0.44
+  ],
+  "anteil_startpunkt_min_max": [
+   0.37,
+   0.42
+  ],
+  "anteil_als_jpeg_bogen": 0.42,
+  "anteil_alle_paare_09s": 0.34
+ },
+ "ratten_v2": {
+  "datei": "ratten_v2.mp4",
+  "bilder": 1671,
+  "fps": 30.0,
+  "letzte_probe_s": 55.23,
+  "dauer_s": 55.7,
+  "YAVG_p10_50_90": [
+   107.5,
+   123.4,
+   136.8
+  ],
+  "SAT_p10_50_90": [
+   27.5,
+   38.8,
+   48.8
+  ],
+  "Y10_med": 52.7,
+  "Y90_med": 203.1,
+  "dunkle_bilder": 0.0,
+  "neues_bild_anteil": 0.25,
+  "abstand_s": 0.93,
+  "paare": 59,
+  "anteil_schwelle_04_05_06": [
+   0.2,
+   0.25,
+   0.37
+  ],
+  "anteil_startpunkt_min_max": [
+   0.27,
+   0.36
+  ],
+  "anteil_als_jpeg_bogen": 0.25,
+  "anteil_alle_paare_09s": 0.29
+ },
+ "gestank_v1": {
+  "datei": "gestank_v1.mp4",
+  "bilder": 1838,
+  "fps": 30.0,
+  "letzte_probe_s": 60.73,
+  "dauer_s": 61.27,
+  "YAVG_p10_50_90": [
+   94.3,
+   125.7,
+   139.8
+  ],
+  "SAT_p10_50_90": [
+   29.6,
+   37.0,
+   47.8
+  ],
+  "Y10_med": 50.7,
+  "Y90_med": 197.1,
+  "dunkle_bilder": 0.02,
+  "neues_bild_anteil": 0.2,
+  "abstand_s": 1.02,
+  "paare": 59,
+  "anteil_schwelle_04_05_06": [
+   0.17,
+   0.2,
+   0.22
+  ],
+  "anteil_startpunkt_min_max": [
+   0.15,
+   0.22
+  ],
+  "anteil_als_jpeg_bogen": 0.2,
+  "anteil_alle_paare_09s": 0.17
+ },
+ "millenium": {
+  "datei": "millenium_final.mp4",
+  "bilder": 1826,
+  "fps": 30.0,
+  "letzte_probe_s": 60.33,
+  "dauer_s": 60.87,
+  "YAVG_p10_50_90": [
+   92.6,
+   120.8,
+   143.0
+  ],
+  "SAT_p10_50_90": [
+   20.8,
+   28.1,
+   41.4
+  ],
+  "Y10_med": 63.0,
+  "Y90_med": 186.7,
+  "dunkle_bilder": 0.07,
+  "neues_bild_anteil": 0.34,
+  "abstand_s": 1.01,
+  "paare": 59,
+  "anteil_schwelle_04_05_06": [
+   0.24,
+   0.34,
+   0.37
+  ],
+  "anteil_startpunkt_min_max": [
+   0.29,
+   0.37
+  ],
+  "anteil_als_jpeg_bogen": 0.34,
+  "anteil_alle_paare_09s": 0.32
+ },
+ "gertie_blender": {
+  "datei": "gertie_final.mp4",
+  "bilder": 780,
+  "fps": 30.0,
+  "letzte_probe_s": 25.77,
+  "dauer_s": 26.0,
+  "YAVG_p10_50_90": [
+   63.7,
+   119.7,
+   148.1
+  ],
+  "SAT_p10_50_90": [
+   21.1,
+   28.3,
+   34.2
+  ],
+  "Y10_med": 48.6,
+  "Y90_med": 185.5,
+  "dunkle_bilder": 0.33,
+  "neues_bild_anteil": 0.22,
+  "abstand_s": 0.43,
+  "paare": 59,
+  "anteil_schwelle_04_05_06": [
+   0.19,
+   0.22,
+   0.22
+  ],
+  "anteil_startpunkt_min_max": [
+   0.19,
+   0.24
+  ],
+  "anteil_als_jpeg_bogen": 0.22,
+  "anteil_alle_paare_09s": 0.37
+ },
+ "kprobe_blender": {
+  "datei": "kprobe_final.mp4",
+  "bilder": 348,
+  "fps": 30.0,
+  "letzte_probe_s": 11.5,
+  "dauer_s": 11.6,
+  "YAVG_p10_50_90": [
+   154.0,
+   165.7,
+   173.1
+  ],
+  "SAT_p10_50_90": [
+   22.4,
+   29.0,
+   31.6
+  ],
+  "Y10_med": 92.5,
+  "Y90_med": 214.5,
+  "dunkle_bilder": 0.0,
+  "neues_bild_anteil": 0.08,
+  "abstand_s": 0.19,
+  "paare": 59,
+  "anteil_schwelle_04_05_06": [
+   0.05,
+   0.08,
+   0.1
+  ],
+  "anteil_startpunkt_min_max": [
+   0.07,
+   0.08
+  ],
+  "anteil_als_jpeg_bogen": 0.08,
+  "anteil_alle_paare_09s": 0.44
+ },
+ "toastprobe_v2": {
+  "datei": "toastprobe_v2.mp4",
+  "bilder": 411,
+  "fps": 30.0,
+  "letzte_probe_s": 13.57,
+  "dauer_s": 13.7,
+  "YAVG_p10_50_90": [
+   112.9,
+   139.0,
+   154.7
+  ],
+  "SAT_p10_50_90": [
+   20.2,
+   25.4,
+   28.9
+  ],
+  "Y10_med": 69.3,
+  "Y90_med": 204.8,
+  "dunkle_bilder": 0.0,
+  "neues_bild_anteil": 0.51,
+  "abstand_s": 0.23,
+  "paare": 59,
+  "anteil_schwelle_04_05_06": [
+   0.47,
+   0.51,
+   0.58
+  ],
+  "anteil_startpunkt_min_max": [
+   0.49,
+   0.56
+  ],
+  "anteil_als_jpeg_bogen": 0.51,
+  "anteil_alle_paare_09s": 0.97
+ },
+ "rattenschwanz_v7": {
+  "datei": "rattenschwanz_v7.mp4",
+  "bilder": 1720,
+  "fps": 30.0,
+  "letzte_probe_s": 56.83,
+  "dauer_s": 57.33,
+  "YAVG_p10_50_90": [
+   79.7,
+   101.0,
+   125.5
+  ],
+  "SAT_p10_50_90": [
+   11.5,
+   17.0,
+   21.0
+  ],
+  "Y10_med": 54.2,
+  "Y90_med": 161.5,
+  "dunkle_bilder": 0.3,
+  "neues_bild_anteil": 0.54,
+  "abstand_s": 0.96,
+  "paare": 59,
+  "anteil_schwelle_04_05_06": [
+   0.49,
+   0.54,
+   0.59
+  ],
+  "anteil_startpunkt_min_max": [
+   0.49,
+   0.54
+  ],
+  "anteil_als_jpeg_bogen": 0.54,
+  "anteil_alle_paare_09s": 0.5
+ },
+ "rattenwal_v1": {
+  "datei": "rattenwal_v1.mp4",
+  "bilder": 1720,
+  "fps": 30.0,
+  "letzte_probe_s": 56.83,
+  "dauer_s": 57.33,
+  "YAVG_p10_50_90": [
+   89.5,
+   114.9,
+   141.5
+  ],
+  "SAT_p10_50_90": [
+   18.2,
+   25.6,
+   34.5
+  ],
+  "Y10_med": 54.4,
+  "Y90_med": 181.5,
+  "dunkle_bilder": 0.12,
+  "neues_bild_anteil": 0.47,
+  "abstand_s": 0.96,
+  "paare": 59,
+  "anteil_schwelle_04_05_06": [
+   0.44,
+   0.47,
+   0.54
+  ],
+  "anteil_startpunkt_min_max": [
+   0.46,
+   0.49
+  ],
+  "anteil_als_jpeg_bogen": 0.47,
+  "anteil_alle_paare_09s": 0.45
+ },
+ "fremd_mobrules": {
+  "datei": "video.mp4",
+  "bilder": 4482,
+  "fps": 30.0,
+  "letzte_probe_s": 148.13,
+  "dauer_s": 149.4,
+  "YAVG_p10_50_90": [
+   57.4,
+   98.3,
+   121.4
+  ],
+  "SAT_p10_50_90": [
+   13.7,
+   19.1,
+   28.4
+  ],
+  "Y10_med": 54.3,
+  "Y90_med": 124.2,
+  "dunkle_bilder": 0.47,
+  "neues_bild_anteil": 0.88,
+  "abstand_s": 2.49,
+  "paare": 59,
+  "anteil_schwelle_04_05_06": [
+   0.75,
+   0.88,
+   0.93
+  ],
+  "anteil_startpunkt_min_max": [
+   0.83,
+   0.93
+  ],
+  "anteil_als_jpeg_bogen": 0.88,
+  "anteil_alle_paare_09s": 0.5
+ }
+}

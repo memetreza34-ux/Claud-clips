@@ -1,0 +1,121 @@
+{
+ "_erklaerung": "geplant = aus shots_render.json bzw. shots.ts; automatisch = phase02_messung.json; treffer = automatischer Wechsel höchstens 12 Bilder neben einem geplanten; manuell = harte Treffer am Einzelbild geprüft, null = nicht geprüft",
+ "wal": {
+  "geplant": 18,
+  "geplant_hart": 4,
+  "geplant_blende": 14,
+  "auto_hart": 5,
+  "auto_blende": 15,
+  "treffer": 18,
+  "verpasst": 0,
+  "zusaetzlich": 2,
+  "manuell": {
+   "geprueft": 5,
+   "bestaetigt": 3,
+   "falsch_bei_bild": [
+    411,
+    1267
+   ]
+  },
+  "hinweis": "hart bei Bild 130 als Blende erkannt"
+ },
+ "pigeon": {
+  "geplant": 19,
+  "geplant_hart": null,
+  "geplant_blende": null,
+  "auto_hart": 3,
+  "auto_blende": 11,
+  "treffer": 14,
+  "verpasst": 5,
+  "zusaetzlich": 0,
+  "manuell": null,
+  "hinweis": "Art im Plan nicht getrennt"
+ },
+ "bats": {
+  "geplant": 14,
+  "geplant_hart": 6,
+  "geplant_blende": 8,
+  "auto_hart": 11,
+  "auto_blende": 8,
+  "treffer": 13,
+  "verpasst": 1,
+  "zusaetzlich": 6,
+  "manuell": null,
+  "hinweis": "mindestens ein Zusatztreffer (Bild 1186) ist ein geplanter Schnitt innerhalb einer Einstellung"
+ },
+ "ratten_v2": {
+  "geplant": 13,
+  "geplant_hart": null,
+  "geplant_blende": null,
+  "auto_hart": 18,
+  "auto_blende": 4,
+  "treffer": 5,
+  "verpasst": 8,
+  "zusaetzlich": 17,
+  "manuell": null,
+  "hinweis": "Rütteln und Flackern, unbrauchbar"
+ },
+ "gestank_v1": {
+  "geplant": 13,
+  "geplant_hart": null,
+  "geplant_blende": null,
+  "auto_hart": 0,
+  "auto_blende": 15,
+  "treffer": 13,
+  "verpasst": 0,
+  "zusaetzlich": 2,
+  "manuell": null,
+  "hinweis": ""
+ },
+ "millenium": {
+  "geplant": 12,
+  "geplant_hart": 10,
+  "geplant_blende": 2,
+  "auto_hart": 11,
+  "auto_blende": 2,
+  "treffer": 12,
+  "verpasst": 0,
+  "zusaetzlich": 1,
+  "manuell": null,
+  "hinweis": ""
+ },
+ "rattenschwanz_v7": {
+  "geplant": 7,
+  "geplant_hart": 0,
+  "geplant_blende": 7,
+  "auto_hart": 2,
+  "auto_blende": 6,
+  "treffer": 6,
+  "verpasst": 1,
+  "zusaetzlich": 2,
+  "manuell": {
+   "geprueft": 2,
+   "bestaetigt": 0,
+   "falsch_bei_bild": [
+    316,
+    759
+   ]
+  },
+  "hinweis": ""
+ },
+ "rattenwal_v1": {
+  "geplant": 23,
+  "geplant_hart": 16,
+  "geplant_blende": 7,
+  "auto_hart": 17,
+  "auto_blende": 6,
+  "treffer": 20,
+  "verpasst": 3,
+  "zusaetzlich": 3,
+  "manuell": {
+   "geprueft": 17,
+   "bestaetigt": 14,
+   "falsch_bei_bild": [
+    67,
+    96,
+    831
+   ]
+  },
+  "hinweis": ""
+ }
+}

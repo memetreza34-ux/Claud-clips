@@ -1,5 +1,16 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 02, Korrektur nach Gegenprüfung (2026-12-22, REVIEW_REQUIRED)
+
+- `video_measure.py`: Stichprobe deckt jetzt das ganze Video ab, Bildrate wird gelesen, Kamera und Schnitte nur bei konstant 30 Bildern/s
+- neue Messwerte `phase02_messung_v2.json` (nur Farbe und Bildunterschied), Fassung 1 unverändert
+- `phase02_schnitte.json`: geplante, erkannte und von Hand bestätigte Schnitte getrennt
+- `phase02_check.py` rechnet die Tabellen nach, `test_video_measure.py` mit 11 Kurztests im Speicher
+- Hauptzahl ist der Anteil verschiedener Nachbarbilder, nicht „neue Bilder pro Minute“
+- Aussagen abgeschwächt: Schnittzahl der Referenz, Regie als Engpass, Kamera-Stillstand, Q-27 auf P3
+- neu: Q-31, `PHASE_18A_PLAN.md`, Entscheidungen in der Roadmap
+- Engine, Clips und `rattenwal` nicht geändert
+
 ## Phase 02: Referenzanalyse und Qualitätsmaßstab (2026-12-22, REVIEW_REQUIRED)
 
 Neu:

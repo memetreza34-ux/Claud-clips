@@ -23,21 +23,29 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 15 | Sounddesign und Musik | OPEN | Q-18, Q-19 |
 | 16 | Untertitel und Typografie | OPEN | |
 | 17 | Rendergeschwindigkeit und Creditverbrauch | OPEN | Q-16 |
-| 18 | Automatische Qualitätskontrolle | OPEN | Q-14, Q-15, Q-20, Q-22 |
+| 18 | Automatische Qualitätskontrolle | OPEN | Q-14, Q-15, Q-20, Q-22, Q-31 |
 | 19 | Integration des Gesamtsystems | OPEN | Q-21 |
 | 20 | Erstes vollständiges Testvideo | OPEN | |
 | 21 | Videoanalyse und Nachbesserung | OPEN | |
 
-## Vorschlag zur Reihenfolge (nicht beschlossen, Stand Phase 02)
+## Reihenfolge (von ChatGPT angenommen, 2026-12-22)
 
 01 → 02 → **18a** → 03 + 04 + 05 → **14a** → **06 + 11 + 13** → **10a** → 07 + 08 → 12 → 09 → 10b → 14b → 15 → 16 → 17 → 18b → 19 → 20 → 21
 
-**Korrektur am Vorschlag aus Phase 01:** Dort stand das Licht (10) ganz vorn. Rattenwal v1 bekam bessere Farbe und mehr Schnitte und gefiel trotzdem nicht.
+**Korrektur am Vorschlag aus Phase 01:** Dort stand das Licht (10) ganz vorn. Rattenwal v1 bekam mehr Farbe und mehr Schnitte und gefiel trotzdem nicht. Das ist ein Hinweis, kein Beweis.
 Text und Regie kommen deshalb früher. Damit liegt die ursprüngliche Reihenfolge 03 → 06 näher am Befund als mein alter Vorschlag.
 
-- **18a, klein halten:** Tests für `timing` und `camOf`, Export der Einstellungen (Q-15). Absicherung vor jeder Engine-Änderung.
+- **18a, klein halten:** höchstens zehn Tests, siehe [PHASE_18A_PLAN.md](PHASE_18A_PLAN.md). Absicherung vor jeder Engine-Änderung.
 - **03 + 04 + 05 zusammen:** reine Textarbeit, kostet kein Rendern. Humor lässt sich nicht getrennt vom Skript planen.
 - **14a, Entscheidung zur Stimme:** Satzweise sprechen, Pausen, Tempo. Alle Bildzeiten hängen daran. Braucht Armans Freigabe für wenige Hörproben. 14b ist der Ausbau.
 - **06 + 11 + 13 zusammen:** Ausschnitt, Fahrt und Schnitt sind eine Entscheidung (Q-07, Q-09, Q-10, Q-11).
 - **10a vor 07 + 08:** nur Look-Profil und Licht pro Szene (Q-05, Q-06). Figuren sind sonst nicht beurteilbar. 10b ist der Feinschliff.
-- **Prüfpunkt nach 10a:** ein bis drei Standbilder einzeln freigeben.
+- **Prüfpunkt nach 10a:** ein bis drei Standbilder einzeln freigeben. Derzeit nicht freigegeben.
+
+## Entscheidungen nach Phase 02 (ChatGPT, 2026-12-22)
+
+- Drei Bewertungsebenen gelten. Automatisch blockieren dürfen nur nachgewiesene harte technische Fehler, Kreatives wird redaktionell beurteilt.
+- Keine festen Schnittquoten. ChatGPT nimmt „pauschal mehr harte Schnitte“ zurück. Kameraentscheidungen folgen der Handlung.
+- Three.js und Remotion bleiben. Sättigung 24–34 ist nur Orientierung.
+- Weitere Referenzvideos sind sinnvoll. Weder sie noch Zuschauerzahlen sind Voraussetzung für die nächste Phase.
+- Keine Standbilder und Hörproben freigegeben, Produktionssperre bleibt aktiv.

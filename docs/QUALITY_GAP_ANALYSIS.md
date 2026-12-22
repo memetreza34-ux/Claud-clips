@@ -21,11 +21,12 @@ Stand 2026-12-22. Belege und Kennzeichnung (A/B/C/D): [REFERENCE_ANALYSIS.md](RE
 | Orte und Situationen | viele, klar unterscheidbar | dieselbe Straße und derselbe Kanal kehren oft fast gleich wieder | A, gesehen |
 | Formen | ein riesiger dunkler Wal auf hellem Sand, sofort lesbar | viele mittelgroße Teile ähnlicher Helligkeit | A, gesehen |
 | Größenwechsel | Totale, Büro, Nahaufnahme, Zeitung | meist halbnah, Figuren frontal nebeneinander, oft angeschnitten | A, gesehen |
-| Helligkeitsspanne | 67 | 40 | A |
+| Helligkeitsspanne | 63 | 46 und 52 | A |
 | Ursache und Folge im Bild | Knopf, Knall, fallende Stücke, Auto | wird überwiegend erzählt | A, gesehen |
 
-**Der aufschlussreichste Vergleich:** Rattenwal v1 übernimmt Text und weitgehend die Bildideen von Rattenschwanz v7. Verändert wurden vor allem Farbe (17 → 24), harte Schnitte (2 → 17), der Figurenbau und einzelne Einstellungen. Arman gefiel es trotzdem nicht.
-Mehr Farbe und mehr Schnitte haben das Problem also nicht gelöst. Das spricht für Inszenierung als Engpass (D, ein einzelner Fall).
+**Der aufschlussreichste Vergleich:** Rattenwal v1 übernimmt Text und weitgehend die Bildideen von Rattenschwanz v7. Verändert wurden vor allem Farbe (Sättigung 17 → 26), harte Schnitte (geplant 0 → 16), der Figurenbau und einzelne Einstellungen. Arman gefiel es trotzdem nicht.
+Mehr Farbe und mehr Schnitte reichten hier nicht. **Arbeitshypothese (D):** Inszenierung ist derzeit unser größter Engpass.
+Ein einzelner Vergleich, bei dem sich mehrere Dinge zugleich änderten, beweist keine Ursache. Widerlegt wäre sie, wenn ein Clip mit gleichem Text und neuer Regie nicht besser ankommt.
 
 Nicht trennbar: Der Wal hat auch das anschaulichere Thema. Ein explodierender Wal ist von selbst ein Bild, eine Kopfprämie nicht.
 
@@ -51,10 +52,10 @@ Behalten: Zwei-Ton-Licht, Zeichenfiguren, Zeitsteuerung nach Wörtern, `flight`,
 | 14 Blenden bei 19 Wal-Shots sind zu viele | **nicht belegt** | Blenden beim Ortswechsel sind auch bei Rick sichtbar (A). Der Wal ist unser bestes Beispiel. Mangel ist die fehlende Auswahl (Q-10) |
 | Mehr sichtbare Handlung hilft | **teilweise** | Ja, wenn die Handlung den Satz trägt. Mehr Nebenaktionen nein: Arman will nichts aufgekrampft |
 | Reaktionen wichtiger als Umgebungsdetails | **teilweise** | Sichtbefund spricht dafür. Arman bemängelte aber Figuren **und** Gegenstände |
-| 30–40 Einstellungen pro min | **als Schnittzahl widerlegt, als Bildwechsel bestätigt** | 37 neue Bilder pro min bei Rick (A), aber meist ohne harten Schnitt (B). Die Spanne 11–45 verbietet einen festen Sollwert |
-| Mehr direkte Schnitte verbessern den Rhythmus | **für diese Referenz nicht gestützt** | Rick: 0–1 harter Schnitt in 12 von 20 (B). Rattenwal mit 17 Schnitten gefiel nicht. Einzelne Schnitte für einen Knall bleiben sinnvoll (C) |
+| 30–40 Einstellungen pro min | **nicht hinreichend belegt** | Aus den Bildbögen lässt sich keine Schnitt- oder Einstellungszahl ablesen. Die alte Doku nennt wenige harte Schnitte (B). Bekannt ist nur: 56 % der Nachbarbilder unterscheiden sich deutlich (A) |
+| Mehr direkte Schnitte verbessern den Rhythmus | **nicht belegt**, von ChatGPT zurückgenommen | Rick: 0–1 harter Schnitt in 12 von 20 (B). Rattenwal mit 16 geplanten Schnitten gefiel nicht, Ursache offen. Einzelne Schnitte für einen Knall bleiben sinnvoll (C) |
 
-## 5. Die fünf größten Qualitätsprobleme
+## 5. Die fünf größten Qualitätsprobleme (Einschätzung, Reihenfolge D)
 
 1. **Regie:** Einstellungen entstehen aus Textzeilen, nicht aus Handlungen (Q-11, Q-07, Q-09).
 2. **Schauspiel:** feste Gesichter und Posen, keine Übergänge, Figuren stehen meist frontal (Q-12).

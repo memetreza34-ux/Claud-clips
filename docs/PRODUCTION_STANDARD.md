@@ -25,7 +25,7 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
 | 2 | diese Datei | Regeln |
 | 3 | `AGENTS.md`, `.agents/skills/neuer-clip/` | Bedienung: Befehle, Reihenfolge, Rollen |
 | 4 | `docs/RICK_REZEPT.md` (Thema, Skript), `docs/WAL_REZEPT.md` (Bild) | Handwerk, aktuell |
-| – | [QUALITY_STANDARD.md](QUALITY_STANDARD.md) | Maßstab zum Beurteilen, Vorschlag bis zur Gegenprüfung |
+| – | [QUALITY_STANDARD.md](QUALITY_STANDARD.md) | Maßstab zum Beurteilen, drei Ebenen angenommen, Zahlen nicht bindend |
 | 5 | `CHECKLIST.md`, `docs/TUTORIAL_ANALYSE*.md`, `IDEAS.md` | Lernarchiv und Quellen, **nicht bindend** |
 | – | `projects/<clip>/*.md` | Geschichte des jeweiligen Clips, **nie als Vorlage** |
 
@@ -88,7 +88,7 @@ Diese Punkte widersprechen sich in den Quellen. Sie werden in der genannten Phas
 
 | Frage | Quelle A | Quelle B | Phase |
 |---|---|---|---|
-| Kamera im selben Ort | eine Einstellung pro Satz (`WAL_REZEPT` 1) | eine durchgehende Fahrt (`RICK_REZEPT` 5, `TUTORIAL_ANALYSE_2` 3) | 11, 13 |
+| Kamera im selben Ort | eine Einstellung pro Satz (`WAL_REZEPT` 1) | eine durchgehende Fahrt (`RICK_REZEPT` 5, `TUTORIAL_ANALYSE_2` 3) | Grundsatz: nach Handlung. Umsetzung 06, 11, 13 |
 | Arme | gezeichnete Posen (`WAL_REZEPT` 2) | 3D-Arme (`lib/limbs.ts`, `toastrick/puppet.ts`) | 07, 08 |
 | Dunst und Korn | keine (`WAL_REZEPT` 4) | ja (`TUTORIAL_ANALYSE`, Politur) | 10 |
-| Sättigung | Wal-Niveau, 41 (`WAL_REZEPT`) | Referenz hell 26–38 (`look_ref.json`) | 10; Vorschlag in `QUALITY_STANDARD.md` 4 (andere Messskala) |
+| Sättigung | Wal-Niveau, 41 (`WAL_REZEPT`) | Referenz hell 26–38 (`look_ref.json`) | 10; Orientierung in `QUALITY_STANDARD.md` 4 (andere Messskala) |

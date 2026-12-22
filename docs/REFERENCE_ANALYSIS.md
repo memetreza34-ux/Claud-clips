@@ -19,37 +19,94 @@ Analysierbare Rick-Videos: **0**. Die Originale, Transkripte und Messdateien der
 
 **Deshalb nicht überprüfbar:** Sprechtempo, Pausen, Musik, Geräusche, Wortlaut der Hooks, Skriptformel („14 von 20“), exakte Schnitte, Kamerakurven, Blinzeln, Mundbewegung.
 
-Messwerkzeug: `scripts/analysis/video_measure.py` (nur lesend, mit `--selftest`). Rohwerte: `docs/data/phase02_messung.json`.
-Grenzen: Der Schnittzähler fand beim Wal alle 18 geplanten Wechsel und 2 zusätzliche, bei Pigeon 14 von 19. Bei `ratten_v2` ist er unbrauchbar (Flackern). Farbwerte ohne Untertitelband, daher **nicht** mit `look_ref.json` oder `WAL_REZEPT.md` vergleichbar.
+Messwerkzeug: `scripts/analysis/video_measure.py` (nur lesend, Kurztests in `test_video_measure.py`). Nachrechnen der Tabellen: `python3 scripts/analysis/phase02_check.py`.
 
 ## 2. Messwerte
 
-| Video | Schnitt / Blende | Wechsel pro min | Kamera steht / treibt / fährt | Helligkeit (Spanne p10–p90) | Sättigung | neue Bilder pro min* |
+Gemessen ist nur, was in den Tabellen steht. Alles Weitere sind Schätzungen.
+
+### 2.1 Bildwerte (`docs/data/phase02_messung_v2.json`)
+
+<!-- bildwerte -->
+| Video | Bildunterschied | Helligkeit | Helligkeitsspanne | Sättigung | Streuung nach Startpunkt |
+|---|---|---|---|---|---|
+| Rick, 20 Bögen | 0,56 (0,17–0,69) | 114 (67–153) | 78 (37–102) | 27 (12–38) | – |
+| Wal | 0,61 | 133 | 63 | 33 | 0,58–0,64 |
+| Pigeon v16 | 0,36 | 121 | 81 | 24 | 0,32–0,37 |
+| Bats v2 | 0,42 | 116 | 72 | 26 | 0,37–0,42 |
+| Ratten v2 | 0,25 | 123 | 29 | 39 | 0,27–0,36 |
+| Gestank v1 | 0,20 | 126 | 46 | 37 | 0,15–0,22 |
+| Millenium | 0,34 | 121 | 50 | 28 | 0,29–0,37 |
+| Rattenschwanz v7 | 0,54 | 101 | 46 | 17 | 0,49–0,54 |
+| Rattenwal v1 | 0,47 | 115 | 52 | 26 | 0,46–0,49 |
+| Mob Rules (fremd) | 0,88 | 98 | 64 | 19 | 0,83–0,93 |
+
+- **Bildunterschied** ist die Hauptzahl: Anteil der 59 Nachbarpaare aus 60 gleichmäßig verteilten Bildern mit Ähnlichkeit unter 0,5. Referenzzeile: Median (kleinster–größter Wert) der 20 Bögen.
+- Helligkeit und Sättigung: Median der 60 Bilder. Spanne: 90. minus 10. Perzentil. Ohne Untertitelband, daher **nicht** mit `look_ref.json` oder `WAL_REZEPT.md` vergleichbar.
+- **Mob Rules ist beim Bildunterschied nicht vergleichbar:** 2,5 s statt etwa 1 s zwischen den Bildern. Bei festem Abstand von 0,9 s sind es 0,50, beim Wal 0,55.
+
+**Schätzung pro Minute:** Anteil × 3600 / Dauer. Für Rick ergibt das etwa 37, mit der mittleren Dauer 53,9 s aus der alten Dokumentation (B). Die Einzeldauern fehlen. Das ist **keine** Zahl von Ereignissen, Einstellungen oder Schnitten.
+
+**Grenzen des Bildunterschieds:**
+
+| Frage | Befund |
+|---|---|
+| Schwelle 0,5 | gesetzt, nicht geeicht. Mit 0,4 / 0,6 liegt der Rick-Median bei 0,44 / 0,64, der Wal bei 0,49 / 0,71. Der Abstand zu Gestank (0,17 / 0,22) bleibt |
+| Startpunkt der Stichprobe | verschiebt den Wert um etwa 0,1. Kleinere Unterschiede nicht deuten |
+| JPEG der Bögen | eigene Videos als JPEG-Bogen (Qualität 75, nur im Speicher) ergaben überall denselben Wert. Die echte Kompression der Referenzvideos ist damit nicht geprüft |
+| Zoom und Fahrt | zählen wie ein Schnitt, sobald sich das Bild stark verschiebt |
+| Licht | gleichmäßig heller oder dunkler zählt nicht. Wandernde Schatten können zählen |
+| Wechsel zwischen zwei Proben | fehlen. Hin und zurück ist unsichtbar |
+| Bögen gegen eigene Videos | gleiche Bildgröße und gleiche Rechnung, aber die genauen Bildzeiten der Bögen sind nicht dokumentiert |
+
+### 2.2 Schnitte (`docs/data/phase02_schnitte.json`)
+
+<!-- schnittwerte -->
+| Video | geplant (hart / Blende) | automatisch (hart / Blende) | Treffer | verpasst | zusätzlich | harte von Hand bestätigt |
 |---|---|---|---|---|---|---|
-| **Rick, 20 Bögen (A)** | – | – | 10 / 24 / 65 % (**B**) | 109 (78) | 26 (11–38) | **37** (11–45) |
-| Wal | 5 / 15 | 19 | 25 / 33 / 42 % | 135 (67) | 33 | 36 |
-| Pigeon v16 | 3 / 11 | 14 | 21 / 54 / 25 % | 125 (80) | 24 | 20 |
-| Bats v2 | 11 / 8 | 17 | 63 / 24 / 13 % | 116 (72) | 26 | 20 |
-| Gestank v1 | 0 / 15 | 15 | 40 / 35 / 25 % | 125 (46) | 37 | 11 |
-| Millenium | 11 / 2 | 13 | 53 / 20 / 27 % | 120 (51) | 28 | 22 |
-| Rattenschwanz v7 | 2 / 6 | 8 | 5 / 58 / 37 % | 101 (40) | **17** | 33 |
-| Rattenwal v1 | 17 / 6 | 24 | 19 / 59 / 23 % | 114 (40) | 24 | 33 |
-| Mob Rules (fremd) | 106 / 0 | 43 | 8 / 48 / 44 % | 99 (65) | 19 | – |
+| Wal | 18 (4 / 14) | 5 / 15 | 18 | 0 | 2 | 3 von 5 |
+| Pigeon v16 | 19 | 3 / 11 | 14 | 5 | 0 | nicht geprüft |
+| Bats v2 | 14 (6 / 8) | 11 / 8 | 13 | 1 | 6 | nicht geprüft |
+| Ratten v2 | 13 | 18 / 4 | 5 | 8 | 17 | nicht geprüft |
+| Gestank v1 | 13 | 0 / 15 | 13 | 0 | 2 | nicht geprüft |
+| Millenium | 12 (10 / 2) | 11 / 2 | 12 | 0 | 1 | nicht geprüft |
+| Rattenschwanz v7 | 7 (0 / 7) | 2 / 6 | 6 | 1 | 2 | 0 von 2 |
+| Rattenwal v1 | 23 (16 / 7) | 17 / 6 | 20 | 3 | 3 | 14 von 17 |
 
-*Anteil deutlich verschiedener Nachbarbilder bei etwa 1 Bild/s, umgerechnet. Zählt neue **Bildinhalte**, egal ob durch Schnitt, Fahrt oder Handlung. Für Rick gilt eine mittlere Länge von 53,9 s.
+- Automatische Zahlen sind **Näherungen**. Treffer heißt: höchstens 12 Bilder neben einem geplanten Wechsel. Die Art kann falsch sein, beim Wal wurde ein harter Schnitt als Blende gezählt.
+- „Zusätzlich“ heißt nicht immer falsch: Bats hat bei Bild 1186 einen geplanten Schnitt innerhalb einer Einstellung.
+- Von Hand geprüft sind nur die harten Treffer dreier Clips. Falsch waren Gesichtswechsel, Blitz, schnelle Fahrt und ein aufspringendes Plakat.
+- Ratten v2 ist unbrauchbar (Rütteln). Mob Rules: 106 automatisch erkannte harte Schnitte, Plan unbekannt, ungeprüft.
+- Für Rick gibt es **keine** eigene Schnittmessung.
 
-Lautheit (A): Wal, Gestank, Rattenschwanz −15,0 bis −15,1 LUFS, Mob Rules −14,1. Kein Handlungsbedarf.
+### 2.3 Kamera und Ton
+
+| | steht / treibt / fährt | Quelle |
+|---|---|---|
+| Rick | 10 / 24 / 65 % | B, `motion.md` |
+| Wal | 25 / 33 / 42 % | A, `phase02_messung.json` |
+| Rattenschwanz v7 | 5 / 58 / 37 % | A |
+| Rattenwal v1 | 19 / 59 / 23 % | A |
+
+Kamera- und Schnittwerte stammen weiter aus Fassung 1. Ihr Verfahren blieb gleich, und alle 12 Videos haben konstant 30 Bilder/s. Bei anderer Bildrate misst das Werkzeug diese Werte jetzt nicht mehr.
+Lautheit: Wal, Gestank, Rattenschwanz −15,0 bis −15,1 LUFS, Mob Rules −14,1. Quelle: ffmpeg `ebur128`, nicht in den JSON-Dateien. Sprechtempo und Wortabstände: `projects/*/voice/words.json`.
+
+### 2.4 Korrektur der ersten Fassung
+
+- Das Werkzeug nahm jedes (n // 60)-te Bild und schnitt nach 60 ab. So fehlten bei den etwa einminütigen Clips die letzten 2–3 s, bei Mob Rules fast 4 s. Bei den Rattenclips liegt dort die Nacht: Spanne 40 → 46 (Rattenschwanz) und 40 → 52 (Rattenwal).
+- Die Referenzwerte 109 (Helligkeit) und 26 (Sättigung) ließen sich aus den Rohdaten nicht nachrechnen. Richtig sind 114 und 27.
+- `phase02_messung.json` bleibt als Fassung 1 unverändert.
 
 ## 3. Widersprüche der älteren Studien
 
 | Thema | Aussage 1 | Aussage 2 | Bewertung | Empfehlung |
 |---|---|---|---|---|
-| Kamera | Style Bible: steht zu etwa 80 % | Teilbericht `motion.md`: steht 10 %, fährt 65 % (32.337 Bilder) | Die zweite Messung ist genauer und widerlegt die erste ausdrücklich | Style-Bible-Wert nicht mehr benutzen |
+| Kamera | Style Bible: steht zu etwa 80 %, Grenze 0,5 px/Bild | Teilbericht `motion.md`: steht 10 %, Grenze 0,3 px/Bild | **Nicht dieselbe Definition.** Die Grenze allein erklärt den Abstand aber nicht: Laut `motion.md` bleiben nur 34 % unter 2 px/Bild. Der Bericht nennt als Ursache ein grobes Verfahren, das unter etwa 4 px/Bild nichts sieht. Beides B, Rohdaten fehlen | `motion.md` ist glaubwürdiger, nicht bewiesen |
 | Schnitte | Style Bible: 12 von 20 mit 0–1 hartem Schnitt | Tutorials: sehr viele Einstellungen | Verschiedene Kanäle, und „Einstellung“ ist oft eine Fahrt | Begriffe trennen (Abschnitt 4 I) |
 | Wendung im Skript | Style Bible: „You see“ nach der Mitte | `RICK_REZEPT`: „Die Sache ist“ an Stelle 2 | 20 neueste gegen 2 erfolgreichste Videos, beide ohne erhaltene Transkripte | Keine feste Stelle vorschreiben |
 | Satzlänge | Style Bible: Mitte 13,5 englische Wörter | `RICK_REZEPT`: kurze Sätze | Deutsch und Englisch nicht gleich zählbar | Kein Grenzwert |
 | Bewegung im Stand | `motion.md`: Figuren frieren ein, kein Leerlauf | Q-13 (Phase 01): Leerlauf fehlt | Q-13 ist durch die Referenz **nicht** gestützt | Q-13 herabstufen |
-| Kamerahöhe | Tutorials: tief | Teilbericht: 82 % Augenhöhe | Messung schlägt Behauptung | Augenhöhe als Normalfall |
+| Kamerahöhe | Tutorials: tief | Teilbericht: 82 % Augenhöhe | Dokumentierte Messung (B) gegen Behauptung | Augenhöhe als Normalfall |
 | Dunst | `WAL_REZEPT`: keiner | Referenz: ferne Flächen heller und blasser (A, gesehen) | Wal-Regel ist Geschmack, kein Referenzwert | In Phase 10 am Standbild entscheiden |
 | Aufbau pro Ort | `WAL_REZEPT`: ein Shot pro Satz | Tutorials: eine durchgehende Fahrt | Referenz zeigt beides (A, gesehen) | Nach Handlung entscheiden, nicht nach Zeile |
 | Sättigungsziel | `look_ref.json`: hell 26–38 | `WAL_REZEPT`: 41 | `look_ref` stammt nur aus Sekunde 2 und 6, also aus Hooks | Siehe Standard, Abschnitt 4 |
@@ -72,13 +129,13 @@ Lautheit (A): Wal, Gestank, Rattenschwanz −15,0 bis −15,1 LUFS, Mob Rules �
 
 **G. Animation.** Nur B: Handlung 0–3 Bilder vor dem Wort, Ausholen wird etwa 6 Bilder gehalten, der Schlag kommt in einem Bild, danach Stillstand. Kein Dauerwackeln.
 
-**H. Welten.** Wenige Orte, mehrmals mit anderem Licht: Tag, Abend, Nacht (04, 09, 12). Dichte entsteht an den Rändern und im Hintergrund, die Mitte bleibt ruhig. Lampen beleuchten Köpfe sichtbar (09, 14, 16) (A, gesehen). Helligkeitsspanne im Mittel 78, bei unseren Rattenclips 40 (A).
+**H. Welten.** Wenige Orte, mehrmals mit anderem Licht: Tag, Abend, Nacht (04, 09, 12). Dichte entsteht an den Rändern und im Hintergrund, die Mitte bleibt ruhig. Lampen beleuchten Köpfe sichtbar (09, 14, 16) (A, gesehen). Helligkeitsspanne im Mittel 78, aber von 37 bis 102. Unsere Rattenclips liegen mit 46 und 52 im unteren Teil (A).
 
 **I. Schnitt.** Vier Dinge, die bisher vermischt wurden:
 
 | Begriff | Bedeutung | Referenz | Wal |
 |---|---|---|---|
-| echter Schnitt | hartes neues Bild | 0–1 pro Video in 12 von 20 (B) | 5 (A, 4 geplant) |
+| echter Schnitt | hartes neues Bild | 0–1 pro Video in 12 von 20 (B, nicht nachprüfbar) | 4 geplant |
 | Kamerabewegung | neuer Ausschnitt ohne Schnitt | 6 Fahrten pro 10 s (B) | 5,9 pro 10 s (A) |
 | Animation im Shot | Bild ändert sich, Kamera egal | häufig (A, gesehen) | teilweise |
 | Ortswechsel | neuer Ort, meist kurze Blende | Blenden auf vielen Bögen sichtbar (A) | 14 geplant |

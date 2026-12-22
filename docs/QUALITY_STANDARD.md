@@ -1,6 +1,6 @@
 # Qualitätsmaßstab
 
-Stand 2026-12-22, **Vorschlag aus Phase 02, noch nicht gegengeprüft**. Beantwortet nur: Woran erkennen wir einen guten Clip?
+Stand 2026-12-22. Die drei Ebenen sind von ChatGPT angenommen, die Zahlen sind Orientierung. Beantwortet nur: Woran erkennen wir einen guten Clip?
 Technik, Ablauf, Formate und Sperre stehen in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) und gehen vor. Belege: [REFERENCE_ANALYSIS.md](REFERENCE_ANALYSIS.md). A/B/C/D wie dort.
 
 ## 1. Drei Ebenen
@@ -28,11 +28,11 @@ Vergleichswerte sind **keine Ziele**. „Nachsehen“ heißt: Bild öffnen, begr
 
 | Hinweis | Rick (Beleg) | Wal (A) | Nachsehen, wenn |
 |---|---|---|---|
-| neue Bilder pro min | 37, Spanne 11–45 (A) | 36 | unter 20 |
+| Bildunterschied (Nachbarbilder, etwa 1 s Abstand) | 0,56, Spanne 0,17–0,69 (A) | 0,61 | unter 0,30 |
 | gleicher Bildinhalt ohne neue Handlung | – | – | länger als etwa 4 s (C) |
 | Kamera steht | 10 % (B) | 25 % | über 50 % |
-| Helligkeitsspanne im Clip | 78 (A) | 67 | unter 45 |
-| Sättigung, Skala `video_measure.py` | 26, Spanne 11–38 (A) | 33 | unter 20 oder über 38 |
+| Helligkeitsspanne im Clip | 78, Spanne 37–102 (A) | 63 | unter 45 |
+| Sättigung, Skala `video_measure.py` | 27, Spanne 12–38 (A) | 33 | unter 20 oder über 38 |
 | Wortabstand unter 0,15 s | – | 25 % der Wörter | Wörter zusammen anzeigen |
 | gleiche Floskel wie in den letzten 3 Clips | – | – | immer |
 
@@ -40,10 +40,10 @@ Vergleichswerte sind **keine Ziele**. „Nachsehen“ heißt: Bild öffnen, begr
 
 ## 4. Sättigung und Helligkeit
 
-- Üblich ist 22–28, der Wal liegt mit 33 im oberen Bereich der Referenz, Rattenschwanz v7 mit 17 darunter (A).
-- Vorschlag: Zielbereich **24–34**, Wal als obere Orientierung. Das ist eine Setzung (C), kein Messergebnis.
+- Die mittlere Hälfte der Referenz liegt bei 23–28, der Wal liegt mit 33 im oberen Bereich der Referenz, Rattenschwanz v7 mit 17 darunter (A).
+- **24–34 ist eine unverbindliche Orientierung** (C), kein Messergebnis und kein Prüfwert.
 - Wichtiger als der Mittelwert: Licht wechselt im Lauf der Geschichte sichtbar.
-- Farbe allein reicht nicht. Rattenwal v1 hat bessere Farbwerte als Rattenschwanz v7 und gefiel Arman trotzdem nicht.
+- Farbe allein reicht vermutlich nicht (D). Rattenwal v1 hat bessere Farbwerte als Rattenschwanz v7 und gefiel Arman trotzdem nicht.
 
 ## 5. Ebene 3: Fragen an Arman und an uns
 
@@ -65,11 +65,11 @@ Vergleichswerte sind **keine Ziele**. „Nachsehen“ heißt: Bild öffnen, begr
 | Clip | Armans Urteil | `script_check` | Hinweise aus Abschnitt 3 |
 |---|---|---|---|
 | Wal | Figuren, Animation, Look passen | 0 von 15 verfehlt | nur Wortabstand |
-| Rattenschwanz | **Skript freigegeben**, frühe Bildfassungen (v1/v2) „billiger als Vorbilder“ | **8 von 13 verfehlt** | v7: Sättigung, Helligkeitsspanne, Wortabstand |
+| Rattenschwanz | **Skript freigegeben**, frühe Bildfassungen (v1/v2) „billiger als Vorbilder“ | **8 von 13 verfehlt** | v7: Sättigung, Wortabstand |
 | Toastrick | Thema und Verständlichkeit abgelehnt | **0 von 12 verfehlt** | Film fehlt |
-| Gestank | kein klares Urteil gefunden | 0 von 15 verfehlt | neue Bilder 11, dazu Wortabstand |
-| Rattenwal v1 | gefällt nicht | gleicher Text | Helligkeitsspanne, sonst **unauffällig** |
+| Gestank | kein klares Urteil gefunden | 0 von 15 verfehlt | Bildunterschied 0,20 |
+| Rattenwal v1 | gefällt nicht | gleicher Text | nur Wortabstand, sonst **unauffällig** |
 
 - `script_check` trennt nicht zwischen gut und schlecht: volle Punktzahl für den abgelehnten Toast, schlechteste für das freigegebene Skript.
-- Auch die neuen Hinweise erkennen Rattenwal v1 kaum. Sein Problem liegt auf Ebene 3. Deshalb darf Ebene 2 nie freigeben.
+- Auch die neuen Hinweise erkennen Rattenwal v1 nicht. Der Wal hat denselben einzigen Hinweis. Ebene 2 darf deshalb nie freigeben.
 - Wenige Clips, und Thema, Text, Licht und Kamera änderten sich gleichzeitig. Das ist eine Plausibilitätsprobe, kein Beweis.
