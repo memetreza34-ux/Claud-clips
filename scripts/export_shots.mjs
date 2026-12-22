@@ -3,6 +3,7 @@
 // usage: node scripts/export_shots.mjs <name> [ziel.json]     (ohne Ziel: Ausgabe auf stdout)
 // Ergebnis: {"clip", "total", "shots": [{"id", "a", "b"}], "xfade": [[a, b], ...] | null}; xfade null = nicht bestimmbar.
 // Fehlt etwas oder passt es nicht zusammen: Meldung, Ende mit 1, und es wird nichts geschrieben.
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,6 +35,8 @@ const fade = () => {
 export const einstellungen = async (name, o = {}) => {
   const dir = `src/videos/${name}`;
   if (!existsSync(path.join(ROOT, dir, "shots.ts"))) throw new Error(`${dir}/shots.ts fehlt`);
+  const p = spawnSync("python3", ["-B", "scripts/aufnahme.py", "--clip", name], { cwd: ROOT, encoding: "utf8" }); // eine Regel für beide Sprachen
+  if (p.status !== 0) throw new Error((p.stderr || String(p.error ?? "aufnahme.py fehlgeschlagen")).trim());
   const S = await laden(`export * from "./${dir}/shots.ts";`, o), total = S.TOTAL ?? S.END;
   const mangel = pruefen(S.PSHOTS, total);
   if (mangel.length) throw new Error(mangel.join("; "));

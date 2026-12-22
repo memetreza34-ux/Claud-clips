@@ -26,6 +26,8 @@ import sys
 import time
 from pathlib import Path
 
+import aufnahme
+
 ROOT = Path(__file__).resolve().parent.parent
 TMP = Path(os.environ.get("CLIPS_TMP", str(ROOT.parent / "tmp")))
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -174,6 +176,10 @@ def main() -> None:
     # Single Chrome tab avoids multi-tab WebGL viewport-tiling glitches and was measured faster & clean even for drafts
     tabs = a.tabs or 1
 
+    stimme = aufnahme.fuer_clip(a.short)
+    aufnahme.verlangen(stimme)
+    if stimme:
+        aufnahme.mix_verlangen(stimme.parent)
     if not a.frames and (ROOT / "src/videos" / a.short).exists():
         run("code_check", [sys.executable, "scripts/code_check.py", a.short, "--strict-tex"], times)
 
@@ -183,6 +189,11 @@ def main() -> None:
         n = comp_frames(comp, a.short)
         parts_dir = OUT / f"parts_{a.short}_{a.name}"
         parts_dir.mkdir(exist_ok=True)
+        stand, siegel = parts_dir / "aufnahme.txt", stimme / "takes.json" if stimme else None
+        jetzt = aufnahme.kennung(siegel) if siegel and siegel.exists() else ""
+        if jetzt and any(parts_dir.glob("*-*.mp4")) and (stand.read_text() if stand.exists() else "") != jetzt:
+            sys.exit(f"{parts_dir}: Teile stammen aus einer anderen Aufnahme. Ordner wegräumen oder anderen Versionsnamen wählen.")
+        stand.write_text(jetzt)
         parts = []
         for f0 in range(0, n, a.chunk):
             f1 = min(n, f0 + a.chunk) - 1

@@ -18,6 +18,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "vendor/claude-animated-shorts/templates/audio"))
+import aufnahme  # noqa: E402
 import dsp  # noqa: E402
 import instruments as I  # noqa: E402
 
@@ -40,6 +41,7 @@ def main() -> None:
     ap.add_argument("--bpm", type=float, default=104)
     a = ap.parse_args()
 
+    aufnahme.verlangen(a.voice_dir)
     words = json.loads((a.voice_dir / "words.json").read_text())
     ws = [norm(w["w"]) for w in words]
 

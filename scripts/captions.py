@@ -11,6 +11,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+import aufnahme
+
 FONT = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 
 
@@ -22,6 +24,7 @@ def main() -> None:
     ap.add_argument("out", type=Path)
     a = ap.parse_args()
 
+    aufnahme.verlangen(a.voice_dir)
     words = json.loads((a.voice_dir / "words.json").read_text(encoding="utf-8"))
     parts, prev = [], 0.0
     for i, w in enumerate(words):

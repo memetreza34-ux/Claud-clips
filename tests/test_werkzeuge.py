@@ -9,6 +9,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "scripts/analysis")]
+import aufnahme as A  # noqa: E402
 import code_check as C  # noqa: E402
 import phase02_check as P  # noqa: E402
 import render_short as R  # noqa: E402
@@ -32,13 +33,14 @@ class CodeCheck(unittest.TestCase):
             for n, x in (("lines", lines), ("words", words)):
                 if x is not None: (p / f"voice/{n}.json").write_text(x if isinstance(x, str) else json.dumps(x))
             aus = mock.Mock(returncode=0 if export else 1, stdout=json.dumps(export), stderr="" if export else "FEHLER keine Einstellungen")
-            with mock.patch.object(C, "ROOT", r), mock.patch.object(C.subprocess, "run", return_value=aus), mock.patch.object(C.shutil, "which", return_value="node"):
+            with mock.patch.object(C, "ROOT", r), mock.patch.object(A, "ROOT", r), mock.patch.object(C.subprocess, "run", return_value=aus), mock.patch.object(C.shutil, "which", return_value="node"):
                 b = C.check_clip("mini")
         return {x.name: x for x in b}, C.ergebnis(b), C.ergebnis(b, True)
 
     def test_heiler_clip_ist_trotzdem_nur_teilpruefung(self):
         b, (text, code), (_, tolerant) = self.lauf(CAM + 'const K = beat(2, "knallt");')
-        self.assertEqual([b[n].status() for n in ("Texturen", "Sprachdaten", "Einstellungen", "Worteinsätze", "Kamera")], ["PASS"] * 4 + ["NOT_CHECKED"])
+        self.assertEqual([b[n].status() for n in ("Texturen", "Sprachdaten", "Einstellungen", "Worteinsätze", "Kamera")], ["PASS", "NOT_CHECKED", "PASS", "PASS", "NOT_CHECKED"])
+        self.assertIn("ohne Siegel", " ".join(b["Sprachdaten"].offen))
         self.assertIn("keine Freigabe", text); self.assertEqual((code, tolerant), (2, 0))
 
     def test_pass_nur_wenn_nichts_offen(self):
@@ -49,7 +51,7 @@ class CodeCheck(unittest.TestCase):
 
     def test_fehlende_oder_kaputte_pflichtdaten(self):
         platz = [{"id": 0, "text": "(placeholder)", "start": 0, "end": 3}]
-        for k in ({"words": None}, {"lines": None}, {"words": []}, {"words": "{"}, {"words": [{"w": "a"}]}, {"words": WORDS[:-1]}, {"words": WORDS[::-1]}, {"lines": platz, "words": [{"w": "(placeholder)", "s": 0, "e": 3}]}):
+        for k in ({"words": None}, {"lines": None}, {"words": []}, {"words": "{"}, {"words": [{"w": "a"}]}, {"words": WORDS[:-1]}, {"words": [{**w, "w": w["w"].replace("Wal", "Hai")} for w in WORDS]}, {"words": WORDS[::-1]}, {"lines": platz, "words": [{"w": "(placeholder)", "s": 0, "e": 3}]}):
             with self.subTest(k):
                 b, (_, code), (_, tolerant) = self.lauf(**k)
                 self.assertEqual((b["Sprachdaten"].status(), code, tolerant), ("FAIL", 1, 1))
@@ -64,6 +66,11 @@ class CodeCheck(unittest.TestCase):
         for code, status in (('beat(1, "Dann")', "FAIL"), ('beat(9, "Wal")', "FAIL"), ('beat(1, "Wal", 1)', "FAIL"), ('beat(2, "Dann")', "PASS"), ("beat(id, wort)", "NOT_CHECKED")):
             with self.subTest(code): self.assertEqual(self.lauf(CAM + code)[0]["Worteinsätze"].status(), status)
         self.assertIn("matched prefix", self.lauf(CAM + 'beat(2, "knall")')[0]["Worteinsätze"].warnings[0])
+
+    def test_unsichere_zeiten_sind_sichtbar(self):
+        u = {"unsicher": {"grund": "geschätzt", "von": 2, "bis": 3}}
+        b = self.lauf(CAM + 'beat(2, "knallt")', words=[{**w, **(u if w["w"] == "knallt" else {})} for w in WORDS], lines=[LINES[0], {**LINES[1], **u}])[0]
+        self.assertIn("zwischen 2 und 3 s", b["Worteinsätze"].warnings[0]); self.assertIn("unsicherer Zeit", b["Sprachdaten"].warnings[0])
 
     def test_textur_und_kamera_werden_weiter_gefunden(self):
         self.assertEqual(self.lauf("new CanvasTexture(c)")[0]["Texturen"].status(), "FAIL")

@@ -32,6 +32,7 @@ import sfx_gen as G  # noqa: E402
 from mix import limiter  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts"))
 import music_gm  # noqa: E402
+import aufnahme  # noqa: E402
 import shot_timing  # noqa: E402
 
 SR, FPS = dsp.SR, 30
@@ -206,6 +207,7 @@ def main() -> None:
         sys.exit(__doc__)
     name = sys.argv[1]
     proj = ROOT / "projects" / name
+    aufnahme.verlangen(proj / "voice")
     lines = json.loads((proj / "voice/lines.json").read_text())
     words = json.loads((proj / "voice/words.json").read_text())
     plan = json.loads((proj / "shots.json").read_text())["shots"]
@@ -229,6 +231,8 @@ def main() -> None:
         found, _ = shot_timing.hits(words, windows[shot - 1], w)
         if not found:
             sys.exit(f"cue: no word '{w}' in shot {shot}")
+        if "unsicher" in found[0]:
+            print(f"Hinweis: Zeit von „{w}“ in Einstellung {shot} ist unsicher ({found[0]['unsicher']['grund']}), Geräusch anhören")
         return found[0]["s"]
 
     for i, s in enumerate(plan):  # ambience beds
@@ -252,6 +256,7 @@ def main() -> None:
     out, _gain = limiter(mixed)
     aud = proj / "audio"; aud.mkdir(parents=True, exist_ok=True)
     dsp.write_wav(str(aud / "music.wav"), Mu); dsp.write_wav(str(aud / "sfx.wav"), S); dsp.write_wav(str(aud / "mix.wav"), out)
+    aufnahme.mix_merken(proj)
     print(f"voice {vl:.1f} LUFS | mix {dsp.integrated(out):.1f} LUFS, true peak {dsp.true_peak(out):.1f} dBTP, {n / SR:.2f} s, "
           f"{len(cues)} cues, {sum(1 for s in plan if s.get('ambience', 'none') != 'none')} ambience beds")
 

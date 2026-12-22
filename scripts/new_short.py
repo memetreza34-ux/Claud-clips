@@ -27,6 +27,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import aufnahme
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -63,6 +65,7 @@ def voice_paragraphs(script: Path) -> list[list[int]]:
 
 def make_shots(name: str, long: bool) -> None:
     proj = ROOT / "projects" / name
+    aufnahme.verlangen(proj / "voice")
     lines = json.loads((proj / "voice/lines.json").read_text())
     old = json.loads((proj / "shots.json").read_text()) if (proj / "shots.json").exists() else {"shots": []}
     groups = voice_paragraphs(proj / "SCRIPT.md") if long else [[l["id"]] for l in lines]

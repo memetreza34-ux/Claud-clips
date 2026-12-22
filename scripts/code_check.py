@@ -23,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import aufnahme  # noqa: E402
 import shot_timing as T  # noqa: E402
 
 PASS, FAIL, SKIPPED, NOT_CHECKED = "PASS", "FAIL", "SKIPPED", "NOT_CHECKED"
@@ -90,14 +91,8 @@ def kamera(src: dict[str, str]) -> Bereich:
     return b
 
 
-def sprachordner(name: str, src: dict[str, str]) -> Path:
-    """the voice the clip really uses: the one its shots.ts imports (rattenwal speaks with the voice of rattenschwanz)"""
-    m = re.search(r'projects/([^/"]+)/voice/words\.json', src.get("shots.ts", "") + src.get("timing.ts", ""))
-    return ROOT / "projects" / (m.group(1) if m else name) / "voice"
-
-
 def sprache(name: str, src: dict[str, str], neu: bool) -> tuple[Bereich, list, list]:
-    b, d = Bereich("Sprachdaten"), sprachordner(name, src)
+    b, d = Bereich("Sprachdaten"), aufnahme.fuer_clip(name) or ROOT / "projects" / name / "voice"
     data = []
     for f, felder in (("lines.json", ("start", "end")), ("words.json", ("s", "e"))):
         rel = f"{d.parent.name}/voice/{f}"
@@ -119,9 +114,15 @@ def sprache(name: str, src: dict[str, str], neu: bool) -> tuple[Bereich, list, l
         b.errors.append("voice/ enthält noch den Platzhalter aus new_short.py (tts.py und words.py fehlen)")
     if any(y["s"] < x["s"] for x, y in zip(words, words[1:])):
         b.errors.append("words.json: Wortzeiten steigen nicht")
-    soll = sum(len(l.get("text", "").split()) for l in lines)
-    if soll != len(words):
-        b.errors.append(f"words.json hat {len(words)} Wörter, lines.json {soll}: nicht aus derselben Aufnahme")
+    fehler, offen = aufnahme.pruefen(d)
+    b.errors += fehler
+    b.offen += offen
+    soll = [w for l in lines for w in l.get("text", "").split()]
+    if len(soll) != len(words):
+        b.errors.append(f"words.json hat {len(words)} Wörter, lines.json {len(soll)}: nicht aus derselben Aufnahme")
+    elif falsch := next((f"„{w.get('w')}“ statt „{s}“" for w, s in zip(words, soll) if w.get("w") != s), None):
+        b.errors.append(f"words.json und lines.json haben verschiedenen Text ({falsch})")
+    b.warnings += [f"Zeile {l['id']} beginnt zu unsicherer Zeit ({l['unsicher']['grund']}): Schnitt anhören" for l in lines if "unsicher" in l]
     ende = T.total(lines) / T.FPS
     if any(w["s"] >= ende for w in words):
         b.errors.append("words.json reicht über das Ende von lines.json hinaus")
@@ -188,6 +189,9 @@ def einsaetze(name: str, src: dict[str, str], lines: list, words: list, e: dict 
                 continue
             if not exact:
                 b.warnings.append(f'{f}: beat({sid}, "{w}") matched prefix "{found[nth]["w"]}" (prefer exact word)')
+            if "unsicher" in found[nth]:
+                u = found[nth]["unsicher"]
+                b.warnings.append(f'{f}: beat({sid}, "{w}"): Zeit des Wortes ist unsicher ({u["grund"]}, zwischen {u["von"]} und {u["bis"]} s)')
             ende, bild = e["shots"][sid - 1]["b"], T.frame(found[nth]["s"])
             if ende - bild < 12 and m.group(0) not in txt.split("flashes")[0]:
                 b.warnings.append(f'{f}: beat({sid}, "{w}") at f{bild} is only {ende - bild}f before shot end (risks landing inside crossfade)')
