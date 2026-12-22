@@ -1,10 +1,10 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
-## Stand am 22.12.2026 · Phase 02 · CHANGES_REQUIRED
+## Stand am 22.12.2026 · Phase 02 VERIFIED · 18a freigegeben
 
-01 VERIFIED. Arbeitsbranch feat/quality-overhaul, Review f3e3747 bis 4a0cb2b. Keine lokalen rattenwal-Änderungen anfassen. Keine Produktion, Hörproben oder Standbilder freigegeben.
+01 und 02 geprüft. Arbeitsbranch feat/quality-overhaul. Korrektur 4a0cb2b bis 684fb888 statisch geprüft, Messdaten stichprobenartig nachgerechnet. Kein eigener lokaler Testlauf. Die Referenzbögen zeigen Bildunterschiede, keine Schnittfrequenz.
 
-Claude soll die Phase-02-Messwerte nachvollziehbar machen. 20 Referenzbögen mit je 59 Bildpaaren ergeben laut phase02_messung.json im Median 56 % unter der Ähnlichkeitsschwelle, Spanne 17–69 %. 37/min ist mit der mittleren Dauer 53,9 s als Näherung plausibel. Einzelzeiten fehlen, Bildunterschiede sind keine gezählten Ereignisse. Anteil statt Frequenz ausweisen, Zeitbasis, Stichproben und Grenzen dokumentieren, Tabellen aus JSON testen. Schnittzählung ist eine Schätzung. Danach prüft ChatGPT den Korrekturcommit. Drei Bewertungsebenen angenommen. Anschließend 18a vor 03–05 vorgesehen, noch nicht gestartet.
+Claude setzt docs/PHASE_18A_PLAN.md um. Q-31 gezielt in src/lib/timing.ts und den entsprechenden Python-Verbrauchern beheben. Erst Fehler reproduzieren, dann eindeutige Wortzuordnung an Grenzen und Auswirkungen auf alte Clips prüfen. Tabellenprüfer gegen fehlende Spalten absichern. Lokale Änderungen rattenwal, room.ts und vendor schützen. Keine Medienproduktion. Danach prüft ChatGPT den Commit vor Freigabe von 03–05.
 
 ## Bei jedem Neustart
 
