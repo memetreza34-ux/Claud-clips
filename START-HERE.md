@@ -1,12 +1,12 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
-## Stand am 22.12.2026 · Phase 01 · IN_PROGRESS
+## Stand am 22.12.2026 · Phase 01 geprüft · Phase 02 freigegeben
 
-Arman meldet, dass Claude lokal an Phase 01 arbeitet. Ausgangspunkt auf main war b71b70e. Der vorgeschlagene Branch feat/quality-overhaul war beim Anlegen dieser Übergabe auf GitHub noch nicht sichtbar. Kein geprüfter Phase-01-Commit. Auftrag nicht doppelt starten.
+Arbeitsbranch feat/quality-overhaul, geprüft gegen c1ab5e4 bis f3e3747 (25 Dateien). Für den Projektstand diesen Branch lesen. main enthält die Übergabe. Lokale rattenwal-Änderungen auf dem Mac unangetastet lassen.
 
-**Nächster Schritt für ChatGPT** – Claudes Bericht und aktuellen GitHub-Branch prüfen. Tatsächlichen Diff, Tests und offene Punkte mit dem Auftrag abgleichen. Bei Lücken einen Korrekturprompt schreiben, sonst Phase 01 bestätigen und den kopierfertigen Prompt für Phase 02 liefern.
+Phase 01 VERIFIED für Regeln und Vorlagen. GitHub-Diffübersicht, zentrale Dokumente, Sprachvorlagen und Skriptänderungen statisch geprüft. Keine lokalen Tests durch ChatGPT. Q-01 Sprachschutz im Code bleibt offen für Phase 14. Claudes separater Bericht Punkt 7 lag ChatGPT nicht vor.
 
-**Nächster Schritt für Claude** – Laufende Phase 01 abschließen. Aktive Regeln, Vorlagen und Einstiegspunkte abgleichen, Widersprüche bereinigen, historische Projekte erhalten. Architektur, gemeinsame Engine und WhaleFullShort vergleichen. Einschränkungen mit Fundstellen dokumentieren, noch keine große Migration. Tests, Gegenargumente, Branch und Commit melden. In AGENTS.md und CLAUDE.md (falls vorhanden) auf START-HERE.md auf main verweisen. Bestehende lokale Änderungen schützen.
+Nächster Auftrag an Claude: Phase 02 Referenzanalyse und Qualitätsmaßstäbe anhand bestehender Materialien. START-HERE.md auf main in AGENTS.md und CLAUDE.md verlinken, Roadmap nachziehen. Q-02 als Gegenprobe nutzen, vorerst keinen Skriptprüfer ändern. Keine Produktion. Anschließend ChatGPT den neuen Commit und Bericht prüfen lassen. Phase 03 wartet.
 
 ## Bei jedem Neustart
 
