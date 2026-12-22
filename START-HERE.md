@@ -1,12 +1,10 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
-## Stand am 22.12.2026 · Phase 01 geprüft · Phase 02 freigegeben
+## Stand am 22.12.2026 · Phase 02 · CHANGES_REQUIRED
 
-Arbeitsbranch feat/quality-overhaul, geprüft gegen c1ab5e4 bis f3e3747 (25 Dateien). Für den Projektstand diesen Branch lesen. main enthält die Übergabe. Lokale rattenwal-Änderungen auf dem Mac unangetastet lassen.
+01 VERIFIED. Arbeitsbranch feat/quality-overhaul, Review f3e3747 bis 4a0cb2b. Keine lokalen rattenwal-Änderungen anfassen. Keine Produktion, Hörproben oder Standbilder freigegeben.
 
-Phase 01 VERIFIED für Regeln und Vorlagen. GitHub-Diffübersicht, zentrale Dokumente, Sprachvorlagen und Skriptänderungen statisch geprüft. Keine lokalen Tests durch ChatGPT. Q-01 Sprachschutz im Code bleibt offen für Phase 14. Claudes separater Bericht Punkt 7 lag ChatGPT nicht vor.
-
-Nächster Auftrag an Claude: Phase 02 Referenzanalyse und Qualitätsmaßstäbe anhand bestehender Materialien. START-HERE.md auf main in AGENTS.md und CLAUDE.md verlinken, Roadmap nachziehen. Q-02 als Gegenprobe nutzen, vorerst keinen Skriptprüfer ändern. Keine Produktion. Anschließend ChatGPT den neuen Commit und Bericht prüfen lassen. Phase 03 wartet.
+Claude soll die Phase-02-Messwerte nachvollziehbar machen. 20 Referenzbögen mit je 59 Bildpaaren ergeben laut phase02_messung.json im Median 56 % unter der Ähnlichkeitsschwelle, Spanne 17–69 %. Die Umrechnung auf 37/min ist ohne Zeitbasis nicht nachprüfbar. Anteil statt Frequenz ausweisen, Zeitbasis, Stichproben und Grenzen dokumentieren, Tabellen aus JSON testen. Schnittzählung ist eine Schätzung. Danach prüft ChatGPT den Korrekturcommit. Drei Bewertungsebenen angenommen. Anschließend 18a vor 03–05 vorgesehen, noch nicht gestartet.
 
 ## Bei jedem Neustart
 
