@@ -5,7 +5,7 @@ Stand 2026-12-22, Commit-Basis `c1ab5e4`. Regeln: [PRODUCTION_STANDARD.md](PRODU
 ## 1. Datenfluss
 
 ```
-SCRIPT.md ──tts.py──> voice.wav, lines.json ──words.py──> words.json
+SCRIPT.md ──tts.py──> voice.wav, lines.json (+ takes.json: Herkunft, für --redo) ──words.py──> words.json
                                   │                          │
              new_short.py --shots └──> shots.json ───────────┤
                                                              v

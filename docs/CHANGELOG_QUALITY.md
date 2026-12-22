@@ -1,5 +1,13 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 04b: Letzte Korrektur der Freigaben (2026-12-22, REVIEW_REQUIRED)
+
+- Produktionssperre: nur Abschnitt 0, genau eine vollständige Statuszeile, echtes Datum bis heute. Widerruf, Zusätze und kaputte Datei zählen als gesperrt
+- `Freigabe-Text:` bindet jetzt auch Sprache, benutzte Aussprache und ausgeschriebene Jahreszahlen. Unbenutzte Einträge zählen nicht
+- neu `sprechtext.py`: Prüfer und `tts.py` bilden die Sprechfassung an derselben Stelle. `tts.py` spricht den geprüften Text, ohne die Datei neu zu lesen
+- neu `takes.json`: `--redo` spricht geänderte Zeilen neu und hält an, wenn Vorlage, Modell oder Einstellungen nicht passen
+- neu `PHASE_14A_ANALYSE.md`. Kein Verweis auf den alten Codex-Klon gefunden
+
 ## Phase 04, Korrektur nach Gegenprüfung (2026-12-22, REVIEW_REQUIRED)
 
 - Freigabe: nur noch genau „Freigabe: Arman, JJJJ-MM-TT“ mit echtem Datum. Verneinte, doppelte und zukünftige Angaben gelten nicht

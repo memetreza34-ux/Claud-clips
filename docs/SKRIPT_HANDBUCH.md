@@ -18,7 +18,7 @@ Alles steht in `projects/<name>/SCRIPT.md` (Vorlage 2):
 7. **Fakten** Zeile für Zeile (Abschnitt 9).
 8. `python3 scripts/script_check.py projects/<name>`: FAIL beheben, WARN ansehen.
 9. **Gegenlesen** mit den REVIEW-Fragen. Ehrliche Notizen, auch „schwach“.
-10. **Arman gibt frei.** Erst nach seinem Ja im Chat `Freigabe:` und `Freigabe-Text:` eintragen. Ändert sich danach ein Wort, gilt die Freigabe nicht mehr.
+10. **Arman gibt frei.** Erst nach seinem Ja im Chat `Freigabe:` und `Freigabe-Text:` eintragen. Ändert sich danach ein Wort oder eine benutzte Aussprache, gilt die Freigabe nicht mehr.
 
 ## 2. Erzählformen
 

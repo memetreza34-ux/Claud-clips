@@ -25,6 +25,8 @@ import unicodedata
 from datetime import date
 from pathlib import Path
 
+from sprechtext import pronunciation, sprechfassung
+
 ROOT = Path(__file__).resolve().parents[1]
 # Skripte von vor „Vorlage: 2“. Abgeschlossene Liste: Alles andere ohne Kennzeichnung ist ein Fehler, kein Altprojekt.
 ALTBESTAND = frozenset("bats bibtest gertie gestank kprobe looktest millenium pigeon ratten rattenschwanz toast toastlang toastrick whale".split())
@@ -275,45 +277,59 @@ def aufbau(text: str, streng: bool) -> list[Befund]:
     return out
 
 
-def fingerabdruck(lines: list[str]) -> str:
-    """Kennung des Sprechertexts. Jedes geänderte Wort oder Satzzeichen ändert sie, neue Zeilenumbrüche nicht."""
-    return hashlib.sha256(unicodedata.normalize("NFC", " ".join(" ".join(lines).split())).encode()).hexdigest()[:12]
+def heute() -> date:
+    return date.today()
+
+
+def vergangen(tag: str) -> bool:
+    """JJJJ-MM-TT, das es im Kalender gibt und das nicht in der Zukunft liegt"""
+    try:
+        return bool(re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", tag)) and date.fromisoformat(tag) <= heute()
+    except ValueError:
+        return False
+
+
+def fingerabdruck(lines: list[str], say: dict[str, str] | None = None, sprache: str = "de") -> str:
+    """Kennung von Text, Sprache und Sprechfassung. Jedes geänderte Wort oder Satzzeichen und jede Aussprache, die im Text
+    vorkommt, ändert sie. Neue Zeilenumbrüche und unbenutzte Aussprache-Einträge nicht."""
+    teile = [sprache] + [" ".join(" ".join(x).split()) for x in (lines, [sprechfassung(l, say or {}, sprache) for l in lines])]
+    return hashlib.sha256(unicodedata.normalize("NFC", "\n".join(teile)).encode()).hexdigest()[:12]
 
 
 def freigabe(text: str, zusatz: str, lines: list[str], streng: bool) -> list[Befund]:
     """zusatz = Inhalt von FREIGABE.txt. Es zählt genau eine Freigabe, egal in welcher der beiden Dateien."""
     quelle = text.split("## Voice-over", 1)[0] + "\n" + zusatz
     zeile, bindung = (re.findall(rf"^(?:[^\w\n]|_)*{n}(?:[^\w\n]|_)*:.*$", quelle, re.M | re.I) for n in ("Freigabe", "Freigabe-Text"))
-    soll = fingerabdruck(lines)
+    soll = fingerabdruck(lines, pronunciation(text), language(text))
     m = re.fullmatch(r"Freigabe: Arman, ([0-9]{4}-[0-9]{2}-[0-9]{2})", zeile[0].strip()) if len(zeile) == 1 else None
-    try:
-        tag = date.fromisoformat(m[1]) if m else None
-    except ValueError:
-        tag = None
     if not zeile or [z.strip() for z in zeile] == ["Freigabe: offen"]:
         return [(FAIL if streng else INFO, "Freigabe", f"noch offen, Fingerabdruck dieses Textes: {soll}")]
     if len(zeile) > 1 or len(bindung) > 1:
         fehler = "mehrere Freigabe-Zeilen, es darf nur eine geben"
     elif not m:
         fehler = f"„{kurz(zeile[0].strip(), 50)}“ ist keine Freigabe, erwartet genau „Freigabe: Arman, JJJJ-MM-TT“"
-    elif not tag or tag > date.today():
+    elif not vergangen(m[1]):
         fehler = f"Datum {m[1]} gibt es nicht oder liegt in der Zukunft"
     elif not bindung:
         fehler = "Zeile „Freigabe-Text:“ fehlt, die Freigabe gehört zu keinem bestimmten Text"
     elif bindung[0].strip() != f"Freigabe-Text: {soll}":
-        fehler = f"Sprechertext passt nicht zur Freigabe vom {m[1]}, Arman muss ihn neu freigeben (jetzt {soll})"
+        fehler = f"Sprechertext oder Aussprache passt nicht zur Freigabe vom {m[1]}, Arman muss ihn neu freigeben (jetzt {soll})"
     else:
         return []
     return [(FAIL if streng else WARN, "Freigabe", fehler)]
 
 
 def sperre() -> list[Befund]:
-    """Produktionssperre aus PRODUCTION_STANDARD Abschnitt 0. Unklarer oder fehlender Status zählt als gesperrt."""
+    """Produktionssperre, nur aus PRODUCTION_STANDARD Abschnitt 0. Offen ist sie allein, wenn dort genau eine Statuszeile steht und
+    sie vollständig „**Status: AUFGEHOBEN (JJJJ-MM-TT)**“ lautet. Alles andere zählt als gesperrt. Aufheben darf nur Arman."""
     try:
-        status = re.findall(r"^\*\*Status: (.*?)\*\*", (ROOT / "docs/PRODUCTION_STANDARD.md").read_text(encoding="utf-8"), re.M)
-    except OSError:
-        status = []
-    if len(status) == 1 and re.fullmatch(r"AUFGEHOBEN \([0-9]{4}-[0-9]{2}-[0-9]{2}\)", status[0]):
+        text = (ROOT / "docs/PRODUCTION_STANDARD.md").read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        text = ""
+    teile = re.findall(r"^## 0\..*\n((?:(?!## ).*\n?)*)", text, re.M)
+    status = re.findall(r"^.*\bstatus\W*:.*$", teile[0], re.M | re.I) if len(teile) == 1 else []
+    m = re.fullmatch(r"\*\*Status: AUFGEHOBEN \((.{10})\)\*\*", status[0].rstrip()) if len(status) == 1 else None
+    if m and vergangen(m[1]) and not re.search(r"widerruf|<!--|```|~~", teile[0], re.I):
         return []
     return [(FAIL, "Produktionssperre", "aktiv, keine neue Sprachaufnahme (docs/PRODUCTION_STANDARD.md Abschnitt 0)")]
 
@@ -427,9 +443,10 @@ def pruefen(text: str, andere: dict[str, list[str]] | None = None, dauer: float 
         out.append((INFO, "Vorlage", "älteres Skript: Thema, Erzählweg, Einstiege und Szenen NICHT GEPRÜFT"))
         out += fakten_alt(text, streng)
     out += freigabe(text, zusatz, lines, streng)
-    anders = [z.lstrip("- ").strip() for z in section(text, "Pronunciation").splitlines() if "=" in z and "[" not in z]
-    if streng and anders:
-        out.append((REVIEW, "Aussprache", f"wird anders gesprochen als geschrieben, nicht Teil der Freigabe: {'; '.join(anders)}"))
+    say = pronunciation(text)
+    anders = [f"{a} = {b}" for a, b in say.items() if any(re.search(rf"\b{re.escape(a)}\b", l) for l in lines)] if language(text) == "de" else []
+    if anders:
+        out.append((REVIEW, "Aussprache", f"wird anders gesprochen als geschrieben, Teil der Freigabe: {'; '.join(anders)}"))
     out += sprache(lines) + absaetze(text) + vergleich(lines, andere or {}) + gegenlesen(text, lines)
     return out
 
@@ -460,15 +477,15 @@ def gesprochen(projekt: Path, lines: list[str]) -> float | None:
         return None
 
 
-def datei_pruefen(skript: Path, streng: bool = False) -> list[Befund]:
-    """Der eine Weg für Kommandozeile und tts.py"""
+def datei_pruefen(skript: Path, streng: bool = False) -> tuple[list[Befund], str]:
+    """Der eine Weg für Kommandozeile und tts.py. Gibt den geprüften Text mit zurück, damit niemand die Datei danach neu liest."""
     p = skript.resolve().parent
     try:
         text = skript.read_text(encoding="utf-8")
         zusatz = (p / "FREIGABE.txt").read_text(encoding="utf-8") if (p / "FREIGABE.txt").exists() else ""
     except (OSError, UnicodeDecodeError) as e:
-        return [(FAIL, "Datei", f"{skript} nicht lesbar: {e}")]
-    return (sperre() if streng else []) + pruefen(text, fruehere(p, language(text)), gesprochen(p, voice_lines(text)), streng, p.name in ALTBESTAND, zusatz)
+        return [(FAIL, "Datei", f"{skript} nicht lesbar: {e}")], ""
+    return (sperre() if streng else []) + pruefen(text, fruehere(p, language(text)), gesprochen(p, voice_lines(text)), streng, p.name in ALTBESTAND, zusatz), text
 
 
 def main() -> None:
@@ -486,7 +503,7 @@ def main() -> None:
             print(f"{t:6.1f} s  " + (f"line {hit['id']} ({hit['start']:.1f}-{hit['end']:.1f} s): {hit['text']}" if hit else "no line"))
         return
 
-    funde = datei_pruefen(a.project / "SCRIPT.md", a.vor_stimme)
+    funde, _ = datei_pruefen(a.project / "SCRIPT.md", a.vor_stimme)
     for stufe in (FAIL, WARN, INFO, REVIEW):
         for s, bereich, m in funde:
             if s == stufe:

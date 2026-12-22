@@ -1,8 +1,11 @@
 """Skriptprüfer (Q-02): künstliche Skripte, dazu die Vorlagen und die vorhandenen Clips aus dem Git. Kein Netz, keine Stimme."""
+import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 from unittest import mock
 
@@ -10,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import make_clip as M  # noqa: E402
 import script_check as S  # noqa: E402
+from sprechtext import pronunciation, sprechfassung  # noqa: E402
 
 try:
     import tts
@@ -185,12 +189,39 @@ class Freigabe(unittest.TestCase):
         ohne = {p.parent.name for p in (ROOT / "projects").glob("*/SCRIPT.md") if not S.kopf(p.read_text(), "Vorlage")}
         self.assertEqual(ohne, set(S.ALTBESTAND))
 
-    def test_sperre_gilt_auch_bei_unklarem_status(self):
-        with tempfile.TemporaryDirectory() as d, mock.patch.object(S, "ROOT", Path(d)):
-            self.assertTrue(S.sperre()); (Path(d) / "docs").mkdir()
-            for t, frei_ in (("**Status: AKTIV** (x)", 0), ("", 0), ("**Status: AUFGEHOBEN**", 0), ("**Status: AUFGEHOBEN (2027-01-05)**", 1), ("**Status: AUFGEHOBEN (2027-01-05)**\n**Status: AKTIV**", 0)):
-                (Path(d) / "docs/PRODUCTION_STANDARD.md").write_text(t)
-                with self.subTest(t): self.assertEqual(not S.sperre(), bool(frei_))
+    def test_aussprache_gehoert_zur_freigabe(self):
+        text = TEXT.replace("Bäcker", "Lytle") + " Es war 1943."
+        def gilt(neu, sprache="Deutsch"):
+            say = lambda z: f"## Pronunciation\n{z}\n\n## Voice-over"
+            alt = "Freigabe: Arman, 2026-12-01\nFreigabe-Text: " + S.fingerabdruck(text.splitlines(), {"Lytle": "Leitel"})
+            t = skript(kopf=f"Format: {sprache}\nVorlage: 2\nWahrheit: erklärt\n{alt}", text=text).replace("## Voice-over", say(neu))
+            return not [1 for s, b, _ in S.pruefen(t, streng=True) if s == S.FAIL and b == "Freigabe"]
+        for neu in ("- Lytle = Leitel", "Lytle=Leitel", "- Lytle = Leitel\n- Florence = Florenz"):
+            with self.subTest(neu): self.assertTrue(gilt(neu))
+        for neu in ("- Lytle = Lüttel", "", "- Lytle = Leitel\n- Kiste = Leiter", "- Lytle = Leitel\n- 1943 = damals"):
+            with self.subTest(neu): self.assertFalse(gilt(neu))
+        self.assertFalse(gilt("- Lytle = Leitel", "English"))
+
+    def test_sprechfassung(self):
+        self.assertEqual(sprechfassung("Lytle, 1943.", {"Lytle": r"Lei\1tel"}, "de"), r"Lei\1tel, neunzehnhundertdreiundvierzig.")
+        self.assertEqual(sprechfassung("Lytle, 1943.", {"Lytle": "Leitel"}, "en"), "Lytle, 1943.")
+        self.assertEqual(pronunciation("## Pronunciation\n- a = b\n = leer\n\n## Voice-over\nc = d"), {"a": "b"})
+
+    def test_produktionssperre(self):
+        weg, titel = "**Status: AUFGEHOBEN (2027-01-05)**", "## 0. Produktionssperre\n\n"
+        def offen(inhalt, tag=date(2027, 1, 6)):
+            with tempfile.TemporaryDirectory() as d, mock.patch.object(S, "ROOT", Path(d)), mock.patch.object(S, "heute", return_value=tag):
+                if inhalt is not None: (Path(d) / "docs").mkdir(); (Path(d) / "docs/PRODUCTION_STANDARD.md").write_bytes(inhalt if isinstance(inhalt, bytes) else inhalt.encode())
+                return not S.sperre()
+        voll = lambda s: "# Titel\n\n" + titel + s + "\n\nSolange hier AKTIV steht: nichts.\n\n## 1. Rest\n"
+        self.assertTrue(offen(voll(weg))); self.assertTrue(offen(voll(weg), date(2027, 1, 5))); self.assertFalse(offen(voll(weg), date(2027, 1, 4)))
+        for s in ("2026-99-99", "2026-02-31", "2999-12-01", "2027-1-5", "Datum"):
+            with self.subTest(s): self.assertFalse(offen(voll(f"**Status: AUFGEHOBEN ({s})**")))
+        for s in ("", "**Status: AKTIV** (x)", "**Status: AUFGEHOBEN**", weg + " WIDERRUFEN", weg + "\nWiderrufen am 2027-01-06", weg + "\n**Status: AKTIV**", weg + "\n" + weg,
+                  "Status: AKTIV\n" + weg, "- " + weg, "nicht " + weg, "<!--\n" + weg + "\n-->", "```\n" + weg + "\n```", "~~" + weg + "~~"):
+            with self.subTest(s): self.assertFalse(offen(voll(s)))
+        for s in (None, b"\xff\xfe", weg, "## 7. Anderes\n\n" + weg, voll("**Status: AKTIV**") + weg, voll("") + weg, voll(weg) + voll(weg)):
+            with self.subTest(s): self.assertFalse(offen(s))
 
 
 class ModellGeladen(Exception): pass
@@ -204,10 +235,11 @@ class DirekterTtsAufruf(unittest.TestCase):
         attrappen = {n: mock.MagicMock() for n in ("mlx", "mlx.core", "mlx_audio", "mlx_audio.tts", "mlx_audio.tts.utils", "mlx_audio.utils", "piper", "kokoro_onnx")}
         attrappen["mlx_audio.tts.utils"].load_model = attrappen["piper"].PiperVoice.load = attrappen["kokoro_onnx"].Kokoro = laden
         with tempfile.TemporaryDirectory() as d:
-            p = Path(d) / name; p.mkdir(); (p / "SCRIPT.md").write_text(text)
+            p = Path(d) / name; p.mkdir(); (p / "SCRIPT.md").write_text(text); (p / "ref.wav").write_bytes(b"x"); (p / "ref.txt").write_text("x")
             if zusatz: (p / "FREIGABE.txt").write_text(zusatz)
             with mock.patch.dict(sys.modules, attrappen), mock.patch.object(S, "sperre", return_value=[(S.FAIL, "Produktionssperre", "aktiv")] if gesperrt else []), \
-                    mock.patch.object(sys, "argv", ["tts.py", str(p / "SCRIPT.md"), str(p / "voice")]):
+                    mock.patch.dict(os.environ), \
+                    mock.patch.object(sys, "argv", ["tts.py", str(p / "SCRIPT.md"), str(p / "voice"), "--ref", str(p / "ref.wav")]):
                 try: tts.main()
                 except ModellGeladen: return "Modell"
                 except SystemExit as e:
@@ -230,6 +262,58 @@ class DirekterTtsAufruf(unittest.TestCase):
             r = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/tts.py"), d + "/SCRIPT.md", d + "/voice"], capture_output=True, text=True)
             self.assertEqual(r.returncode, 1); self.assertIn("Keine Stimme erzeugt", r.stderr); self.assertFalse(Path(d, "voice").exists())
             if S.sperre(): self.assertIn("Produktionssperre", r.stderr)
+
+
+@unittest.skipIf(FEHLT, FEHLT)
+class Redo(unittest.TestCase):
+    """--redo mit Attrappe und künstlichem Ton: Was wird neu gesprochen, was bleibt, wann hält es an?"""
+    def setUp(self):
+        d = tempfile.TemporaryDirectory(); self.addCleanup(d.cleanup); self.p = Path(d.name); self.gesagt, self.geladen = [], 0
+        (self.p / "ref.wav").write_bytes(b"A"); (self.p / "ref.txt").write_text("a"); self.sprich("Eins Lytle.", "Zwei.", "Drei."); self.assertEqual(len(self.gesagt), 3)
+
+    def sprich(self, *zeilen, arg=(), say="Lytle = Leitel", sprache="Deutsch", waehrend=None):
+        import numpy as np
+        self.gesagt, self.geladen = [], 0
+        text, datei = f"Format: {sprache}\n\n## Pronunciation\n{say}\n\n## Voice-over\n" + "\n".join(zeilen), self.p / "SCRIPT.md"
+        def ton(text, **_): self.gesagt.append(text); return [mock.Mock(audio=np.full(2400, 0.1 * len(self.gesagt), "float32"), sample_rate=24000)]
+        def laden(*_): self.geladen += 1; return mock.Mock(sample_rate=24000, generate=ton)
+        def geprueft(*_, **__): datei.write_text(waehrend or text); return [], text
+        m = {n: mock.MagicMock() for n in ("mlx", "mlx.core", "mlx_audio", "mlx_audio.tts", "mlx_audio.tts.utils", "mlx_audio.utils", "kokoro_onnx", "piper")}
+        m["mlx_audio.tts.utils"].load_model = laden
+        with mock.patch.dict(sys.modules, m), mock.patch.dict(os.environ), mock.patch.object(S, "datei_pruefen", geprueft), mock.patch("builtins.print"), \
+                mock.patch.object(sys, "argv", ["tts.py", str(datei), str(self.p / "voice"), "--ref", str(self.p / "ref.wav"), *arg]): tts.main()
+
+    def halt(self, wort, *zeilen, **k):
+        vorher = {f.name: f.read_bytes() for f in (self.p / "voice").iterdir()}
+        with self.assertRaises(SystemExit) as e: self.sprich(*(zeilen or ("Eins Lytle.", "Zwei.", "Drei.")), **k)
+        self.assertIn(wort, str(e.exception.code)); self.assertEqual((self.geladen, self.gesagt), (0, [])); self.assertEqual({f.name: f.read_bytes() for f in (self.p / "voice").iterdir()}, vorher)
+
+    def test_nur_die_gewuenschte_zeile_auch_mit_anderem_seed(self):
+        self.sprich("Eins Lytle.", "Zwei.", "Drei.", arg=("--redo", "1", "--seed", "9")); self.assertEqual(self.gesagt, ["Zwei."])
+        self.sprich("Eins Lytle.", "Zwei.", "Drei.", arg=("--redo", "2")); self.assertEqual(self.gesagt, ["Drei."])  # Herkunft gilt weiter
+
+    def test_geaenderte_sprechfassung_wird_neu_gesprochen(self):
+        self.sprich("Eins Lytle.", "Zwei.", "Drei.", arg=("--redo", "1"), say="Lytle = Lüttel"); self.assertEqual(self.gesagt, ["Eins Lüttel.", "Zwei."])
+        self.sprich("Eins Lytle.", "Zwei.", "Vier.", "Fünf.", arg=("--redo", "1"), say="Lytle = Lüttel\nPaul = Pol"); self.assertEqual(self.gesagt, ["Zwei.", "Vier.", "Fünf."])
+
+    def test_andere_einstellungen_halten_vor_dem_modell(self):
+        for wort, k in (("sprache", {"sprache": "English"}), ("max_pause", {"arg": ("--redo", "1", "--max-pause", "0.3")}), ("speed", {"arg": ("--redo", "1", "--speed", "1")}),
+                        ("modell", {"arg": ("--redo", "1", "--engine", "piper")}), ("nur die Zeilen", {"arg": ("--redo", "7")})):
+            with self.subTest(wort): self.halt(wort, **{"arg": ("--redo", "1"), **k})
+        with mock.patch.object(tts, "QWEN", "anderes/modell"): self.halt("modell", arg=("--redo", "1"))
+        (self.p / "ref.wav").write_bytes(b"B"); self.halt("vorlage", arg=("--redo", "1"))
+
+    def test_unbekannte_herkunft_haelt_an(self):
+        v = self.p / "voice"
+        for datei, inhalt in (("voice.wav", b"fremd"), ("lines.json", b"[]"), ("takes.json", b"{"), ("takes.json", b"[]"), ("takes.json", None)):
+            alt = (v / datei).read_bytes()
+            (v / datei).unlink() if inhalt is None else (v / datei).write_bytes(inhalt)
+            with self.subTest(datei=datei, inhalt=inhalt): self.halt("Herkunft", arg=("--redo", "1"))
+            (v / datei).write_bytes(alt)
+
+    def test_gesprochen_wird_der_gepruefte_text(self):
+        self.sprich("Geprüft.", waehrend="Format: Deutsch\n\n## Voice-over\nHeimlich geändert."); self.assertEqual(self.gesagt, ["Geprüft."])
+        self.assertEqual([l["text"] for l in json.loads((self.p / "voice/lines.json").read_text())], ["Geprüft."])
 
 
 class AktiveAnleitungen(unittest.TestCase):

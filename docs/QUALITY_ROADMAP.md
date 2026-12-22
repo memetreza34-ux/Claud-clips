@@ -19,7 +19,7 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 11 | Kameraführung und Perspektiven | OPEN | Q-07, Q-09, Q-33, Q-34 |
 | 12 | Bewegung, Physik und Animation | OPEN | |
 | 13 | Schnitt, Übergänge und Timing | OPEN | Q-10 |
-| 14 | Stimme und Sprachqualität | OPEN | Q-03, Q-04, Q-24 |
+| 14 | Stimme und Sprachqualität | OPEN | Q-03, Q-04, Q-24, [Ausgangsanalyse](PHASE_14A_ANALYSE.md) |
 | 15 | Sounddesign und Musik | OPEN | Q-18, Q-19, Q-32 |
 | 16 | Untertitel und Typografie | OPEN | |
 | 17 | Rendergeschwindigkeit und Creditverbrauch | OPEN | Q-16 |
