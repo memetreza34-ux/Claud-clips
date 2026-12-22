@@ -1,7 +1,7 @@
 """The whole clip in three commands. Claude writes only SCRIPT.md and shots.json; everything else runs here, locally.
 
 usage:
-  python3 scripts/make_clip.py <name> new --title "..."   # scaffold (scripts/new_short.py), then write SCRIPT.md
+  python3 scripts/make_clip.py <name> new --title "..."   # scaffold (scripts/new_short.py), then fill SCRIPT.md (docs/SKRIPT_HANDBUCH.md)
   python3 scripts/make_clip.py <name> voice               # script check, voice (cloned), word timings, shots.json rows
   python3 scripts/make_clip.py <name> sheet               # pre-flight + one still per shot -> out/<name>_test/sheet.jpg
   python3 scripts/make_clip.py <name> look                # Blender still per shot + look check vs. Ricks Clips
@@ -141,7 +141,7 @@ def main() -> None:
     if step == "new":
         run("python3", "scripts/new_short.py", name, *rest)
     elif step == "voice":
-        run("python3", "scripts/script_check.py", str(proj), ok_fail=True)
+        run("python3", "scripts/script_check.py", str(proj), "--vor-stimme")  # stops here: no voice for an unapproved or broken script
         run(QPY, "scripts/tts.py", str(proj / "SCRIPT.md"), str(proj / "voice"))
         run("python3", "scripts/words.py", str(proj / "voice"))
         run("python3", "scripts/new_short.py", name, "--shots")

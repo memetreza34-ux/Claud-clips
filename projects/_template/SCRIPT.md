@@ -1,28 +1,78 @@
-# "[Title]" - script v1
+# "[Title]" - Skript v1
 
-Format: Short 9:16, Deutsch, 51-70 s, Armans geklonte Stimme (Qwen3-TTS), ein Erzähler, Aufhänger im ersten Bild, kein Intro, kein Outro.
+Format: Short 9:16, Deutsch, 51-70 s, Armans geklonte Stimme (Qwen3-TTS), ein Erzähler.
+Vorlage: 2
+Wahrheit: [wahr | erklärt | hypothetisch | fiktional]
+Freigabe: offen
 
-Die Zeile `Format:` muss "Deutsch" enthalten, sonst nimmt `scripts/tts.py` die englische Stimme.
-Regeln: `docs/PRODUCTION_STANDARD.md`. Prüfen mit `python3 scripts/script_check.py projects/<name>`: Länge, Platzhalter,
-Fakten und Posting müssen stimmen, der Rest sind Hinweise. Arman gibt das Skript frei, erst dann kommt die Stimme.
+Handbuch: `docs/SKRIPT_HANDBUCH.md` (Reihenfolge: Abschnitt 1). `Format:` muss "Deutsch" enthalten, sonst nimmt `scripts/tts.py` die englische Stimme.
+Andere Länge als im Standard nur mit Armans Ja: Kopfzeile `Länge: 30-45 s`. Prüfen: `python3 scripts/script_check.py projects/<name>`.
+Nach Armans Ja: `Freigabe: Arman, JJJJ-MM-TT`.
 
-## Facts and sources
-- [Fact] ([source])
-- [Fact] ([source])
+## Thema
+- Frage: [der eine Satz, den ein Freund stellen würde]
+- Interesse: [warum will man die Antwort?]
+- Überraschung: [welche Annahme bricht?]
+- Sichtbare Handlung: [wer tut was, und was ist danach anders?]
+- Nähe zu früheren Clips: [ähnlich zu ... / neu, weil ...]
+- Entscheidung: [weiter, weil ... Stärkster Grund dagegen: ...]
 
-Source: [link]
-- [ ] Key facts checked against a primary source: [which one]
+## Erzählweg
+- Form: [eine oder mehrere aus dem Handbuch, Abschnitt 2]
+- Warum hier: [Grund aus diesem Thema]
+- Verworfen: [andere Form, und warum sie schlechter passt]
 
-## Aufbau
-Nach `docs/RICK_REZEPT.md` Abschnitt 2. Fließtext in kurzen Sätzen, keine Pflichtfloskeln.
-2-4 dichte Orte, dafür viele Winkel, Gegenstände und Handlungen (`SHOTS.md`).
+## Einstiege
+- A ([Mechanismus]): [Text]
+- B ([anderer Mechanismus]): [Text]
+- C ([anderer Mechanismus]): [Text]
+- Gewählt: [Buchstabe, weil ...]
+
+## Fakten
+Arten: Tatsache, Zahl, Zitat, umstritten, vereinfacht, hypothetisch, Spielszene, Gag. Typ: Hauptquelle oder Nebenquelle.
+
+| Zeile | Aussage | Art | Quelle und Fundstelle | Typ | Geprüft |
+|---|---|---|---|---|---|
+| 1 | [Aussage] | Tatsache | [Link, Seite oder Minute] | Hauptquelle | offen |
+
+## Szenen
+Eine Szene ist eine Veränderung. Mehrere Zeilen pro Szene und mehrere Bilder pro Zeile sind erlaubt, ebenso `### Szene 3 · ohne Text`.
+
+### Szene 1 · Zeile 1
+- Funktion: [wozu ist sie da?]
+- Handlung: [wer tut was womit? mehrere Bilder: a) b)]
+- Wer: [Figur oder Gegenstand]
+- Vorher: [Zustand]
+- Nachher: [sichtbar anderer Zustand]
+- Blick: [das Eine, das man sehen muss]
+- Bild zum Ton: [demonstriert | ergänzt | Kontrast | trägt allein | Zusatzwitz]
+- Reaktion:
+- Anschluss: [deshalb / aber ...]
+- Frage: [offen: ... / beantwortet: ...]
+
+## Welt
+- Figuren: [Rolle, was sie will, Eigenart]
+- Gegenstände: [Ding: Zustand 1 → Zustand 2]
+- Orte und Zeit: [vorhandene zuerst: src/sets/LIBRARY.md]
+- Maßstab und Regeln: [Vergleichsding, höchstens eine Ausnahme von der Physik]
+
+## Gegenlesen
+Ehrliche Notiz mit Schwächen, keine Note. Fragen dazu: `script_check.py`, Stufe REVIEW.
+- Hook:
+- Spannung:
+- Verständlichkeit:
+- Humor:
+- Originalität:
+- Bild:
+- Fakten:
 
 ## Posting
-Title: [under 60 characters, the hook in other words]
-Description: [one or two sentences, then the source link]
-Hashtags: #shorts #geschichte [topic]
+Title: [unter 60 Zeichen, verspricht nur, was der Clip hält]
+Description: [ein bis zwei Sätze, dann die Quelle]
+Hashtags: #shorts [Thema]
+
+## Pronunciation
+- [Wort] = [gesprochene Schreibweise]
 
 ## Voice-over
-[Erster Satz: der Aufhänger als Tatsache.]
-[Weiter nach dem Rezept, ein Satz pro Zeile.]
-[Letzter Satz: die Pointe.]
+[Sprechtext, eine Zeile pro Sprecheinheit. Zusammengehörige kurze Sätze in dieselbe Zeile. Dieser Abschnitt bleibt der letzte.]

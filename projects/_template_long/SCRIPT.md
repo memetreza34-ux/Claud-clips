@@ -1,46 +1,87 @@
-# "[Title]" - script v1 (long video)
+# "[Title]" - Skript v1
 
-Format: long video, 16:9, Deutsch, 6-12 minutes, about 3.1 words/s (Arman's cloned voice via Qwen3-TTS), one narrator
-who talks as "ich" and has opinions, chapters, cold open on the first frame, no intro jingle, a short outro line only.
+Format: long video, 16:9, Deutsch, 6-12 min, Armans geklonte Stimme (Qwen3-TTS), ein Erzähler.
+Vorlage: 2
+Wahrheit: [wahr | erklärt | hypothetisch | fiktional]
+Freigabe: offen
 
-Copy check: `python3 scripts/script_check.py projects/<name>` (it reads "long video" in the Format line and checks the
-long-form rules). Separate paragraphs in the voice-over with a blank line: every paragraph becomes one shot (2-8 s of
-speech each, one place, one action), so keep paragraphs short.
+Handbuch: `docs/SKRIPT_HANDBUCH.md` (Reihenfolge: Abschnitt 1). `Format:` muss "Deutsch" enthalten, sonst nimmt `scripts/tts.py` die englische Stimme.
+Andere Länge als im Standard nur mit Armans Ja: Kopfzeile `Länge: 30-45 s`. Prüfen: `python3 scripts/script_check.py projects/<name>`.
+Nach Armans Ja: `Freigabe: Arman, JJJJ-MM-TT`.
 
-Binding rules: `docs/PRODUCTION_STANDARD.md`. Length, placeholders, facts and posting must pass, the rest are hints.
+## Thema
+- Frage: [der eine Satz, den ein Freund stellen würde]
+- Interesse: [warum will man die Antwort?]
+- Überraschung: [welche Annahme bricht?]
+- Sichtbare Handlung: [wer tut was, und was ist danach anders?]
+- Nähe zu früheren Clips: [ähnlich zu ... / neu, weil ...]
+- Entscheidung: [weiter, weil ... Stärkster Grund dagegen: ...]
 
-## Facts and sources
-- [Fact] ([source])
+## Erzählweg
+- Form: [eine oder mehrere aus dem Handbuch, Abschnitt 2]
+- Warum hier: [Grund aus diesem Thema]
+- Verworfen: [andere Form, und warum sie schlechter passt]
 
-Sources: [links]
-- [ ] Key facts checked against a primary source: [which one]
+## Einstiege
+- A ([Mechanismus]): [Text]
+- B ([anderer Mechanismus]): [Text]
+- C ([anderer Mechanismus]): [Text]
+- Gewählt: [Buchstabe, weil ...]
 
-## Structure (long form of the short formula)
-1. **Cold open** (first 20-40 s): the most absurd moment of the whole story shown first, stated as a fact, then
-   "Wie konnte das passieren? Dafür müssen wir zurück nach ..." No logo, no "in diesem Video".
-2. **Chapters** (3-6, each 1-2 min, each a mini short): a setting line, escalation with quoted doubters, a "Moment, ...?"
-   question that is answered only in the NEXT chapter (open loop), a joke beat every 20-30 s.
-3. **Re-hook every 60-90 s**: a new question, a reveal or a cliffhanger ("Und genau da ging alles schief.").
-4. **"Die Sache ist die:"** explanation chapter with one everyday analogy ("Kennst du das ...?") and a diagram scene.
-5. **Payoff**: the ironic twist, then one line that loops back to the cold open; end on the last word.
-Every paragraph needs its own place or prop; reuse sets across chapters (same office, new props, new light).
+## Fakten
+Arten: Tatsache, Zahl, Zitat, umstritten, vereinfacht, hypothetisch, Spielszene, Gag. Typ: Hauptquelle oder Nebenquelle.
 
-## Chapters
-| # | Title | Question it opens | Answer in chapter |
-|---|---|---|---|
-| 1 | | | |
+| Zeile | Aussage | Art | Quelle und Fundstelle | Typ | Geprüft |
+|---|---|---|---|---|---|
+| 1 | [Aussage] | Tatsache | [Link, Seite oder Minute] | Hauptquelle | offen |
+
+## Kapitel
+Ein großer Bogen mit einer Hauptfrage, je Kapitel eine eigene. Formen dürfen wechseln, Kapitel dürfen ruhig enden (Handbuch, Abschnitt 7).
+
+| # | Titel | Frage | Form | Was ist danach anders? |
+|---|---|---|---|---|
+| 1 | | | | |
+
+## Szenen
+Eine Szene ist eine Veränderung. Mehrere Zeilen pro Szene und mehrere Bilder pro Zeile sind erlaubt, ebenso `### Szene 3 · ohne Text`.
+
+### Szene 1 · Zeile 1
+- Funktion: [wozu ist sie da?]
+- Handlung: [wer tut was womit? mehrere Bilder: a) b)]
+- Wer: [Figur oder Gegenstand]
+- Vorher: [Zustand]
+- Nachher: [sichtbar anderer Zustand]
+- Blick: [das Eine, das man sehen muss]
+- Bild zum Ton: [demonstriert | ergänzt | Kontrast | trägt allein | Zusatzwitz]
+- Reaktion:
+- Anschluss: [deshalb / aber ...]
+- Frage: [offen: ... / beantwortet: ...]
+
+## Welt
+- Figuren: [Rolle, was sie will, Eigenart]
+- Gegenstände: [Ding: Zustand 1 → Zustand 2]
+- Orte und Zeit: [vorhandene zuerst: src/sets/LIBRARY.md]
+- Maßstab und Regeln: [Vergleichsding, höchstens eine Ausnahme von der Physik]
+
+## Gegenlesen
+Ehrliche Notiz mit Schwächen, keine Note. Fragen dazu: `script_check.py`, Stufe REVIEW.
+- Hook:
+- Spannung:
+- Verständlichkeit:
+- Humor:
+- Originalität:
+- Bild:
+- Fakten:
 
 ## Posting
-Title: [under 70 characters, the paradox]
-Description: [two sentences, chapter timestamps, sources]
-Hashtags: #geschichte [topic]
+Title: [unter 70 Zeichen, verspricht nur, was das Video hält]
+Description: [ein bis zwei Sätze, dann die Quelle]
+Hashtags: #geschichte [Thema]
 
 ## Pronunciation
-- [Word] = [spoken spelling]
+- [Wort] = [gesprochene Schreibweise]
 
 ## Voice-over
-[Cold open, paragraph 1.]
+[Absatz 1. Eine Leerzeile trennt Absätze. Heute wird jeder Absatz eine Einstellung, deshalb etwa 6-25 Wörter.]
 
-[Cold open, paragraph 2: "Wie konnte das passieren?"]
-
-[Chapter 1, paragraph 1.]
+[Absatz 2. Dieser Abschnitt bleibt der letzte.]

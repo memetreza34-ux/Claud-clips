@@ -23,23 +23,23 @@ moves renders and audio to the external SSD T7 and copies the code to the T7 pro
 copies (ask Arman first). Never work from the T7 itself: every bundle is ~5x slower there.
 
 ## Fast path (library clip, the normal case)
-`python3 scripts/make_clip.py <name> new --title "..."` -> write SCRIPT.md, Arman approves it -> `... voice` -> write shots.json from
+`python3 scripts/make_clip.py <name> new --title "..."` -> fill SCRIPT.md (`docs/SKRIPT_HANDBUCH.md`), Arman approves it -> `... voice` (stops while the script check has a FAIL or the approval is missing) -> write shots.json from
 `src/sets/LIBRARY.md` -> `... sheet` (look at out/<name>_test/sheet.jpg, fix shots.json, repeat) -> draft (`python3 scripts/render_short.py v1 --short <name> --draft`), Arman looks -> `... final`.
 The picture comes straight from three.js. `... look` and `... final --blender` belong to the experimental Blender route:
 use them only when Arman asks.
-Claude writes only SCRIPT.md and shots.json. The detailed steps below are what make_clip.py runs.
+Claude writes only the IDEAS.md card, SCRIPT.md and shots.json. The detailed steps below are what make_clip.py runs.
 
 ## Steps (short and long)
 1. **Scaffold**: `python3 scripts/new_short.py <name> --title "..."` (short) or `... --long` (16:9 long video).
    It creates the project, timeline, set registry, a placeholder set, the composition and registers it; it renders at once.
-2. **Story** (role `roles/story-writer.md`): a TRUE story of the "laugh at a genius" kind (looks stupid, people laugh,
-   it seems to fail, physics proves it right): these average ~4x the views of "what if" stories. Fill
-   `projects/<name>/SCRIPT.md` (formula: `docs/RICK_REZEPT.md` section 2; long videos: chapters, cold open, re-hook every 60-90 s,
-   one blank-line paragraph per shot). `python3 scripts/script_check.py projects/<name>`: length, placeholders, facts and
-   posting must be ok, the other rules are hints. Arman approves the script before the voice is made.
-3. **Voice**: `$CLIPS_HOME/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, then
+2. **Story** (role `roles/story-writer.md`): topic from `IDEAS.md`, judged with `docs/THEMEN.md`; then fill
+   `projects/<name>/SCRIPT.md` in the order of `docs/SKRIPT_HANDBUCH.md` section 1: action first, a narrative form chosen for this
+   topic (with one rejected), three different openings, then the text. No fixed formula, no required phrases.
+   `python3 scripts/script_check.py projects/<name>`: fix every FAIL; WARN are places to look at; REVIEW is answered by reading
+   (`## Gegenlesen`). Arman approves the script; only then set `Freigabe:` and run the check with `--vor-stimme`.
+3. **Voice** (only after `script_check.py projects/<name> --vor-stimme` passes): `$CLIPS_HOME/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, then
    `python3 scripts/words.py projects/<name>/voice`, then `python3 scripts/new_short.py <name> --shots`.
-4. **Shot plan = the whole clip** (no set code): read ONLY `src/sets/LIBRARY.md` (places, angles, marks, people,
+4. **Shot plan = the whole clip** (no set code): start from `## Szenen` in SCRIPT.md (what happens), then read ONLY `src/sets/LIBRARY.md` (places, angles, marks, people,
    boards), then fill `projects/<name>/shots.json`: per shot `place`, `light`, `mood`, `ambience`, `cam`
    (`["weit", "pult_nah@Wort", "maschine@Wort|cut"]`), `punch`/`kick` words, `cast` (who on which mark, face/arms,
    `on` word changes, `walk` to a mark), `crowd`, `text` for boards. Own people under top-level `"people"`.

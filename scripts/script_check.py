@@ -1,13 +1,17 @@
-"""Check a short's script and shot plan against the story formula, before the voice is made.
+"""Skript prüfen, bevor die Stimme gemacht wird. Sagt, was kaputt ist (FAIL), was auffällt (WARN) und was ein Mensch
+entscheiden muss (REVIEW). Es gibt keine Punktzahl: Ein Lauf ohne FAIL heißt nur „technisch brauchbar“, nicht „gut“.
 
-usage: python3 scripts/script_check.py projects/<name> [--at 12.5 31 ...]
-Reads projects/<name>/SCRIPT.md (the lines under "## Voice-over", the same lines tts.py speaks) and, if it exists,
-SHOTS.md (the shots table; the first word of its "Set" column is the place). Prints one row per rule with the
-measured value and the target, then the questions a script cannot answer. Exit code 1 when a rule is missed.
---at prints the voice-over line spoken at those seconds (voice/lines.json): map retention drops to lines.
-Targets: the template's study of 20 reference shorts (vendor/claude-animated-shorts/references/STYLE_BIBLE.md)
-and the lessons of the pigeon short (CHECKLIST.md).
+usage: python3 scripts/script_check.py projects/<name> [--vor-stimme] [--at 12.5 31 ...]
+  --vor-stimme  letzte Schranke vor tts.py (ruft make_clip.py auf): offene Fakten, offenes Gegenlesen, fehlende Freigabe sind dann FAIL
+  --at          Zeile, die zu diesen Sekunden gesprochen wird (voice/lines.json), um Abspringer im Video zuzuordnen
+Ende: 0 = kein FAIL, 1 = FAIL. WARN und REVIEW ändern den Rückgabewert nie.
+
+Liest projects/<name>/SCRIPT.md. „Vorlage: 2“ im Kopf (projects/_template) schaltet die Prüfung von Thema, Erzählweg, Einstiegen,
+Fakten, Szenen, Welt und Gegenlesen ein; ältere Skripte ohne diese Zeile werden nur geprüft, soweit ihre Form es hergibt.
+Handbuch: docs/SKRIPT_HANDBUCH.md. Vergleich mit früheren Skripten: projects/*/SCRIPT.md, ohne Netz und ohne Sprachmodell.
 """
+from __future__ import annotations
+
 import argparse
 import json
 import re
@@ -15,137 +19,398 @@ import statistics
 import sys
 from pathlib import Path
 
-WPS = {"en": 3.7, "de": 3.5}
-WEAK_OPENER = re.compile(r"^(in \d|once upon|today|this is|have you|did you know|so,|hi\b|hey\b"
-                         r"|im jahr \d|es war einmal|heute|das ist|wusstest du|hallo\b)", re.I)
-ANALOGY = re.compile(r"^(ever|imagine|picture|think|it's like|like"
-                     r"|kennst du|stell dir|schon mal|hast du|das ist wie|wie wenn)\b", re.I)
-PIVOT = ("you see", "die sache ist", "der trick ist", "das problem ist")
-MYSTERY = ("Wait", "Moment")
+FAIL, WARN, REVIEW, INFO = "FAIL", "WARN", "REVIEW", "INFO"
+TEMPO = {"de": (2.9, 3.7), "en": (3.5, 4.1)}  # Wörter/s: eigene deutsche Clips gemessen (PRODUCTION_STANDARD 5), Englisch aus der Style Bible
+DAUER = {"short": (51, 70), "long": (360, 720)}  # Sekunden, PRODUCTION_STANDARD 6; eine Zeile „Länge: 30-45 s“ im Skript geht vor
+WAHRHEIT = ("wahr", "erklärt", "hypothetisch", "fiktional")
+ARTEN = ("tatsache", "zahl", "zitat", "umstritten", "vereinfacht", "hypothetisch", "spielszene", "gag")
+BELEGT = ("tatsache", "zahl", "zitat", "umstritten", "vereinfacht")  # diese Arten brauchen eine Quelle
+BILD_TON = ("demonstriert", "ergänzt", "kontrast", "trägt allein", "zusatzwitz")
+FELDER = {
+    "Thema": ("Frage", "Interesse", "Überraschung", "Sichtbare Handlung", "Nähe zu früheren Clips", "Entscheidung"),
+    "Erzählweg": ("Form", "Warum hier", "Verworfen"),
+    "Welt": ("Figuren", "Gegenstände", "Orte und Zeit", "Maßstab und Regeln"),
+}
+SZENE = ("Funktion", "Handlung", "Wer", "Vorher", "Nachher", "Blick", "Bild zum Ton", "Anschluss", "Frage")
+FRAGEN = {
+    "Hook": "Versteht man sofort, worum es geht, und will man die Antwort?",
+    "Spannung": "Welche Frage ist gerade offen, und wo steht der Text still?",
+    "Verständlichkeit": "Kann jemand die Geschichte nach einmal Hören nacherzählen?",
+    "Humor": "Sitzt der Witz in Lage oder Bild, oder wird er erklärt? Braucht die Stelle überhaupt einen?",
+    "Originalität": "Klingt das nach diesem Thema oder nach dem letzten Clip?",
+    "Bild": "Was passiert in jeder Szene? Versteht man den Kern ohne Ton?",
+    "Fakten": "Trägt die Quelle genau diesen Satz? Ist Erfundenes als Spielszene erkennbar?",
+}
+AEHNLICH = 0.25  # gemeinsame Inhaltswörter: vorhandene Fassungen derselben Geschichte 0,28-0,80, verschiedene Geschichten höchstens 0,21
+KI_START = re.compile(r"^(in einer welt|wusstest du|hast du dich (schon|jemals)|tauchen wir|begleite uns|in diesem video|willkommen|heute (geht|schauen|zeig)"
+                      r"|es war einmal|did you know|have you ever wondered|in this video|once upon)", re.I)
+SUPERLATIV = re.compile(r"\b(unglaublich\w*|unfassbar\w*|krass\w*|gigantisch\w*|spektakulär\w*|absolut\w*|legendär\w*|atemberaubend\w*|regelrecht\w*|insane|crazy|unbelievable)\b", re.I)
+WERBUNG = re.compile(r"\b(abonnier\w*|folg(e|t) (mir|uns)|lass(t)? (ein )?like|glocke aktivier\w*|subscribe)\b", re.I)
+ZITAT = re.compile(r'"[^"]+"|“[^”]+”|„[^“”"]+[“”"]')
+ZAHL = re.compile(r"\b\d[\d.,]*|\b(?!jahrhundert|jahrtausend|millionenstadt)\w*(?:hundert|tausend|millionen|million|zigmal|zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)\w*|\b\w*(?:hundred|thousand|million)\b", re.I)
+PLATZHALTER = re.compile(r"\[(?![ xX]\])[^\]\n]+\](?!\()")
+STARR = re.compile(r"^(?:(?:ein|eine|der|die|das|zwei|drei|mehrere)\s+)?(?:\S+\s+){0,3}?(steht|stehen|sitzt|sitzen|liegt|liegen|ist zu sehen|sind zu sehen|befindet sich|zu sehen)\b", re.I)
+BEWEGT = re.compile(r",|\bund\b|\bbis\b|\bwährend\b|\bdann\b", re.I)
 
 
-def is_long(text: str) -> bool:
-    fmt = re.search(r"^Format:.*$", text, re.M)
-    return bool(fmt and re.search(r"long video|langes video", fmt.group(0), re.I))
+# ---------- Lesen ----------
 
-
-def language(text: str) -> str:
-    fmt = re.search(r"^Format:.*$", text, re.M)
-    return "de" if fmt and re.search(r"German|Deutsch", fmt.group(0)) else "en"
-QUOTE = re.compile(r'"[^"]+"|“[^”]+”|„[^“”]+[“”]')
-NUMBER = re.compile(r"\b\d[\d,.]*\b")
+def voice_body(text: str) -> str:
+    return text.split("## Voice-over", 1)[1] if "## Voice-over" in text else ""
 
 
 def voice_lines(text: str) -> list[str]:
-    body = text.split("## Voice-over", 1)[1] if "## Voice-over" in text else ""
-    return [line.strip() for line in body.splitlines() if line.strip() and not line.startswith("#")]
+    """genau die Zeilen, die tts.py spricht"""
+    return [line.strip() for line in voice_body(text).splitlines() if line.strip() and not line.startswith("#")]
 
 
 def section(text: str, name: str) -> str:
-    m = re.search(rf"^## {name}.*?$(.*?)(?=^## |\Z)", text, re.M | re.S)
+    m = re.search(rf"^## {name}[^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
     return m.group(1) if m else ""
 
 
-def short(s: str, n: int = 44) -> str:
-    return s if len(s) <= n else s[: n - 3] + "..."
+def kopf(text: str, name: str) -> str:
+    m = re.search(rf"^{name}:[ \t]*(.*)$", text.split("\n## ", 1)[0], re.M)
+    return m.group(1).strip() if m else ""
 
 
-def script_rules(text: str) -> list[tuple[str, bool, str, str]]:
+def felder(block: str) -> dict[str, str]:
+    return {m[0].strip(): m[1].strip() for m in re.findall(r"^- ([^:\n]+):[ \t]*(.*)$", block, re.M)}
+
+
+def is_long(text: str) -> bool:
+    return bool(re.search(r"long video|langes video|langvideo", kopf(text, "Format"), re.I))
+
+
+def language(text: str) -> str:
+    return "de" if re.search(r"German|Deutsch", kopf(text, "Format")) else "en"  # dieselbe Regel wie tts.py
+
+
+def saetze(lines: list[str]) -> list[str]:
+    return [s for line in lines for s in re.split(r"(?<=[.?!])\s+(?=[A-ZÄÖÜ\"“„])", line) if s]
+
+
+def nummern(s: str, n: int) -> list[int] | None:
+    """„1-3, 5“ -> [1, 2, 3, 5]; None = unlesbar oder Zeile gibt es nicht"""
+    out: list[int] = []
+    for teil in filter(None, re.split(r"[,\s]+", re.sub(r"\s*[-–]\s*", "-", s.strip()))):
+        m = re.fullmatch(r"(\d+)(?:-(\d+))?", teil)
+        if not m:
+            return None
+        a, b = int(m[1]), int(m[2] or m[1])
+        if not 1 <= a <= b <= n:
+            return None
+        out += range(a, b + 1)
+    return out or None
+
+
+def leer(wert: str) -> bool:
+    return not wert or bool(PLATZHALTER.search(wert))
+
+
+def kurz(s: str, n: int = 70) -> str:
+    return s if len(s) <= n else s[: n - 1] + "…"
+
+
+def zahl(x: float) -> str:
+    return f"{x:.1f}".replace(".", ",")
+
+
+Befund = tuple[str, str, str]  # Stufe, Bereich, Meldung
+
+
+# ---------- FAIL: Technik und Aufbau ----------
+
+def laenge(text: str, lines: list[str], dauer: float | None) -> list[Befund]:
+    lo, hi = DAUER["long" if is_long(text) else "short"]
+    eigen = kopf(text, "Länge")
+    if eigen:
+        m = re.fullmatch(r"(\d+)\s*[-–]\s*(\d+)\s*(s|min)\b.*", eigen)
+        if not m or int(m[1]) >= int(m[2]):
+            return [(FAIL, "Länge", f"Zeile „Länge: {eigen}“ nicht lesbar, erwartet zum Beispiel „Länge: 30-45 s“")]
+        f = 60 if m[3] == "min" else 1
+        lo, hi = int(m[1]) * f, int(m[2]) * f
+    n = sum(len(l.split()) for l in lines)
+    if dauer:
+        return [(INFO if lo <= dauer <= hi else FAIL, "Länge", f"{n} Wörter, gesprochen {zahl(dauer)} s, Format {lo}-{hi} s")]
+    langsam, schnell = TEMPO[language(text)]
+    a, b = n / schnell, n / langsam
+    info = f"{n} Wörter = etwa {a:.0f}-{b:.0f} s je nach Sprechtempo, Format {lo}-{hi} s"
+    if b < lo or a > hi:
+        return [(FAIL, "Länge", info + ": passt bei keinem gemessenen Tempo")]
+    return [(WARN if a < lo or b > hi else INFO, "Länge", info + (": je nach Tempo zu kurz" if a < lo else ": je nach Tempo zu lang" if b > hi else ""))]
+
+
+def fakten_alt(text: str, streng: bool) -> list[Befund]:
+    f = section(text, "Facts")
+    if "http" not in f and not re.search(r"Quelle|Source", f):
+        return [(FAIL, "Fakten", "keine Quelle unter „## Facts“")]
+    if not re.search(r"- \[x\].*(primary|Hauptquelle)", f, re.I):
+        return [(FAIL if streng else REVIEW, "Fakten", "Hauptquelle nicht als geprüft abgehakt")]
+    return []
+
+
+def fakten(text: str, lines: list[str], streng: bool) -> list[Befund]:
+    out: list[Befund] = []
+    art_des_clips = kopf(text, "Wahrheit").lower()
+    if art_des_clips not in WAHRHEIT:
+        out.append((FAIL, "Fakten", f"Kopfzeile „Wahrheit:“ muss eins davon sein: {', '.join(WAHRHEIT)}"))
+    zeilen = [[c.strip() for c in z.strip()[1:-1].split("|")] for z in section(text, "Fakten").splitlines() if z.strip().startswith("|")][2:]
+    gedeckt: dict[int, set[str]] = {}
+    haupt = False
+    for z in zeilen:
+        if len(z) != 6:
+            out.append((FAIL, "Fakten", f"Tabellenzeile hat {len(z)} statt 6 Spalten: {kurz(' | '.join(z))}"))
+            continue
+        nr, aussage, art, quelle, typ, ok = z
+        name = f"„{kurz(aussage, 40)}“"
+        if leer(aussage):
+            out.append((FAIL, "Fakten", "Tabellenzeile ohne Aussage oder mit Platzhalter"))
+            continue
+        if art.lower() not in ARTEN:
+            out.append((FAIL, "Fakten", f"{name}: Art „{art}“ unbekannt ({', '.join(ARTEN)})"))
+            continue
+        ref = [] if nr in ("", "-", "–") else nummern(nr, len(lines))
+        if ref is None:
+            out.append((FAIL, "Fakten", f"{name}: Zeile „{nr}“ gibt es im Voice-over nicht"))
+        for i in ref or []:
+            gedeckt.setdefault(i, set()).add(art.lower())
+        if art.lower() in BELEGT:
+            if leer(quelle) or quelle in ("-", "–"):
+                out.append((FAIL, "Fakten", f"{name}: {art} ohne Quelle"))
+            if typ.lower() not in ("hauptquelle", "nebenquelle"):
+                out.append((FAIL, "Fakten", f"{name}: Typ muss Hauptquelle oder Nebenquelle sein"))
+            elif ok.lower() == "ja":
+                haupt |= typ.lower() == "hauptquelle"
+            else:
+                out.append((FAIL if streng else REVIEW, "Fakten", f"{name}: noch nicht an der Quelle geprüft"))
+        if art.lower() == "umstritten":
+            out.append((REVIEW, "Fakten", f"{name}: hört man im Text, dass das umstritten ist?"))
+    if art_des_clips in ("wahr", "erklärt", "hypothetisch") and not haupt:
+        out.append((FAIL if streng or not zeilen else REVIEW, "Fakten", "noch keine geprüfte Hauptquelle"))
+    for i, line in enumerate(lines, 1):
+        rede = [q for q in ZITAT.findall(line) if len(q.split()) >= 3 or q[-2] in ".!?"]
+        if rede and not gedeckt.get(i, set()) & {"zitat", "spielszene", "gag"}:
+            out.append((FAIL if streng else WARN, "Fakten", f"Zeile {i}: {kurz(rede[0], 40)} ist weder als Zitat noch als Spielszene eingetragen"))
+        if art_des_clips != "fiktional" and ZAHL.search(ZITAT.sub("", line)) and not gedeckt.get(i):
+            out.append((WARN, "Fakten", f"Zeile {i}: Zahl ohne Eintrag in der Faktentabelle ({ZAHL.search(line).group(0)})"))
+    return out
+
+
+def einstiege(text: str) -> list[Befund]:
+    block = section(text, "Einstiege")
+    alle = re.findall(r"^- ([A-Z]) \(([^)\n]*)\):[ \t]*(.*)$", block, re.M)
+    gut = [(a, m, s) for a, m, s in alle if not leer(m) and not leer(s)]
+    out: list[Befund] = []
+    if len(gut) < 3:
+        out.append((FAIL, "Einstiege", f"{len(gut)} von 3 Einstiegen ausgefüllt („- A (Mechanismus): Text“)"))
+    elif len({m.strip().lower() for _, m, _ in gut}) < len(gut):
+        out.append((WARN, "Einstiege", "zwei Einstiege nutzen denselben Mechanismus, ein Vergleich lohnt so kaum"))
+    wahl = felder(block).get("Gewählt", "")
+    if leer(wahl) or wahl[0] not in [a for a, _, _ in gut] or len(wahl.split()) < 4:
+        out.append((FAIL, "Einstiege", "„- Gewählt:“ braucht Buchstaben und Grund, zum Beispiel „B, weil man die Folge sofort sieht“"))
+    return out
+
+
+def szenen(text: str, lines: list[str]) -> list[Befund]:
+    out: list[Befund] = []
+    teile = re.split(r"^### ", section(text, "Szenen"), flags=re.M)[1:]
+    if not teile:
+        return [(FAIL, "Szenen", "keine Szene unter „## Szenen“")]
+    gedeckt: set[int] = set()
+    arten = []
+    for i, t in enumerate(teile, 1):
+        titel, name = t.splitlines()[0], f"Szene {i}"
+        m = re.search(r"Zeilen?\s+([\d,\s–-]+)", titel)
+        ref = nummern(m[1], len(lines)) if m else None
+        if ref:
+            gedeckt |= set(ref)
+        elif "ohne Text" not in titel:
+            out.append((FAIL, "Szenen", f"{name}: Überschrift braucht vorhandene Zeilen („### Szene {i} · Zeile 1-2“) oder „ohne Text“"))
+        f = felder(t)
+        fehlt = [k for k in SZENE if leer(f.get(k, ""))]
+        if fehlt:
+            out.append((FAIL, "Szenen", f"{name}: leer oder Platzhalter: {', '.join(fehlt)}"))
+            continue
+        art = f["Bild zum Ton"].lower()
+        if not art.startswith(BILD_TON):
+            out.append((FAIL, "Szenen", f"{name}: „Bild zum Ton“ muss mit einem davon beginnen: {', '.join(BILD_TON)}"))
+        arten.append(art)
+        if f["Vorher"].lower() == f["Nachher"].lower():
+            out.append((WARN, "Szenen", f"{name}: Vorher und Nachher sind gleich, es verändert sich nichts"))
+        if STARR.search(f["Handlung"]) and not BEWEGT.search(f["Handlung"]):
+            out.append((WARN, "Szenen", f"{name}: „{kurz(f['Handlung'], 45)}“ beschreibt einen Zustand. Was passiert?"))
+    offen = [str(i) for i in range(1, len(lines) + 1) if i not in gedeckt]
+    if offen:
+        out.append((FAIL, "Szenen", f"Voice-over-Zeilen ohne Szene: {', '.join(offen)}"))
+    if len(arten) >= 5 and all(a.startswith("demonstriert") for a in arten):
+        out.append((WARN, "Szenen", "jedes Bild zeigt nur, was gesagt wird. Wo erzählt das Bild etwas Eigenes?"))
+    return out
+
+
+def aufbau(text: str, streng: bool) -> list[Befund]:
+    """Teile, die nur die aktuelle Vorlage hat"""
+    out: list[Befund] = []
+    for name, keys in FELDER.items():
+        f = felder(section(text, name))
+        fehlt = [k for k in keys if leer(f.get(k, ""))]
+        if fehlt:
+            out.append((FAIL, name, f"leer oder Platzhalter: {', '.join(fehlt)}"))
+    if language(text) != "de":
+        out.append((FAIL, "Format", "Zeile „Format:“ ohne „Deutsch“: tts.py nähme die englische Stimme"))
+    out += einstiege(text)
+    g = felder(section(text, "Gegenlesen"))
+    offen = [k for k in FRAGEN if leer(g.get(k, ""))]
+    if streng and offen:
+        out.append((FAIL, "Gegenlesen", f"noch offen: {', '.join(offen)}"))
+    if streng and not re.match(r"(Arman|ja)\b.*\d{4}-\d{2}-\d{2}", kopf(text, "Freigabe")):
+        out.append((FAIL, "Freigabe", "Arman hat das Skript noch nicht freigegeben („Freigabe: Arman, JJJJ-MM-TT“)"))
+    return out
+
+
+# ---------- WARN: Auffälligkeiten im Text ----------
+
+def sprache(lines: list[str]) -> list[Befund]:
+    s, out = saetze(lines), []
+    w = [len(x.split()) for x in s]
+    if KI_START.match(s[0]):
+        out.append((WARN, "Sprache", f"Einstieg klingt nach Baukasten: {kurz(s[0], 50)}"))
+    for x, n in zip(s, w):
+        if n > 25:
+            out.append((WARN, "Sprache", f"{n} Wörter, bitte laut lesen: {kurz(x, 50)}"))
+        if len(ZAHL.findall(x)) >= 2:
+            out.append((WARN, "Dichte", f"mehrere Zahlen in einem Satz: {kurz(x)}"))
+    if len(w) >= 8 and statistics.pstdev(w) < 2.5:
+        out.append((WARN, "Rhythmus", f"fast alle Sätze gleich lang ({min(w)}-{max(w)} Wörter, Streuung {zahl(statistics.pstdev(w))})"))
+    anf = [re.sub(r"\W", "", x.split()[0]).lower() for x in s]
+    for a in sorted(set(anf)):
+        if anf.count(a) >= 4 and anf.count(a) / len(s) > 0.2:
+            out.append((WARN, "Rhythmus", f"{anf.count(a)} von {len(s)} Sätzen beginnen mit „{a}“"))
+    if sum(x.endswith("?") for x in s) > max(3, len(s) // 8):
+        out.append((WARN, "Sprache", f"{sum(x.endswith('?') for x in s)} Fragen im Text, jede beantwortet?"))
+    stark = [m.group(0) for x in s for m in SUPERLATIV.finditer(x)]
+    if len(stark) >= 2:
+        out.append((WARN, "Sprache", f"Verstärker statt Beobachtung: {', '.join(stark)}"))
+    if any(WERBUNG.search(x) for x in s):
+        out.append((WARN, "Sprache", "Aufruf zum Folgen oder Abonnieren im Text"))
+    return out
+
+
+def absaetze(text: str) -> list[Befund]:
+    if not is_long(text):
+        return []
+    p = [len(x.split()) for x in re.split(r"\n\s*\n", voice_body(text)) if x.strip() and not x.strip().startswith("#")]
+    return [(WARN, "Absätze", f"{sum(n > 25 for n in p)} von {len(p)} Absätzen über 25 Wörter (heute wird jeder Absatz eine Einstellung)")] if any(n > 25 for n in p) else []
+
+
+def woerter(s: str) -> list[str]:
+    return re.findall(r"[a-zäöüß0-9]+", s.lower())
+
+
+def inhalt(lines: list[str]) -> set[str]:
+    return {w[:7] for w in woerter(" ".join(lines)) if len(w) >= 5}
+
+
+def anfang(satz: str) -> str:
+    """Einstiegsformel eines Satzes: bis zum ersten Satzzeichen, höchstens drei Wörter („moment“, „die sache ist“, „kennst du das“)"""
+    kopfteil = re.split(r"[,:?!.–]", satz, maxsplit=1)[0].split()
+    return " ".join(woerter(" ".join(kopfteil[:3])))
+
+
+def vergleich(lines: list[str], andere: dict[str, list[str]]) -> list[Befund]:
+    """Formeln, Reihenfolge und Inhalt gegen frühere Skripte. Fassungen derselben Geschichte zählen nicht als Wiederholung."""
+    ich, out, fremd = inhalt(lines), [], {}
+    for name, l in andere.items():
+        du = inhalt(l)
+        if ich and du and len(ich & du) / min(len(ich), len(du)) >= AEHNLICH:
+            out.append((WARN, "Wiederholung", f"ähnlicher Inhalt wie {name}: gleiche Geschichte oder neuer Blick?"))
+        else:
+            fremd[name] = l
+    anfaenge = {n: [anfang(s) for s in saetze(l)] for n, l in fremd.items()}
+    meine = []
+    for s in saetze(lines):
+        a = anfang(s)
+        wo = [n for n, x in anfaenge.items() if a in x]
+        if a and len(wo) >= 2 and (len(a.split()) > 1 or re.match(r"\w+[,:]", s)):
+            meine.append(a)
+            out.append((WARN, "Formel", f"„{kurz(s, 32)}“ beginnt wie in {', '.join(wo)}"))
+    if len(meine) >= 3:
+        for n, x in anfaenge.items():
+            pos = [x.index(a) for a in meine if a in x]
+            if len(pos) >= 3 and pos == sorted(pos):
+                out.append((WARN, "Bauplan", f"gleiche Formeln in gleicher Reihenfolge wie {n}"))
+    satzweise = {" ".join(woerter(s)): n for n, l in fremd.items() for s in saetze(l) if len(s.split()) >= 4}
+    out += [(WARN, "Wiederholung", f"Satz steht wörtlich in {satzweise[k]}: {kurz(s, 45)}") for s in saetze(lines) if (k := " ".join(woerter(s))) in satzweise]
+    return out
+
+
+# ---------- REVIEW und Gesamtlauf ----------
+
+def gegenlesen(text: str, lines: list[str]) -> list[Befund]:
+    g, s = felder(section(text, "Gegenlesen")), saetze(lines)
+    zeig = {"Hook": f" Erster Satz: {kurz(s[0], 60)}", "Spannung": f" Letzter Satz: {kurz(s[-1], 60)}"}
+    return [(REVIEW, k, (f"Notiz: {kurz(g[k], 90)}" if not leer(g.get(k, "")) else q + zeig.get(k, ""))) for k, q in FRAGEN.items()]
+
+
+def pruefen(text: str, andere: dict[str, list[str]] | None = None, dauer: float | None = None, streng: bool = False) -> list[Befund]:
     lines = voice_lines(text)
     if not lines:
-        return [("voice-over", False, "no lines under '## Voice-over'", "the narration, one sentence per line")]
-    sents = [s for line in lines for s in re.split(r"(?<=[.?!])\s+(?=[A-ZÄÖÜ\"“„])", line) if s]
-    words = [len(s.split()) for s in sents]
-    total = sum(words)
-    wps = WPS[language(text)]
-    long = is_long(text)
-    lo, hi = (round(360 * wps), round(720 * wps)) if long else (round(51 * wps), round(70 * wps))
-    rules = [("length", lo <= total <= hi, f"{total} words = {total / wps:.0f} s",
-              f"{lo}-{hi} words ({'6-12 min' if long else '51-70 s'})")]
-    if long:
-        # every blank-line paragraph is one shot: 2-8 s of speech (6-25 words)
-        body = text.split("## Voice-over", 1)[1]
-        paras = [p for p in re.split(r"\n\s*\n", body) if p.strip() and not p.strip().startswith("#")]
-        pw = [len(p.split()) for p in paras]
-        bad = [w for w in pw if w > 25]
-        rules.append(("paragraphs", not bad, f"{len(paras)} shots, {len(bad)} over 25 words", "one shot per paragraph, 6-25 words"))
-        loops = sum(1 for s in sents if s.startswith(MYSTERY) or s.endswith("?"))
-        rules.append(("re-hooks", loops >= max(3, total // (wps * 90)), f"{loops} questions", "a question or reveal every 60-90 s"))
-
-    hook = sents[0]
-    rules.append(("hook", 10 <= words[0] <= 16 and not WEAK_OPENER.match(hook),
-                  f"{words[0]} words: {short(hook, 34)}", "paradox as a fact, 10-16 words, no setup"))
-
-    pivot = next((i for i, s in enumerate(sents) if s.lower().startswith(PIVOT)), None)
-    if pivot is None:
-        rules.append(("pivot", False, "no 'You see,'", "'You see,' at 45-80 % of the words"))
+        return [(FAIL, "Voice-over", "keine Zeile unter „## Voice-over“")]
+    out: list[Befund] = []
+    fremd = re.search(r"^(## .*|[|].*|[-*] .*|```.*|<!--.*)$", voice_body(text), re.M)
+    if fremd:
+        out.append((FAIL, "Voice-over", f"muss der letzte Abschnitt sein und nur Sprechtext enthalten, tts.py spricht alles bis zum Dateiende: {kurz(fremd[0], 50)}"))
+    out += [(FAIL, "Platzhalter", f"im Voice-over: {kurz(l)}") for l in lines if "[" in l][:3]
+    out += laenge(text, lines, dauer)
+    if leer(felder_posting(text)):
+        out.append((FAIL, "Posting", "„Title:“ fehlt oder ist Platzhalter"))
+    vorlage = kopf(text, "Vorlage")
+    if vorlage == "2":
+        out += aufbau(text, streng) + fakten(text, lines, streng) + szenen(text, lines)
+    elif vorlage:
+        out.append((FAIL, "Vorlage", f"„Vorlage: {vorlage}“ unbekannt, aktuell ist 2"))
+    elif re.search(r"^## (Szenen|Erzählweg|Einstiege)", text, re.M):
+        out.append((FAIL, "Vorlage", "Kopfzeile „Vorlage: 2“ fehlt, sonst bliebe das meiste ungeprüft"))
     else:
-        at = sum(words[:pivot]) / total
-        rules.append(("pivot", 0.45 <= at <= 0.80, f"'You see' at {at:.0%}", "'You see,' at 45-80 % of the words"))
-
-    before = sents[1:pivot] if pivot is not None else sents[1:]
-    mystery = next((s for s in before if s.startswith(MYSTERY) or s.endswith("?")), None)
-    rules.append(("mystery", mystery is not None, short(mystery or "none"), "a 'Wait, ...?' question before the pivot"))
-
-    after = sents[pivot + 1: pivot + 4] if pivot is not None else []
-    analogy = next((s for s in after if ANALOGY.match(s)), None)
-    rules.append(("analogy", analogy is not None, short(analogy or "none"), "'Ever ...?' / 'Imagine ...' after the pivot"))
-
-    quotes = sum(len(QUOTE.findall(line)) for line in lines)
-    rules.append(("dialogue", quotes >= (4 if long else 2), f"{quotes} quoted line(s)", "2+ short in-character lines (doubters, hero)"))
-
-    rules.append(("payoff", words[-1] <= (14 if long else 10), f"{words[-1]} words: {short(sents[-1], 34)}", "last sentence 10 words or less"))
-
-    longs = [w for w in words if w > 24]
-    med = statistics.median(words)
-    rules.append(("sentences", 9 <= med <= 16 and not longs, f"median {med:g} words, {len(longs)} over 24",
-                  "median 9-16 words (reference 13.5), none over 24"))
-
-    dense = [s for s in sents if len(NUMBER.findall(s)) >= 2]
-    rules.append(("numbers", not dense, short(dense[0]) if dense else "one per sentence", "at most one number per sentence"))
-
-    holes = [line for line in lines if "[" in line]
-    rules.append(("placeholders", not holes, short(holes[0]) if holes else "none", "no [placeholders] left"))
-
-    facts = section(text, "Facts")
-    checked = re.search(r"- \[x\].*primary", facts, re.I)
-    rules.append(("facts", "http" in facts and bool(checked),
-                  "checked against a primary source" if checked else "primary source not ticked",
-                  "sources in '## Facts', '- [x] ... primary source'"))
-
-    title = re.search(r"^Title:\s*(\S.*)$", section(text, "Posting"), re.M)
-    rules.append(("posting", bool(title), short(title.group(1)) if title else "no 'Title:' under '## Posting'",
-                  "title, description and hashtags written"))
-    return rules
+        out.append((INFO, "Vorlage", "älteres Skript: Thema, Erzählweg, Einstiege und Szenen NICHT GEPRÜFT"))
+        out += fakten_alt(text, streng)
+        if streng:
+            out.append((REVIEW, "Freigabe", "steht in alten Skripten nicht prüfbar im Kopf: Hat Arman genau diesen Text freigegeben?"))
+    out += sprache(lines) + absaetze(text) + vergleich(lines, andere or {}) + gegenlesen(text, lines)
+    return out
 
 
-def shot_rules(text: str) -> list[tuple[str, bool, str, str]]:
-    rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in text.splitlines() if line.startswith("|")]
-    head = next((r for r in rows if r and r[0] == "#" and any(c.lower().startswith("set") for c in r)), None)
-    if head is None:
-        return [("places", False, "no shots table with a 'Set' column", "| # | Frames | Voice | Set, light | ...")]
-    col = next(i for i, c in enumerate(head) if c.lower().startswith("set"))
-    places = [re.split(r"[\s,]", r[col], 1)[0].lower() for r in rows if r and r[0].isdigit() and len(r) > col]
-    if not places:
-        return [("places", False, "no shot rows", "one row per shot")]
-    top = max(set(places), key=places.count)
-    run = best = 1
-    for a, b in zip(places, places[1:]):
-        run = run + 1 if a == b else 1
-        best = max(best, run)
-    n = len(set(places))
-    return [
-        ("places", n >= 3, f"{n} places in {len(places)} shots", "3-5 rich places (depth + close-up inserts > many shallow boxes)"),
-        ("place share", places.count(top) / len(places) <= 0.65, f"'{top}' in {places.count(top)} of {len(places)} shots",
-         "max 65 % in one main place (vary angles & inserts!)"),
-        ("place run", best <= 5, f"{best} shots in a row in one place", "5 or fewer"),
-    ]
+def felder_posting(text: str) -> str:
+    m = re.search(r"^Title:[ \t]*(\S.*)$", section(text, "Posting"), re.M)
+    return m.group(1) if m else ""
+
+
+def fruehere(projekt: Path, sprache_: str) -> dict[str, list[str]]:
+    out = {}
+    for p in sorted(projekt.resolve().parent.glob("*/SCRIPT.md")):
+        if p.parent.name.startswith("_") or p.parent == projekt.resolve():
+            continue
+        t = p.read_text(encoding="utf-8", errors="replace")
+        l = voice_lines(t)
+        if l and language(t) == sprache_ and not any("[" in x for x in l):
+            out[p.parent.name] = l
+    return out
+
+
+def gesprochen(projekt: Path, lines: list[str]) -> float | None:
+    """Dauer der vorhandenen Aufnahme, aber nur wenn sie zu genau diesem Text gehört"""
+    try:
+        l = json.loads((projekt / "voice/lines.json").read_text(encoding="utf-8"))
+        return l[-1]["end"] if [x["text"].strip() for x in l] == lines else None
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
+        return None
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("project", type=Path)
-    ap.add_argument("--at", type=float, nargs="+", help="seconds in the final video")
+    ap.add_argument("--vor-stimme", action="store_true")
+    ap.add_argument("--at", type=float, nargs="+", help="Sekunden im fertigen Video")
     a = ap.parse_args()
 
     if a.at:
@@ -156,19 +421,20 @@ def main() -> None:
             print(f"{t:6.1f} s  " + (f"line {hit['id']} ({hit['start']:.1f}-{hit['end']:.1f} s): {hit['text']}" if hit else "no line"))
         return
 
-    rules = script_rules((a.project / "SCRIPT.md").read_text(encoding="utf-8"))
-    shots = a.project / "SHOTS.md"
-    if shots.exists():
-        rules += shot_rules(shots.read_text(encoding="utf-8"))
-    for name, ok, value, target in rules:
-        print(f"{'ok  ' if ok else 'MISS'}  {name:<12} {value:<46} {target}")
-    print("\nCheck by hand:")
-    print("- Does every line before 'You see' raise the stakes (doubt, risk, bigger numbers) instead of explaining?")
-    print("- Is there one scene where it all comes to a head (a demo, a test, a crash) that the picture can show big?")
-    print("- Can every line be drawn literally, with a prop that carries the joke?")
-    missed = sum(not ok for _, ok, _, _ in rules)
-    print(f"\n{missed} of {len(rules)} rules missed")
-    sys.exit(1 if missed else 0)
+    try:
+        text = (a.project / "SCRIPT.md").read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        sys.exit(f"FAIL    Datei         {a.project}/SCRIPT.md nicht lesbar: {e}")
+    lines = voice_lines(text)
+    funde = pruefen(text, fruehere(a.project, language(text)), gesprochen(a.project, lines), a.vor_stimme)
+    for stufe in (FAIL, WARN, INFO, REVIEW):
+        for s, bereich, m in funde:
+            if s == stufe:
+                print(f"{s:<7} {bereich:<16} {m}")
+    n = {s: sum(f[0] == s for f in funde) for s in (FAIL, WARN, REVIEW)}
+    print(f"\n{n[FAIL]} FAIL, {n[WARN]} WARN, {n[REVIEW]} REVIEW. "
+          + ("Erst die FAIL-Punkte beheben." if n[FAIL] else "Technisch brauchbar. Ob es gut ist, entscheiden die REVIEW-Fragen und Arman."))
+    sys.exit(1 if n[FAIL] else 0)
 
 
 if __name__ == "__main__":

@@ -24,9 +24,10 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
 | 1 | Armans direkte Ansage | gilt immer, danach hier nachtragen |
 | 2 | diese Datei | Regeln |
 | 3 | `AGENTS.md`, `.agents/skills/neuer-clip/` | Bedienung: Befehle, Reihenfolge, Rollen |
-| 4 | `docs/RICK_REZEPT.md` (Thema, Skript), `docs/WAL_REZEPT.md` (Bild) | Handwerk, aktuell |
+| 4 | [THEMEN.md](THEMEN.md) (Thema), [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md) (Skript, Humor, Szenen), `docs/WAL_REZEPT.md` (Bild) | Handwerk, aktuell |
 | – | [QUALITY_STANDARD.md](QUALITY_STANDARD.md) | Maßstab zum Beurteilen, drei Ebenen angenommen, Zahlen nicht bindend |
-| 5 | `CHECKLIST.md`, `docs/TUTORIAL_ANALYSE*.md`, `IDEAS.md` | Lernarchiv und Quellen, **nicht bindend** |
+| 5 | `docs/RICK_REZEPT.md`, `CHECKLIST.md`, `docs/TUTORIAL_ANALYSE*.md` | Beispiel, Lernarchiv und Quellen, **nicht bindend** |
+| – | `IDEAS.md` | Themenliste mit Urteilen, nach THEMEN.md geführt |
 | – | `projects/<clip>/*.md` | Geschichte des jeweiligen Clips, **nie als Vorlage** |
 
 ## 2. Technik
@@ -46,11 +47,12 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
 
 ## 4. Ablauf (nach Aufhebung der Sperre)
 
-1. Thema nach `docs/RICK_REZEPT.md` Abschnitt 1. Arman gibt es frei.
+1. Thema: Karte in `IDEAS.md` nach [THEMEN.md](THEMEN.md). Arman gibt es frei.
 2. `python3 scripts/new_short.py <name> --title "..."`. Vorlagen: `projects/_template` (Short), `projects/_template_long`.
-3. `SCRIPT.md` nach `docs/RICK_REZEPT.md` Abschnitt 2. Fakten gegen eine Hauptquelle prüfen. **Arman gibt das Skript frei.**
-4. `scripts/script_check.py`: **bindend** sind `length`, `placeholders`, `facts`, `posting`. Alle übrigen Regeln sind Hinweise,
-   weil sie zum Teil dem Rick-Rezept widersprechen (Q-02). Ein freigegebenes Skript wird nicht für den Prüfer umgeschrieben.
+3. `SCRIPT.md` ausfüllen nach [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md) Abschnitt 1. Fakten gegen eine Hauptquelle prüfen. **Arman gibt das Skript frei.**
+   Eine Freigabe des Textes sagt nichts über den fertigen Film.
+4. `scripts/script_check.py`: **FAIL** blockiert, **WARN** ansehen, **REVIEW** beurteilt ein Mensch. Vor der Stimme `--vor-stimme`:
+   offene Fakten, offenes Gegenlesen und fehlende Freigabe sind dann FAIL. Ein freigegebenes Skript wird nicht für eine WARN umgeschrieben.
 5. Hörproben, Arman gibt die Stimme frei, dann `tts.py` und `words.py`.
 6. Einstellungen planen (`shots.json`), Code prüfen (`code_check.py`), ein Standbild pro Einstellung.
 7. Ton (`mix_audio.py`), Draft, Arman schaut, Final mit QA.
@@ -68,9 +70,9 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
 | | Short | Langvideo |
 |---|---|---|
 | Bild | 1080x1920, 30 fps | 1920x1080, 30 fps |
-| Länge | 51–70 s | 6–12 min |
+| Länge | 51–70 s, andere nur mit Armans Ja (`Länge:` im Skript) | 6–12 min |
 | Untertitel (`src/lib/Captions.tsx`) | ein Wort, 75 % der Höhe | Zeile bis 7 Wörter, 86 % der Höhe |
-| Orte | 2–4 dichte Orte, mehrere Winkel | Orte über Kapitel wiederverwenden |
+| Orte | Richtwert 2–4 dichte Orte, die Geschichte entscheidet | Orte über Kapitel wiederverwenden |
 
 Lautheit: −15 LUFS, Spitze höchstens −1,2 dBTP (`mix_audio.py`).
 

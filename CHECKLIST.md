@@ -11,10 +11,10 @@ Lessons from "The Pigeons Who Flew a Bomb" (measured against the 20 reference sh
 - **Voice:** Arman's cloned German voice (standard, section 5). The first English shorts used Kokoro `am_fenrir` at 1.25; that is history.
 
 ## Before building
-0. **Topic and folder:** take the best-scored topic from `IDEAS.md` and copy `projects/_template/` to `projects/<name>/` (script, shot plan, results).
+0. **Topic and folder:** see `docs/THEMEN.md` and `scripts/new_short.py` (the old score is gone).
 1. **Facts first:** check the key facts against a primary source before the script is locked, then tick the box in `SCRIPT.md`.
 2. **Pick a story for the picture:** a new angle, prop or action for almost every sentence, in 2-4 dense places (the reference changes place constantly; ours reused one lab table in ~7 shots).
-3. **Script formula (old, replaced by `docs/RICK_REZEPT.md` section 2):** paradox hook in sentence 1 (10-16 words), setting, 3-6 escalating beats, a "Wait, ...?" mystery, the "You see," pivot with an everyday analogy, a short ironic payoff as the last words.
+3. **Script formula (old, replaced by `docs/SKRIPT_HANDBUCH.md`):** paradox hook in sentence 1 (10-16 words), setting, 3-6 escalating beats, a "Wait, ...?" mystery, the "You see," pivot with an everyday analogy, a short ironic payoff as the last words.
    Pigeon lessons: before the pivot every line raises the stakes instead of explaining (pigeon lines 6-8 explained the nose cone, and the picture stood still at one table); 2+ short quoted lines from doubters and the hero (pigeon had 1); one climax scene the picture can show big (pigeon ended on dates); at most one number per sentence.
    Run `python3 scripts/script_check.py projects/<name>`; which rules are binding: standard, section 4.
 4. **Decide on text in the picture:** the reference uses a lot of diegetic text (signs, lists, gauges); the template forbids it.
@@ -68,7 +68,8 @@ in the look above, moved by our Remotion camera with our 2D effects on top (`src
 - Real video clips (Omni 1.1 Flash, ~7 credits / 4 s) only for 1-3 climax shots.
 - Flow runs one job at a time: send all shots in one `flow_generate` call; agent batches and parallel character calls failed.
 - Topic choice (tutorial "Stickman Shorts with free tools", measured on the channel): true stories where one person
-  looks like an idiot and real physics proves them right average ~16 M views, "what if" stories ~4 M. Prefer them.
+  looks like an idiot and real physics proves them right average ~16 M views, "what if" stories ~4 M (claim of a tutorial,
+  never checked by us; no longer a rule, see `docs/THEMEN.md`).
 - Cut: one sentence per shot, 4-6 s each, one place and one clear action per shot.
 
 ## Lessons from the code-built whale test (2026-11-21, shot-judge 5.0 -> round 2)

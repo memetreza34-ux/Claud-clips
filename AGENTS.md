@@ -21,11 +21,12 @@ Animated story clips for YouTube, TikTok and Instagram, built entirely in code: 
 - Work on the Mac in `~/claud-clips-work/Claud-clips` (temp: `~/claud-clips-work/tmp`, models: `~/claud-clips-work`);
   when a clip is finished, `python3 scripts/to_t7.py <name>` moves the results to the external SSD T7. Do not work
   from the T7 (exFAT over USB: ~5x slower; macOS `._` files break git there).
-- Facts first: every story is true and checked against a source before the voice is made.
+- Facts first: whatever is told as true is checked against a source before the voice is made. Fiction is allowed when it is
+  openly fiction (`Wahrheit:` line in SCRIPT.md).
 - Ask before deleting files, pushing, posting or spending money.
 
 ## How to make a clip (only when the production lock is lifted)
-Topic and script: `docs/RICK_REZEPT.md`. Picture: `docs/WAL_REZEPT.md`. Steps: follow the skill `.agents/skills/neuer-clip/SKILL.md` (Claude: `/neuer-clip`, Codex: `$neuer-clip`, Antigravity:
+Topic: `docs/THEMEN.md` and `IDEAS.md`. Script: `docs/SKRIPT_HANDBUCH.md`. Picture: `docs/WAL_REZEPT.md`. Steps: follow the skill `.agents/skills/neuer-clip/SKILL.md` (Claude: `/neuer-clip`, Codex: `$neuer-clip`, Antigravity:
 the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles/`. Reusable places:
 `.agents/skills/neuer-clip/SETS.md`. Lessons from every clip: `CHECKLIST.md` (archive, not binding).
 
@@ -33,7 +34,7 @@ the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles
 | What | Command |
 |---|---|
 | New clip | `python3 scripts/new_short.py <name> --title "..."` (`--long` for 16:9) |
-| Check the script | `python3 scripts/script_check.py projects/<name>` (binding: length, placeholders, facts, posting; the rest are hints) |
+| Check the script | `python3 scripts/script_check.py projects/<name>` (FAIL blocks, WARN = look, REVIEW = a human decides; `--vor-stimme` before the voice) |
 | Voice, word timings, shots | `~/claud-clips-work/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, `python3 scripts/words.py projects/<name>/voice`, `python3 scripts/new_short.py <name> --shots` |
 | Look check (numbers vs. Ricks Clips) | `python3 scripts/look_check.py <bild.jpg> --light warm` |
 | Code check (before render) | `python3 scripts/code_check.py <name>` (frozen CanvasTextures, voice data, shots, beats, plain-number cameras; prints PASS / FAIL / SKIPPED / NOT_CHECKED per area) |
