@@ -2,9 +2,9 @@
 
 ## Stand am 22.12.2026 · 03 und 05 VERIFIED · 04 CHANGES_REQUIRED
 
-01, 02, 18a abgeschlossen. Branch feat/quality-overhaul, Review 860850a bis 0d70b73. Statische Prüfung, keine lokale Testsuite durch ChatGPT. Toastrick-Text freigegeben, Film abgelehnt. Redaktionelle Methode angenommen, Wirkung offen.
+01, 02, 18a abgeschlossen. Review feat/quality-overhaul bei 8695f75. Neun Tests für Freigabe und direkten TTS-Einstieg bestanden (Modellattrappen, soundfile lokal ersetzt, 14 Alttexte geladen). Aktuelle Sperre AKTIV greift. Toastrick-Text freigegeben, Film abgelehnt.
 
-Claude korrigiert nur die Freigabe vor der Stimme. Kein Start bei verneinter Freigabe, ungültigem Datum oder fehlender Freigabe im Altformat. Alttexte bleiben lesbar. Direkte TTS-Aufrufe berücksichtigen. Keine Medien, keine Änderungen an alten Skripten oder lokalen rattenwal-, room.ts- und vendor-Arbeiten. Danach prüft ChatGPT den Korrekturcommit vor 14a. Q-32 bis Q-34 für spätere Phasen behalten.
+Korrektur 04b vor 14a. In script_check.sperre() wurden AUFGEHOBEN mit 2026-99-99, 2999-12-01 und mit nachgestelltem WIDERRUFEN akzeptiert. Nur eindeutiger Status in Abschnitt 0 mit echtem, erreichtem Datum darf öffnen. Test mit 2027-01-05 als positivem Beispiel durch feste Testuhr ersetzen. Ausspracheersetzungen vor Modellstart transparent an die Freigabe binden, identischen geprüften Text verwenden. --redo darf geänderte Aussprache nicht aus altem Ton übernehmen. Keine echte Freigabe eintragen, keine Medien, keine Änderungen an alten Skripten, zweitem Klon, rattenwal, room.ts oder vendor. Q-32 bis Q-34 behalten. 14a bleibt offen, Bericht aus dem Chat zu Absatzmodus und Pausen im Arbeitsbranch festhalten.
 
 ## Kreativer Auftrag von Arman · 22.12.2026
 
