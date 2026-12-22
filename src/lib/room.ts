@@ -408,7 +408,7 @@ export abstract class RoomWorld {
   private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
 
   /** sun frozen per shot, relative to the shot's first camera: az from its forward axis toward screen right, el up */
-  private shotSun(id: number) {
+  protected shotSun(id: number) {
     let s = this.sunCache.get(id);
     if (!s) {
       const sh = this.PSHOTS[id - 1], L = this.lightFor(sh.light), c = this.camAt(id, sh.a);

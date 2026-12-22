@@ -1,8 +1,9 @@
 // A clip built entirely in code: every shot plays a three.js set (a RoomWorld subclass) through the pigeon engine's
 // pipeline (ink lines, lens blur, bloom, tone map, grade, vignette) with flat 2D Pen characters as lit cards; captions
 // and the finished mix on top. Works for vertical shorts (1080x1920) and 16:9 long videos (1920x1080): the size comes
-// from the Composition. Place changes crossfade over 8 frames; the incoming shot mounts 10 frames early, invisible, so
-// its canvas has drawn real frames before it shows. White flashes and an orange afterglow on the frames you pass.
+// from the Composition. New clips pass `blenden` (from their plan): every change is a hard cut unless the plan names a
+// crossfade and its length, and shots cut inside one place share one canvas. Old clips pass `xf` (8-frame crossfades, one
+// canvas per shot). A fading shot mounts 10 frames early, invisible, so its canvas has drawn real frames before it shows. White flashes and an orange afterglow on the frames you pass.
 import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, getInputProps, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
@@ -20,6 +21,7 @@ import { Kit } from "../videos/pigeon/build";
 import { loadProps, loadModels } from "../videos/pigeon/props";
 import { Captions } from "./Captions";
 import { ShotRow } from "./room";
+import { FADE, aktuell, deckkraft, fenster, laeufe, type Fenster } from "./schnitt";
 
 type World = { root: THREE.Object3D; whipVel?: [number, number]; inside?: boolean; grade?: GradeParams; poolLook?: PoolLook; atmos?: AtmosLook | ((id: number, f: number) => AtmosLook | undefined);
   /** per-world look overrides: thinner ink in rooms, a softer bloom */ ink?: InkOptions; bloom?: number; update: (id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) => THREE.Vector3 };
@@ -28,7 +30,8 @@ type Dof = (id: number, f: number) => { cInf: number; focus?: (f: number) => [nu
 export type OwnSet = { key: string; make: (kit: Kit) => World; dof: Dof };
 type Word = { w: string; s: number; e: number };
 export type CodeShortProps = {
-  shots: ShotRow[]; sets: Record<number, OwnSet>; xf: Set<number>; audio: string; words: Word[];
+  shots: ShotRow[]; sets: Record<number, OwnSet>; /** alte Clips: diese Einstellungen blenden 8 Bilder ein */ xf?: Set<number>;
+  /** Clips mit Regieplan: Länge der Blende je Einstellung, alles andere ist harter Schnitt */ blenden?: Record<number, number>; audio: string; words: Word[];
   captions?: "short" | "long" | "none"; flashes?: number[]; glowAt?: number; background?: string;
   /** whale look (2026-12-21): ignore the worlds' own muted grade, thin ink, soft bloom, haze and grain; bright, saturated, thick lines */ wal?: boolean;
   /** shots rendered in Blender (scripts/blender/render.py): shot id -> folder under public/ holding <clip frame>.jpg,
@@ -37,7 +40,8 @@ export type CodeShortProps = {
   /** extra glTF models for this short only: kit name -> path under public/ (e.g. CC0 props from Poly Haven) */
   models?: Record<string, string>;
 };
-const FADE = 8, PRE = 10;
+/** Untertitel in Clips mit Regieplan: höchstens so lange nach dem Wortende (s) */
+const WORT_HALTEN = 0.4;
 
 const makeBloom = (h: number) => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
@@ -166,13 +170,13 @@ const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet
   );
 };
 
-const ShotView: React.FC<{ id: number; kit: Kit; from: number; p: CodeShortProps }> = ({ id, kit, from, p }) => {
+const ShotView: React.FC<{ lauf: Fenster[]; kit: Kit; p: CodeShortProps }> = ({ lauf, kit, p }) => {
   const t = useCurrentFrame(), { width, height } = useVideoConfig();
-  const f = from + t, sh = p.shots[id - 1], a = sh.a, set = p.sets[id];
-  const alpha = p.xf.has(id) ? Math.max(0, Math.min(1, (f - (a - FADE) + 1) / (FADE + 1))) : 1;
+  const f = lauf[0].von + t, w = aktuell(lauf, f), { id, a } = w, sh = p.shots[id - 1], set = p.sets[lauf[0].id];
+  const alpha = deckkraft(w, f);
   // plates from the clip, or from the render's input props (make_clip.py final --blender passes {plates: {...}})
   const plate = (p.plates ?? (getInputProps() as { plates?: CodeShortProps["plates"] }).plates)?.[id];
-  const warm = useMemo<Warm>(() => (plate ? { h: 0, done: true } : { h: delayRender("warm up " + set.key + id), done: false }), [set, id, plate]);
+  const warm = useMemo<Warm>(() => (plate ? { h: 0, done: true } : { h: delayRender("warm up " + set.key + lauf[0].id), done: false }), [set, lauf[0].id, !!plate]);
   useEffect(() => () => release(warm), [warm]);
   if (plate) {
     const dir = typeof plate === "string" ? plate : plate.dir, step = typeof plate === "string" ? 1 : plate.step;
@@ -196,23 +200,24 @@ const ShotView: React.FC<{ id: number; kit: Kit; from: number; p: CodeShortProps
 export const CodeShort: React.FC<CodeShortProps> = (p) => {
   const f = useCurrentFrame();
   const kit = useKit(p.models);
+  const teile = useMemo(() => {
+    const B = p.blenden, w = fenster(p.shots, (id) => (B ? B[id] ?? 0 : p.xf?.has(id) ? FADE : 0));
+    return B ? laeufe(w, (id) => p.sets[id]) : w.map((x) => [x]);
+  }, [p.shots, p.sets, p.blenden, p.xf]);
   if (!kit) return null;
   const fl = (p.flashes ?? []).find((x) => f >= x && f < x + 5);
   const flash = fl === undefined ? 0 : [1, 0.8, 0.55, 0.3, 0.12][f - fl];
   const g0 = p.glowAt ?? -1e9, glow = f >= g0 + 3 && f < g0 + 12 ? 0.35 * (1 - (f - g0 - 3) / 9) : 0;
   return (
     <AbsoluteFill style={{ background: p.background ?? "#f2c79a" }}>
-      {p.shots.map((s) => {
-        const from = Math.max(0, s.a - (p.xf.has(s.id) ? FADE + PRE : 0));
-        return (
-          <Sequence key={s.id} from={from} durationInFrames={s.b - from}>
-            <ShotView id={s.id} kit={kit} from={from} p={p} />
-          </Sequence>
-        );
-      })}
+      {teile.map((l) => (
+        <Sequence key={l[0].id} from={l[0].von} durationInFrames={l[l.length - 1].b - l[0].von}>
+          <ShotView lauf={l} kit={kit} p={p} />
+        </Sequence>
+      ))}
       {glow > 0 && <AbsoluteFill style={{ background: "#ff9a3c", opacity: glow, mixBlendMode: "screen" }} />}
       {flash > 0 && <AbsoluteFill style={{ background: "#fff8e8", opacity: flash }} />}
-      {p.captions !== "none" && <Captions words={p.words} mode={p.captions ?? "short"} />}
+      {p.captions !== "none" && <Captions words={p.words} mode={p.captions ?? "short"} halten={p.blenden ? WORT_HALTEN : undefined} />}
       <Audio src={p.audio} />
     </AbsoluteFill>
   );

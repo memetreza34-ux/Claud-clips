@@ -3,7 +3,9 @@
 // which words, who stands where and changes face/arms/position on which word); src/sets/clip.ts turns that into sets.
 // Catalogue for writing shots.json: src/sets/LIBRARY.md. A clip that needs a special gag extends a place (extend()).
 import * as THREE from "three";
-import { Outfit, Expr, ArmPose, Hold } from "../videos/pigeon/toon";
+import { Outfit, Expr, ArmPose, Hold, FrontOpts, Pen, bodyFront, lastHands } from "../videos/pigeon/toon";
+import { SU } from "../videos/pigeon/cast";
+import type { Schritt } from "../lib/kamera";
 import {
   RoomWorld, ShotCam, ShotRow, Stage, V3, LEAD, LiveCanvas, blinkAt, contact, personAt, q, clamp01,
 } from "../lib/room";
@@ -56,7 +58,8 @@ export type CastPlan = {
   on?: CastChange[];
 };
 export type ShotPlan = {
-  lines: number[]; place: string; light?: ShotRow["light"]; mood?: string; ambience?: string;
+  /** lines, cam, beats, punch, kick: plans without "fassung". Fassung 2 (docs/REGIE.md) uses kamera, weiter, motive. */
+  lines?: number[]; kamera?: Schritt[]; weiter?: boolean; motive?: string[]; bewusst?: string[]; blick?: Record<string, string>; place: string; light?: ShotRow["light"]; mood?: string; ambience?: string;
   /** camera: angle names; "angle@Wort" moves there on that word, "|cut" or "|whip" instead of a glide */
   cam?: string[];
   /** false: no automatic beat moves (a shot whose framing must stay, e.g. following a fall) */
@@ -71,11 +74,12 @@ export type ShotPlan = {
   /** text on the place's boards, e.g. {"tafel": "WARUM?"} */
   text?: Record<string, string>;
 };
-export type Plan = { people?: Record<string, Outfit>; shots: ShotPlan[] };
+export type Plan = { fassung?: number; people?: Record<string, Outfit>; shots: ShotPlan[] };
 export type Timing = {
   beat: (id: number, w: string, nth?: number) => number; A: (id: number) => number; B: (id: number) => number;
   /** phrase / word start frames in a shot (camera beat moves land on them) */
   phrases?: (id: number) => number[]; wordStarts?: (id: number) => number[];
+  /** Regieplan (src/lib/regie.ts): shot whose stage shot id shows (`weiter`) */ fassung?: number; QUELLE?: number[];
 };
 
 // ---------- people ----------
@@ -112,6 +116,11 @@ export class PlaceWorld extends RoomWorld {
     def.build(this);
     extra?.(this);
     if (def.sun) for (const s of PSHOTS) if (plans[s.id - 1]?.place === def.key) this.seedSun(s.id, def.sun[0], def.sun[1]);
+    // Regieplan: several shots of one place under one light keep the first one's sun, or the shadows would jump at every cut
+    if (T.fassung === 2) for (const s of PSHOTS) if (plans[s.id - 1]?.place === def.key) {
+      const erste = PSHOTS.find((x) => plans[x.id - 1]?.place === def.key && x.light === s.light)!;
+      this.sunCache.set(s.id, this.shotSun(erste.id));
+    }
   }
 
   /** for place builders: sky dome with fog (exteriors) and no floating dust */
@@ -127,16 +136,22 @@ export class PlaceWorld extends RoomWorld {
   effectAt(id: number, name: string): number | null {
     const w = this.plan(id)?.fx?.[name];
     if (w === undefined) return null;
-    return w ? this.at(id, w) : this.PSHOTS[id - 1].a;
+    return w ? this.at(id, w) : this.beginn(id);
   }
   floorAt(x: number, z: number) { return this.def.floor ? this.def.floor(this, x, z) : 0; }
   lightOf(id: number) { return this.PSHOTS[id - 1].light; }
-  plan(id: number) { return this.plans[id - 1]; }
-  /** frame where `word` is spoken in shot id, minus the anticipation lead */
-  at(id: number, word: string, nth = 0) { return this.T.beat(id, word, nth) - LEAD; }
+  /** the shot whose stage is on screen in shot id: the shot itself, or an earlier one with `weiter` */
+  quelle(id: number) { return this.T.QUELLE?.[id - 1] ?? id; }
+  plan(id: number) { return this.plans[this.quelle(id) - 1]; }
+  /** first frame of the stage of shot id */
+  beginn(id: number) { return this.PSHOTS[this.quelle(id) - 1].a; }
+  /** frame where `word` is spoken in shot id, minus the anticipation lead; "@ereignis" is that event's exact frame */
+  at(id: number, word: string, nth?: number) { return einsatz(this.T, this.quelle(id), word, nth); }
+  /** where cast member `ci` of shot id stands at frame f and what it does */
+  castAt(id: number, f: number, ci: number) { return castState(this, this.quelle(id), f, this.plan(id).cast![ci]); }
 
   protected tick(id: number, f: number) {
-    const t = f - this.PSHOTS[id - 1].a, texts = this.plan(id)?.text ?? {};
+    const t = f - this.beginn(id), texts = this.plan(id)?.text ?? {};
     for (const [name, b] of Object.entries(this.boards)) {
       const text = texts[name] ?? b.fallback;
       b.canvas.redraw(b.animated ? `${text}|${t}` : text, (g) => b.draw(g, text, t));
@@ -149,7 +164,7 @@ export class PlaceWorld extends RoomWorld {
     if (!plan) return out;
     const marks = this.def.marks;
     (plan.cast ?? []).forEach((c, ci) => {
-      const s = castState(this, id, f, c);
+      const s = castState(this, this.quelle(id), f, c);
       if (s.hidden) return;
       const m0 = marks[c.at], y = m0.y ?? 0, scale = (c.scale ?? 1) * (m0.scale ?? 1);
       const outfit = this.people[c.who] ?? CAST[c.who];
@@ -162,7 +177,7 @@ export class PlaceWorld extends RoomWorld {
     });
     const crowd = this.def.crowd;
     if (crowd && plan.crowd) {
-      const t = f - this.PSHOTS[id - 1].a, n = plan.crowd;
+      const t = f - this.beginn(id), n = plan.crowd;
       for (let i = 0; i < n; i++) {
         const u = (i * 0.618) % 1, x = crowd.x[0] + (crowd.x[1] - crowd.x[0]) * u;
         const span = crowd.z[1] - crowd.z[0], z = crowd.z[0] + ((i / n) * span + t * 0.011) % span;
@@ -178,8 +193,10 @@ export class PlaceWorld extends RoomWorld {
   }
 }
 
-/** position, face and arms of one cast member at frame f (changes apply at their word minus LEAD) */
-const castState = (w: PlaceWorld, id: number, f: number, c: CastPlan) => {
+const einsatz = (T: Timing, id: number, word: string, nth?: number) => T.beat(id, word, nth) - (word.startsWith("@") ? 0 : LEAD);
+type Buehne = Pick<PlaceWorld, "def" | "T" | "people">;
+/** position, face and arms of one cast member at frame f (changes apply at their word minus LEAD, or exactly on an "@ereignis") */
+export const castState = (w: Buehne, id: number, f: number, c: CastPlan) => {
   const marks = w.def.marks, m0 = marks[c.at];
   let x = m0.x, z = m0.z, y: number | undefined = m0.y, walking = false;
   let expr = c.expr ?? "neutral", arms = c.arms ?? (["hang", "hang"] as [ArmPose, ArmPose]), look = c.look ?? 0;
@@ -187,7 +204,7 @@ const castState = (w: PlaceWorld, id: number, f: number, c: CastPlan) => {
   let hold: Hold | undefined = c.hold ?? w.people[c.who]?.hold ?? CAST[c.who]?.hold;
   const swaps: number[] = [];
   for (const ch of c.on ?? []) {
-    const at = w.at(id, ch.word, ch.nth ?? 0);
+    const at = einsatz(w.T, id, ch.word, ch.nth);
     if (ch.expr) swaps.push(at);
     if (f < at) continue;
     if (ch.expr) expr = ch.expr;
@@ -209,6 +226,30 @@ const castState = (w: PlaceWorld, id: number, f: number, c: CastPlan) => {
     }
   }
   return { x, z, y, walking, expr, arms, look, facing, mode, hidden, swaps, hold };
+};
+
+const nichts: unknown = new Proxy(function () {}, { get: (_, k) => (k === Symbol.toPrimitive ? () => 0 : nichts), apply: () => nichts, set: () => true });
+const griffe = new Map<string, { kopf: number; brust: number; hand_l: [number, number]; hand_r: [number, number] }>();
+export const KOERPER = ["kopf", "brust", "hand_l", "hand_r", "fuss"] as const;
+/** body parts of a standing person in metres from the feet, taken from the drawing itself (drawn once onto nothing).
+ *  hand_l and hand_r are left and right in the picture. The card always faces the camera, so sideways = screen sideways. */
+const koerper = (o: Outfit, fo: FrontOpts) => {
+  const key = JSON.stringify([o, fo]); let k = griffe.get(key);
+  if (!k) {
+    let kopf = 0, brust = 0;
+    bodyFront(new Pen(nichts as CanvasRenderingContext2D), o, { ...fo, deco: (_p, at) => { brust = at.torsoBot - at.Tb; }, decoHead: (_p, at) => { kopf = at.hc; } });
+    const m = (y: number) => (975 - y) * SU, h = (i: number): [number, number] => (lastHands[i] ? [(lastHands[i][0] - 300) * SU, m(lastHands[i][1])] : [0, m(brust)]);
+    k = { kopf: m(kopf), brust: m(brust), hand_l: h(0), hand_r: h(1) }; griffe.set(key, k);
+  }
+  return k;
+};
+/** "wer.kopf" and the like at frame f. Sideways offsets of hands need the camera, so here they count as centred (offset
+ *  returned apart); moving floors (def.floor) are only known to a built world, pass it as `welt`. */
+export const koerperpunkt = (w: Buehne, id: number, f: number, c: CastPlan, teil: string, welt?: PlaceWorld): { pos: V3; seit: number; weg: boolean } => {
+  const s = castState(w, id, f, c), m0 = w.def.marks[c.at], k = (c.scale ?? 1) * (m0.scale ?? 1);
+  const g = koerper(w.people[c.who] ?? CAST[c.who], { mode: s.walking && s.mode !== "fall" ? "stroll" : s.mode, arms: s.walking ? undefined : s.arms, seed: 1 });
+  const [seit, hoch] = teil === "hand_l" || teil === "hand_r" ? g[teil] : [0, teil === "kopf" ? g.kopf : teil === "brust" ? g.brust : 0];
+  return { pos: [s.x, (s.y ?? m0.y ?? 0) + (welt?.floorAt(s.x, s.z) ?? 0) + hoch * k, s.z], seit: seit * k, weg: s.hidden };
 };
 
 /** the reference films with a normal lens at eye level: an angle wider than LENS degrees keeps its framing at the

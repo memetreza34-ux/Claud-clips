@@ -2,11 +2,11 @@
 // A shot is one voice line by default; `groups` (from projects/<name>/shots.json) joins several lines into one shot,
 // which long videos need (hundreds of lines, a shot every 2-8 s). beat(id, word) = start frame of that word in shot id.
 export const FPS = 30;
-type Line = { id: number; text: string; start: number; end: number };
-type Word = { w: string; s: number; e: number };
+export type Line = { id: number; text: string; start: number; end: number };
+export type Word = { w: string; s: number; e: number };
 export type Shot = { id: number; a: number; b: number; lines: number[] };
 
-const strip = (s: string) => s.replace(/[„“"”‚‘’…–—.,:;?!()]/g, "").toLowerCase();
+export const strip = (s: string) => s.replace(/[„“"”‚‘’…–—.,:;?!()]/g, "").toLowerCase();
 
 /** Which shot a word belongs to: the shot in whose time it STARTS. Shot i owns [start of its first line, start of the next
  *  shot's first line); the first shot begins at 0, the last ends with the clip. So every word has exactly one shot, however

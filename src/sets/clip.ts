@@ -1,9 +1,12 @@
 // Turns a clip's shots.json into sets: one PlaceWorld per library place, cameras from the angle names, cast from the
-// plan. Checks the plan first and stops with one clear list of every unknown place, angle, mark, person or word.
+// plan. A plan with "fassung": 2 (docs/REGIE.md) gets exactly the planned cameras and cuts; older plans keep their automatic
+// moves and crossfades. Checks the plan first and stops with one clear list of every unknown place, angle, mark, person or word.
 import { Kit } from "../videos/pigeon/build";
 import { OwnSet } from "../lib/CodeShort";
 import { ShotCam, ShotRow, camOf, dofOf } from "../lib/room";
-import { CAST, Plan, PlaceDef, PlaceWorld, Timing, shotCam } from "./place";
+import { Bild, Fahrt, fahrt, kameras } from "../lib/kamera";
+import type { Regie } from "../lib/regie";
+import { CAST, KOERPER, Plan, PlaceDef, PlaceWorld, Timing, koerperpunkt, shotCam } from "./place";
 import { LIBRARY } from "./index";
 
 export type ClipOpts = {
@@ -15,7 +18,7 @@ export type ClipOpts = {
 
 export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef>, own: Record<string, OwnSet> = {}) => {
   const errs: string[] = [];
-  const word = (id: number, w: string, nth = 0) => { try { T.beat(id, w, nth); } catch { errs.push(`Shot ${id}: Wort "${w}" kommt im Text nicht vor`); } };
+  const word = (id: number, w: string, nth?: number) => { try { T.beat(id, w, nth); } catch (e) { errs.push(T.fassung === 2 ? `Shot ${id}: ${(e as Error).message}` : `Shot ${id}: Wort "${w}" kommt im Text nicht vor`); } };
   plan.shots.forEach((s, i) => {
     const id = i + 1;
     if (own[s.place]) return;
@@ -31,7 +34,7 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
       if (!plan.people?.[c.who] && !CAST[c.who]) errs.push(`Shot ${id}: Person "${c.who}" fehlt (Stock: ${Object.keys(CAST).join(", ")}, oder unter "people" anlegen)`);
       if (!p.marks[c.at]) errs.push(`Shot ${id}: Marke "${c.at}" gibt es in ${p.key} nicht (da: ${Object.keys(p.marks).join(", ")})`);
       for (const ch of c.on ?? []) {
-        word(id, ch.word, ch.nth ?? 0);
+        word(id, ch.word, ch.nth);
         if (ch.walk && !p.marks[ch.walk]) errs.push(`Shot ${id}: Marke "${ch.walk}" gibt es in ${p.key} nicht`);
       }
     }
@@ -44,6 +47,38 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
   return errs;
 };
 
+/** Punkt mit Namen in Einstellung id: "wer.kopf" (auch brust, hand_l, hand_r, fuss) oder ein Name aus `punkte` im Plan */
+export const punktIn = (plan: Plan, T: Regie, id: number, def?: PlaceDef) => (name: string, f: number) => {
+  if (!name.includes(".")) return T.ortVon(name, f);
+  const [wer, teil] = name.split("."), q = T.QUELLE[id - 1], cast = plan.shots[q - 1].cast ?? [], c = cast.find((x) => x.who === wer);
+  if (!def || !c) throw new Error(`Punkt „${name}“: ${wer} steht nicht in Einstellung ${q}${cast.length ? ` (da: ${cast.map((x) => x.who).join(", ")})` : ""}`);
+  if (!(KOERPER as readonly string[]).includes(teil)) throw new Error(`Punkt „${name}“: ${teil} gibt es nicht (${KOERPER.join(", ")})`);
+  return koerperpunkt({ def, T, people: plan.people ?? {} }, q, f, c, teil).pos;
+};
+
+/** Kameras aller Einstellungen eines Ortes aus dem Regieplan. Auch für von Hand gebaute Orte (RoomWorld):
+ *  `const K = planKameras(plan, T, "hof")`, dann `super(K.cam, PSHOTS)` und `dof: K.dof` in sets.ts. */
+export const planKameras = (plan: Plan, T: Regie, place: string, def?: PlaceDef, punkt?: (name: string, f: number) => [number, number, number]) => {
+  const F: Record<number, Fahrt> = {}, errs: string[] = [];
+  plan.shots.forEach((s, i) => {
+    if (s.place !== place) return;
+    const id = i + 1, wo = `Einstellung ${id}, Kamera`, namen = Object.keys(def?.angles ?? {});
+    if (!s.kamera?.length) {
+      if (!def) { errs.push(`${wo}: fehlt`); return; }
+      T.hinweise.push(`${wo}: nicht geplant, steht still im Winkel „${namen[0]}“`);
+    }
+    try {
+      F[id] = fahrt(s.kamera?.length ? s.kamera : [{ von: namen[0] as Bild }], {
+        a: T.A(id), b: T.B(id), zeit: (k, w) => T.frame(k, w),
+        winkel: def && ((n) => { const a = def.angles[n]; if (!a) throw new Error(`${wo}: Winkel „${n}“ gibt es in ${def.key} nicht (da: ${namen.join(", ")})`); return a; }),
+        punkt: punkt ?? punktIn(plan, T, id, def),
+      }, wo, (h) => { if (!s.bewusst?.includes("bewegung")) T.hinweise.push(h); });
+    } catch (e) { errs.push((e as Error).message); }
+  });
+  if (errs.length) throw new Error("shots.json, Kamera:\n" + errs.join("\n"));
+  return { ...kameras(F, T.SHOTS), F };
+};
+
 export const librarySets = (plan: Plan, T: Timing, PSHOTS: ShotRow[], opts: ClipOpts = {}) => {
   const places: Record<string, PlaceDef & { extra?: (w: PlaceWorld) => void }> = { ...LIBRARY, ...(opts.places ?? {}) };
   const own = opts.own ?? {};
@@ -54,7 +89,13 @@ export const librarySets = (plan: Plan, T: Timing, PSHOTS: ShotRow[], opts: Clip
   const make: Record<string, OwnSet> = { ...own };
   for (const key of new Set(plan.shots.map((s) => s.place))) {
     if (make[key]) continue;
-    const def = places[key], CAMS: Record<number, ShotCam> = {};
+    const def = places[key];
+    if (T.fassung === 2) {
+      const K = planKameras(plan, T as unknown as Regie, key, def);
+      make[key] = { key, make: (_k: Kit) => new PlaceWorld(def, K.cam, PSHOTS, plan.shots, T, people, def.extra), dof: K.dof };
+      continue;
+    }
+    const CAMS: Record<number, ShotCam> = {};
     let prev: string | undefined;
     plan.shots.forEach((s, i) => {
       if (s.place !== key) { prev = undefined; return; }
@@ -65,8 +106,8 @@ export const librarySets = (plan: Plan, T: Timing, PSHOTS: ShotRow[], opts: Clip
     make[key] = { key, make: (_k: Kit) => new PlaceWorld(def, cam, PSHOTS, plan.shots, T, people, def.extra), dof: dofOf(CAMS) };
   }
   const SETS: Record<number, OwnSet> = Object.fromEntries(PSHOTS.map((s, i) => [s.id, make[plan.shots[i].place]]));
-  /** shots that crossfade in: every change of place */
-  const XF = new Set(PSHOTS.filter((s, i) => i > 0 && plan.shots[i].place !== plan.shots[i - 1].place).map((s) => s.id));
+  /** old plans: every change of place crossfades. A Regieplan names its crossfades itself (T.BLENDEN), the default is a cut. */
+  const XF = new Set(T.fassung === 2 ? [] : PSHOTS.filter((s, i) => i > 0 && plan.shots[i].place !== plan.shots[i - 1].place).map((s) => s.id));
   return { SETS, XF };
 };
 
