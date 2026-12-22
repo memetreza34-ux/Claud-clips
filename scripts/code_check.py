@@ -144,13 +144,39 @@ def einstellungen(name: str, src: dict[str, str], neu: bool) -> tuple[Bereich, d
         return b, None
     p = subprocess.run(["node", "scripts/export_shots.mjs", name], cwd=ROOT, capture_output=True, text=True)
     if p.returncode:
-        b.errors.append((p.stderr.strip().splitlines() or ["export_shots.mjs fehlgeschlagen"])[-1])
+        zeilen = p.stderr.strip().splitlines() or ["export_shots.mjs fehlgeschlagen"]
+        b.errors += zeilen if regieplan(name) else zeilen[-1:]
         return b, None
     e = json.loads(p.stdout)
     b.geprueft = f"{len(e['shots'])} Einstellungen, {e['total']} Bilder"
+    b.warnings += e.get("regie", {}).get("hinweise", [])
     if e["xfade"] is None:
         b.offen.append(e.get("hinweis", "Überblendungen nicht bestimmbar"))
     return b, e
+
+
+def regieplan(name: str) -> bool:
+    """plan nach docs/REGIE.md"""
+    try:
+        return json.loads((ROOT / "projects" / name / "shots.json").read_text(encoding="utf-8")).get("fassung") == 2
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+def kamera_regie(name: str, e: dict | None) -> Bereich:
+    """what the planned cameras really show: scripts/kamera_pruefen.mjs, with the camera each place hands to three.js"""
+    b = Bereich("Kamera")
+    if not e:
+        b.offen.append("Einstellungen fehlen")
+        return b
+    p = subprocess.run(["node", "scripts/kamera_pruefen.mjs", name, "--json"], cwd=ROOT, capture_output=True, text=True)
+    if p.returncode or not p.stdout.strip():
+        b.errors.append(p.stderr.strip() or "kamera_pruefen.mjs fehlgeschlagen")
+        return b
+    k = json.loads(p.stdout)
+    b.geprueft = f"{k['bilder']} Bilder, {k['motive']} Motive"
+    b.warnings, b.offen = k["hinweise"], k["offen"]
+    return b
 
 
 def einsaetze(name: str, src: dict[str, str], lines: list, words: list, e: dict | None) -> Bereich:
@@ -158,6 +184,13 @@ def einsaetze(name: str, src: dict[str, str], lines: list, words: list, e: dict 
     b = Bereich("Worteinsätze")
     alle = {n: len(re.findall(r"\bbeat\(", t)) for n, t in src.items()}
     pf = ROOT / "projects" / name / "shots.json"
+    if regieplan(name):  # every word, event and camera step was resolved while exporting; unknown or ambiguous ones stopped it there
+        if e:
+            b.geprueft = f"{len(e['regie']['ereignisse'])} Ereignisse, {len(e['regie']['toene'])} Töne aus dem Regieplan"
+            b.offen += [f"{sum(alle.values())} Wortmarken im Code (falsche halten den Clip beim Laden an)"] if sum(alle.values()) else []
+        else:
+            b.offen.append("Regieplan nicht auflösbar, siehe Einstellungen")
+        return b
     if "makeTiming" not in src.get("shots.ts", ""):
         n = sum(len(re.findall(r'\bat\(\s*"', t)) for t in src.values())
         if n or sum(alle.values()):
@@ -212,7 +245,7 @@ def check_clip(name: str) -> list[Bereich]:
     neu = (ROOT / "projects" / name / "short.json").exists()  # new_short.py clips have it; older ones keep their own structure
     sp, lines, words = sprache(name, src, neu)
     ei, e = einstellungen(name, src, neu)
-    return [texturen(src), sp, ei, einsaetze(name, src, lines, words, e), kamera(src)]
+    return [texturen(src), sp, ei, einsaetze(name, src, lines, words, e), kamera_regie(name, e) if regieplan(name) else kamera(src)]
 
 
 def ergebnis(bereiche: list[Bereich], nur_fehler: bool = False) -> tuple[str, int]:

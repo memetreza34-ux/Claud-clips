@@ -11,6 +11,7 @@ const MEDIEN = Object.fromEntries([".wav", ".mp3", ".png", ".jpg", ".glb", ".glt
 /** Zeichenflächen-Ersatz: manche Module legen beim Laden Canvas-Texturen an. Gezeichnet wird nichts. */
 export const ohneBrowser = () => {
   if (globalThis.document) return;
+  globalThis.Path2D ??= class { constructor() { return new Proxy(this, { get: () => () => {} }); } };
   const nichts = new Proxy(function () {}, { get: (_, k) => (k === Symbol.toPrimitive ? () => 0 : nichts), apply: () => nichts, set: () => true });
   globalThis.document = { createElement: () => ({ width: 1, height: 1, style: {}, getContext: () => nichts, addEventListener() {} }), createElementNS: () => ({ style: {}, addEventListener() {} }) };
 };

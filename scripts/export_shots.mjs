@@ -2,9 +2,11 @@
 //
 // usage: node scripts/export_shots.mjs <name> [ziel.json]     (ohne Ziel: Ausgabe auf stdout)
 // Ergebnis: {"clip", "total", "shots": [{"id", "a", "b"}], "xfade": [[a, b], ...] | null}; xfade null = nicht bestimmbar.
+// Clips mit Regieplan (docs/REGIE.md) zusätzlich: "regie": {vorlauf, ende_sprache, ereignisse, toene, hinweise}. Hier wird auch die
+// Kamera jeder Einstellung aufgebaut, ein Fehler im Plan hält also schon den Export an.
 // Fehlt etwas oder passt es nicht zusammen: Meldung, Ende mit 1, und es wird nichts geschrieben.
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROOT, laden } from "./ts_bundle.mjs";
@@ -25,27 +27,26 @@ export const pruefen = (shots, total) => {
   return f;
 };
 
-/** Länge der Überblendung steht nur in CodeShort.tsx; von dort lesen statt hier wiederholen */
-const fade = () => {
-  const m = readFileSync(path.join(ROOT, "src/lib/CodeShort.tsx"), "utf8").match(/const FADE = (\d+)/);
-  if (!m) throw new Error("FADE in src/lib/CodeShort.tsx nicht gefunden");
-  return Number(m[1]);
-};
-
 export const einstellungen = async (name, o = {}) => {
   const dir = `src/videos/${name}`;
   if (!existsSync(path.join(ROOT, dir, "shots.ts"))) throw new Error(`${dir}/shots.ts fehlt`);
   const p = spawnSync("python3", ["-B", "scripts/aufnahme.py", "--clip", name], { cwd: ROOT, encoding: "utf8" }); // eine Regel für beide Sprachen
   if (p.status !== 0) throw new Error((p.stderr || String(p.error ?? "aufnahme.py fehlgeschlagen")).trim());
-  const S = await laden(`export * from "./${dir}/shots.ts";`, o), total = S.TOTAL ?? S.END;
+  let S = await laden(`export * from "./${dir}/shots.ts";`, o), total = S.TOTAL ?? S.END;
   const mangel = pruefen(S.PSHOTS, total);
   if (mangel.length) throw new Error(mangel.join("; "));
+  if (S.T?.fassung === 2) {
+    if (existsSync(path.join(ROOT, dir, "sets.ts"))) S = await laden(`export * from "./${dir}/shots.ts"; import "./${dir}/sets.ts";`, o);
+    const T = S.T, shots = S.PSHOTS.map(({ id, a, b }) => ({ id, a, b }));
+    return { clip: name, total, shots, xfade: shots.filter((s) => T.BLENDEN[s.id]).map((s) => [s.a - T.BLENDEN[s.id], s.a]),
+      regie: { vorlauf: T.VORLAUF, ende_sprache: T.SPRACHENDE, ereignisse: T.EREIGNISSE, toene: T.TOENE, hinweise: [...new Set(T.hinweise)] } };
+  }
   let XF = S.XF, hinweis;
   if (!XF && existsSync(path.join(ROOT, dir, "sets.ts"))) {
     try { XF = (await laden(`export { XF } from "./${dir}/sets.ts";`, o)).XF; } catch (e) { hinweis = `Überblendungen nicht bestimmbar: ${String(e.message ?? e).split("\n")[0]}`; }
   }
-  const F = fade(), shots = S.PSHOTS.map(({ id, a, b }) => ({ id, a, b }));
-  const xfade = XF ? shots.filter((s) => XF.has(s.id)).map((s) => [Math.max(0, s.a - F), s.a]) : null;
+  const { FADE } = await laden('export { FADE } from "./src/lib/schnitt.ts";', o), shots = S.PSHOTS.map(({ id, a, b }) => ({ id, a, b }));
+  const xfade = XF ? shots.filter((s) => XF.has(s.id)).map((s) => [Math.max(0, s.a - FADE), s.a]) : null;
   return { clip: name, total, shots, xfade, ...(hinweis ? { hinweis } : {}) };
 };
 

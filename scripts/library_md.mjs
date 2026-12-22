@@ -25,8 +25,9 @@ Erzeugt von \`node scripts/library_md.mjs\` aus \`src/sets/\`. Nicht von Hand ä
 
 Ein Clip schreibt nur \`projects/<name>/shots.json\`. Pro Shot:
 - \`place\`: ein Ort unten
-- \`cam\`: Winkel-Namen. Der erste gilt ab Shot-Start. \`"winkel@Wort"\` fährt auf dem Wort dorthin, \`"winkel@Wort|cut"\` schneidet hart, \`|whip\` ist ein Reißschwenk.
-- \`punch\` / \`kick\`: Wörter mit Reaktions-Zoom oder Stoß
+- \`kamera\`: Schritte, der erste nennt den Winkel: \`[{"von": "winkel"}, {"vor": 0.3}]\`. Alles dazu in \`docs/REGIE.md\`
+  (alte Pläne ohne \`"fassung": 2\`: \`cam\`, \`punch\`, \`kick\`)
+- \`word\` und Effekte: ein Wort der Einstellung oder \`"@ereignis"\`
 - \`cast\`: \`{"who": Person, "at": Marke, "expr", "arms": [links, rechts], "look", "facing", "hold", "on": [{"word", "expr", "arms", "walk": Marke, "hold"}]}\`
 - \`crowd\`: Anzahl Passanten (nur Orte mit Menge)
 - \`text\`: \`{"tafel": "..."}\` für die Schrift-Flächen des Orts, \`\\n\` = neue Zeile

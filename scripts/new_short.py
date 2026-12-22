@@ -14,8 +14,9 @@ Creates (and never overwrites an existing file):
   src/videos/<name>/sets.ts                           sets from the set library (src/sets), driven by shots.json
   src/videos/<name>/<Comp>.tsx                         the composition (src/lib/CodeShort.tsx)
 and registers the composition in src/Root.tsx. After the voice exists: `python3 scripts/new_short.py <name> --shots`
-rewrites shots.json with one shot per voice line (short) or per paragraph of lines (long, blank-line separated in the
-voice-over), keeping places and lights already set for shots that still exist.
+turns the scenes of SCRIPT.md into a first shots.json (docs/REGIE.md): one shot per scene as a start, not as a rule. A plan
+that is already worked on is never rewritten, it is only checked against the new voice. Plans from before docs/REGIE.md
+(no "fassung") keep the old behaviour: one shot per voice line, or per paragraph in long videos.
 Output folders live in out/<name> on the Mac while working; scripts/to_t7.py moves them to the T7 when finished.
 """
 from __future__ import annotations
@@ -28,6 +29,7 @@ import sys
 from pathlib import Path
 
 import aufnahme
+import script_check as S
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -63,11 +65,66 @@ def voice_paragraphs(script: Path) -> list[list[int]]:
     return groups
 
 
+PLATZHALTER = {"fassung": 2, "szenen": {}, "ereignisse": {}, "shots": [{"place": "labor", "light": "warm", "kamera": [{"von": "weit"}]}]}
+NOTIZ = {"Funktion": "zweck", "Handlung": "handlung", "Vorher": "vorher", "Nachher": "nachher", "Blick": "schwerpunkt", "Bild zum Ton": "bildton",
+         "Reaktion": "reaktion", "Anschluss": "anschluss", "Frage": "frage"}
+
+
+def szenen_aus_skript(text: str, n: int) -> list[tuple[str, list[int], dict]]:
+    """(Titel, Zeilen ab 0, Notizen) je Szene in „## Szenen“"""
+    out = []
+    for teil in re.split(r"^### ", S.section(text, "Szenen"), flags=re.M)[1:]:
+        titel = teil.splitlines()[0].strip()
+        m = re.search(r"Zeilen?\s+([\d,\s–-]+)", titel)
+        f = S.felder(teil)
+        out.append((titel, [z - 1 for z in (S.nummern(m[1], n) or [])] if m else [], {v: f[k] for k, v in NOTIZ.items() if not S.leer(f.get(k, ""))}))
+    return out
+
+
+def regieplan(name: str, proj: Path, lines: list[dict], old: dict, long: bool) -> None:
+    """erste Fassung aus den Szenen; ein bearbeiteter Plan bleibt, wie er ist"""
+    if old == PLATZHALTER:
+        text = (proj / "SCRIPT.md").read_text(encoding="utf-8")
+        szenen, shots, namen = szenen_aus_skript(text, len(lines)), [], {}
+        gruppen = [z for _, z, _ in szenen if z]
+        if [z for g in gruppen for z in g] != list(range(len(lines))):  # keine oder unpassende Szenen
+            gruppen = voice_paragraphs(proj / "SCRIPT.md") if long else [[i] for i in range(len(lines))]
+            if [z for g in gruppen for z in g] != list(range(len(lines))):
+                gruppen = [[i] for i in range(len(lines))]
+            szenen = [("", g, {}) for g in gruppen]
+        plan = {"fassung": 2, "szenen": namen, "ereignisse": {}, "shots": shots}
+        letzte, still = -1, 0
+        for i, (_, z, notiz) in enumerate(szenen, 1):
+            if z:
+                ab, letzte = {"zeile": z[0]}, z[-1]
+            elif letzte == len(lines) - 1:  # stille Szene nach dem letzten Satz
+                ab = {"zeile": letzte, "ende": True, "plus": 60 * still}
+                still += 1
+                plan["ende"] = {"zeile": letzte, "ende": True, "plus": 60 * still}
+            elif letzte < 0 or lines[letzte + 1]["start"] - lines[letzte]["end"] < 0.5:
+                print(f"  Szene {i} ohne Text: davor ist keine Pause von 0,5 s, keine eigene Einstellung angelegt (docs/REGIE.md, Stille)")
+                continue
+            else:
+                ab = {"pause": letzte}
+            namen[str(i)] = {**({"zeilen": [z[0], z[-1]]} if z else {}), **notiz}
+            shots.append({**({"ab": ab} if shots else {}), "szene": str(i), "place": "labor", "light": "warm", "kamera": [{"von": "weit"}]})
+        (proj / "shots.json").write_text(json.dumps(plan, indent=1, ensure_ascii=False), encoding="utf-8")
+        print(f"  shots.json: {len(shots)} Einstellungen, eine je Szene, als Anfang. Jetzt nach docs/REGIE.md planen")
+    p = subprocess.run(["node", "scripts/export_shots.mjs", name], cwd=ROOT, capture_output=True, text=True)
+    if p.returncode:
+        sys.exit(p.stderr.strip())
+    e = json.loads(p.stdout)
+    print(f"  Plan passt zur Stimme: {len(e['shots'])} Einstellungen, {e['total']} Bilder" + "".join(f"\n  Hinweis: {h}" for h in e["regie"]["hinweise"]))
+
+
 def make_shots(name: str, long: bool) -> None:
     proj = ROOT / "projects" / name
     aufnahme.verlangen(proj / "voice")
     lines = json.loads((proj / "voice/lines.json").read_text())
     old = json.loads((proj / "shots.json").read_text()) if (proj / "shots.json").exists() else {"shots": []}
+    if old.get("fassung") == 2:
+        regieplan(name, proj, lines, old, long)
+        return
     groups = voice_paragraphs(proj / "SCRIPT.md") if long else [[l["id"]] for l in lines]
     if sum(len(g) for g in groups) != len(lines):
         groups = [[l["id"]] for l in lines]  # paragraphs do not match the spoken lines: one shot per line
@@ -108,48 +165,47 @@ def main() -> None:
                                  "format": fmt, "width": w, "height": h}, indent=1))
     write(proj / "voice/lines.json", json.dumps([{"id": 0, "text": "(placeholder)", "start": 0.0, "end": 3.0}], indent=1))
     write(proj / "voice/words.json", json.dumps([{"w": "(placeholder)", "s": 0.0, "e": 3.0}], indent=1))
-    write(proj / "shots.json", json.dumps({"shots": [{"lines": [0], "place": "labor", "light": "warm", "cam": ["weit"]}]}, indent=1))
+    write(proj / "shots.json", json.dumps(PLATZHALTER, indent=1))
     mix = proj / "audio/mix.wav"
     if not mix.exists():
         mix.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "1", str(mix)], check=True)
         print(f"  create {mix.relative_to(ROOT)}")
 
-    write(src / "shots.ts", f'''// Timeline of "{a.title or name}": voice lines (projects/{name}/voice) grouped into shots by projects/{name}/shots.json.
+    write(src / "shots.ts", f'''// Timeline of "{a.title or name}": voice (projects/{name}/voice) plus the plan in projects/{name}/shots.json (docs/REGIE.md).
 import lines from "../../../projects/{name}/voice/lines.json";
 import words from "../../../projects/{name}/voice/words.json";
 import plan from "../../../projects/{name}/shots.json";
-import {{ makeTiming }} from "../../lib/timing";
+import {{ regie, RegiePlan }} from "../../lib/regie";
 import {{ ShotRow }} from "../../lib/room";
 
-export const T = makeTiming(lines, words, plan.shots.map((s) => s.lines));
-export const {{ TOTAL, SHOTS, beat, A, B }} = T;
-export const PSHOTS: ShotRow[] = SHOTS.map((s, i) => ({{ ...s, light: (plan.shots[i]?.light ?? "warm") as ShotRow["light"] }}));
+export const T = regie(lines, words, plan as unknown as RegiePlan);
+export const {{ TOTAL, SHOTS, beat, A, B, BLENDEN, words: spoken }} = T;
+export const PSHOTS: ShotRow[] = SHOTS.map((s, i) => ({{ ...s, light: T.LICHT[i] }}));
 export const PLACES = plan.shots.map((s) => s.place);
-export {{ words }};
 ''')
     write(src / "sets.ts", f'''// Sets of "{a.title or name}": every place comes from the set library (src/sets, catalogue src/sets/LIBRARY.md),
-// driven by projects/{name}/shots.json (place, cam, cast, text per shot). A gag only this clip needs: extend() a place
+// driven by projects/{name}/shots.json (place, kamera, cast, text per shot). A gag only this clip needs: extend() a place
 // and pass it in places (see src/sets/clip.ts).
 import plan from "../../../projects/{name}/shots.json";
 import {{ librarySets }} from "../../sets/clip";
 import {{ Plan }} from "../../sets/place";
 import {{ PSHOTS, T }} from "./shots";
 
-export const {{ SETS, XF }} = librarySets(plan as unknown as Plan, T, PSHOTS);
+export const {{ SETS }} = librarySets(plan as unknown as Plan, T, PSHOTS);
 ''')
     write(src / f"{comp}.tsx", f'''// "{a.title or name}" ({fmt}, {w}x{h}), built entirely in code on src/lib/CodeShort.tsx.
 import React from "react";
 import mix from "../../../projects/{name}/audio/mix.wav";
 import {{ CodeShort }} from "../../lib/CodeShort";
-import {{ PSHOTS, TOTAL, words }} from "./shots";
-import {{ SETS, XF }} from "./sets";
+import {{ BLENDEN, PSHOTS, TOTAL, spoken }} from "./shots";
+import {{ SETS }} from "./sets";
 
 export const {comp.upper()}_FRAMES = TOTAL;
 /** frames of white flashes (big hits) and of the orange afterglow; fill in from the shot plan */
 const FLASHES: number[] = [];
 export const {comp}: React.FC = () => (
-  <CodeShort shots={{PSHOTS}} sets={{SETS}} xf={{XF}} audio={{mix}} words={{words}} captions="{fmt}" flashes={{FLASHES}} />
+  <CodeShort shots={{PSHOTS}} sets={{SETS}} blenden={{BLENDEN}} audio={{mix}} words={{spoken}} captions="{fmt}" flashes={{FLASHES}} />
 );
 ''')
 

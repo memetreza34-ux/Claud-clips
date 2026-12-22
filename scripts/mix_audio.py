@@ -7,7 +7,10 @@ projects/<name>/audio/{music.wav, sfx.wav, mix.wav}.
 shots.json, per shot (optional keys):
   "mood": hook | groove | escalate | suspense | action | night | deadpan | silent   (music section; default groove)
   "ambience": beach | wind | room | crowd | rain | none                           (a quiet bed under the shot)
-cues.json (optional): {"cues": [{"shot": 10, "word": "knallt", "offset": -2, "sfx": "boom", "gain": 0}, ...]}
+Clips with a Regieplan ("fassung": 2, docs/REGIE.md): shot times, lead, silent ending, total length and sounds
+("ton" of an event) all come from scripts/export_shots.mjs, the same numbers the picture uses. cues.json may then only name
+{"ereignis": "treffer", ...} or {"frame": n, ...}; the offset is 0 unless given.
+cues.json for older plans (optional): {"cues": [{"shot": 10, "word": "knallt", "offset": -2, "sfx": "boom", "gain": 0}, ...]}
   word = first exact match in that shot, else the first word starting with it (or "frame": absolute frame instead), offset in frames (sound lands
   2 frames before the picture by default rule), gain in dB.
   sfx: boom | boom_small | splat | whoosh | whoosh_low | swish | crowd_cheer | crowd_panic | applause | hurrah | oof |
@@ -17,6 +20,7 @@ Stems against the voice: music -7 LU, effects -12 LU; master -15 LUFS, -1.2 dBTP
 """
 from __future__ import annotations
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -125,7 +129,14 @@ def ambience(kind: str, dur: float, r):
     return None
 
 
-def music(shots, starts, total, words, r):
+def regie_zeiten(name: str) -> dict:
+    p = subprocess.run(["node", "scripts/export_shots.mjs", name], cwd=ROOT, capture_output=True, text=True)
+    if p.returncode:
+        sys.exit(p.stderr.strip())
+    return json.loads(p.stdout)
+
+
+def music(shots, starts, total, words, r, ende=None):
     """sections follow each shot's mood; bars run on 112 bpm in F (mischief) like the whale short"""
     beat = 60 / 112
     buf = np.zeros((2, int(total * SR)))
@@ -137,7 +148,7 @@ def music(shots, starts, total, words, r):
 
     moods = [s.get("mood", "hook" if i == 0 else "groove") for i, s in enumerate(shots)]
     if music_gm.available():  # real instrument samples (scripts/music_gm.py) instead of the synth score below
-        x = music_gm.render(moods, list(starts), words[-1]["e"] + 0.6, SR)
+        x = music_gm.render(moods, list(starts), ende or words[-1]["e"] + 0.6, SR)
         n = min(buf.shape[1], x.shape[1])
         buf[:, :n] = x[:, :n]
         return duck(buf, words)
@@ -146,7 +157,7 @@ def music(shots, starts, total, words, r):
         return moods[min(i, len(moods) - 1)]
     prog = [("F", ["F", "A", "C"]), ("C", ["C", "E", "G"]), ("D", ["D", "F", "A"]), ("C", ["C", "E", "G"])]
     motif = [("C", 6), ("A", 5), ("F", 5), ("A", 5), ("C", 6), ("D", 6), ("C", 6), None]
-    t, bar, end = 0.0, 0, words[-1]["e"]
+    t, bar, end = 0.0, 0, ende or words[-1]["e"]
     while t < end - 0.05:
         root, chord = prog[bar % 4]
         md = mood_at(t)
@@ -210,22 +221,22 @@ def main() -> None:
     aufnahme.verlangen(proj / "voice")
     lines = json.loads((proj / "voice/lines.json").read_text())
     words = json.loads((proj / "voice/words.json").read_text())
-    plan = json.loads((proj / "shots.json").read_text())["shots"]
+    regieplan = json.loads((proj / "shots.json").read_text())
+    plan = regieplan["shots"]
     cues = json.loads((proj / "cues.json").read_text())["cues"] if (proj / "cues.json").exists() else []
-    starts = [0.0] + [lines[s["lines"][0]]["start"] for s in plan[1:]]
-    ends = starts[1:] + [lines[-1]["end"] + 0.4]
-
     v, vsr = dsp.read_wav(str(proj / "voice/voice.wav"))
     voice = resample_poly(mono(v), SR, vsr) if vsr != SR else mono(v)
-    total = max(len(voice) / SR, words[-1]["e"]) + 1.0
-    n = int(total * SR)
-    V = np.zeros((2, n)); V[:, :len(voice)] = voice
+    Z = shot_timing.zeitplan(regieplan, lines, words, cues, len(voice) / SR, regie_zeiten(name) if regieplan.get("fassung") == 2 else None)
+    starts, ends, total, words, toene = Z["starts"], Z["ends"], Z["total"], Z["words"], Z["toene"]
+    n, v0 = round(total * SR) if toene is not None else int(total * SR), round(Z["vorlauf"] * SR)
+    voice = voice[:n - v0]
+    V = np.zeros((2, n)); V[:, v0:v0 + len(voice)] = voice
     r = dsp.rng(7)
-    Mu = np.zeros((2, n)); mu = music(plan, np.array(starts), total, words, r); Mu[:, :mu.shape[1]] = mu[:, :n]
+    Mu = np.zeros((2, n)); mu = music(plan, np.array(starts), total, words, r, Z["ende"]); Mu[:, :mu.shape[1]] = mu[:, :n]
     S = np.zeros((2, n))
     r = dsp.rng(9)
 
-    windows = shot_timing.windows(lines, [s["lines"] for s in plan])
+    windows = shot_timing.windows(lines, [s["lines"] for s in plan]) if toene is None else []
 
     def word_time(shot: int, w: str) -> float:
         found, _ = shot_timing.hits(words, windows[shot - 1], w)
@@ -240,9 +251,11 @@ def main() -> None:
         bed = ambience(kind, ends[i] - starts[i] + 0.3, r) if kind != "none" else None
         if bed is not None:
             dsp.place(S, dsp.pan(norm(mono(bed)), 0.0) * dsp.dbg(-14), starts[i])
-    for k, c in enumerate(cues):
-        t0 = c["frame"] / FPS if "frame" in c else word_time(c["shot"], c["word"])
-        t0 += c.get("offset", -2) / FPS
+    for k, c in enumerate(cues if toene is None else toene):
+        if "t" in c:
+            t0 = c["t"]
+        else:
+            t0 = (c["frame"] / FPS if "frame" in c else word_time(c["shot"], c["word"])) + c.get("offset", -2) / FPS
         x = np.asarray(sfx(c["sfx"], r, k), dtype=float)
         x = norm(x) if x.ndim == 2 else dsp.pan(norm(x), c.get("pan", 0.0))
         dsp.place(S, x * dsp.dbg(c.get("gain", -6)), max(0.0, t0))
@@ -258,7 +271,7 @@ def main() -> None:
     dsp.write_wav(str(aud / "music.wav"), Mu); dsp.write_wav(str(aud / "sfx.wav"), S); dsp.write_wav(str(aud / "mix.wav"), out)
     aufnahme.mix_merken(proj)
     print(f"voice {vl:.1f} LUFS | mix {dsp.integrated(out):.1f} LUFS, true peak {dsp.true_peak(out):.1f} dBTP, {n / SR:.2f} s, "
-          f"{len(cues)} cues, {sum(1 for s in plan if s.get('ambience', 'none') != 'none')} ambience beds")
+          f"{len(cues if toene is None else toene)} cues, {sum(1 for s in plan if s.get('ambience', 'none') != 'none')} ambience beds")
 
 
 if __name__ == "__main__":

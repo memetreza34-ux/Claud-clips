@@ -1,6 +1,7 @@
 # "[Title]" - shot plan v1
 
 30 fps, timed to `voice/words.json`. Frame numbers are word starts (`s * 30`, rounded).
+The binding plan is `shots.json` (`docs/REGIE.md`); this page is only for thinking.
 Start from `## Szenen` in SCRIPT.md: what happens is decided there, here only how it is shown. One scene may need several
 shots, one shot may cover several sentences. Reactions land 0-3 frames before their word. Cuts, camera and light follow the action.
 Everything that matters stays inside the 9:16 safe area (`CHECKLIST.md`).

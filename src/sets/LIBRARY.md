@@ -4,8 +4,9 @@ Erzeugt von `node scripts/library_md.mjs` aus `src/sets/`. Nicht von Hand änder
 
 Ein Clip schreibt nur `projects/<name>/shots.json`. Pro Shot:
 - `place`: ein Ort unten
-- `cam`: Winkel-Namen. Der erste gilt ab Shot-Start. `"winkel@Wort"` fährt auf dem Wort dorthin, `"winkel@Wort|cut"` schneidet hart, `|whip` ist ein Reißschwenk.
-- `punch` / `kick`: Wörter mit Reaktions-Zoom oder Stoß
+- `kamera`: Schritte, der erste nennt den Winkel: `[{"von": "winkel"}, {"vor": 0.3}]`. Alles dazu in `docs/REGIE.md`
+  (alte Pläne ohne `"fassung": 2`: `cam`, `punch`, `kick`)
+- `word` und Effekte: ein Wort der Einstellung oder `"@ereignis"`
 - `cast`: `{"who": Person, "at": Marke, "expr", "arms": [links, rechts], "look", "facing", "hold", "on": [{"word", "expr", "arms", "walk": Marke, "hold"}]}`
 - `crowd`: Anzahl Passanten (nur Orte mit Menge)
 - `text`: `{"tafel": "..."}` für die Schrift-Flächen des Orts, `\n` = neue Zeile
@@ -23,6 +24,7 @@ Versuchslabor: hohe Stahlfenster, Messpult mit Monitor, Prüfstand auf Schienen,
 
 **Winkel**
 - `weit`: ganzer Raum schräg von rechts vorn, Prüfstand in der Mitte
+- `pult_total`: ganze Figur am Pult mitten im Bild, Raum drumherum (Rick-Totale)
 - `pult`: Person am Messpult, Monitor und Fenster dahinter
 - `pult_nah`: nah auf Monitor und Gesicht am Pult
 - `kante`: tief und nah an der Pultkante: Dinge fallen vom Pult zu Boden, Insert
@@ -32,6 +34,8 @@ Versuchslabor: hohe Stahlfenster, Messpult mit Monitor, Prüfstand auf Schienen,
 
 **Marken**
 - `pult`: vor dem Messpult (Winkel pult, pult_nah)
+- `nachbar_l`: links neben dem Messpult, Kollege (Winkel pult_total)
+- `nachbar_r`: rechts neben dem Messpult, Kollege (Winkel pult_total)
 - `mitte`: vor dem Prüfstand (Winkel weit)
 - `pruefstand_l`: auf dem Prüfstand links
 - `pruefstand_r`: auf dem Prüfstand rechts
@@ -76,6 +80,7 @@ Helle Frühstücksküche in Morgensonne: Fenster über der Spüle, Fliesen, Küc
 
 **Winkel**
 - `weit`: ganze Küche von vorn rechts, Tisch in der Mitte, Fenster links
+- `tisch_total`: ganze Figur am Tisch mitten im Bild, Küche drumherum (Rick-Totale)
 - `tisch`: Person am Frühstückstisch, Fenster und Theke dahinter
 - `tisch_nah`: nah auf das Gesicht hinter dem Tisch
 - `teller`: tief und nah auf Teller und Toast an der Tischkante, Insert
@@ -120,6 +125,7 @@ Festliche Bühne einer Preisverleihung: rote Vorhänge, Rednerpult mit Mikrofon,
 **Winkel**
 - `saal`: aus dem Publikum auf die ganze Bühne, Banner oben, Sitzreihen vorn
 - `pult`: nah auf die Person neben dem Pult, Banner dahinter
+- `buehne_total`: ganze Figur am Pult mittig, Banner darüber (Rick-Totale)
 - `banner`: hoch auf das Banner über der Bühne, Insert
 
 **Marken**
