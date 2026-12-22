@@ -6,8 +6,8 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 
 | Phase | Inhalt | Status | Bekannte Punkte |
 |---|---|---|---|
-| 01 | Projektstruktur und widersprüchliche Regeln | REVIEW_REQUIRED | Q-01, Q-25, Q-26 |
-| 02 | Referenzanalyse und Qualitätsstandards | OPEN | Zielwerte: Sättigung, Helligkeit |
+| 01 | Projektstruktur und widersprüchliche Regeln | VERIFIED (ChatGPT, Commit `f3e3747`) | Q-25, Q-26; Schutz aus Q-01 in Phase 14 |
+| 02 | Referenzanalyse und Qualitätsstandards | REVIEW_REQUIRED | [Referenz](REFERENCE_ANALYSIS.md), [Maßstab](QUALITY_STANDARD.md), [Lücken](QUALITY_GAP_ANALYSIS.md); Q-27 bis Q-29 |
 | 03 | Themenauswahl und Ideenfindung | OPEN | `IDEAS.md` bewertet nach alter Formel |
 | 04 | Skriptsystem und Storytelling | OPEN | Q-02 |
 | 05 | Humor, Spannung und Zuschauerbindung | OPEN | |
@@ -28,13 +28,16 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 20 | Erstes vollständiges Testvideo | OPEN | |
 | 21 | Videoanalyse und Nachbesserung | OPEN | |
 
-## Vorschlag zur Reihenfolge (nicht beschlossen)
+## Vorschlag zur Reihenfolge (nicht beschlossen, Stand Phase 02)
 
-01 → 02 → **18a** → **10** → 07 → 08 → **11 + 13** → 12 → 06 → 09 → 03 → 04 → 05 → **14** → 15 → 16 → 17 → 18b → 19 → 20 → 21
+01 → 02 → **18a** → 03 + 04 + 05 → **14a** → **06 + 11 + 13** → **10a** → 07 + 08 → 12 → 09 → 10b → 14b → 15 → 16 → 17 → 18b → 19 → 20 → 21
 
-- **18 teilen:** 18a (Prüfer ehrlich machen, Tests für Zeit und Kamera) zuerst. Sonst lässt sich keine Änderung an der Engine absichern.
-- **10 vor 07 und 09:** Figuren und Orte sind erst beurteilbar, wenn das Licht stimmt. Sonst wird doppelt abgestimmt.
-- **11 und 13 zusammen:** Fahrt oder Schnitt ist eine Entscheidung, beide hängen an `CodeShort`, `flight` und `XF`.
-- **14 vor 15 und 20:** Alle Bild- und Tonzeiten hängen an der Stimme. Pausen ändern jede Bildnummer.
-- **04 kann parallel laufen:** Skriptarbeit berührt keinen Render-Code.
-- **Prüfpunkt nach 10:** ein bis drei Standbilder ausdrücklich freigeben. Zehn Phasen Look-Arbeit ohne ein Bild wären blind.
+**Korrektur am Vorschlag aus Phase 01:** Dort stand das Licht (10) ganz vorn. Rattenwal v1 bekam bessere Farbe und mehr Schnitte und gefiel trotzdem nicht.
+Text und Regie kommen deshalb früher. Damit liegt die ursprüngliche Reihenfolge 03 → 06 näher am Befund als mein alter Vorschlag.
+
+- **18a, klein halten:** Tests für `timing` und `camOf`, Export der Einstellungen (Q-15). Absicherung vor jeder Engine-Änderung.
+- **03 + 04 + 05 zusammen:** reine Textarbeit, kostet kein Rendern. Humor lässt sich nicht getrennt vom Skript planen.
+- **14a, Entscheidung zur Stimme:** Satzweise sprechen, Pausen, Tempo. Alle Bildzeiten hängen daran. Braucht Armans Freigabe für wenige Hörproben. 14b ist der Ausbau.
+- **06 + 11 + 13 zusammen:** Ausschnitt, Fahrt und Schnitt sind eine Entscheidung (Q-07, Q-09, Q-10, Q-11).
+- **10a vor 07 + 08:** nur Look-Profil und Licht pro Szene (Q-05, Q-06). Figuren sind sonst nicht beurteilbar. 10b ist der Feinschliff.
+- **Prüfpunkt nach 10a:** ein bis drei Standbilder einzeln freigeben.

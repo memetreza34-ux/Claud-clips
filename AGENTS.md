@@ -5,12 +5,14 @@ Animated story clips for YouTube, TikTok and Instagram, built entirely in code: 
 (~60 s, 1080x1920) and long videos (6-12 min, 1920x1080).
 
 ## Read first (binding)
+0. Handover between ChatGPT and Claude: `START-HERE.md` lives on `main` only. At every start run `git fetch origin` and
+   `git show origin/main:START-HERE.md`. ChatGPT maintains it; do not copy it into this branch.
 1. `docs/PRODUCTION_STANDARD.md` is the single source of truth. If any other file disagrees, it wins.
 2. **Production lock:** its section 0 is currently AKTIV: no new clip, no story, no voice, no render (drafts, previews
    and Blender included), no stills unless Arman asks for them one by one, no subagents, no paid or external services.
    Only Arman lifts it.
 3. Quality project: `docs/QUALITY_ROADMAP.md` (phases and status), `docs/QUALITY_ISSUES.md`, `docs/ARCHITECTURE.md`,
-   `docs/CHANGELOG_QUALITY.md`. Work only on the phase Arman has released.
+   `docs/CHANGELOG_QUALITY.md`; what good looks like: `docs/QUALITY_STANDARD.md`. Work only on the phase Arman has released.
 
 ## Rules
 - Talk to Arman in German, short and direct. No filler.

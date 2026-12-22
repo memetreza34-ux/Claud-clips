@@ -1,0 +1,1056 @@
+{
+ "referenzboegen": {
+  "short01": {
+   "YAVG_p10_50_90": [
+    70.4,
+    99.9,
+    136.7
+   ],
+   "SAT_p10_50_90": [
+    25.7,
+    37.9,
+    57.4
+   ],
+   "Y10_med": 40.5,
+   "Y90_med": 184.7,
+   "dunkle_bilder": 0.42,
+   "neues_bild_anteil": 0.58
+  },
+  "short02": {
+   "YAVG_p10_50_90": [
+    77.9,
+    118.5,
+    153.1
+   ],
+   "SAT_p10_50_90": [
+    14.6,
+    21.8,
+    38.7
+   ],
+   "Y10_med": 56.0,
+   "Y90_med": 187.7,
+   "dunkle_bilder": 0.23,
+   "neues_bild_anteil": 0.56
+  },
+  "short03": {
+   "YAVG_p10_50_90": [
+    79.0,
+    129.1,
+    156.6
+   ],
+   "SAT_p10_50_90": [
+    19.5,
+    27.9,
+    39.2
+   ],
+   "Y10_med": 67.2,
+   "Y90_med": 173.6,
+   "dunkle_bilder": 0.22,
+   "neues_bild_anteil": 0.63
+  },
+  "short04": {
+   "YAVG_p10_50_90": [
+    66.1,
+    109.0,
+    146.8
+   ],
+   "SAT_p10_50_90": [
+    18.2,
+    23.5,
+    37.9
+   ],
+   "Y10_med": 56.4,
+   "Y90_med": 174.7,
+   "dunkle_bilder": 0.28,
+   "neues_bild_anteil": 0.69
+  },
+  "short05": {
+   "YAVG_p10_50_90": [
+    60.8,
+    84.2,
+    155.0
+   ],
+   "SAT_p10_50_90": [
+    12.6,
+    25.6,
+    33.5
+   ],
+   "Y10_med": 38.6,
+   "Y90_med": 165.8,
+   "dunkle_bilder": 0.58,
+   "neues_bild_anteil": 0.54
+  },
+  "short06": {
+   "YAVG_p10_50_90": [
+    61.0,
+    104.8,
+    151.7
+   ],
+   "SAT_p10_50_90": [
+    10.5,
+    18.2,
+    32.2
+   ],
+   "Y10_med": 39.8,
+   "Y90_med": 176.4,
+   "dunkle_bilder": 0.42,
+   "neues_bild_anteil": 0.42
+  },
+  "short07": {
+   "YAVG_p10_50_90": [
+    67.5,
+    97.3,
+    150.1
+   ],
+   "SAT_p10_50_90": [
+    23.3,
+    28.9,
+    39.6
+   ],
+   "Y10_med": 49.5,
+   "Y90_med": 163.0,
+   "dunkle_bilder": 0.35,
+   "neues_bild_anteil": 0.59
+  },
+  "short08": {
+   "YAVG_p10_50_90": [
+    89.0,
+    132.9,
+    175.0
+   ],
+   "SAT_p10_50_90": [
+    20.2,
+    27.6,
+    45.4
+   ],
+   "Y10_med": 65.2,
+   "Y90_med": 204.0,
+   "dunkle_bilder": 0.12,
+   "neues_bild_anteil": 0.46
+  },
+  "short09": {
+   "YAVG_p10_50_90": [
+    89.1,
+    143.2,
+    169.3
+   ],
+   "SAT_p10_50_90": [
+    19.2,
+    27.1,
+    37.5
+   ],
+   "Y10_med": 67.5,
+   "Y90_med": 184.2,
+   "dunkle_bilder": 0.13,
+   "neues_bild_anteil": 0.69
+  },
+  "short10": {
+   "YAVG_p10_50_90": [
+    91.3,
+    145.4,
+    177.0
+   ],
+   "SAT_p10_50_90": [
+    18.7,
+    28.0,
+    37.2
+   ],
+   "Y10_med": 57.0,
+   "Y90_med": 208.2,
+   "dunkle_bilder": 0.1,
+   "neues_bild_anteil": 0.56
+  },
+  "short11": {
+   "YAVG_p10_50_90": [
+    83.9,
+    102.4,
+    148.0
+   ],
+   "SAT_p10_50_90": [
+    13.0,
+    22.5,
+    33.7
+   ],
+   "Y10_med": 60.2,
+   "Y90_med": 158.1,
+   "dunkle_bilder": 0.27,
+   "neues_bild_anteil": 0.61
+  },
+  "short12": {
+   "YAVG_p10_50_90": [
+    82.8,
+    131.9,
+    161.5
+   ],
+   "SAT_p10_50_90": [
+    23.6,
+    27.8,
+    33.1
+   ],
+   "Y10_med": 77.5,
+   "Y90_med": 182.3,
+   "dunkle_bilder": 0.13,
+   "neues_bild_anteil": 0.69
+  },
+  "short13": {
+   "YAVG_p10_50_90": [
+    118.5,
+    135.1,
+    155.3
+   ],
+   "SAT_p10_50_90": [
+    17.3,
+    28.9,
+    35.0
+   ],
+   "Y10_med": 72.2,
+   "Y90_med": 205.2,
+   "dunkle_bilder": 0.0,
+   "neues_bild_anteil": 0.41
+  },
+  "short14": {
+   "YAVG_p10_50_90": [
+    67.8,
+    137.5,
+    169.9
+   ],
+   "SAT_p10_50_90": [
+    16.7,
+    24.3,
+    30.9
+   ],
+   "Y10_med": 81.2,
+   "Y90_med": 183.8,
+   "dunkle_bilder": 0.22,
+   "neues_bild_anteil": 0.22
+  },
+  "short15": {
+   "YAVG_p10_50_90": [
+    88.7,
+    100.1,
+    157.8
+   ],
+   "SAT_p10_50_90": [
+    14.6,
+    32.6,
+    47.5
+   ],
+   "Y10_med": 54.7,
+   "Y90_med": 164.1,
+   "dunkle_bilder": 0.17,
+   "neues_bild_anteil": 0.37
+  },
+  "short16": {
+   "YAVG_p10_50_90": [
+    61.0,
+    82.9,
+    138.1
+   ],
+   "SAT_p10_50_90": [
+    15.8,
+    21.0,
+    24.1
+   ],
+   "Y10_med": 37.5,
+   "Y90_med": 162.4,
+   "dunkle_bilder": 0.62,
+   "neues_bild_anteil": 0.17
+  },
+  "short17": {
+   "YAVG_p10_50_90": [
+    83.9,
+    96.8,
+    161.2
+   ],
+   "SAT_p10_50_90": [
+    24.0,
+    30.3,
+    44.5
+   ],
+   "Y10_med": 35.1,
+   "Y90_med": 197.9,
+   "dunkle_bilder": 0.2,
+   "neues_bild_anteil": 0.29
+  },
+  "short18": {
+   "YAVG_p10_50_90": [
+    88.3,
+    140.1,
+    169.1
+   ],
+   "SAT_p10_50_90": [
+    14.4,
+    26.0,
+    38.1
+   ],
+   "Y10_med": 65.5,
+   "Y90_med": 208.3,
+   "dunkle_bilder": 0.12,
+   "neues_bild_anteil": 0.59
+  },
+  "short19": {
+   "YAVG_p10_50_90": [
+    115.6,
+    153.4,
+    163.2
+   ],
+   "SAT_p10_50_90": [
+    19.0,
+    24.0,
+    32.6
+   ],
+   "Y10_med": 87.8,
+   "Y90_med": 201.8,
+   "dunkle_bilder": 0.0,
+   "neues_bild_anteil": 0.56
+  },
+  "short20": {
+   "YAVG_p10_50_90": [
+    55.9,
+    66.7,
+    107.5
+   ],
+   "SAT_p10_50_90": [
+    9.4,
+    11.5,
+    19.4
+   ],
+   "Y10_med": 30.7,
+   "Y90_med": 137.3,
+   "dunkle_bilder": 0.88,
+   "neues_bild_anteil": 0.24
+  }
+ },
+ "wal": {
+  "datei": "whalefull_final.mp4",
+  "dauer_s": 63.1,
+  "harte_schnitte": [
+   9.73,
+   13.7,
+   27.33,
+   41.57,
+   42.23
+  ],
+  "ueberblendungen": [
+   4.33,
+   11.53,
+   16.13,
+   19.53,
+   24.1,
+   28.83,
+   31.73,
+   35.47,
+   39.07,
+   43.33,
+   45.6,
+   49.43,
+   53.87,
+   56.53,
+   59.3
+  ],
+  "wechsel_pro_min": 19.0,
+  "laenge_s_min_med_max": [
+   0.67,
+   2.9,
+   5.3
+  ],
+  "kamera_halt_drift_bewegung": [
+   0.25,
+   0.33,
+   0.42
+  ],
+  "kamera_median_p90": [
+   0.9,
+   28.5
+  ],
+  "fahrten_pro_10s": 5.9,
+  "kamera_auswertbar": 0.88,
+  "YAVG_p10_50_90": [
+   93.0,
+   135.4,
+   159.6
+  ],
+  "SAT_p10_50_90": [
+   25.1,
+   33.1,
+   40.8
+  ],
+  "Y10_med": 70.9,
+  "Y90_med": 190.7,
+  "dunkle_bilder": 0.08,
+  "neues_bild_anteil": 0.61,
+  "abstand_s": 1.03
+ },
+ "pigeon": {
+  "datei": "pigeon_v16.mp4",
+  "dauer_s": 59.8,
+  "harte_schnitte": [
+   4.5,
+   40.7,
+   43.6
+  ],
+  "ueberblendungen": [
+   7.5,
+   11.7,
+   16.43,
+   21.07,
+   26.47,
+   37.8,
+   46.77,
+   49.33,
+   53.2,
+   56.23,
+   57.73
+  ],
+  "wechsel_pro_min": 14.0,
+  "laenge_s_min_med_max": [
+   1.5,
+   3.27,
+   11.3
+  ],
+  "kamera_halt_drift_bewegung": [
+   0.21,
+   0.54,
+   0.25
+  ],
+  "kamera_median_p90": [
+   0.8,
+   8.3
+  ],
+  "fahrten_pro_10s": 3.3,
+  "kamera_auswertbar": 0.92,
+  "YAVG_p10_50_90": [
+   94.4,
+   124.6,
+   174.6
+  ],
+  "SAT_p10_50_90": [
+   15.3,
+   23.6,
+   35.5
+  ],
+  "Y10_med": 59.9,
+  "Y90_med": 189.8,
+  "dunkle_bilder": 0.1,
+  "neues_bild_anteil": 0.32,
+  "abstand_s": 0.97
+ },
+ "bats": {
+  "datei": "bats_v2.mp4",
+  "dauer_s": 67.1,
+  "harte_schnitte": [
+   9.67,
+   14.1,
+   17.83,
+   22.87,
+   32.07,
+   32.37,
+   33.37,
+   35.97,
+   39.53,
+   41.37,
+   59.0
+  ],
+  "ueberblendungen": [
+   12.03,
+   19.73,
+   24.37,
+   27.37,
+   45.93,
+   50.53,
+   54.47,
+   62.43
+  ],
+  "wechsel_pro_min": 17.0,
+  "laenge_s_min_med_max": [
+   0.3,
+   3.3,
+   9.67
+  ],
+  "kamera_halt_drift_bewegung": [
+   0.63,
+   0.24,
+   0.13
+  ],
+  "kamera_median_p90": [
+   0.2,
+   2.9
+  ],
+  "fahrten_pro_10s": 2.2,
+  "kamera_auswertbar": 0.93,
+  "YAVG_p10_50_90": [
+   72.2,
+   116.0,
+   144.0
+  ],
+  "SAT_p10_50_90": [
+   13.5,
+   25.6,
+   46.0
+  ],
+  "Y10_med": 50.8,
+  "Y90_med": 167.1,
+  "dunkle_bilder": 0.35,
+  "neues_bild_anteil": 0.37,
+  "abstand_s": 1.1
+ },
+ "ratten_v2": {
+  "datei": "ratten_v2.mp4",
+  "dauer_s": 55.7,
+  "harte_schnitte": [
+   28.13,
+   28.2,
+   33.67,
+   33.73,
+   33.9,
+   33.97,
+   34.5,
+   35.37,
+   35.63,
+   35.87,
+   36.3,
+   36.37,
+   40.0,
+   44.27,
+   44.37,
+   51.47,
+   51.87,
+   51.93
+  ],
+  "ueberblendungen": [
+   3.73,
+   9.0,
+   23.37,
+   29.77
+  ],
+  "wechsel_pro_min": 23.7,
+  "laenge_s_min_med_max": [
+   0.07,
+   0.53,
+   14.27
+  ],
+  "kamera_halt_drift_bewegung": [
+   0.37,
+   0.33,
+   0.3
+  ],
+  "kamera_median_p90": [
+   0.5,
+   8.3
+  ],
+  "fahrten_pro_10s": 6.3,
+  "kamera_auswertbar": 0.94,
+  "YAVG_p10_50_90": [
+   106.4,
+   124.7,
+   140.6
+  ],
+  "SAT_p10_50_90": [
+   27.2,
+   38.5,
+   47.8
+  ],
+  "Y10_med": 51.4,
+  "Y90_med": 204.8,
+  "dunkle_bilder": 0.0,
+  "neues_bild_anteil": 0.32,
+  "abstand_s": 0.9
+ },
+ "gestank_v1": {
+  "datei": "gestank_v1.mp4",
+  "dauer_s": 61.3,
+  "harte_schnitte": [],
+  "ueberblendungen": [
+   5.33,
+   9.87,
+   14.3,
+   18.97,
+   22.87,
+   26.4,
+   31.23,
+   33.57,
+   35.37,
+   39.7,
+   44.5,
+   48.33,
+   53.47,
+   55.4,
+   57.87
+  ],
+  "wechsel_pro_min": 14.7,
+  "laenge_s_min_med_max": [
+   1.83,
+   4.1,
+   5.53
+  ],
+  "kamera_halt_drift_bewegung": [
+   0.4,
+   0.35,
+   0.25
+  ],
+  "kamera_median_p90": [
+   0.5,
+   7.6
+  ],
+  "fahrten_pro_10s": 4.4,
+  "kamera_auswertbar": 0.9,
+  "YAVG_p10_50_90": [
+   93.5,
+   125.1,
+   139.7
+  ],
+  "SAT_p10_50_90": [
+   29.5,
+   37.2,
+   47.6
+  ],
+  "Y10_med": 50.5,
+  "Y90_med": 197.1,
+  "dunkle_bilder": 0.03,
+  "neues_bild_anteil": 0.19,
+  "abstand_s": 1.0
+ },
+ "millenium": {
+  "datei": "millenium_final.mp4",
+  "dauer_s": 60.9,
+  "harte_schnitte": [
+   3.5,
+   8.23,
+   12.07,
+   17.27,
+   20.83,
+   27.7,
+   31.17,
+   36.37,
+   42.97,
+   52.87,
+   58.03
+  ],
+  "ueberblendungen": [
+   21.13,
+   47.8
+  ],
+  "wechsel_pro_min": 12.8,
+  "laenge_s_min_med_max": [
+   0.5,
+   4.8,
+   6.6
+  ],
+  "kamera_halt_drift_bewegung": [
+   0.53,
+   0.2,
+   0.27
+  ],
+  "kamera_median_p90": [
+   0.3,
+   11.0
+  ],
+  "fahrten_pro_10s": 3.9,
+  "kamera_auswertbar": 0.97,
+  "YAVG_p10_50_90": [
+   92.7,
+   119.8,
+   143.8
+  ],
+  "SAT_p10_50_90": [
+   20.8,
+   28.1,
+   41.4
+  ],
+  "Y10_med": 60.4,
+  "Y90_med": 188.2,
+  "dunkle_bilder": 0.07,
+  "neues_bild_anteil": 0.37,
+  "abstand_s": 1.0
+ },
+ "gertie_blender": {
+  "datei": "gertie_final.mp4",
+  "dauer_s": 26.0,
+  "harte_schnitte": [
+   3.2,
+   4.03,
+   7.53,
+   8.2,
+   11.17,
+   11.97,
+   14.2,
+   17.93
+  ],
+  "ueberblendungen": [
+   14.9,
+   22.37
+  ],
+  "wechsel_pro_min": 23.1,
+  "laenge_s_min_med_max": [
+   0.67,
+   2.93,
+   4.63
+  ],
+  "kamera_halt_drift_bewegung": [
+   0.55,
+   0.22,
+   0.23
+  ],
+  "kamera_median_p90": [
+   0.2,
+   15.0
+  ],
+  "fahrten_pro_10s": 3.8,
+  "kamera_auswertbar": 0.94,
+  "YAVG_p10_50_90": [
+   59.7,
+   120.2,
+   147.9
+  ],
+  "SAT_p10_50_90": [
+   21.1,
+   29.2,
+   34.3
+  ],
+  "Y10_med": 48.7,
+  "Y90_med": 185.6,
+  "dunkle_bilder": 0.32,
+  "neues_bild_anteil": 0.22,
+  "abstand_s": 0.43
+ },
+ "kprobe_blender": {
+  "datei": "kprobe_final.mp4",
+  "dauer_s": 11.6,
+  "harte_schnitte": [
+   4.4,
+   8.3,
+   9.63
+  ],
+  "ueberblendungen": [],
+  "wechsel_pro_min": 15.5,
+  "laenge_s_min_med_max": [
+   1.33,
+   2.93,
+   4.4
+  ],
+  "kamera_halt_drift_bewegung": [
+   0.07,
+   0.73,
+   0.2
+  ],
+  "kamera_median_p90": [
+   1.4,
+   8.4
+  ],
+  "fahrten_pro_10s": 2.6,
+  "kamera_auswertbar": 0.97,
+  "YAVG_p10_50_90": [
+   155.1,
+   166.8,
+   173.7
+  ],
+  "SAT_p10_50_90": [
+   22.5,
+   27.8,
+   31.5
+  ],
+  "Y10_med": 90.7,
+  "Y90_med": 216.5,
+  "dunkle_bilder": 0.0,
+  "neues_bild_anteil": 0.08,
+  "abstand_s": 0.17
+ },
+ "toastprobe_v2": {
+  "datei": "toastprobe_v2.mp4",
+  "dauer_s": 13.7,
+  "harte_schnitte": [
+   12.47
+  ],
+  "ueberblendungen": [
+   4.33
+  ],
+  "wechsel_pro_min": 8.8,
+  "laenge_s_min_med_max": [
+   1.23,
+   4.47,
+   8.0
+  ],
+  "kamera_halt_drift_bewegung": [
+   0.0,
+   0.02,
+   0.98
+  ],
+  "kamera_median_p90": [
+   13.3,
+   72.5
+  ],
+  "fahrten_pro_10s": 10.9,
+  "kamera_auswertbar": 0.96,
+  "YAVG_p10_50_90": [
+   111.8,
+   139.7,
+   150.3
+  ],
+  "SAT_p10_50_90": [
+   19.7,
+   25.2,
+   28.6
+  ],
+  "Y10_med": 69.0,
+  "Y90_med": 202.3,
+  "dunkle_bilder": 0.0,
+  "neues_bild_anteil": 0.51,
+  "abstand_s": 0.2
+ },
+ "rattenschwanz_v7": {
+  "datei": "rattenschwanz_v7.mp4",
+  "dauer_s": 57.3,
+  "harte_schnitte": [
+   10.53,
+   25.3
+  ],
+  "ueberblendungen": [
+   19.27,
+   26.2,
+   38.7,
+   43.4,
+   52.0,
+   54.37
+  ],
+  "wechsel_pro_min": 8.4,
+  "laenge_s_min_med_max": [
+   1.1,
+   5.9,
+   12.5
+  ],
+  "kamera_halt_drift_bewegung": [
+   0.05,
+   0.58,
+   0.37
+  ],
+  "kamera_median_p90": [
+   1.0,
+   33.2
+  ],
+  "fahrten_pro_10s": 6.8,
+  "kamera_auswertbar": 0.93,
+  "YAVG_p10_50_90": [
+   81.9,
+   101.0,
+   121.7
+  ],
+  "SAT_p10_50_90": [
+   11.9,
+   17.1,
+   21.8
+  ],
+  "Y10_med": 54.5,
+  "Y90_med": 162.1,
+  "dunkle_bilder": 0.28,
+  "neues_bild_anteil": 0.51,
+  "abstand_s": 0.93
+ },
+ "rattenwal_v1": {
+  "datei": "rattenwal_v1.mp4",
+  "dauer_s": 57.3,
+  "harte_schnitte": [
+   2.23,
+   2.33,
+   3.2,
+   6.3,
+   12.17,
+   15.93,
+   18.1,
+   21.77,
+   25.13,
+   27.7,
+   29.37,
+   34.93,
+   36.2,
+   42.2,
+   46.03,
+   49.87,
+   53.77
+  ],
+  "ueberblendungen": [
+   19.3,
+   26.33,
+   38.8,
+   43.57,
+   52.1,
+   54.3
+  ],
+  "wechsel_pro_min": 24.1,
+  "laenge_s_min_med_max": [
+   0.1,
+   2.25,
+   5.87
+  ],
+  "kamera_halt_drift_bewegung": [
+   0.19,
+   0.59,
+   0.23
+  ],
+  "kamera_median_p90": [
+   0.6,
+   6.8
+  ],
+  "fahrten_pro_10s": 4.0,
+  "kamera_auswertbar": 0.92,
+  "YAVG_p10_50_90": [
+   100.2,
+   113.5,
+   140.5
+  ],
+  "SAT_p10_50_90": [
+   18.0,
+   24.3,
+   35.0
+  ],
+  "Y10_med": 57.7,
+  "Y90_med": 173.3,
+  "dunkle_bilder": 0.08,
+  "neues_bild_anteil": 0.51,
+  "abstand_s": 0.93
+ },
+ "fremd_mobrules": {
+  "datei": "video.mp4",
+  "dauer_s": 149.4,
+  "harte_schnitte": [
+   2.67,
+   4.17,
+   5.5,
+   7.03,
+   8.37,
+   9.77,
+   10.9,
+   12.07,
+   13.37,
+   14.83,
+   16.2,
+   18.2,
+   20.97,
+   22.03,
+   23.73,
+   24.8,
+   26.77,
+   28.43,
+   30.6,
+   31.97,
+   33.27,
+   34.3,
+   36.17,
+   37.9,
+   38.97,
+   40.03,
+   41.03,
+   43.47,
+   44.67,
+   45.67,
+   45.87,
+   46.1,
+   46.67,
+   47.23,
+   47.47,
+   47.87,
+   48.17,
+   48.8,
+   49.03,
+   49.53,
+   49.7,
+   51.67,
+   54.4,
+   55.47,
+   57.13,
+   58.73,
+   60.13,
+   61.17,
+   62.4,
+   63.97,
+   66.33,
+   66.83,
+   67.17,
+   67.4,
+   67.67,
+   68.7,
+   69.9,
+   72.33,
+   73.4,
+   75.63,
+   77.8,
+   80.63,
+   80.77,
+   81.43,
+   82.53,
+   84.43,
+   85.87,
+   87.07,
+   88.73,
+   90.87,
+   92.6,
+   93.97,
+   95.57,
+   96.57,
+   98.47,
+   99.53,
+   101.03,
+   102.07,
+   103.53,
+   105.8,
+   107.73,
+   109.27,
+   110.53,
+   112.37,
+   114.13,
+   115.6,
+   117.73,
+   119.07,
+   120.43,
+   122.57,
+   124.13,
+   125.13,
+   126.67,
+   129.23,
+   131.2,
+   132.43,
+   134.6,
+   136.4,
+   138.33,
+   140.03,
+   141.8,
+   143.17,
+   144.27,
+   145.3,
+   146.77,
+   147.83
+  ],
+  "ueberblendungen": [],
+  "wechsel_pro_min": 42.6,
+  "laenge_s_min_med_max": [
+   0.13,
+   1.37,
+   2.83
+  ],
+  "kamera_halt_drift_bewegung": [
+   0.08,
+   0.48,
+   0.44
+  ],
+  "kamera_median_p90": [
+   1.8,
+   7.0
+  ],
+  "fahrten_pro_10s": 2.2,
+  "kamera_auswertbar": 0.93,
+  "YAVG_p10_50_90": [
+   57.2,
+   98.6,
+   122.5
+  ],
+  "SAT_p10_50_90": [
+   13.7,
+   18.6,
+   28.6
+  ],
+  "Y10_med": 58.8,
+  "Y90_med": 127.8,
+  "dunkle_bilder": 0.47,
+  "neues_bild_anteil": 0.88,
+  "abstand_s": 2.47
+ }
+}

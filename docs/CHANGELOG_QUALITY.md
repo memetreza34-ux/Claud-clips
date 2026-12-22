@@ -1,6 +1,20 @@
 # Änderungen im Qualitätsprojekt
 
-## Phase 01: Projektstruktur und Regeln (2026-12-22, REVIEW_REQUIRED)
+## Phase 02: Referenzanalyse und Qualitätsmaßstab (2026-12-22, REVIEW_REQUIRED)
+
+Neu:
+- `docs/REFERENCE_ANALYSIS.md`, `docs/QUALITY_STANDARD.md`, `docs/QUALITY_GAP_ANALYSIS.md`
+- `scripts/analysis/video_measure.py` (nur lesend) und Messwerte in `docs/data/phase02_messung.json`
+- Q-27 bis Q-30
+
+Geändert:
+- Roadmap: Phase 01 VERIFIED, neuer Reihenfolgevorschlag, eigener Vorschlag aus Phase 01 korrigiert
+- Prioritäten: Q-11 auf P1, Q-04 auf P2, Q-13 auf P3
+- `AGENTS.md`, `CLAUDE.md`: Verweis auf `START-HERE.md` (liegt auf `origin/main`)
+
+Nicht geändert: Engine, Clips, Skriptprüfer, Stimme, Assets, ältere Analysen.
+
+## Phase 01: Projektstruktur und Regeln (2026-12-22, VERIFIED durch ChatGPT)
 
 Neu:
 - `docs/PRODUCTION_STANDARD.md` als einzige verbindliche Quelle, mit Produktionssperre

@@ -10,19 +10,19 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 
 | ID | Problem | Prio | Aufwand | Risiko | Phase | Beleg | Status |
 |---|---|---|---|---|---|---|---|
-| Q-01 | Neue Clips starteten mit englischer Stimme | P1 | S | niedrig | 01 | Code | REVIEW_REQUIRED (Vorlage), Schutz im Skript OPEN |
+| Q-01 | Neue Clips starteten mit englischer Stimme | P1 | S | niedrig | 01, 14 | Code | VERIFIED (Vorlage), Schutz im Skript OPEN |
 | Q-02 | Skriptprüfer verlangt das Gegenteil des Rick-Rezepts | P1 | M | niedrig | 04 | Messung | OPEN |
 | Q-03 | Sprechtempo-Schalter wirkt bei der eigenen Stimme nicht | P1 | M | mittel | 14 | Code | OPEN |
-| Q-04 | Alle Pausen werden auf 0,10 s gekürzt | P1 | M | mittel | 14 | Code + Messung | OPEN |
+| Q-04 | Alle Pausen werden auf 0,10 s gekürzt | P2 (war P1) | M | mittel | 14 | Code + Messung | OPEN |
 | Q-05 | Schalter `wal` stellt den Wal-Look nicht her | P1 | M | mittel | 10 | Code | OPEN |
 | Q-06 | Licht-Uniforms sind global, Überblendungen teilen sich das Licht | P1 | M | mittel | 10 | Vermutung | OPEN |
 | Q-07 | Kamera wird ungefragt gedreht | P1 | S | niedrig | 11 | Code | OPEN |
 | Q-08 | Sonnenwinkel über 105° werden still gekappt | P2 | S | mittel | 10 | Code | OPEN |
 | Q-09 | Kamera-Automatik aus festen Tabellen | P2 | M | mittel | 11 | Code | OPEN |
 | Q-10 | Immer dieselbe 8-Bild-Überblendung | P2 | M | niedrig | 13 | Code | OPEN |
-| Q-11 | Eine Einstellung pro Sprachzeile als Vorgabe | P2 | M | niedrig | 06 | Code | OPEN |
+| Q-11 | Eine Einstellung pro Sprachzeile als Vorgabe | P1 (war P2) | M | niedrig | 06 | Code | OPEN |
 | Q-12 | Mimik: 14 feste Gesichter, kein Übergang, kein Sprechen | P1 | L | mittel | 08 | Code | OPEN |
-| Q-13 | Leerlauf der Figuren fast abgeschaltet | P2 | S | niedrig | 08 | Code | OPEN |
+| Q-13 | Leerlauf der Figuren fast abgeschaltet | P3 (war P2) | S | niedrig | 08 | Code | OPEN |
 | Q-14 | `code_check` meldet „clean“, ohne viel zu prüfen | P2 | M | niedrig | 18 | Code | OPEN |
 | Q-15 | QA kennt die Einstellungen neuer Clips nicht | P2 | S | niedrig | 18 | Code + Messung | OPEN |
 | Q-16 | Jeder Ort wird pro Einstellung neu gebaut | P2 | L | hoch | 17 | Code | OPEN |
@@ -34,8 +34,12 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-22 | Keine automatischen Tests | P2 | M | niedrig | 18 | Messung | OPEN |
 | Q-23 | Bibliothek: Look auf Blender abgestimmt, wenige Orte | P2 | L | mittel | 09 | Code | OPEN |
 | Q-24 | Zeilen werden einzeln gesprochen, Satzmelodie beginnt immer neu | P2 | M | mittel | 14 | Code, Wirkung vermutet | OPEN |
-| Q-25 | Falsche Aussage in `TUTORIAL_ANALYSE_2.md` | P3 | S | niedrig | 01 | Code | REVIEW_REQUIRED |
-| Q-26 | Widersprüchliche aktive Regeln | P1 | S | niedrig | 01 | Code | REVIEW_REQUIRED |
+| Q-25 | Falsche Aussage in `TUTORIAL_ANALYSE_2.md` | P3 | S | niedrig | 01 | Code | VERIFIED |
+| Q-26 | Widersprüchliche aktive Regeln | P1 | S | niedrig | 01 | Code | VERIFIED |
+| Q-27 | Licht wechselt über die Geschichte zu wenig | P2 | M | niedrig | 06, 10 | Messung | OPEN |
+| Q-28 | Kein Lernkreislauf: keine Zuschauerdaten, zu viele Änderungen auf einmal | P1 | S | niedrig | 21 | Messung | OPEN |
+| Q-29 | Referenzbasis lückenhaft und einseitig | P2 | S | niedrig | 02 | Messung | OPEN |
+| Q-30 | Untertitel hinkt bei schnellen Wörtern nach | P3 | S | niedrig | 16 | Code + Messung | OPEN |
 
 ## Details
 
@@ -50,6 +54,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** Feste Regeln aus der ersten Studie: Hook 10–16 Wörter, „Die Sache ist“ erst bei 45–80 %, Pflichtfrage „Moment, …?“, Pflicht-Analogie, zwei Zitate, mittlere Satzlänge 9–16.
   Das spätere `RICK_REZEPT.md` setzt „Die Sache ist“ an Stelle 2 und verlangt kurze Sätze.
 - **Auswirkung:** Das von Arman freigegebene Rattenschwanz-Skript verfehlt 8 von 13 Regeln, `gestank` und `millenium` erfüllen alle. Der Prüfer belohnt also die alte Formel und macht Skripte gleichförmig.
+- **Gegenprobe (Phase 02):** Toastrick, von Arman abgelehnt, erfüllt alle 12 Regeln. Der Prüfer trennt gute und schlechte Clips nicht.
 - **Lösung:** harte Fehler (Fakten, Platzhalter, Länge) von Hinweisen trennen, Aufbau an das Rezept anpassen. Bis dahin gilt PRODUCTION_STANDARD 4.4.
 
 ### Q-03 Sprechtempo-Schalter wirkt nicht
@@ -62,6 +67,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ort:** `scripts/tts.py` `squeeze()`, `--max-pause 0.10`, `--gap 0.04`
 - **Ursache:** Jede Stille in einer Zeile wird auf 0,10 s gekürzt, zwischen Zeilen liegen immer 0,04 s. Eine Angabe je Zeile gibt es nicht.
 - **Auswirkung:** Das Rezept fordert etwa 0,4 s vor der Wendung. Gemessen: der Zeilenabstand ist in jedem Clip überall gleich, die längste Wortpause ist 0,37 s. Kein Atmen, keine Spannung.
+- **Einordnung (Phase 02):** Auch für die Referenz sind kaum Pausen dokumentiert. Die 0,4 s sind unbelegt. Erst Hörprobe, dann umbauen.
 - **Lösung:** Pausenzeichen im Skript, zum Beispiel `[pause 0.4]`, das `tts.py`, `script_check.py` und `words.py` gemeinsam verstehen.
 
 ### Q-05 Schalter `wal` stellt den Wal-Look nicht her
@@ -98,6 +104,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ort:** `src/lib/CodeShort.tsx` `FADE = 8`; `src/sets/clip.ts` `XF`
 - **Ursache:** Ortswechsel = 8 Bilder Überblendung, automatisch. Harte Schnitte beim Ortswechsel oder Durchflüge sind in `shots.json` nicht vorgesehen.
 - **Auswirkung:** Kein Schnitt-Rhythmus, der Knall verliert Wucht.
+- **Einordnung (Phase 02):** Nicht die Zahl der Blenden ist das Problem, sondern die fehlende Auswahl. Der Wal hat 14 und wirkt am besten.
 - **Lösung:** Feld `in: "cut" | "fade" | "whip" | "push"` mit Dauer.
 
 ### Q-11 Eine Einstellung pro Sprachzeile
@@ -115,7 +122,8 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 ### Q-13 Leerlauf fast abgeschaltet
 - **Ort:** `src/lib/room.ts` `update()`, `personAt()`
 - **Ursache:** Atmen 0,4 % statt 1,2 %, Wiegen 0,006 statt 0,02 rad, Kopfneigung 0 statt ±2° (Vergleich mit `whalefull/room.ts`).
-- **Auswirkung:** Stehende Figuren wirken eingefroren. Der Wal hatte das gelöst.
+- **Auswirkung:** Stehende Figuren wirken eingefroren.
+- **Einordnung (Phase 02):** Laut `motion.md` friert auch die Referenz ein. Der Unterschied liegt in fehlenden Handlungen (Q-12), nicht im fehlenden Wackeln.
 - **Lösung:** Werte ins Look-Profil. Kosten: Kopfneigung zeichnet die Figur öfter neu.
 
 ### Q-14 `code_check` prüft wenig
@@ -187,3 +195,22 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Orte | je Satz ein neuer, 6+, 3–5, 2–4 | 2–4 |
 | Vorlage | README: `bridge` als Basis neuer Shorts | `new_short.py` |
 | Verweis | `new_short.py` nennt `clip-pipeline/SKILL.md` (gibt es nicht) | `neuer-clip/SKILL.md` |
+
+### Q-27 Zu wenig Lichtwechsel
+- **Beleg:** Helligkeitsspanne im Clip: Referenz 78, Wal 67, Rattenschwanz v7 und Rattenwal v1 je 40, Ratten v2 34.
+- **Auswirkung:** Alle Teile der Geschichte fühlen sich gleich an.
+- **Lösung:** Lichtplan pro Clip (Tageszeit, Stimmung je Abschnitt) schon im Bildplan.
+
+### Q-28 Kein Lernkreislauf
+- **Beleg:** Alle `projects/*/RESULTS.md` sind leer. Zwischen zwei Clips änderten sich Thema, Text, Licht, Kamera und Figuren zugleich.
+- **Auswirkung:** Wir wissen nicht, warum ein Clip besser ist.
+- **Lösung:** Urteil je Clip getrennt nach Thema, Text, Stimme, Bild, Figuren festhalten. Pro Versuch nur eine große Änderung.
+
+### Q-29 Referenzbasis
+- **Beleg:** Rick-Originale, Transkripte und Messdateien fehlen. `look_ref.json` stammt nur aus Sekunde 2 und 6. `RICK_REZEPT.md` stützt sich auf zwei Erfolgsvideos.
+- **Lösung:** siehe [QUALITY_GAP_ANALYSIS.md](QUALITY_GAP_ANALYSIS.md) Abschnitt 7. Arman entscheidet.
+
+### Q-30 Untertitel bei schnellen Wörtern
+- **Ort:** `src/lib/Captions.tsx`, Modus `short`
+- **Ursache:** Immer ein Wort, mindestens 4 Bilder. 14–25 % der Wörter folgen in unter 0,15 s.
+- **Lösung:** kurze Wörter mit dem nächsten zusammen zeigen, wie die Referenz (1–3 Wörter).
