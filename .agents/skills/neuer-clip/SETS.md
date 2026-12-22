@@ -1,5 +1,8 @@
 # Set library: finished places to copy and redress
 
+> Older per-clip places from the whale short. The reusable library is `src/sets/LIBRARY.md`; use this list for look
+> references and when a place is moved into the library.
+
 All in `src/videos/whalefull/` (the whale short, 2026-11). They use the older per-clip `./room` (no shot table in the
 constructor). To reuse one: copy it to `src/videos/<name>/<place>.ts`, import from `../../lib/room` instead of `./room`,
 pass the clip's table (`super(cam, PSHOTS)`, `camOf(CAMS, PSHOTS)`), replace `A()`/`beat()` with the clip's

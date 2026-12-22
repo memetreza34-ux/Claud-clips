@@ -1,5 +1,8 @@
 # Ideas for the next shorts
 
+> Ideensammlung, nicht bindend. Die Punkte stammen aus der alten Skriptformel. Für die Auswahl gilt
+> `docs/RICK_REZEPT.md` Abschnitt 1. Überarbeitung in Phase 03.
+
 Pick the next short from this list: the highest score, then the one whose places are cheapest to build.
 Facts below are from memory or Wikipedia level and **not checked**. Check them against a primary source before
 writing the script (`projects/_template/SCRIPT.md`). Remove a topic when a check breaks it.

@@ -1,8 +1,10 @@
 # "[Title]" - script v1
 
-Format: vertical short, English, about 3.7 words/s with pauses squeezed to 0.12 s (Kokoro `am_fenrir`, the `tts.py` defaults), one narrator, hook on the first frame, no intro or outro.
+Format: Short 9:16, Deutsch, 51-70 s, Armans geklonte Stimme (Qwen3-TTS), ein Erzähler, Aufhänger im ersten Bild, kein Intro, kein Outro.
 
-Copy this folder to `projects/<name>/`, fill it in, then run `python3 scripts/script_check.py projects/<name>` until every rule says ok. Only then make the voice.
+Die Zeile `Format:` muss "Deutsch" enthalten, sonst nimmt `scripts/tts.py` die englische Stimme.
+Regeln: `docs/PRODUCTION_STANDARD.md`. Prüfen mit `python3 scripts/script_check.py projects/<name>`: Länge, Platzhalter,
+Fakten und Posting müssen stimmen, der Rest sind Hinweise. Arman gibt das Skript frei, erst dann kommt die Stimme.
 
 ## Facts and sources
 - [Fact] ([source])
@@ -11,29 +13,16 @@ Copy this folder to `projects/<name>/`, fill it in, then run `python3 scripts/sc
 Source: [link]
 - [ ] Key facts checked against a primary source: [which one]
 
-## Story formula
-1. **Hook** (sentence 1, 10-16 words): the paradox stated as a fact, no setup.
-2. **Setting** (1-2 lines, present tense): year, place, a named everyman, one concrete number.
-3. **Escalation** (3-6 lines): every line raises the stakes. Doubters mock in short quoted lines. Do not explain the mechanism yet.
-4. **Climax:** one scene where it all comes to a head (a demo, a test, a crash). The picture shows it big.
-5. **Mystery:** "Wait, ...?"
-6. **Pivot:** "You see, ..." then the real mechanism through an everyday analogy ("Ever ...?").
-7. **Payoff** (last 1-2 sentences, the last one 10 words or less): the ironic twist. The video ends on the last word.
-
-Every line needs its own place or prop (plan it in `SHOTS.md`). At most one number per sentence.
+## Aufbau
+Nach `docs/RICK_REZEPT.md` Abschnitt 2. Fließtext in kurzen Sätzen, keine Pflichtfloskeln.
+2-4 dichte Orte, dafür viele Winkel, Gegenstände und Handlungen (`SHOTS.md`).
 
 ## Posting
 Title: [under 60 characters, the hook in other words]
 Description: [one or two sentences, then the source link]
-Hashtags: #shorts #history [topic]
+Hashtags: #shorts #geschichte [topic]
 
 ## Voice-over
-[Hook: the paradox as a fact.]
-[Setting.]
-[Escalation with a quoted doubter: "..."]
-[Escalation.]
-[Climax.]
-[Wait, ...?]
-[You see, ...]
-[Ever ...?]
-[Payoff.]
+[Erster Satz: der Aufhänger als Tatsache.]
+[Weiter nach dem Rezept, ein Satz pro Zeile.]
+[Letzter Satz: die Pointe.]

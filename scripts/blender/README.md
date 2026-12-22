@@ -1,5 +1,8 @@
 # Blender pipeline
 
+> **Experimental, not the standard.** The final picture comes from three.js (`docs/PRODUCTION_STANDARD.md` section 2).
+> Locked while the production lock is AKTIV.
+
 Renders chosen shots of a clip in Blender (EEVEE) instead of three.js: real lamp light, soft shadows, light through
 windows, depth of field, ink outlines. Story, timing, cameras and characters stay in the TypeScript code; Blender only
 draws the picture. Remotion puts the Blender frames into the clip with voice, captions and sound.

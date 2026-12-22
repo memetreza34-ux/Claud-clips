@@ -8,9 +8,13 @@ description: Make a new animated story clip in the Ricks Clips look, built entir
 Works the same in Claude Code, Codex and Antigravity: every step is a script or a file edit, run from the project root.
 Answer Arman in German, short and direct.
 
+## Before anything else
+Read `docs/PRODUCTION_STANDARD.md`. It overrules this file. **If its section 0 says AKTIV, stop: do not scaffold, write,
+voice or render a clip.** Tell Arman the lock is on.
+
 ## The look (never change without being asked)
 Flat 2D cartoon people (round WHITE heads #fbf8f2, deadpan lidded eyes default, thin plum-ink outlines weighted down/shadow-side, bean bodies, thin stick limbs) standing and moving in a RICH, atmospheric 3D toy world (`whalefull`/Rick level): `this.addSkyDome()` + distance `fog` on exteriors (5-stop gradient dome, 3-tone clouds, HDR glowing sun halo), multi-depth 3D architecture/props (frames, sills, cornices, cutaways, pipes so `InkPass` draws crisp 2-3 px geometry lines), soft light pools, golden backlit long shadows, strong `LensBlur` (`cInf 10-15` in close/medium shots with blurred foreground edge props, `0` on wides). Max **2-4 deeply detailed sets** reused across diverse camera angles (`>= 20%` close-up/insert shots, diagonal/high/low/OTS) rather than 7-9 empty boxes. **Zero floating comic text badges** over heads (`"1858!"`, `"ALARM!"`) — only diegetic text (signs, headlines, dials, blackboards) and props in hands. No AI pictures, no photos, no Google Flow.
-Measured rules: `vendor/claude-animated-shorts/references/reports/*.md` and `STYLE_BIBLE.md`. Lessons: `CHECKLIST.md`.
+Measured rules: `vendor/claude-animated-shorts/references/reports/*.md` and `STYLE_BIBLE.md`. Lessons: `CHECKLIST.md` (archive, not binding). Picture recipe: `docs/WAL_REZEPT.md`.
 
 ## Where to work
 On the Mac in `~/claud-clips-work/Claud-clips` (fast). Temp files in `~/claud-clips-work/tmp`, voice model and whisper
@@ -19,10 +23,10 @@ moves renders and audio to the external SSD T7 and copies the code to the T7 pro
 copies (ask Arman first). Never work from the T7 itself: every bundle is ~5x slower there.
 
 ## Fast path (library clip, the normal case)
-`python3 scripts/make_clip.py <name> new --title "..."` -> write SCRIPT.md -> `... voice` -> write shots.json from
-`src/sets/LIBRARY.md` -> `... sheet` (look at out/<name>_test/sheet.jpg, fix shots.json, repeat) -> `... look`
-(one Blender still per shot, measured against Ricks Clips by `scripts/look_check.py`; fix the set's exposure/palette
-until the shots are inside the range, never judge the look by eye alone) -> `... final --blender`.
+`python3 scripts/make_clip.py <name> new --title "..."` -> write SCRIPT.md, Arman approves it -> `... voice` -> write shots.json from
+`src/sets/LIBRARY.md` -> `... sheet` (look at out/<name>_test/sheet.jpg, fix shots.json, repeat) -> draft (`python3 scripts/render_short.py v1 --short <name> --draft`), Arman looks -> `... final`.
+The picture comes straight from three.js. `... look` and `... final --blender` belong to the experimental Blender route:
+use them only when Arman asks.
 Claude writes only SCRIPT.md and shots.json. The detailed steps below are what make_clip.py runs.
 
 ## Steps (short and long)
@@ -30,8 +34,9 @@ Claude writes only SCRIPT.md and shots.json. The detailed steps below are what m
    It creates the project, timeline, set registry, a placeholder set, the composition and registers it; it renders at once.
 2. **Story** (role `roles/story-writer.md`): a TRUE story of the "laugh at a genius" kind (looks stupid, people laugh,
    it seems to fail, physics proves it right): these average ~4x the views of "what if" stories. Fill
-   `projects/<name>/SCRIPT.md` (template explains the formula; long videos: chapters, cold open, re-hook every 60-90 s,
-   one blank-line paragraph per shot). `python3 scripts/script_check.py projects/<name>` until every rule says ok.
+   `projects/<name>/SCRIPT.md` (formula: `docs/RICK_REZEPT.md` section 2; long videos: chapters, cold open, re-hook every 60-90 s,
+   one blank-line paragraph per shot). `python3 scripts/script_check.py projects/<name>`: length, placeholders, facts and
+   posting must be ok, the other rules are hints. Arman approves the script before the voice is made.
 3. **Voice**: `$CLIPS_HOME/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, then
    `python3 scripts/words.py projects/<name>/voice`, then `python3 scripts/new_short.py <name> --shots`.
 4. **Shot plan = the whole clip** (no set code): read ONLY `src/sets/LIBRARY.md` (places, angles, marks, people,

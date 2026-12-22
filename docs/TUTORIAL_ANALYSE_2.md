@@ -25,7 +25,7 @@ Das ist der größte Unterschied, den beide unabhängig gefunden haben. Wörtlic
 - Eine warme Seite zur Sonne, eine kühle lavendelfarbene Seite weg von ihr.
 - Mr omi: Die Figuren sind flach, „aber beleuchtet, als stünden sie wirklich in der Welt“. Sie fangen das Hauptlicht und werfen echte Schatten.
 
-**Bei uns (geprüft):** Die Figurenkarten bekommen nur eine Tönung und einen Verlauf (`charTint`, `charShade`). Schatten aus der Szene fallen **nicht** auf sie, weil kein `receiveShadow` gesetzt ist. Im Wal-Look sind die Köpfe fast reinweiß.
+**Bei uns (geprüft):** Die Figurenkarten bekommen nur eine Tönung und einen Verlauf (`charTint`, `charShade`). Schatten aus der Szene wirken auf ihnen nur schwach. (Berichtigt 2026-12-22: `receiveShadow` ist in `src/videos/pigeon/cast.ts` gesetzt, aber `charShade` dunkelt nur um 12–24 % ab, siehe Q-17 in `QUALITY_ISSUES.md`.) Im Wal-Look sind die Köpfe fast reinweiß.
 
 ### 2. Kamera tief und nah, Vordergrund, kein leerer Boden (Alex AI Studio, Mr omi)
 - Eine Prüfung gegen 10 Rick-Shorts fand bei Alex: Die Kamera steht zu hoch und schaut herab, deshalb ist unten im Bild leerer Boden. Die Figuren stehen flach nebeneinander, ohne etwas davor.

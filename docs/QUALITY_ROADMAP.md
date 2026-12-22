@@ -1,0 +1,40 @@
+# Qualitäts-Roadmap
+
+Status: `OPEN`, `IN_PROGRESS`, `IMPLEMENTED`, `REVIEW_REQUIRED`, `CHANGES_REQUIRED`, `VERIFIED`.
+Claude setzt höchstens `REVIEW_REQUIRED`. `VERIFIED` kommt erst nach Prüfung durch ChatGPT oder durch Arman.
+Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) Abschnitt 0.
+
+| Phase | Inhalt | Status | Bekannte Punkte |
+|---|---|---|---|
+| 01 | Projektstruktur und widersprüchliche Regeln | REVIEW_REQUIRED | Q-01, Q-25, Q-26 |
+| 02 | Referenzanalyse und Qualitätsstandards | OPEN | Zielwerte: Sättigung, Helligkeit |
+| 03 | Themenauswahl und Ideenfindung | OPEN | `IDEAS.md` bewertet nach alter Formel |
+| 04 | Skriptsystem und Storytelling | OPEN | Q-02 |
+| 05 | Humor, Spannung und Zuschauerbindung | OPEN | |
+| 06 | Storyboard und visuelle Regie | OPEN | Q-11 |
+| 07 | Charakterdesign | OPEN | Q-17, Arme |
+| 08 | Mimik, Gestik und Körperanimation | OPEN | Q-12, Q-13 |
+| 09 | 3D-Welten und Objektdetails | OPEN | Q-23 |
+| 10 | Beleuchtung, Materialien und Farben | OPEN | Q-05, Q-06, Q-08, Q-17 |
+| 11 | Kameraführung und Perspektiven | OPEN | Q-07, Q-09 |
+| 12 | Bewegung, Physik und Animation | OPEN | |
+| 13 | Schnitt, Übergänge und Timing | OPEN | Q-10 |
+| 14 | Stimme und Sprachqualität | OPEN | Q-03, Q-04, Q-24 |
+| 15 | Sounddesign und Musik | OPEN | Q-18, Q-19 |
+| 16 | Untertitel und Typografie | OPEN | |
+| 17 | Rendergeschwindigkeit und Creditverbrauch | OPEN | Q-16 |
+| 18 | Automatische Qualitätskontrolle | OPEN | Q-14, Q-15, Q-20, Q-22 |
+| 19 | Integration des Gesamtsystems | OPEN | Q-21 |
+| 20 | Erstes vollständiges Testvideo | OPEN | |
+| 21 | Videoanalyse und Nachbesserung | OPEN | |
+
+## Vorschlag zur Reihenfolge (nicht beschlossen)
+
+01 → 02 → **18a** → **10** → 07 → 08 → **11 + 13** → 12 → 06 → 09 → 03 → 04 → 05 → **14** → 15 → 16 → 17 → 18b → 19 → 20 → 21
+
+- **18 teilen:** 18a (Prüfer ehrlich machen, Tests für Zeit und Kamera) zuerst. Sonst lässt sich keine Änderung an der Engine absichern.
+- **10 vor 07 und 09:** Figuren und Orte sind erst beurteilbar, wenn das Licht stimmt. Sonst wird doppelt abgestimmt.
+- **11 und 13 zusammen:** Fahrt oder Schnitt ist eine Entscheidung, beide hängen an `CodeShort`, `flight` und `XF`.
+- **14 vor 15 und 20:** Alle Bild- und Tonzeiten hängen an der Stimme. Pausen ändern jede Bildnummer.
+- **04 kann parallel laufen:** Skriptarbeit berührt keinen Render-Code.
+- **Prüfpunkt nach 10:** ein bis drei Standbilder ausdrücklich freigeben. Zehn Phasen Look-Arbeit ohne ein Bild wären blind.

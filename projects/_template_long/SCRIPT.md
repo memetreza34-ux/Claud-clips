@@ -7,6 +7,8 @@ Copy check: `python3 scripts/script_check.py projects/<name>` (it reads "long vi
 long-form rules). Separate paragraphs in the voice-over with a blank line: every paragraph becomes one shot (2-8 s of
 speech each, one place, one action), so keep paragraphs short.
 
+Binding rules: `docs/PRODUCTION_STANDARD.md`. Length, placeholders, facts and posting must pass, the rest are hints.
+
 ## Facts and sources
 - [Fact] ([source])
 

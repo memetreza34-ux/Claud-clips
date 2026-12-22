@@ -2,7 +2,7 @@
 a detached mode that survives the agent's session ending, glitch repair and a QA report.
 
 usage:
-  python3 scripts/render_short.py v1 --short <name> --draft      # review copy: half resolution, 4 tabs, no repair
+  python3 scripts/render_short.py v1 --short <name> --draft      # review copy: half resolution, 1 tab, no repair
   python3 scripts/render_short.py final --short <name>           # full resolution, repair, QA
   python3 scripts/render_short.py final --short <name> --detach  # same, in the background: survives the session;
                                                                  #   log ../tmp/render_<name>_final.log, done marker .done
@@ -131,10 +131,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("name")
     ap.add_argument("--short", default="pigeon")
-    ap.add_argument("--draft", action="store_true", help="half resolution, 4 tabs, for review")
+    ap.add_argument("--draft", action="store_true", help="half resolution, for review")
     ap.add_argument("--frames", help="a-b: render only this range")
     ap.add_argument("--into", type=Path, help="with --frames: finished video to splice the range into")
-    ap.add_argument("--tabs", type=int, help="Chrome tabs (default 4 for drafts, 1 for full resolution)")
+    ap.add_argument("--tabs", type=int, help="Chrome tabs (default 1)")
     ap.add_argument("--chunk", type=int, help="render in parts of this many frames, resume from the parts already there")
     ap.add_argument("--detach", action="store_true", help="run in the background, detached from this session")
     ap.add_argument("--no-repair", action="store_true")

@@ -1,16 +1,15 @@
-"""Local narration with Kokoro (English) or Piper (German): one wav per sentence, joined with short gaps, pauses squeezed.
+"""Local narration: one wav per sentence, joined with short gaps, pauses squeezed.
 
-usage: .venv/bin/python scripts/tts.py <SCRIPT.md> <out_dir> [--voice am_fenrir] [--speed 1.25] [--gap 0.05] [--max-pause 0.12]
-The defaults are the channel voice: keep them for every short (am_fenrir at 1.25 gives ~3.7 words/s).
+usage: $CLIPS_HOME/venv-qwen/bin/python scripts/tts.py <SCRIPT.md> <out_dir> [--gap 0.04] [--max-pause 0.10] [--redo 3 7]
+The voice follows the "Format:" line of SCRIPT.md. With German/Deutsch in it: the channel voice, Arman's own voice cloned
+with Qwen3-TTS (mlx-audio) from voice-ref/meine-stimme.wav + .txt. WITHOUT it: English Kokoro (am_fenrir), no warning.
+CLIPS_HOME defaults to ~/claud-clips-work, on the Mac.
 Reads the lines under the "## Voice-over" heading of SCRIPT.md.
 Writes voice.wav and lines.json (start/end of every line, used to time the shots).
-The reference shorts have almost no dead air (pauses over 0.25 s add up to under 1 s per video), so every silence inside
-a line is shortened to --max-pause and each line is trimmed to 20 ms of lead-in and tail.
-Model files are expected in models/kokoro/ and models/piper/.
-A script whose "Format:" line says German/Deutsch is spoken by the channel voice: Arman's own voice, cloned with
-Qwen3-TTS (mlx-audio) from voice-ref/meine-stimme.wav + .txt. Run German scripts with $CLIPS_HOME/venv-qwen/bin/python (CLIPS_HOME defaults to ~/claud-clips-work, on the Mac).
+Every silence inside a line is shortened to --max-pause and each line is trimmed to 20 ms of lead-in and tail.
+--speed works for Kokoro and Piper only; the installed Qwen3-TTS ignores it (docs/QUALITY_ISSUES.md Q-03).
 Years such as 1943 are written out as words first ("neunzehnhundertdreiundvierzig"). --seed keeps a take reproducible;
---engine piper falls back to Piper (models/piper/de_DE-thorsten-high).
+--engine piper falls back to Piper (models/piper/de_DE-thorsten-high). Kokoro files: models/kokoro/.
 """
 import argparse
 import json

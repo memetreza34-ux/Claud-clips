@@ -1,0 +1,189 @@
+# Qualitätsprobleme
+
+Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen Commit.
+
+- **Beleg:** `Code` = im Code eindeutig, `Messung` = an vorhandenen Dateien gemessen, `Vermutung` = aus dem Code abgeleitet, Sichtprüfung fehlt (Rendern ist gesperrt).
+- **Aufwand:** S unter 1 h, M ein halber Tag, L mehr. **Priorität:** P1 begrenzt die Qualität stark, P2 spürbar, P3 Pflege.
+- **Status:** wie in der [Roadmap](QUALITY_ROADMAP.md).
+
+## Übersicht
+
+| ID | Problem | Prio | Aufwand | Risiko | Phase | Beleg | Status |
+|---|---|---|---|---|---|---|---|
+| Q-01 | Neue Clips starteten mit englischer Stimme | P1 | S | niedrig | 01 | Code | REVIEW_REQUIRED (Vorlage), Schutz im Skript OPEN |
+| Q-02 | Skriptprüfer verlangt das Gegenteil des Rick-Rezepts | P1 | M | niedrig | 04 | Messung | OPEN |
+| Q-03 | Sprechtempo-Schalter wirkt bei der eigenen Stimme nicht | P1 | M | mittel | 14 | Code | OPEN |
+| Q-04 | Alle Pausen werden auf 0,10 s gekürzt | P1 | M | mittel | 14 | Code + Messung | OPEN |
+| Q-05 | Schalter `wal` stellt den Wal-Look nicht her | P1 | M | mittel | 10 | Code | OPEN |
+| Q-06 | Licht-Uniforms sind global, Überblendungen teilen sich das Licht | P1 | M | mittel | 10 | Vermutung | OPEN |
+| Q-07 | Kamera wird ungefragt gedreht | P1 | S | niedrig | 11 | Code | OPEN |
+| Q-08 | Sonnenwinkel über 105° werden still gekappt | P2 | S | mittel | 10 | Code | OPEN |
+| Q-09 | Kamera-Automatik aus festen Tabellen | P2 | M | mittel | 11 | Code | OPEN |
+| Q-10 | Immer dieselbe 8-Bild-Überblendung | P2 | M | niedrig | 13 | Code | OPEN |
+| Q-11 | Eine Einstellung pro Sprachzeile als Vorgabe | P2 | M | niedrig | 06 | Code | OPEN |
+| Q-12 | Mimik: 14 feste Gesichter, kein Übergang, kein Sprechen | P1 | L | mittel | 08 | Code | OPEN |
+| Q-13 | Leerlauf der Figuren fast abgeschaltet | P2 | S | niedrig | 08 | Code | OPEN |
+| Q-14 | `code_check` meldet „clean“, ohne viel zu prüfen | P2 | M | niedrig | 18 | Code | OPEN |
+| Q-15 | QA kennt die Einstellungen neuer Clips nicht | P2 | S | niedrig | 18 | Code + Messung | OPEN |
+| Q-16 | Jeder Ort wird pro Einstellung neu gebaut | P2 | L | hoch | 17 | Code | OPEN |
+| Q-17 | Figuren reagieren nur schwach auf Szenenschatten | P1 | M | mittel | 07, 10 | Code | OPEN |
+| Q-18 | Geräusche hängen still an der T7 | P2 | S | niedrig | 15 | Code | OPEN |
+| Q-19 | Musik mit festem Tempo und fester Tonart im Ersatzweg | P3 | M | niedrig | 15 | Code | OPEN |
+| Q-20 | 6 alte TypeScript-Fehler in `bridge` | P3 | S | niedrig | 18 | Messung | OPEN |
+| Q-21 | Render-Kern liegt im Clip-Ordner `pigeon` | P3 | M | mittel | 19 | Code | OPEN |
+| Q-22 | Keine automatischen Tests | P2 | M | niedrig | 18 | Messung | OPEN |
+| Q-23 | Bibliothek: Look auf Blender abgestimmt, wenige Orte | P2 | L | mittel | 09 | Code | OPEN |
+| Q-24 | Zeilen werden einzeln gesprochen, Satzmelodie beginnt immer neu | P2 | M | mittel | 14 | Code, Wirkung vermutet | OPEN |
+| Q-25 | Falsche Aussage in `TUTORIAL_ANALYSE_2.md` | P3 | S | niedrig | 01 | Code | REVIEW_REQUIRED |
+| Q-26 | Widersprüchliche aktive Regeln | P1 | S | niedrig | 01 | Code | REVIEW_REQUIRED |
+
+## Details
+
+### Q-01 Neue Clips starteten mit englischer Stimme
+- **Ort:** `projects/_template/SCRIPT.md` Zeile 3, `scripts/tts.py` `is_german()`
+- **Ursache:** Die Vorlage sagte „English … Kokoro“. `tts.py` wählt die Stimme allein nach dieser Zeile. Fehlt „Deutsch“, kommt ohne Warnung Kokoro.
+- **Auswirkung:** falsche Sprache und Stimme, falsches Soll-Tempo in `script_check.py`.
+- **Lösung:** Vorlage auf Deutsch (erledigt). Offen: `tts.py` soll bei fehlender oder englischer Angabe abbrechen, außer mit `--lang en`.
+
+### Q-02 Skriptprüfer verlangt das Gegenteil des Rick-Rezepts
+- **Ort:** `scripts/script_check.py` `script_rules()`, `shot_rules()`
+- **Ursache:** Feste Regeln aus der ersten Studie: Hook 10–16 Wörter, „Die Sache ist“ erst bei 45–80 %, Pflichtfrage „Moment, …?“, Pflicht-Analogie, zwei Zitate, mittlere Satzlänge 9–16.
+  Das spätere `RICK_REZEPT.md` setzt „Die Sache ist“ an Stelle 2 und verlangt kurze Sätze.
+- **Auswirkung:** Das von Arman freigegebene Rattenschwanz-Skript verfehlt 8 von 13 Regeln, `gestank` und `millenium` erfüllen alle. Der Prüfer belohnt also die alte Formel und macht Skripte gleichförmig.
+- **Lösung:** harte Fehler (Fakten, Platzhalter, Länge) von Hinweisen trennen, Aufbau an das Rezept anpassen. Bis dahin gilt PRODUCTION_STANDARD 4.4.
+
+### Q-03 Sprechtempo-Schalter wirkt nicht
+- **Ort:** `scripts/tts.py` `speak()` (`speed=args.speed or 1.15`)
+- **Ursache:** Das installierte `mlx_audio` 0.6.5 nimmt `speed` an, benutzt es aber nicht („not directly supported yet“).
+- **Auswirkung:** Das Tempo ist Zufall des Modells: 2,9–3,7 Wörter/s je Clip. Gezieltes Verlangsamen der Pointe ist unmöglich.
+- **Lösung:** Tempo je Zeile nachträglich ändern (ffmpeg `rubberband`/`atempo`) oder über die Vorlage-Aufnahme steuern. Hörprobe nötig.
+
+### Q-04 Alle Pausen werden gekürzt
+- **Ort:** `scripts/tts.py` `squeeze()`, `--max-pause 0.10`, `--gap 0.04`
+- **Ursache:** Jede Stille in einer Zeile wird auf 0,10 s gekürzt, zwischen Zeilen liegen immer 0,04 s. Eine Angabe je Zeile gibt es nicht.
+- **Auswirkung:** Das Rezept fordert etwa 0,4 s vor der Wendung. Gemessen: der Zeilenabstand ist in jedem Clip überall gleich, die längste Wortpause ist 0,37 s. Kein Atmen, keine Spannung.
+- **Lösung:** Pausenzeichen im Skript, zum Beispiel `[pause 0.4]`, das `tts.py`, `script_check.py` und `words.py` gemeinsam verstehen.
+
+### Q-05 Schalter `wal` stellt den Wal-Look nicht her
+- **Ort:** `src/lib/CodeShort.tsx` `Inner`, `ShotView`; `src/lib/room.ts` `WARM`, `EVENING`, `INSIDE`, `lightFor()`
+- **Ursache:** `wal` ändert nur die Nachbearbeitung (Sättigung 0,32, Belichtung 1,3). Die Lichtwerte bleiben die dunkleren neuen, in Räumen zusätzlich `INSIDE`. Im Original sind es Sättigung 0,12, Belichtung 1,0 und hellere Schatten.
+- **Auswirkung:** Grelle Farbe über dunklem Licht statt des hellen Wal-Bilds. `WAL_REZEPT.md` Regel 4 („Licht über die Wal-Presets“) ist mit `src/lib` derzeit nicht erfüllbar.
+- **Lösung:** Look-Profil mit den echten Wal-Werten. Danach Standbild gegen `whalefull` messen.
+
+### Q-06 Licht-Uniforms sind global
+- **Ort:** `src/videos/pigeon/shade.ts` `TONE`, `CHAR`; gesetzt in `src/lib/room.ts` `update()`
+- **Ursache:** Alle Orte teilen dieselben Uniform-Objekte. Beim Ortswechsel sind 18 Bilder lang (`PRE` 10 + `FADE` 8) zwei Orte gleichzeitig aktiv. Der zuletzt berechnete bestimmt das Licht für beide.
+- **Auswirkung:** Die alte Einstellung kann etwa 0,6 s vor dem Wechsel das Licht der neuen annehmen, zum Beispiel Tag zu Nacht. Bei gleichem Licht unsichtbar.
+- **Lösung:** zuerst mit zwei Standbildern beweisen (Bild vor und nach Beginn der 18 Bilder). Dann Uniforms pro Szene oder Setzen in `onBeforeRender`.
+
+### Q-07 Kamera wird ungefragt gedreht
+- **Ort:** `src/lib/room.ts` `direct()`, `DIRECT_YAW`, `DIRECT_PITCH`, `camOf()`
+- **Ursache:** Ohne `direct: false` dreht die Engine jede geplante Kamera nach einer 8er-Tabelle um bis zu 27° seitlich und 12° in der Höhe und rückt 7 % näher. Die Tabelle hängt an der Nummer der Einstellung.
+- **Auswirkung:** Bildausschnitte sind nicht planbar. Eine eingefügte Einstellung ändert alle folgenden. Verdeckte Gesichter und leere Ecken sind möglich. `flight` und die Bibliothek sind nicht betroffen, handgebaute `camOf`-Orte schon (`gestank`, `ratten`, `looktest`).
+- **Lösung:** Standard umdrehen: `direct` nur auf Wunsch. Alte Clips behalten den heutigen Wert ausdrücklich.
+
+### Q-08 Sonnenwinkel werden still gekappt
+- **Ort:** `src/lib/room.ts` `seedSun()` (Zeile 335)
+- **Ursache:** Werte über 105° werden auf 105° gesetzt. Kommentar und `CHECKLIST.md` empfehlen weiterhin 125°. 18 Orte in `ratten`, `gestank` und `millenium` geben mehr als 105° an.
+- **Auswirkung:** Frontallicht von vorn ist unmöglich, Einstellungen verhalten sich anders als geschrieben.
+- **Lösung:** Grenze als Warnung statt Zwang, oder Parameter `force`.
+
+### Q-09 Kamera-Automatik aus festen Tabellen
+- **Ort:** `src/sets/place.ts` `shotCam()`, `lens()`, `BEAT_*`; `src/lib/room.ts` `PUNCH_K`, `DRIFT`
+- **Ursache:** Auf Satzteilen schwenkt die Kamera nach festen 6er-Tabellen, immer 32 Bilder lang. Winkel über 42° werden umgerechnet. Punch ist immer 14 % in 20 Bildern. Alle Gleitfahrten nutzen dieselbe Kurve `glide`.
+- **Auswirkung:** Bewegung ohne erzählerischen Grund, gleiches Gefühl in jedem Clip.
+- **Lösung:** Stärke, Dauer und Kurve pro Einstellung, Automatik nur als Rückfall. Abschalten geht heute schon mit `beats: false`.
+
+### Q-10 Immer dieselbe Überblendung
+- **Ort:** `src/lib/CodeShort.tsx` `FADE = 8`; `src/sets/clip.ts` `XF`
+- **Ursache:** Ortswechsel = 8 Bilder Überblendung, automatisch. Harte Schnitte beim Ortswechsel oder Durchflüge sind in `shots.json` nicht vorgesehen.
+- **Auswirkung:** Kein Schnitt-Rhythmus, der Knall verliert Wucht.
+- **Lösung:** Feld `in: "cut" | "fade" | "whip" | "push"` mit Dauer.
+
+### Q-11 Eine Einstellung pro Sprachzeile
+- **Ort:** `scripts/new_short.py` `make_shots()`
+- **Ursache:** Shorts bekommen je Sprachzeile eine Einstellung, Ort `labor`, Licht `warm`. Erneutes `--shots` setzt eine Gruppierung mehrerer Zeilen zurück.
+- **Auswirkung:** Bildrhythmus folgt dem Zeilenumbruch. `timing.ts` kann Gruppen, aber keine Einstellung, die mitten in einer Zeile beginnt.
+- **Lösung:** Einstellungen an Wörter statt an Zeilen binden, wie `rattenwal/shots.ts` (`CUTS`) es schon macht. Gute Vorlage für die Engine.
+
+### Q-12 Mimik
+- **Ort:** `src/videos/pigeon/toon.ts` `Expr`, `FACE`; `src/sets/place.ts` `castState()`
+- **Ursache:** 14 feste Gesichter mit hartem Wechsel, verdeckt durch 4 Bilder Lidschlag. Keine Zwischenstufen, keine Mundbewegung. 12 Armposen, ebenfalls ohne Übergang.
+- **Auswirkung:** Figuren wirken wie ausgetauschte Bilder. Spott und Schreck tragen nicht.
+- **Lösung:** Augen, Brauen und Mund einzeln steuern und über 3–6 Bilder überblenden, Armgelenke interpolieren, einfacher Sprechmund bei wörtlicher Rede. `FACE` ist schon in Augen, Brauen und Mund getrennt.
+
+### Q-13 Leerlauf fast abgeschaltet
+- **Ort:** `src/lib/room.ts` `update()`, `personAt()`
+- **Ursache:** Atmen 0,4 % statt 1,2 %, Wiegen 0,006 statt 0,02 rad, Kopfneigung 0 statt ±2° (Vergleich mit `whalefull/room.ts`).
+- **Auswirkung:** Stehende Figuren wirken eingefroren. Der Wal hatte das gelöst.
+- **Lösung:** Werte ins Look-Profil. Kosten: Kopfneigung zeichnet die Figur öfter neu.
+
+### Q-14 `code_check` prüft wenig
+- **Ort:** `scripts/code_check.py` `check_clip()`
+- **Ursache:** Textsuche nach `const CAMS`, `P("…")` und `beat(1, "…")` mit festen Zahlen. `flight()`, berechnete Werte, `shots.json`-Clips und fehlende Sprachdateien bleiben ungeprüft.
+- **Auswirkung:** `rattenwal` und `rattenschwanz` gelten als „clean“, obwohl Kameras und Wörter nie geprüft wurden.
+- **Lösung:** ausgeben, was geprüft und was übersprungen wurde. Kamera und Verdeckung an den echten Werten prüfen (Node-Skript ohne Render).
+
+### Q-15 QA kennt neue Clips nicht
+- **Ort:** `scripts/new_short.py` (legt `shots_render.json` leer an), `scripts/short_qa.py`
+- **Ursache:** Niemand füllt die Datei. Leer sind unter anderem `rattenschwanz`, `toastrick`, `rattenwal`.
+- **Auswirkung:** Keine Werte je Einstellung, geplante Schnitte erscheinen als Fehler („POPS“). Echte Fehler gehen unter.
+- **Lösung:** Datei aus `lines.json` + `shots.json` erzeugen, bei eigenen `shots.ts` aus dem Code exportieren.
+
+### Q-16 Orte werden pro Einstellung neu gebaut
+- **Ort:** `src/lib/CodeShort.tsx` `Inner` (`useMemo(() => set.make(kit))`), `ShotView`
+- **Ursache:** Jede Einstellung hat eine eigene Zeichenfläche mit eigener Szene, eigenen Shadern und Texturen.
+- **Auswirkung:** Aufwärmzeit bei jedem Schnitt, mehr Speicher. Bestraft genau die kurzen Einstellungen, die wir wollen. Größe nicht gemessen.
+- **Lösung:** eine Zeichenfläche je Ort. Erst messen, dann umbauen.
+
+### Q-17 Figuren reagieren schwach auf Szenenschatten
+- **Ort:** `src/videos/pigeon/cardshade.ts`, `cast.ts` `Actor`, `src/lib/room.ts` `charLook`
+- **Ursache:** Karten empfangen Schatten, aber `charShade` 0,76–0,88 dunkelt nur um 12–24 % ab. Lampen (`lamps.ts`) wirken nur auf Zwei-Ton-Materialien. Mit `charLook` (0,52) gibt es einen Hebel, den bisher nur `rattenwal/amt.ts` nutzt.
+- **Auswirkung:** Figuren sehen aus wie aufgeklebt.
+- **Lösung:** `charLook` ins Look-Profil, Raumfarbe und nächste Lampe in die Kartenfarbe einrechnen.
+
+### Q-18 Geräusche hängen an der T7
+- **Ort:** `scripts/mix_audio.py` `SAMPLES`, `kenney()`
+- **Ursache:** Fester Pfad `/Volumes/T7/…`. Fehlt die Platte, kommt ohne Hinweis ein künstlicher Ersatzton.
+- **Auswirkung:** Derselbe Clip klingt je nach Rechner anders.
+- **Lösung:** Paket nach `~/claud-clips-work/assets` kopieren, Pfad über Umgebungsvariable, bei Ersatz warnen.
+
+### Q-19 Musik
+- **Ort:** `scripts/mix_audio.py` `music()`, `duck()`
+- **Ursache:** Ersatzmusik immer 112 bpm in F mit derselben Folge. Absenkung unter der Stimme fest 3 dB. Das Rezept verlangt Stille vor dem Knall, das geht nur über die Stimmung `silent` einer ganzen Einstellung.
+- **Lösung:** Tempo, Tonart und Stille-Marken je Clip.
+
+### Q-20 TypeScript-Fehler
+- **Ort:** `src/videos/bridge/Bridge.tsx` 66–72
+- **Ursache:** `Element | null` als Kind von `EffectComposer`. Nur Typen, kein Laufzeitfehler bekannt.
+- **Lösung:** `<></>` statt `null`. Nicht in Phase 01, weil es Clip-Code ist.
+
+### Q-21, Q-22 Struktur und Tests
+- Render-Kern in `src/videos/pigeon/`: siehe [ARCHITECTURE.md](ARCHITECTURE.md) Abschnitt 2 und 5.
+- Es gibt keine Testdatei. Gut testbar ohne Render: `timing.ts`, `flight.ts`, `camOf`, `squeeze()`, `align()`, `script_rules()`.
+
+### Q-23 Set-Bibliothek
+- **Ort:** `src/sets/`, `scripts/blender/sets/`
+- **Ursache:** 5 Orte, alle Innenräume oder technisch. `make_clip.py look` und die Belichtung wurden an Blender-Bildern abgestimmt, der Standard ist aber three.js. Die Wal-Orte sind nicht aufgenommen.
+- **Lösung:** Wal-Orte (Strand, Büro, Tafel, Straße) nach und nach als `PlaceDef` übernehmen, Look-Prüfung auf three.js-Standbilder umstellen.
+
+### Q-24 Satzmelodie
+- **Ort:** `scripts/tts.py` `main()`
+- **Ursache:** Jede Zeile wird allein erzeugt, immer mit demselben Startwert und ohne Kontext.
+- **Auswirkung:** vermutlich der Eindruck „Stimme komisch“: jede Zeile beginnt neu. Hörprobe nötig.
+- **Lösung:** zusammengehörige Sätze gemeinsam sprechen, danach mit den Wortzeiten trennen.
+
+### Q-25 Falsche Aussage in der Tutorial-Analyse
+- `TUTORIAL_ANALYSE_2.md` sagte „geprüft: Schatten fallen nicht auf Figuren, weil kein `receiveShadow` gesetzt ist“. `cast.ts` setzt es seit Commit `ca35c2a`. Richtig ist Q-17: Die Wirkung ist zu schwach. Im Dokument berichtigt.
+
+### Q-26 Widersprüchliche aktive Regeln (vor Phase 01)
+| Thema | Stand vorher | Jetzt |
+|---|---|---|
+| Stimme | `CHECKLIST`, `_template`, README: Kokoro; `AGENTS`: Qwen | Qwen, STANDARD 5 |
+| Bildquelle | `CHECKLIST` „Fastest good path: Google Flow“; `AGENTS`: nie KI | nie KI, Abschnitt als überholt markiert |
+| Endbild | `AGENTS`, Skill: Blender; `WAL_REZEPT`: three.js | three.js, STANDARD 2 |
+| Skriptaufbau | Skill, Rolle, Vorlage: alte Formel; `RICK_REZEPT`: neu | `RICK_REZEPT` |
+| Untertitel | `CHECKLIST` 64 %; Code 75 % | 75 % |
+| Orte | je Satz ein neuer, 6+, 3–5, 2–4 | 2–4 |
+| Vorlage | README: `bridge` als Basis neuer Shorts | `new_short.py` |
+| Verweis | `new_short.py` nennt `clip-pipeline/SKILL.md` (gibt es nicht) | `neuer-clip/SKILL.md` |

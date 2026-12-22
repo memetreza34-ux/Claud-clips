@@ -4,33 +4,41 @@ Animated story clips for YouTube, TikTok and Instagram, built entirely in code: 
 2D cartoon characters, Arman's cloned German voice, one-word captions, our own music and effects. Vertical shorts
 (~60 s, 1080x1920) and long videos (6-12 min, 1920x1080).
 
+## Read first (binding)
+1. `docs/PRODUCTION_STANDARD.md` is the single source of truth. If any other file disagrees, it wins.
+2. **Production lock:** its section 0 is currently AKTIV: no new clip, no story, no voice, no render (drafts, previews
+   and Blender included), no stills unless Arman asks for them one by one, no subagents, no paid or external services.
+   Only Arman lifts it.
+3. Quality project: `docs/QUALITY_ROADMAP.md` (phases and status), `docs/QUALITY_ISSUES.md`, `docs/ARCHITECTURE.md`,
+   `docs/CHANGELOG_QUALITY.md`. Work only on the phase Arman has released.
+
 ## Rules
 - Talk to Arman in German, short and direct. No filler.
 - The look is the Ricks Clips style: white-headed 2D cartoon people in a rich, lit 3D toy world. Everything in code:
-  never AI-generated images or video (no Z-Image plates, no Google Flow).
+  never AI-generated images or video (no Z-Image plates, no Google Flow, no AI restyle over our renders).
 - Work on the Mac in `~/claud-clips-work/Claud-clips` (temp: `~/claud-clips-work/tmp`, models: `~/claud-clips-work`);
   when a clip is finished, `python3 scripts/to_t7.py <name>` moves the results to the external SSD T7. Do not work
   from the T7 (exFAT over USB: ~5x slower; macOS `._` files break git there).
 - Facts first: every story is true and checked against a source before the voice is made.
 - Ask before deleting files, pushing, posting or spending money.
 
-## How to make a clip
-Follow the skill `.agents/skills/neuer-clip/SKILL.md` (Claude: `/neuer-clip`, Codex: `$neuer-clip`, Antigravity:
+## How to make a clip (only when the production lock is lifted)
+Topic and script: `docs/RICK_REZEPT.md`. Picture: `docs/WAL_REZEPT.md`. Steps: follow the skill `.agents/skills/neuer-clip/SKILL.md` (Claude: `/neuer-clip`, Codex: `$neuer-clip`, Antigravity:
 the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles/`. Reusable places:
-`.agents/skills/neuer-clip/SETS.md`. Lessons from every clip: `CHECKLIST.md`.
+`.agents/skills/neuer-clip/SETS.md`. Lessons from every clip: `CHECKLIST.md` (archive, not binding).
 
 ## Commands
 | What | Command |
 |---|---|
 | New clip | `python3 scripts/new_short.py <name> --title "..."` (`--long` for 16:9) |
-| Check the script | `python3 scripts/script_check.py projects/<name>` |
+| Check the script | `python3 scripts/script_check.py projects/<name>` (binding: length, placeholders, facts, posting; the rest are hints) |
 | Voice, word timings, shots | `~/claud-clips-work/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, `python3 scripts/words.py projects/<name>/voice`, `python3 scripts/new_short.py <name> --shots` |
-| Look check (numbers vs. Ricks Clips) | `python3 scripts/make_clip.py <name> look` or `python3 scripts/look_check.py <bild.jpg> --light warm` |
+| Look check (numbers vs. Ricks Clips) | `python3 scripts/look_check.py <bild.jpg> --light warm` |
 | Code check (before render) | `python3 scripts/code_check.py <name>` (catches frozen CanvasTextures, zig-zag cams, lens-blocking props, late beats) |
 | Stills (bundle cached) | `WITH_PUBLIC=1 node scripts/stills.mjs <Comp> out/<name>_test/sb_ <frames> 0.3` |
 | Sound | `~/claud-clips-work/venv-qwen/bin/python scripts/mix_audio.py <name>` |
 | Draft / final | `python3 scripts/render_short.py v1 --short <name> --draft` / `... final --short <name> --detach` (long: `--chunk 3000`) |
-| Blender shots (better light) | `scripts/blender/README.md`: export, `blender -b -P scripts/blender/render.py -- ...`, `plates` in the composition |
+| Blender route (experimental, not the standard) | `scripts/blender/README.md`; also `make_clip.py <name> look` and `final --blender` |
 | Types | `npx tsc --noEmit -p .` |
 | To the T7 | `python3 scripts/to_t7.py <name>` (then `--clean` after asking) |
 
@@ -39,9 +47,10 @@ the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles
   `timing.ts` (shots from the voice), `Captions.tsx` (short: one word; long: subtitle line).
 - `src/videos/<name>/`: one clip: `shots.ts`, `sets.ts`, one file per place, the composition.
 - `src/videos/pigeon/`: render engine (ink lines, lens blur, grade, painted textures, Pen characters in `toon.ts`).
-- `src/sets/`: the set library (places: labor, bruecke, kueche; catalogue `LIBRARY.md`). Each place has a Blender twin
-  in `scripts/blender/sets/`, which draws the final picture; the house style for all of them is `scripts/blender/style.py`.
-- `src/videos/whalefull/`: the finished whale short (old set library). `src/videos/whale/draw.ts`: its cast and props.
-- `projects/<name>/`: SCRIPT.md, SHOTS.md, shots.json, cues.json, voice/, audio/. Templates: `projects/_template`,
-  `projects/_template_long`.
+- `src/sets/`: the set library (places: labor, bruecke, kueche, schwimmbad, buehne; catalogue `LIBRARY.md`), drawn directly by
+  three.js. Blender twins exist in `scripts/blender/sets/` (experimental).
+- `src/videos/whalefull/`: the finished whale short: the look target, not the code base for new clips (see
+  `docs/ARCHITECTURE.md`). `src/videos/whale/draw.ts`: its cast and props.
+- `projects/<name>/`: SCRIPT.md, SHOTS.md, shots.json, cues.json, voice/, audio/. Templates: only `projects/_template`
+  and `projects/_template_long`; every other project folder is history.
 - `scripts/`: the pipeline (above). `vendor/claude-animated-shorts/`: reference study and audio templates.

@@ -1,0 +1,93 @@
+# Produktionsstandard
+
+Stand 2026-12-22. **Einzige verbindliche Quelle für neue Clips.** Steht woanders etwas anderes, gilt diese Datei.
+Aufbau des Codes: [ARCHITECTURE.md](ARCHITECTURE.md). Bekannte Mängel: [QUALITY_ISSUES.md](QUALITY_ISSUES.md).
+
+## 0. Produktionssperre
+
+**Status: AKTIV** (Qualitätsprojekt, Phasen 01–19, siehe [QUALITY_ROADMAP.md](QUALITY_ROADMAP.md))
+
+Solange hier AKTIV steht:
+- kein neuer Clip, keine neue Geschichte, kein Video-Render (auch kein Draft, keine Vorschau, kein Blender-Render)
+- keine neue Sprachaufnahme
+- keine Standbilder, außer sie werden einzeln ausdrücklich angefordert
+- keine Subagenten, keine externen oder kostenpflichtigen Dienste
+- nur die freigegebene Phase bearbeiten
+
+Erlaubt: lesen, Code und Doku der laufenden Phase ändern, Typprüfung, Syntaxprüfung, Unit-Tests, statische Prüfungen.
+Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
+
+## 1. Rangfolge der Dokumente
+
+| Rang | Dokument | Rolle |
+|---|---|---|
+| 1 | Armans direkte Ansage | gilt immer, danach hier nachtragen |
+| 2 | diese Datei | Regeln |
+| 3 | `AGENTS.md`, `.agents/skills/neuer-clip/` | Bedienung: Befehle, Reihenfolge, Rollen |
+| 4 | `docs/RICK_REZEPT.md` (Thema, Skript), `docs/WAL_REZEPT.md` (Bild) | Handwerk, aktuell |
+| 5 | `CHECKLIST.md`, `docs/TUTORIAL_ANALYSE*.md`, `IDEAS.md` | Lernarchiv und Quellen, **nicht bindend** |
+| – | `projects/<clip>/*.md` | Geschichte des jeweiligen Clips, **nie als Vorlage** |
+
+## 2. Technik
+
+- Remotion + React + TypeScript + three.js. Das Endbild kommt **direkt aus three.js** (`scripts/render_short.py`).
+- Die Blender-Strecke (`make_clip.py ... look`, `final --blender`, `scripts/blender/`) ist **experimentell und kein Standard**.
+- Neue Clips nutzen `src/lib/` (`CodeShort`, `room`, `timing`). Ausgangspunkt für den Look: siehe ARCHITECTURE.md, Abschnitt 4.
+- Gearbeitet wird in `~/claud-clips-work/Claud-clips`, fertige Ergebnisse gehen mit `scripts/to_t7.py` auf die T7.
+
+## 3. Erlaubte Assets
+
+| Erlaubt | Verboten |
+|---|---|
+| Geometrie und Texturen aus Code, gezeichnete 2D-Figuren (`Pen`, `toon.ts`) | KI-generierte Bilder und Videos |
+| CC0-Modelle und -Texturen: Kenney, Poly Haven (Lizenzdatei daneben legen) | KI-Restyle über eigene Renders (Lockerung vom 2026-12-20 ist für dieses Projekt aufgehoben) |
+| eigene Aufnahme als Stimmvorlage, CC0-Geräusche, programmierte Musik | Ricks Figuren, Bilder, Geschichten; kostenpflichtige Dienste |
+
+## 4. Ablauf (nach Aufhebung der Sperre)
+
+1. Thema nach `docs/RICK_REZEPT.md` Abschnitt 1. Arman gibt es frei.
+2. `python3 scripts/new_short.py <name> --title "..."`. Vorlagen: `projects/_template` (Short), `projects/_template_long`.
+3. `SCRIPT.md` nach `docs/RICK_REZEPT.md` Abschnitt 2. Fakten gegen eine Hauptquelle prüfen. **Arman gibt das Skript frei.**
+4. `scripts/script_check.py`: **bindend** sind `length`, `placeholders`, `facts`, `posting`. Alle übrigen Regeln sind Hinweise,
+   weil sie zum Teil dem Rick-Rezept widersprechen (Q-02). Ein freigegebenes Skript wird nicht für den Prüfer umgeschrieben.
+5. Hörproben, Arman gibt die Stimme frei, dann `tts.py` und `words.py`.
+6. Einstellungen planen (`shots.json`), Code prüfen (`code_check.py`), ein Standbild pro Einstellung.
+7. Ton (`mix_audio.py`), Draft, Arman schaut, Final mit QA.
+8. Auf die T7 schieben. Lehre in `CHECKLIST.md`, neue **Regel** hierher.
+
+## 5. Stimme
+
+- Deutsch, Armans geklonte Stimme: Qwen3-TTS lokal, Vorlage `voice-ref/meine-stimme.wav` + `.txt`.
+- **Die Zeile `Format:` in SCRIPT.md muss „Deutsch“ enthalten.** Sonst nimmt `tts.py` ohne Warnung die englische Kokoro-Stimme (Q-01).
+- Kokoro (Englisch) und Piper sind Altbestand und nur auf ausdrücklichen Wunsch zu nutzen.
+- Gemessenes Tempo der deutschen Clips: 2,9–3,7 Wörter/s. `--speed` wirkt bei Qwen nicht (Q-03). Es gibt kein Soll-Tempo.
+
+## 6. Formate
+
+| | Short | Langvideo |
+|---|---|---|
+| Bild | 1080x1920, 30 fps | 1920x1080, 30 fps |
+| Länge | 51–70 s | 6–12 min |
+| Untertitel (`src/lib/Captions.tsx`) | ein Wort, 75 % der Höhe | Zeile bis 7 Wörter, 86 % der Höhe |
+| Orte | 2–4 dichte Orte, mehrere Winkel | Orte über Kapitel wiederverwenden |
+
+Lautheit: −15 LUFS, Spitze höchstens −1,2 dBTP (`mix_audio.py`).
+
+## 7. Technische Mindestanforderungen
+
+- `npx tsc --noEmit -p .` bringt keine **neuen** Fehler (Altbestand: Q-20).
+- `code_check.py` ohne ERROR. „clean“ ist kein Qualitätsbeweis, der Prüfer sieht viele Fälle nicht (Q-14).
+- Wichtiges liegt innerhalb der Sicherheitszone (`scripts/safezone.py`).
+- Animierte Canvas-Flächen nur über `LiveCanvas`.
+- Den fertigen Film ansehen, nicht nur Standbilder.
+
+## 8. Bewusst offen
+
+Diese Punkte widersprechen sich in den Quellen. Sie werden in der genannten Phase entschieden, nicht nebenbei:
+
+| Frage | Quelle A | Quelle B | Phase |
+|---|---|---|---|
+| Kamera im selben Ort | eine Einstellung pro Satz (`WAL_REZEPT` 1) | eine durchgehende Fahrt (`RICK_REZEPT` 5, `TUTORIAL_ANALYSE_2` 3) | 11, 13 |
+| Arme | gezeichnete Posen (`WAL_REZEPT` 2) | 3D-Arme (`lib/limbs.ts`, `toastrick/puppet.ts`) | 07, 08 |
+| Dunst und Korn | keine (`WAL_REZEPT` 4) | ja (`TUTORIAL_ANALYSE`, Politur) | 10 |
+| Sättigung | Wal-Niveau, 41 (`WAL_REZEPT`) | Referenz hell 26–38 (`look_ref.json`) | 02, 10 |

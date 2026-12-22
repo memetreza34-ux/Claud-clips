@@ -161,7 +161,7 @@ export const {comp}: React.FC = () => (
         t = t.replace("  </>\n);", tag + "  </>\n);")
         root.write_text(t, encoding="utf-8")
         print(f"  register {comp} in src/Root.tsx")
-    print(f"\nnext: write projects/{name}/SCRIPT.md, then follow .agents/skills/clip-pipeline/SKILL.md")
+    print(f"\nnext: write projects/{name}/SCRIPT.md, then follow .agents/skills/neuer-clip/SKILL.md")
 
 
 if __name__ == "__main__":
