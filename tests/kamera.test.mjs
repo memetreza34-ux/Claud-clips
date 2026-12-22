@@ -44,11 +44,13 @@ test("5 flight: Stoß wackelt nur kurz, danach steht die Kamera wieder wie ohne"
   for (let f = 95; f < 112; f++) gueltig(b(f));
 });
 
-test("flight verliert geplante Schnitte (Q-33, noch offen)", { todo: "Entscheidung in Phase 06+11+13" }, () => {
-  for (const [c, warum] of [[[10], "nahe am ersten Halt"], [[150], "nach dem letzten Halt"], [[110, 122], "zwei Schnitte, ein Halt"]]) {
-    const { cam } = flight(stops(), 180, [], c);
-    for (const x of c) assert.ok(sprung(cam, x) > 0.5, `Schnitt ${x} fehlt: ${warum}`);
+test("Q-33 flight: jeder Schnitt sitzt auf seinem Bild oder steht in verworfen, ein Halt gehört nur einem Schnitt", () => {
+  for (const [cuts, weg] of [[[10], [10]], [[14], [14]], [[15], []], [[46], []], [[74], []], [[150], [150]], [[110, 122], [122]], [[50, 55], []], [[60, 120], []], [[112, 60], []], [[177], [177]]]) {
+    const F = flight(stops(), 180, [], cuts); assert.deepEqual(F.verworfen, weg, `Schnitte ${cuts}`);
+    for (const c of cuts) assert.equal(sprung(F.cam, c) > 0.5, !weg.includes(c), `Schnitt ${c} von ${cuts}`);
+    if (weg.length) assert.throws(() => flight(stops(), 180, [], cuts, true), new RegExp(`Bild ${weg}`)); else assert.doesNotThrow(() => flight(stops(), 180, [], cuts, true));
   }
+  assert.deepEqual(flight(stops(), 180, [], [0, 180, 400]).verworfen, []); // gehören zu anderen Orten
 });
 
 const P = [{ id: 1, a: 0, b: 90, light: "day" }, { id: 2, a: 90, b: 200, light: "day" }];
