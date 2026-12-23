@@ -1,17 +1,12 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
-## Stand am 23.12.2026 · 06/11/13 CHANGES_REQUIRED · Auftrag zur Korrektur
+## Stand am 23.12.2026 · 06/11/13 technisch VERIFIED · 10a freigegeben
 
-Basis ea89bd5 bis e782619 auf feat/regie-kamera-schnitt. Dort weiterarbeiten. 01–05, 04b, 18a und 14a technisch abgeschlossen. Der [Hauptauftrag](docs/AUFTRAG_06_11_13.md) bleibt als Kontext. Keine Wiederholung der Gesamtphase. Produktionssperre aktiv, keine Medien oder Modelle. Lokale Änderungen rattenwal, room.ts und vendor schützen. Kein Merge oder Force-Push. Hörvergleich erst nach Abnahme und separater Freigabe.
+**Claude Code – jetzt [Auftrag Phase 10a](docs/AUFTRAG_10A.md) lesen und umsetzen.** Auf dem Arbeitsbranch mit `git fetch origin main` und `git show origin/main:docs/AUFTRAG_10A.md` lesen. Basis cd62b982 auf feat/regie-kamera-schnitt. Empfohlen neuer isolierter Branch feat/look-licht-10a aus dieser Basis. Nicht von feat/quality-overhaul abzweigen (enthält Regie nicht).
 
-ChatGPT hat 24 isolierte Tests aus tests/regie.test.mjs mit Node 24 und extrahierten room-Rechenfunktionen bestanden, ohne Three-Projektion, Gesamtintegration oder npm test. Zwei zusätzliche Gegenproben scheitern in src/lib/regie.ts. Ereignis speichert nur a.unsicher. nach liest den Endframe b mit der Unsicherheit des Anfangs.
+Technische Prüfung e782619 bis cd62b982. Q-38 korrigiert, Beginn und Ende getrennt. ChatGPT hat 28 isolierte Node-Tests (extrahierte room-Rechenfunktionen, ohne Three-Projektion) und 5 Python-Tests erfolgreich durchgeführt. Claude meldet 221/0/1 im vollständigen Lauf. Kamerastoß bei unsicherer Zeit als kritischer Treffer angenommen. Bekannter Zyklus bleibt abgewiesen. Keine Sichtprüfung oder vollständige npm-Prüfung durch ChatGPT.
 
-**Claude Code – jetzt gezielt korrigieren.** Erst folgende Fälle mit den bestehenden Helfern in tests/regie.test.mjs am alten Stand reproduzieren. Verwende stimme([0,"Es knallt? laut."]), Ereignis x und shots [{},{ab:{nach:"x"}}].
-
-1. x ab {zeile:0,wort:"Es"}, bis {zeile:0,wort:"knallt"}. Aktuell trotz Warnung Schnitt auf Frame 12. Muss ohne geprüften Ersatz scheitern.
-2. x ab {zeile:0,wort:"knallt"}, bis {zeile:0,wort:"laut"}. Aktuell Fehler trotz sicherem Ende. Muss Schnitt auf Frame 24 erlauben, Hinweis zum unsicheren Start bleibt. x selbst ist hier unkritisch.
-
-Start und Ende mit eigener Unsicherheit führen. Direkter Bezug auf x nutzt Start, nach nutzt Ende. Bei fester Dauer erbt das Ende die Unsicherheit des Starts. Bei explizitem bis zählt dessen tatsächlicher Anker. Prüfe plus, Verkettung, ersatz, Ton und Treffer sowie Export und betroffene Verbraucher. Keine pauschale Sperre für beide Endpunkte. Ergänze Regressionstests, führe npm test aus, dokumentiere Ergebnis und Commit. Kein Umbau anderer Phasen. Danach ChatGPT-Review vor 10a.
+01–05, 04b, 18a, 14a und 06/11/13 technisch abgeschlossen. 10a: echte Wal-Lichtwerte/Profil und Isolation TONE/CHAR (Q-05/06), Legacy schützen. 10a weiterhin ohne Medien; nach Review separat maximal drei Standbilder entscheiden. Hörvergleich A/B/C noch offen, spätestens vor endgültigen Schnittzeiten. Keine Modell-Downloads, Medien, Merge oder Force-Push. Lokale Änderungen rattenwal, room.ts und vendor schützen. Danach Review, anschließend 07/08.
 
 ## Kreativer Auftrag von Arman · 22.12.2026
 
