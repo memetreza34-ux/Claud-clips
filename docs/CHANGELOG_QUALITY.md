@@ -1,5 +1,17 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 07 + 08, Korrektur nach Gegenprüfung (2026-12-23, REVIEW_REQUIRED)
+
+Nur Code und Tests, kein Render.
+
+- `dauer: 0` ergab ungültige Zahlen. Erlaubt sind jetzt ganze Bilder ab 1, geprüft beim Laden und beim Rechnen
+- überlappende Haltungswechsel sprangen. Jetzt geht es vom Zwischenstand weiter, die Reihenfolge im Plan ist egal
+- `requisiten` ohne `look` oder ohne Fassung 2 werden abgewiesen
+- gehaltenes Ding blieb sichtbar, wenn seine Figur ausgeblendet war
+- Umrisshülle entstand auch bei Teilen ohne Rand (Zeile war versehentlich auskommentiert)
+- selbst gefunden: Kamera und Schärfe auf eine Hand sprangen, wenn die Hand zu einem Ding wechselte
+- Test `figur`: sieben neue Fälle
+
 ## Phase 07 + 08: Spielende Figur (2026-12-23, REVIEW_REQUIRED)
 
 Drei Standbilder, kein Video, kein Ton. Anleitung und Bildvergleich: [FIGUREN.md](FIGUREN.md).

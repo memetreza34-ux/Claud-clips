@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { laden } from "../scripts/ts_bundle.mjs";
 import * as THREE from "three";
-const M = await laden(`export * from "./src/lib/figur.ts"; export * from "./src/lib/spiel.ts"; export * from "./src/sets/requisiten.ts"; export { spielstand } from "./src/sets/place.ts";`);
+const M = await laden(`export * from "./src/lib/figur.ts"; export * from "./src/lib/spiel.ts"; export * from "./src/sets/requisiten.ts"; export { spielstand, spielHaltung, koerperpunkt } from "./src/sets/place.ts";`);
 const cam = new THREE.Vector3(0.4, 1.36, 2.1), pos = [0.2, 0, -0.95], nah = (a, b, d = 1e-6) => a.forEach((x, i) => assert.ok(Math.abs(x - b[i]) < d, `${a} statt ${b}`));
 /** Sehstrahl von der Kamera, unabhängig von der Entfernung */
 const strahl = (v) => new THREE.Vector3(...v).sub(cam).normalize().toArray();
@@ -35,10 +35,31 @@ test("Karten: Körper allein, greifende Hand mit Handfläche dahinter und Finger
   const l = F("henkel", { links: [0, 1, 0] }); assert.deepEqual(l.map((x) => x.lage), ["koerper", "arm_links", "finger_links"]); assert.ok(l[1].vor < 0 && l[2].vor > 0);
   assert.deepEqual(F("flach", { links: [0, 1, 0] }).map((x) => x.lage), ["koerper", "arm_links"]);
 });
-test("Übergang zwischen zwei Haltungen beginnt beim Wort und endet nach der Dauer", () => {
-  const c = { who: "a", at: "b", haltung: { beuge: 0 }, on: [{ word: "@x", haltung: { beuge: 10 }, dauer: 10 }] }, w = { T: { beat: () => 20 } }, s = (f) => M.spielstand(w, 1, f, c);
-  assert.equal(s(19).nach.beuge, 0); assert.equal(s(20).u, 0); assert.equal(s(25).u, 0.5); assert.equal(s(30).u, 1); assert.equal(s(30).nach.beuge, 10);
-  assert.equal(M.zwischen(M.haltungAus({ beuge: 0 }), M.haltungAus({ beuge: 10 }), 0.5).beuge, 5);
+/** Stellwerk: Ereignisse mit festen Bildern, sonst nichts */
+const uhr = (zeiten) => ({ T: { beat: (_, n) => zeiten[n] } }), folge = (...on) => ({ who: "a", at: "b", haltung: { beuge: 0 }, on: on.map(([word, beuge, dauer]) => ({ word, haltung: { beuge }, dauer })) });
+const beuge = (w, c) => (f) => M.spielHaltung(M.spielstand(w, 1, f, c)).beuge;
+test("Übergang beginnt beim Ereignis und endet nach der Dauer", () => {
+  const b = beuge(uhr({ "@x": 20 }), folge(["@x", 10, 10]));
+  assert.deepEqual([19, 20, 25, 30, 99].map(b), [0, 0, 5, 10, 10]);
+});
+test("Überlappende Wechsel laufen ohne Sprung weiter, egal in welcher Reihenfolge sie im Plan stehen", () => {
+  const w = uhr({ "@x": 20, "@y": 25, "@z": 27 }), x = ["@x", 10, 10], y = ["@y", 20, 10], z = ["@z", -5, 6];
+  for (const [c, ziel, max] of [[folge(x, y), 20, 3], [folge(x, y, z), -5, 6]]) {
+    const b = beuge(w, c); for (let f = 15; f < 45; f++) assert.ok(Math.abs(b(f + 1) - b(f)) < max, `Sprung nach Bild ${f}: ${b(f)} auf ${b(f + 1)}`);
+    assert.equal(b(45), ziel);
+  }
+  const b = beuge(w, folge(x, y)); assert.ok(Math.abs(b(24) - 3.52) < 1e-9); assert.ok(Math.abs(b(25) - 5) < 1e-9);
+  const vor = beuge(w, folge(x, y, z)), rueck = beuge(w, folge(z, y, x)); for (let f = 15; f < 45; f++) assert.equal(vor(f), rueck(f));
+  const kurz = uhr({ "@x": 20, "@y": 60 }), g = beuge(kurz, folge(x, y)); assert.deepEqual([40, 60, 65, 70].map(g), [10, 10, 15, 20]);
+});
+test("Kamera und Schärfe auf eine Hand gleiten mit, wenn die Hand zum Ding wechselt", () => {
+  const w = { ...uhr({ "@x": 20 }), def: { marks: { b: { x: 0, z: 0 } } }, people: {}, plans: [{ requisiten: [{ was: "tasse", bei: [-0.6, 0.79, 0.3] }] }] }, c = { who: "a", at: "b", haltung: {}, on: [{ word: "@x", haltung: { links: { an: "tasse.henkel" } }, dauer: 10 }] };
+  const p = (f) => M.koerperpunkt(w, 1, f, c, "hand_l").pos; for (let f = 18; f < 32; f++) assert.ok(Math.hypot(...p(f + 1).map((x, i) => x - p(f)[i])) < 0.12, `Sprung nach Bild ${f}`);
+  nah(p(30), [-0.464, 0.868, 0.3]);
+});
+test("dauer ist eine ganze Zahl ab 1, alles andere wird abgewiesen", () => {
+  for (const d of [0, -3, 2.5, NaN, Infinity, "7", null]) { assert.throws(() => M.spielstand(uhr({ "@x": 20 }), 1, 20, folge(["@x", 10, d])), /dauer/, String(d)); }
+  assert.deepEqual([20, 21].map(beuge(uhr({ "@x": 20 }), folge(["@x", 10, 1]))), [0, 10]);
 });
 test("Tippfehler in haltung fallen auf", () => {
   assert.deepEqual(M.haltungFehler({ beuge: 3, miene: "ruhig", links: { an: "tasse.henkel", griff: "henkel" } }, [{ was: "tasse", bei: [0, 0, 0] }]), []);
@@ -51,6 +72,27 @@ test("Ohne Look gibt es keine haltung und die feste Tasse der Küche bleibt steh
   const tasse = [{ was: "tasse", bei: [-0.6, 0.79, -0.6] }];
   assert.throws(() => setze(undefined, tasse), /look/); assert.throws(() => setze("wal", []), /tasse/); assert.throws(() => setze("wal", [{ was: "vase", bei: [0, 0, 0] }]), /vase/); assert.throws(() => setze("wal", [...tasse, { was: "henkel", hand: "niemand.links" }]), /niemand/);
   assert.ok(setze("wal", tasse).SETS);
+});
+test("Requisiten brauchen Fassung 2 und Look, auch ohne spielende Figur; dauer wird beim Laden geprüft", async () => {
+  const { checkPlan, LIBRARY } = await laden(`export { checkPlan } from "./src/sets/clip.ts"; export { LIBRARY } from "./src/sets/index.ts";`);
+  const pruef = (kopf, shot) => checkPlan({ ...kopf, shots: [{ place: "kueche", light: "day", ...shot }] }, { fassung: kopf.fassung, beat: () => 0 }, LIBRARY), tasse = { requisiten: [{ was: "tasse", bei: [-0.6, 0.79, -0.6] }] };
+  for (const kopf of [{ fassung: 2 }, {}, { look: "wal" }]) assert.match(pruef(kopf, tasse).join("\n"), /requisiten.*look/, JSON.stringify(kopf));
+  assert.deepEqual(pruef({ fassung: 2, look: "wal" }, tasse), []); assert.deepEqual(pruef({ fassung: 2 }, {}), []); assert.deepEqual(pruef({}, {}), []);
+  const cast = (dauer) => ({ cast: [{ who: "hausherr", at: "tisch_rechts", haltung: {}, on: [{ word: "@x", haltung: { beuge: 3 }, dauer }] }] });
+  assert.deepEqual(pruef({ fassung: 2, look: "wal" }, cast(5)), []); for (const d of [0, -1, 1.5]) assert.match(pruef({ fassung: 2, look: "wal" }, cast(d)).join(), /dauer/);
+});
+test("Gehaltenes Ding verschwindet mit seiner Figur und kommt mit ihr wieder, stehende Dinge bleiben", async () => {
+  const B = await laden(`export { regie } from "./src/lib/regie.ts"; export { PlaceWorld } from "./src/sets/place.ts"; export { LIBRARY } from "./src/sets/index.ts";`);
+  const plan = { fassung: 2, look: "wal", shots: [{ place: "kueche", light: "day", requisiten: [{ was: "henkel", hand: "hausherr.links" }, { was: "tasse", bei: [-0.6, 0.79, -0.6] }], cast: [{ who: "hausherr", at: "tisch_rechts", haltung: {}, on: [{ word: "@weg", hide: true }, { word: "@da", show: true }] }] }] };
+  const w = Object.create(B.PlaceWorld.prototype), zeit = { "@weg": 10, "@da": 20 };
+  Object.assign(w, { def: B.LIBRARY.kueche, plans: plan.shots, people: {}, T: { beat: (_, n) => zeit[n] }, root: new THREE.Group(), kamera: cam.clone(), dinge: new Map() });
+  const da = (f) => { w.stage(1, f, 0); return [...w.dinge].map(([r, g]) => [r.was, g.visible]); };
+  assert.deepEqual(Object.fromEntries(da(5)), { henkel: true, tasse: true }); assert.deepEqual(Object.fromEntries(da(15)), { henkel: false, tasse: true }); assert.deepEqual(Object.fromEntries(da(25)), { henkel: true, tasse: true });
+  plan.shots[0].cast[0].hidden = true; w.dinge.clear(); assert.equal(Object.fromEntries(da(5)).henkel, false, "von Anfang an ausgeblendet");
+});
+test("Ohne Rand keine Hülle: Kaffeespiegel, Tassenrand und Boden sind je ein Netz", () => {
+  const huellen = (was) => { let n = 0; M.baueRequisit({ was, bei: [0, 0, 0] }).traverse((o) => { if (o.isMesh && o.material.side === THREE.BackSide) n++; }); return n; };
+  assert.equal(huellen("tasse"), 2); assert.equal(huellen("tasse_ohne_henkel"), 3);
 });
 test("Jedes Requisit lässt sich bauen und hat endliche Maße", () => {
   for (const was of Object.keys(M.REQUISITEN)) { const g = M.baueRequisit({ was, bei: [0, 0, 0] }), b = new THREE.Vector3(); g.traverse((o) => { if (o.isMesh) { o.geometry.computeBoundingBox(); o.geometry.boundingBox.getSize(b); assert.ok(b.toArray().every(Number.isFinite) && b.length() > 0, was); } }); }

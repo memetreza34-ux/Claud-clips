@@ -9,7 +9,7 @@ import type { Regie } from "../lib/regie";
 import { lichtplan } from "../lib/look";
 import { REQUISITEN } from "./requisiten";
 import { haltungFehler } from "../lib/spiel";
-import { CAST, KOERPER, Plan, PlaceDef, PlaceWorld, Timing, koerperpunkt, shotCam } from "./place";
+import { CAST, KOERPER, Plan, PlaceDef, PlaceWorld, Timing, dauerFehler, koerperpunkt, shotCam } from "./place";
 import { LIBRARY } from "./index";
 
 export type ClipOpts = {
@@ -39,6 +39,7 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
       for (const ch of c.on ?? []) {
         word(id, ch.word, ch.nth);
         if (ch.walk && !p.marks[ch.walk]) errs.push(`Shot ${id}: Marke "${ch.walk}" gibt es in ${p.key} nicht`);
+        const d = dauerFehler(ch.dauer); if (d) errs.push(`Shot ${id}: "${c.who}" ${d}`);
         if (ch.haltung && !c.haltung) errs.push(`Shot ${id}: "${c.who}" wechselt die haltung, beginnt aber ohne`);
       }
       for (const h of [c.haltung, ...(c.on ?? []).map((x) => x.haltung)]) if (h) {
@@ -46,6 +47,7 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
         errs.push(...haltungFehler(h, s.requisiten).map((e) => `Shot ${id}: "${c.who}" ${e}`));
       }
     }
+    if (s.requisiten?.length && (plan.fassung !== 2 || plan.look === undefined)) errs.push(`Shot ${id}: requisiten brauchen "fassung": 2 und einen "look"`);
     for (const r of s.requisiten ?? []) {
       const n = r.name ?? r.was; if (!Object.hasOwn(REQUISITEN, r.was)) { errs.push(`Shot ${id}: Requisit "${r.was}" gibt es nicht (da: ${Object.keys(REQUISITEN).join(", ")})`); continue; }
       if (!r.bei === !r.hand) errs.push(`Shot ${id}: Requisit "${n}" braucht entweder bei oder hand`);

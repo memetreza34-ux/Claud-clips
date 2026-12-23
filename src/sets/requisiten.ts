@@ -20,7 +20,9 @@ const stoff = (n: string, col: string, seiten = false) => lam(`rq${n}`, () => ({
 /** kräftiger Umriss für Dinge, die eine Figur anfasst: so dick wie die Linien der Figuren, sonst wirken beide wie aus zwei Filmen */
 const RAND = 0.0105;
 const dazu = (g: THREE.Group, geo: THREE.BufferGeometry, mat: THREE.Material, rand = RAND) => {
-  const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; m.layers.set(NOINK); g.add(m); // Umriss kommt von der Hülle, nicht aus dem Tuschebild if (!rand) return m;
+  // Umriss kommt von der Hülle, nicht aus dem Tuschebild
+  const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; m.layers.set(NOINK); g.add(m);
+  if (!rand) return m;
   const roh = geo.clone(); roh.deleteAttribute("uv"); roh.deleteAttribute("normal"); const u = mergeVertices(roh, 1e-5); u.computeVertexNormals(); // gemeinsame Normalen, sonst reißt die Hülle an Kanten auf
   const p = u.attributes.position, n = u.attributes.normal; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * rand, p.getY(i) + n.getY(i) * rand, p.getZ(i) + n.getZ(i) * rand);
   const h = new THREE.Mesh(u, new THREE.MeshBasicMaterial({ color: untone("#241726"), side: THREE.BackSide })); h.layers.set(NOINK); g.add(h); return m;

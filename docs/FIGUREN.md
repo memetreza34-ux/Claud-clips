@@ -48,8 +48,9 @@ Braucht `"fassung": 2` und `"look"`. Winkel in Grad, minus = Bild-links. Zeichen
 - `links` und `rechts` meinen die Bildseite. `an` = Punkt im Raum, `zu` = Zeichenmaß.
 - `griff`: `locker`, `flach`, `offen`, `henkel`, `spitz`. `hinten: true` für den abgewandten Arm.
 - Ein Wechsel ersetzt ganze Felder: Wer `kopf` nennt, nennt ihn vollständig.
-- Gehaltenes Ding: `"hand": "hausherr.links"` statt `bei`. Austausch bei einem Ereignis: `bis` am alten, `ab` am neuen Ding.
-- Tippfehler, unbekannte Dinge und fehlende Hände melden sich beim Laden.
+- `dauer`: ganze Bilder ab 1, sonst 7. Sofort wechseln: 1. Fällt ein Wechsel in einen laufenden, geht es vom Zwischenstand weiter, ohne Sprung.
+- Gehaltenes Ding: `"hand": "hausherr.links"` statt `bei`. Es verschwindet mit seiner Figur. Austausch bei einem Ereignis: `bis` am alten, `ab` am neuen Ding.
+- `requisiten` und `haltung` ohne `look` werden abgewiesen. Tippfehler, unbekannte Dinge und fehlende Hände melden sich beim Laden.
 
 ## 4. Regeln
 

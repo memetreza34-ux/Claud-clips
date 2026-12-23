@@ -175,7 +175,7 @@ export class PlaceWorld extends RoomWorld {
   protected stage(id: number, f: number, light: number): Stage {
     const out: Stage = { places: [], fx: [] }, plan = this.plan(id), L = q(light);
     if (!plan) return out;
-    const marks = this.def.marks;
+    const marks = this.def.marks, gehalten = new Set<RequisitPlan>();
     (plan.cast ?? []).forEach((c, ci) => {
       const s = castState(this, this.quelle(id), f, c);
       if (s.hidden) return;
@@ -183,11 +183,11 @@ export class PlaceWorld extends RoomWorld {
       const outfit = this.people[c.who] ?? CAST[c.who];
       if (c.haltung) {
         const pos: V3 = [s.x, (s.y ?? y) + this.floorAt(s.x, s.z), s.z], P = spielstand(this, this.quelle(id), f, c), ort = (z: Ziel) => (typeof z === "string" ? requisitPunkt(plan.requisiten, z) : z), karte = (z: Ziel) => aufKarte(pos, scale, this.kamera, ort(z));
-        const anker = (q: "links" | "rechts") => { const z = P.nach[q]?.an ?? (P.u < 1 ? P.von[q]?.an : undefined); return z === undefined ? undefined : ort(z); };
+        const anker = (q: "links" | "rechts") => { const z = P.reduce<Ziel | undefined>((a, s) => s.h[q]?.an ?? a, undefined); return z === undefined ? undefined : ort(z); };
         const griff = { links: anker("links"), rechts: anker("rechts") };
-        const h = zwischen(haltungAus(P.von, karte), haltungAus(P.nach, karte), P.u);
+        const h = spielHaltung(P, karte);
         (out.figuren ??= []).push({ name: `${this.def.key}-${c.who}-${ci}`, anzug: outfit, pos, scale, haltung: h, seed: 11 + ci * 7, licht: L, anker: griff });
-        for (const r of plan.requisiten ?? []) if (r.hand?.startsWith(`${c.who}.`)) { const q = r.hand.endsWith("links") ? "links" : "rechts", X = imRaum(pos, scale, this.kamera, h[q].zu, IN_DER_HAND); this.ding(id, r).position.copy(X); griff[q] ??= X.toArray(); }
+        for (const r of plan.requisiten ?? []) if (r.hand?.startsWith(`${c.who}.`)) { const q = r.hand.endsWith("links") ? "links" : "rechts", X = imRaum(pos, scale, this.kamera, h[q].zu, IN_DER_HAND); this.ding(id, r).position.copy(X); griff[q] ??= X.toArray(); gehalten.add(r); }
         for (const i of [0, 1]) { const X = imRaum(pos, scale, this.kamera, [h.fuesse[i].x + 14 * h.fuesse[i].zeh, 975]); contact(out, X.x, pos[1] + 0.003, X.z, 0.24 * scale); }
         return;
       }
@@ -199,7 +199,7 @@ export class PlaceWorld extends RoomWorld {
       contact(out, s.x, (s.y ?? y) + this.floorAt(s.x, s.z) + 0.003, s.z, 0.5 * scale);
     });
     for (const [r, g] of this.dinge) g.visible = false;
-    for (const r of plan.requisiten ?? []) this.ding(id, r).visible = !(r.ab && f < einsatz(this.T, this.quelle(id), r.ab)) && !(r.bis && f >= einsatz(this.T, this.quelle(id), r.bis));
+    for (const r of plan.requisiten ?? []) this.ding(id, r).visible = (!r.hand || gehalten.has(r)) && !(r.ab && f < einsatz(this.T, this.quelle(id), r.ab)) && !(r.bis && f >= einsatz(this.T, this.quelle(id), r.bis));
     const crowd = this.def.crowd;
     if (crowd && plan.crowd) {
       const t = f - this.beginn(id), n = plan.crowd;
@@ -222,12 +222,19 @@ const einsatz = (T: Timing, id: number, word: string, nth?: number) => T.beat(id
 type Buehne = Pick<PlaceWorld, "def" | "T" | "people">;
 /** Abstand eines gehaltenen Dings vor der Körperkarte. Handfläche und Finger bekommen eigene Karten dahinter und davor (spiel.ts) */
 const IN_DER_HAND = 0.05;
-/** letzte und nächste Haltung einer spielenden Figur und wie weit der Übergang ist */
+/** `dauer` eines Haltungswechsels: ganze Bilder ab 1. Ein harter Wechsel ist 1, 0 wäre eine Teilung durch null */
+export const dauerFehler = (d: unknown) => (d === undefined || (Number.isInteger(d) && (d as number) >= 1) ? null : `dauer ${typeof d === "number" ? d : JSON.stringify(d)} ist keine ganze Zahl ab 1 (sofort wechseln: 1)`);
+/** Haltungen einer spielenden Figur in zeitlicher Folge, jede mit ihrem Fortschritt u. Ein Wechsel, der in einen laufenden fällt,
+ *  setzt auf dessen Zwischenstand auf: gemischt wird der Reihe nach, so springt nichts */
 export const spielstand = (w: Pick<PlaceWorld, "T">, id: number, f: number, c: CastPlan) => {
-  let von = c.haltung!, nach = von, u = 1;
-  for (const ch of c.on ?? []) { if (!ch.haltung) continue; const at = einsatz(w.T, id, ch.word, ch.nth); if (f < at) continue; von = nach; nach = { ...nach, ...ch.haltung }; const t = clamp01((f - at) / (ch.dauer ?? 7)); u = t * t * (3 - 2 * t); }
-  return { von, nach, u };
+  let stufen = [{ h: c.haltung!, u: 1 }];
+  const wechsel = (c.on ?? []).filter((ch) => ch.haltung).map((ch) => { const e = dauerFehler(ch.dauer); if (e) throw new Error(`"${c.who}": ${e}`); return { ch, at: einsatz(w.T, id, ch.word, ch.nth) }; }).sort((a, b) => a.at - b.at);
+  for (const { ch, at } of wechsel) { if (f < at) break; const t = clamp01((f - at) / (ch.dauer ?? 7)); const neu = { h: { ...stufen[stufen.length - 1].h, ...ch.haltung }, u: t * t * (3 - 2 * t) }; stufen = t === 1 ? [neu] : [...stufen, neu]; }
+  return stufen;
 };
+type Stufen = ReturnType<typeof spielstand>;
+const gemischt = <T>(stufen: Stufen, wert: (h: HaltungPlan) => T) => stufen.slice(1).reduce((x, s) => zwischen(x, wert(s.h), s.u), wert(stufen[0].h));
+export const spielHaltung = (stufen: Stufen, karte?: Parameters<typeof haltungAus>[1]) => gemischt(stufen, (h) => haltungAus(h, karte));
 /** position, face and arms of one cast member at frame f (changes apply at their word minus LEAD, or exactly on an "@ereignis") */
 export const castState = (w: Buehne, id: number, f: number, c: CastPlan) => {
   const marks = w.def.marks, m0 = marks[c.at];
@@ -281,10 +288,10 @@ const koerper = (o: Outfit, fo: FrontOpts) => {
 export const koerperpunkt = (w: Buehne, id: number, f: number, c: CastPlan, teil: string, welt?: PlaceWorld): { pos: V3; seit: number; weg: boolean } => {
   const s = castState(w, id, f, c), m0 = w.def.marks[c.at], k = (c.scale ?? 1) * (m0.scale ?? 1);
   if (c.haltung) { // Gelenke statt Pose; eine Hand an einem Ding liegt dort, wo das Ding liegt
-    const P = spielstand(w, id, f, c), g = gelenke(zwischen(haltungAus(P.von), haltungAus(P.nach), P.u)), q = teil === "hand_l" ? "links" : "rechts", an = teil.startsWith("hand") ? P.nach[q]?.an : undefined;
-    if (an !== undefined) return { pos: typeof an === "string" ? requisitPunkt((w as Partial<PlaceWorld>).plans?.[id - 1]?.requisiten, an) : an, seit: 0, weg: s.hidden };
-    const [x, y] = teil === "kopf" ? g.kopf : teil === "brust" ? g.ruecken(0.6) : teil === "fuss" ? [300, 975] : g[q].h;
-    return { pos: [s.x, (s.y ?? m0.y ?? 0) + (welt?.floorAt(s.x, s.z) ?? 0) + (975 - y) * SU * k, s.z], seit: (x - 300) * SU * k, weg: s.hidden };
+    const P = spielstand(w, id, f, c), q = teil === "hand_l" ? "links" : "rechts", ort = ([x, y]: readonly number[]) => ({ pos: [s.x, (s.y ?? m0.y ?? 0) + (welt?.floorAt(s.x, s.z) ?? 0) + (975 - y) * SU * k, s.z] as V3, seit: (x - 300) * SU * k });
+    if (teil.startsWith("hand")) return { ...gemischt(P, (h) => { const an = h[q]?.an; return an === undefined ? ort(haltungAus(h)[q].zu) : { pos: typeof an === "string" ? requisitPunkt((w as Partial<PlaceWorld>).plans?.[id - 1]?.requisiten, an) : an, seit: 0 }; }), weg: s.hidden };
+    const g = gelenke(spielHaltung(P));
+    return { ...ort(teil === "kopf" ? g.kopf : teil === "brust" ? g.ruecken(0.6) : [300, 975]), weg: s.hidden };
   }
   const g = koerper(w.people[c.who] ?? CAST[c.who], { mode: s.walking && s.mode !== "fall" ? "stroll" : s.mode, arms: s.walking ? undefined : s.arms, seed: 1 });
   const [seit, hoch] = teil === "hand_l" || teil === "hand_r" ? g[teil] : [0, teil === "kopf" ? g.kopf : teil === "brust" ? g.brust : 0];
