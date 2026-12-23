@@ -4,7 +4,7 @@
 import { INK, Pen, blobPts, headBlob, mix, mul, thickAngle, type Outfit } from "../videos/pigeon/toon";
 
 export type P2 = [number, number];
-export const GRIFFE = ["locker", "flach", "offen", "henkel", "spitz"] as const;
+export const GRIFFE = ["locker", "flach", "offen", "henkel", "spitz", "zeig"] as const;
 export type Griff = (typeof GRIFFE)[number];
 export type Miene = {
   /** Oberlid und Unterlid, 0 offen bis 1 zu, [links, rechts] im Bild */ lid: P2; unterlid: P2;
@@ -18,7 +18,7 @@ export type Hand = {
   /** Arm vor oder hinter dem Körper */ hinten?: boolean; /** Meter vor der Körperkarte, zur Kamera hin; ein Ziel im Raum setzt es selbst */ vor?: number;
   /** Umweg der Hand auf halbem Weg, in Zeichenmaßen: Hände fliegen Bögen, keine Geraden */ bogen?: P2;
 };
-export type Fuss = { x: number; /** Höhe über dem Boden */ hoch?: number; /** Zehenrichtung -1 oder 1 */ zeh: number; /** Ferse angehoben, Grad */ ferse?: number };
+export type Fuss = { x: number; /** Höhe über dem Boden */ hoch?: number; /** Zehenrichtung -1 bis 1, dazwischen verkürzt */ zeh: number; /** Ferse angehoben, minus = Zehen angehoben, Grad */ ferse?: number };
 export type Haltung = {
   /** Körperdrehung aus der Frontansicht, -90 bis 90 */ dreh: number;
   /** Becken: Versatz zur Standmitte, y + = in die Knie */ becken: P2;
@@ -29,6 +29,7 @@ export type Haltung = {
   miene: Miene;
   links: Hand; rechts: Hand; fuesse: [Fuss, Fuss];
   /** Kaffeefleck auf der Brust, 0 bis 1 */ fleck: number;
+  /** getragenes Ding vor der Brust: Versatz in Zeichenmaßen (rechts, unten), Meter vor dem Körper, Kippung in Grad */ trage: { zu: P2; vor: number; kipp: number };
   /** Augen zusätzlich geschlossen, 0 bis 1: Blinzeln und Zusammenzucken */ zu: number;
   /** Saum und Gürtelenden hängen nach, Zeichenmaße. Rechnet place.ts aus der Hüftbewegung */ schwung: number;
 };
@@ -44,7 +45,7 @@ export const MIENEN = {
 
 export const STAND: Haltung = {
   dreh: 0, becken: [0, 0], beuge: 0, rund: 0, schulter: 0, kopf: { dreh: 0, nick: 0, neig: 0, vor: 0, hoch: 0 }, blick: [0, 0], miene: MIENEN.ruhig,
-  fleck: 0, zu: 0, schwung: 0,
+  fleck: 0, zu: 0, schwung: 0, trage: { zu: [0, 40], vor: 0.17, kipp: 0 },
   links: { zu: [180, 650], finger: 95, vor: 0 }, rechts: { zu: [420, 650], finger: 85, vor: 0 }, fuesse: [{ x: 250, zeh: -1 }, { x: 350, zeh: 1 }],
 };
 
@@ -79,6 +80,10 @@ const schlauch = (l: P2[], w0: number, w1: number): P2[] => {
 
 // ---------------- Gelenke ----------------
 const A = 118, W = 2 * A, U = W / 100, SOHLE = 975, BEIN = 318, ARM = 142;
+/** Knöchel: Bei gehobener Ferse rollt der Fuß über den Ballen, bei gehobener Zehe (minus) über die Hacke. Der Aufstandspunkt bleibt liegen */
+export const knoechel = (f: Fuss): P2 => { const w = (f.ferse ?? 0) * G * f.zeh, b: P2 = [((f.ferse ?? 0) >= 0 ? 14 : -6) * U * f.zeh, 6.6 * U]; return [f.x + b[0] - b[0] * Math.cos(w) + b[1] * Math.sin(w), SOHLE - 17 - (f.hoch ?? 0) + b[1] - b[0] * Math.sin(w) - b[1] * Math.cos(w)]; };
+/** Beinlänge in Zeichenmaßen */
+export const HUEFTE = SOHLE - BEIN + 12, BEINLAENGE = BEIN, ARMLAENGE = 2 * ARM;
 /** alle Gelenkpunkte einer Haltung. `zug` > 1: Hand liegt weiter weg, als der Arm lang ist. */
 export const gelenke = (h: Haltung, seed = 1) => {
   const H = headBlob(seed, A, Math.sign(h.kopf.dreh)), HH = 2 * H.b, becken: P2 = [300 + h.becken[0], SOHLE - BEIN + 12 + h.becken[1]], rumpf = 1.04 * HH;
@@ -95,14 +100,16 @@ export const gelenke = (h: Haltung, seed = 1) => {
   // von zwei möglichen Ellbogen der tiefere, bei hängendem Arm der äußere
   const ellbogen = (a: P2, b: P2, s: number, knick: number) => { const [p, q] = [1, -1].map((k) => knochen(a, b, ARM, ARM, k)), wert = (e: P2) => e[1] + 0.6 * s * e[0]; return (wert(p) > wert(q)) === knick > 0 ? p : q; };
   const arm = (s: number, z: Hand) => { const a = schulter(s), zug = abstand(a, z.zu) / (2 * ARM); return { a, e: ellbogen(a, z.zu, s, z.knick ?? 1), h: z.zu, zug }; };
-  const bein = (i: 0 | 1) => { const f = h.fuesse[i], s = i ? 1 : -1, a: P2 = [becken[0] + s * 27 * Math.cos(h.dreh * G * 0.8), becken[1]], kn: P2 = [f.x, SOHLE - 17 - (f.hoch ?? 0) - Math.sin((f.ferse ?? 0) * G) * 26]; return { a, k: knochen(a, kn, BEIN / 2, BEIN / 2, -(Math.sign(h.dreh) || f.zeh)), f: kn }; };
+  const bein = (i: 0 | 1) => { const f = h.fuesse[i], s = i ? 1 : -1, a: P2 = [becken[0] + s * 27 * Math.cos(h.dreh * G * 0.8), becken[1]], kn = knoechel(f), q = grenze(Math.sin(h.dreh * G) / 0.34, -1, 1), v = grenze(q + (1 - Math.abs(q)) * f.zeh, -1, 1), g = knochen(a, kn, BEIN / 2, BEIN / 2, v > 0 ? -1 : 1);
+    // von vorn zeigt das Knie zur Kamera und weicht im Bild kaum zur Seite aus: So klappt es beim Umdrehen nicht um
+    return { a, k: mitte(mitte(a, kn, 0.5), g, Math.abs(v)), f: kn, zug: abstand(a, kn) / BEIN }; };
   return { H, HH, becken, ruecken, normal, breite, hals, kopf, links: arm(-1, h.links), rechts: arm(1, h.rechts), beine: [bein(0), bein(1)] as const };
 };
 
 // ---------------- Zeichnen ----------------
 /** welche Lage gezeichnet wird: alles, oder nur ein Arm (bis zur Handfläche) oder nur die Finger davor */
 export type Lage = "alles" | "koerper" | "arm_links" | "arm_rechts" | "finger_links" | "finger_rechts";
-export type Anzug = Outfit & { /** Morgenmantel: Farbe und Aufschlag */ mantel?: string; aufschlag?: string };
+export type Anzug = Outfit & { /** Morgenmantel: Farbe und Aufschlag */ mantel?: string; aufschlag?: string; /** Jackett aus `jacket` über einem Hemd in dieser Farbe, dazu feste Schuhe */ hemd?: string; /** Haarform, sonst vom Bett zerzaust */ frisur?: "glatt" | "glatze" };
 const MUND = "#5a1e28", ZUNGE = "#e2707a", SCHATTEN: [number, number, number] = [0.66, 0.62, 0.74], HAUT: [number, number, number] = [0.93, 0.8, 0.82];
 
 const kreis = (c: P2, r: number): P2[] => Array.from({ length: 28 }, (_, i) => weg(c, (i / 28) * 2 * Math.PI, r));
@@ -124,6 +131,8 @@ const hand = (p: Pen, z: Hand, unterarm: number, s: number, haut: string, lage: 
   if (g === "offen") T.push({ l: [at(-1, 0), at(4, 0)], w: 14 * U }, ...([-34, -11, 12, 34].map((a, i) => ({ l: [at(5, a / 7), at(5 + [11, 14, 13.5, 10][i] * Math.cos(a * G), a / 7 + 14 * Math.sin(a * G))] as P2[], w: f * 0.85 }))), { l: [at(0, 6), at(5, 14)], w: f * 0.9 });
   // Faust um einen senkrechten Henkel: Handfläche dahinter, drei Finger greifen herum, Daumen liegt oben auf
   if (g === "henkel") T.push({ l: [at(-6, -3), at(-6, 5)], w: 14 * U }, ...([-5.4, 0, 5.4].map((v) => ({ l: [at(-6, v), at(1.5, v), at(3.4, v + 0.4)] as P2[], w: f, vorn: true }))), { l: [at(-7, -8), at(-1, -11), at(4, -10)], w: f, vorn: true });
+  // Zeigefinger lang, die anderen eingerollt
+  if (g === "zeig") T.push({ l: [at(-2, 0), at(3, 2)], w: 13 * U }, { l: [at(3, -3.4), at(21, -3.8)], w: f * 0.92 }, { l: [at(3, 1.6), at(8.5, 1.8)], w: f }, { l: [at(2, 5.6), at(7, 5.8)], w: f }, { l: [at(-1, -5), at(6, -7.6)], w: f * 0.85 });
   // Daumen und Zeigefinger halten etwas Kleines, die anderen Finger sind abgespreizt
   if (g === "spitz") T.push({ l: [at(-13, 0), at(-10, 3)], w: 12 * U }, { l: [at(-10, 6), at(-4, 9), at(0, 8)], w: f * 0.85 }, { l: [at(-11, 9), at(-6, 14), at(-2, 14)], w: f * 0.8 }, { l: [at(-10, -3), at(-5, -5.5), at(0.6, -2.2)], w: f * 0.92, vorn: true }, { l: [at(-10, 3), at(-5, 4), at(0.4, 1.8)], w: f * 0.92, vorn: true });
   const teil = T.filter((k) => lage === "ganz" || (lage === "finger") === !!k.vorn), hinten = teil.filter((k) => !k.vorn);
@@ -141,6 +150,7 @@ const arm = (p: Pen, o: Anzug, j: ReturnType<typeof gelenke>["links"], z: Hand, 
   hand(p, z, w, s, haut, lage === "flaeche" ? "flaeche" : "ganz");
   const l = gebogen(j.a, j.e, saum), aermel = schlauch(l, 13.5 * U, 14.5 * U);
   p.stroke(l.slice(0, 2), 13.5 * U + 3.6 * U); p.poly(aermel, null, 3.4 * U); tuch(p, aermel, stoff, licht, m); tuch(p, kreis(j.a, 6.7 * U), stoff, licht, m);
+  if (o.hemd) p.poly(schlauch([weg(gelenk, w2 + Math.PI, 7 * U), weg(gelenk, w2 + Math.PI, 3 * U)], 13 * U, 13 * U), o.hemd, 2.2 * U);
   if (o.aufschlag) { const u0 = weg(saum, w2 + Math.PI, 5.5 * U); p.poly(schlauch([u0, saum], 17 * U, 17.5 * U), o.aufschlag, 2.8 * U); }
   // Falten an der Innenseite des Ellbogens
   const zu = Math.atan2((j.a[1] + saum[1]) / 2 - j.e[1], (j.a[0] + saum[0]) / 2 - j.e[0]), inn = mitte(l[7], j.e, 0.1);
@@ -148,9 +158,14 @@ const arm = (p: Pen, o: Anzug, j: ReturnType<typeof gelenke>["links"], z: Hand, 
 };
 
 const bein = (p: Pen, o: Anzug, j: ReturnType<typeof gelenke>["beine"][number], f: Fuss, fern: boolean) => {
-  const hose = fern ? mul(o.pants, [0.72, 0.7, 0.8]) : o.pants, l = gebogen(j.a, j.k, j.f, 0.4), schuh = fern ? mul(o.boots, [0.72, 0.7, 0.8]) : o.boots, w = -(f.ferse ?? 0) * G * f.zeh;
+  const hose = fern ? mul(o.pants, [0.72, 0.7, 0.8]) : o.pants, l = gebogen(j.a, j.k, j.f, 0.4), schuh = fern ? mul(o.boots, [0.72, 0.7, 0.8]) : o.boots, w = (f.ferse ?? 0) * G * f.zeh;
   p.poly(schlauch(l, 11.5 * U, 11 * U), hose, 2.9 * U);
   if (o.buttons) for (const q of [-0.22, 0.22]) p.stroke(l.map((x, i) => { const a = l[Math.max(0, i - 1)], b = l[Math.min(l.length - 1, i + 1)], d = abstand(a, b) || 1; return [x[0] - ((b[1] - a[1]) / d) * q * 11 * U, x[1] + ((b[0] - a[0]) / d) * q * 11 * U] as P2; }), 1.5 * U, mix(hose, o.buttons, 0.75));
+  if (o.hemd) { // fester Schuh: Hosensaum, Kappe, Sohle mit Absatz
+    const S = (x: number, y: number): P2 => { const X = x * f.zeh * U, Y = y * U; return [j.f[0] + X * Math.cos(w) - Y * Math.sin(w), j.f[1] + X * Math.sin(w) + Y * Math.cos(w)]; };
+    p.poly([S(-7, -4), S(5, -4), S(10, -2.4), S(19, 0), S(22.5, 4.4), S(-7.5, 4.4)], schuh, 2.8 * U); p.poly([S(-7.6, 4), S(-7.6, 6.6), S(22.4, 6.6), S(22.8, 4)], mix(schuh, INK, 0.5), 2 * U);
+    p.poly(schlauch([mitte(j.f, j.k, 0.16), mitte(j.f, j.k, 0.03)], 13 * U, 13.6 * U), hose, 2.6 * U); return;
+  }
   // Hausschuh: Sohle, Kappe über den Zehen, hinten offen
   const at = (x: number, y: number): P2 => { const X = x * f.zeh * U, Y = y * U; return [j.f[0] + X * Math.cos(w) - Y * Math.sin(w), j.f[1] + X * Math.sin(w) + Y * Math.cos(w)]; };
   p.stroke([at(0, -3), at(1, 3)], 8 * U + 4 * U); p.stroke([at(0, -4), at(1, 3)], 8 * U, o.skin!);
@@ -172,6 +187,13 @@ const rumpf = (p: Pen, o: Anzug, h: Haltung, j: ReturnType<typeof gelenke>, lich
       for (const t of [0.72, 0.58]) p.dot(...T(s0, t), 1.7 * U, mix(o.jacket, INK, 0.6));
       for (const s of [-1, 1]) p.poly([T(s0 + s * 0.3 * q, 1.05), T(s0 + s * 0.74 * q, 0.98), T(s0 + s * 0.66 * q, 0.72), T(s0 + s * 0.12, 0.27), T(s0 - s * 0.03, 0.3), T(s0 + s * 0.2 * q, 0.68)], o.aufschlag ?? stoff, 1.7 * U);
       const ta = s0 > 0.1 ? -0.42 : 0.5; p.poly([T(ta - 0.2, 0.62), T(ta + 0.2, 0.62), T(ta + 0.19, 0.48), T(ta - 0.19, 0.48)], mix(stoff, INK, 0.12), 1.4 * U);
+    }
+    if (o.hemd && !o.mantel) {
+      const q = 1 - 0.25 * Math.abs(s0); p.poly([T(s0 - 0.36 * q, 1.03), T(s0 + 0.36 * q, 1.03), T(s0 + 0.03, 0.36), T(s0 - 0.03, 0.36)], o.hemd, 1.4 * U);
+      if (o.tie) { p.poly([T(s0 - 0.09, 0.95), T(s0 + 0.09, 0.95), T(s0 + 0.12, 0.52), T(s0, 0.42), T(s0 - 0.12, 0.52)], o.tie, 1.6 * U); p.poly([T(s0 - 0.12, 1), T(s0 + 0.12, 1), T(s0 + 0.07, 0.89), T(s0 - 0.07, 0.89)], o.tie, 1.6 * U); }
+      for (const s of [-1, 1]) p.poly([T(s0 + s * 0.3 * q, 1.04), T(s0 + s * 0.62 * q, 0.96), T(s0 + s * 0.7 * q, 0.76), T(s0 + s * 0.52 * q, 0.72), T(s0 + s * 0.02, 0.32)], mix(stoff, INK, 0.14), 1.7 * U);
+      p.stroke([T(s0, 0.33), T(s0 + 0.02, 0.12), T(s0 + 0.08, -0.05)], 1.8 * U, dunkel); for (const t of [0.27, 0.14]) p.dot(...T(s0 + 0.09, t), 2 * U, dunkel);
+      const ta = s0 > 0.1 ? -0.46 : 0.5; p.poly([T(ta - 0.17, 0.2), T(ta + 0.17, 0.2), T(ta + 0.17, 0.13), T(ta - 0.17, 0.13)], mix(stoff, INK, 0.2), 1.3 * U);
     }
     if (h.fleck) { // nasser Kaffee: dunkler Kern mit Spritzern
       const k = h.fleck; for (const [s, t, r] of [[0.02, 0.5, 7.5], [0.1, 0.44, 5], [-0.09, 0.45, 4.6], [0.03, 0.39, 4.4], [-0.05, 0.57, 3], [0.3, 0.6, 3.4], [-0.32, 0.6, 2.8], [0.33, 0.33, 2.6], [0.04, 0.23, 4]]) { const c = T(s0 + s, t); p.ell(c[0], c[1], r * U * k, r * 0.92 * U * k, "#6b3a1c", 0); }
@@ -211,9 +233,14 @@ const kopf = (p: Pen, o: Anzug, h: Haltung, j: ReturnType<typeof gelenke>, licht
   const yL = L[0][1], yR = L[44][1], oben: P2[] = [], wR = Math.asin(grenze((yR - cy) / (H.b * 1.04), -1, 1)), wL = -Math.PI - Math.asin(grenze((yL - cy) / (H.b * 1.04), -1, 1));
   // vom Bett zerzaust: Wirbel am Hinterkopf, der bei der Drehung mitwandert
   const wirbel = -Math.PI / 2 - Math.sin(dreh * G) * 0.75;
-  for (let i = 0; i <= 60; i++) { const w = wR + ((wL - wR) * i) / 60, d = w - wirbel, z = (1 - Math.abs((((i * 0.31) % 1) + 1) % 1 - 0.35) * 1.5), st = Math.exp(-((d / 0.42) ** 2)) * 0.2 * Math.max(0, z) + 0.022 * Math.max(0, Math.sin(i * 1.7)), e = Math.abs(Math.cos(w)) ** (2 / 2.05), f = Math.abs(Math.sin(w)) ** (2 / (w < 0 ? 1.85 : 2.3)); oben.push([cx + Math.sign(Math.cos(w)) * e * A * (1.045 + st), cy + Math.sign(Math.sin(w)) * f * H.b * (1.05 + st)]); }
+  for (let i = 0; i <= 60; i++) { const w = wR + ((wL - wR) * i) / 60, d = w - wirbel, z = o.frisur ? 0 : (1 - Math.abs((((i * 0.31) % 1) + 1) % 1 - 0.35) * 1.5), st = Math.exp(-((d / 0.42) ** 2)) * 0.2 * Math.max(0, z) + 0.022 * Math.max(0, Math.sin(i * 1.7)), e = Math.abs(Math.cos(w)) ** (2 / 2.05), f = Math.abs(Math.sin(w)) ** (2 / (w < 0 ? 1.85 : 2.3)); oben.push([cx + Math.sign(Math.cos(w)) * e * A * (1.045 + st), cy + Math.sign(Math.sin(w)) * f * H.b * (1.05 + st)]); }
+  if (o.frisur === "glatze") { // Haarkranz: nur seitlich und hinten
+    for (const s of [-1, 1]) { const V: P2[] = [], R: P2[] = [], e = 90 - s * dreh; for (let i = 0; i <= 14; i++) { const l = 74 + ((e - 74) * i) / 14; if (e < 78) break; V.push(auf(s * l, -0.36 - 0.05 * Math.sin(i * 1.4), i === 14 ? 1.05 : 1)); R.push(auf(s * l, Math.min(0.55, -0.02 + Math.max(0, l - 100) * 0.03), i === 14 ? 1.05 : 1)); } if (V.length) { const F = [...V, ...R.reverse()]; p.shadedFill(F, haar, ha, lichtK, H.a, 0.4, 0.8, 1.35); p.poly(F, null, ow * 0.72); } }
+    p.stroke([auf(-26, -0.72), auf(-12, -0.79), auf(4, -0.8)], 2.4 * U, mix(haut, "#ffffff", 0.6));
+  } else {
   const F = [...L, ...oben]; p.shadedFill(F, haar, ha, lichtK, H.a, 0.4, 0.8, 1.35); p.poly(F, null, ow * 0.72);
   p.clip(F, () => { for (const [l, y0, y1] of [[-38, -0.93, -0.66], [-12, -0.95, -0.72], [24, -0.94, -0.7], [52, -0.8, -0.5], [-70, -0.7, -0.3], [-112, -0.6, 0.1], [112, -0.6, 0.1], [-138, -0.5, 0.3], [138, -0.5, 0.3]]) if (tief(l) > 0.1) p.stroke([auf(l * 0.8, y0), auf(l * 0.93, (y0 + y1) / 2), auf(l, y1)], 1.5 * U, mix(haar, "#ffffff", 0.22)); });
+  }
   for (const l of [-93, 93]) if (tief(l) >= 0.35) ohr(l);
   // Augen: weißes Oval, Pupille folgt dem Blick, Lider liegen darüber
   const M = h.miene, falte = mix(haut, INK, 0.9);
@@ -242,6 +269,7 @@ const kopf = (p: Pen, o: Anzug, h: Haltung, j: ReturnType<typeof gelenke>, licht
     const O: P2[] = []; for (let i = 0; i < 36; i++) { const w = i * 10 * G; O.push([mx + b * Math.cos(w) * (Math.sin(w) > 0 ? 0.92 : 1), my + 2 * U + mo.offen * 11 * U * Math.sin(w) - mo.bogen * 2 * U * Math.cos(w) ** 2]); }
     p.poly(O, MUND, 0); p.clip(O, () => p.ell(mx, my + 2 * U + mo.offen * 11 * U, b * 0.7, mo.offen * 5.5 * U, ZUNGE, 0)); p.poly(O, null, 2.8 * U);
   } else { p.stroke(L1, 3.3 * U); if (mo.bogen > 0.5) for (const t of [-1, 1]) { const [x, y] = lip(t); p.stroke([[x - 1.2 * U * t, y - 2.6 * U], [x + 1.8 * U * t, y + 1.4 * U]], 1.9 * U, falte); } }
+  if (o.moustache) { const q = Math.max(0.55, Math.cos(dreh * G)), B: P2[] = [[0, -5], [7, -6], [14, -2], [18, 3], [12, 3.4], [5, 1.4], [0, 0.4], [-5, 1.4], [-12, 3.4], [-18, 3], [-14, -2], [-7, -6]].map(([x, y]) => [mx + x * U * q, my + (y - 6.5) * U] as P2); p.poly(B, o.moustache, 2.4 * U); }
   p.rot = null;
 };
 

@@ -49,10 +49,10 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-37 | Letzter Untertitel blieb in der Stille stehen | P3 | S | niedrig | 13 | Code + Test | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
 | Q-38 | Unsicherheit von Beginn und Ende verwechselt | P2 | S | niedrig | 06, 13 | Code + Test | VERIFIED (ChatGPT, Technik, `cd62b98`) |
 | Q-39 | Tiefenunschärfe zeichnet das ganze Bild weich, auch die scharfe Figur | P1 | S | mittel | 10, 12 | Messung + Bild | REVIEW_REQUIRED (10a) |
-| Q-40 | `lache()` im Mikrotest zeigt Kaffee vor dem ersten Aufprall | P3 | S | niedrig | 12 | Code + Messung | OPEN |
-| Q-41 | Ladeprüfung lässt falsche Namen, Felder und Funktionen durch | P2 | S | niedrig | 12 | Code + Messung | OPEN |
-| Q-42 | Füße spielender Figuren hängen am Körper und rutschen | P1 | M | mittel | 12 | Code + Messung | OPEN |
-| Q-43 | Dinge können den Besitzer nicht wechseln, Figuren kennen einander nicht | P1 | M | mittel | 12 | Code | OPEN |
+| Q-40 | `lache()` im Mikrotest zeigt Kaffee vor dem ersten Aufprall | P3 | S | niedrig | 12 | Code + Messung | REVIEW_REQUIRED |
+| Q-41 | Ladeprüfung lässt falsche Namen, Felder und Funktionen durch | P2 | S | niedrig | 12 | Code + Messung | REVIEW_REQUIRED |
+| Q-42 | Füße spielender Figuren hängen am Körper und rutschen | P1 | M | mittel | 12 | Code + Messung | REVIEW_REQUIRED |
+| Q-43 | Dinge können den Besitzer nicht wechseln, Figuren kennen einander nicht | P1 | M | mittel | 12 | Code | REVIEW_REQUIRED |
 
 ## Details
 

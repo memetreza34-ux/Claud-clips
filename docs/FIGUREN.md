@@ -1,6 +1,6 @@
 # Spielende Figuren
 
-Stand Phase 07 + 08 (2026-12-23), REVIEW_REQUIRED. Drei Standbilder und ein Bewegungstest in der Küche. **Als visuelle Arbeitsgrundlage angenommen** (`252a637`). Klang, Gehen und mehrere Figuren sind offen, siehe [Plan Phase 12](PHASE_12_PLAN.md).
+Stand Phase 07 + 08 (2026-12-23), REVIEW_REQUIRED. Drei Standbilder und ein Bewegungstest in der Küche. **Als visuelle Arbeitsgrundlage angenommen** (`252a637`). Gehen, Übergeben und zwei Figuren sind gerechnet, aber noch nicht gerendert, siehe [Phase 12](PHASE_12_PLAN.md).
 Code: `src/lib/figur.ts` (Gelenke, Zeichnung), `src/lib/spiel.ts` (Raum, Griff, Blick), `src/sets/requisiten.ts` (Dinge). Alte Clips laufen unverändert.
 
 ## 1. Befund an den Bildern
@@ -46,11 +46,30 @@ Braucht `"fassung": 2` und `"look"`. Winkel in Grad, minus = Bild-links. Zeichen
 ```
 
 - `links` und `rechts` meinen die Bildseite. `an` = Punkt im Raum, `zu` = Zeichenmaß.
-- `griff`: `locker`, `flach`, `offen`, `henkel`, `spitz`. `hinten: true` für den abgewandten Arm.
+- `griff`: `locker`, `flach`, `offen`, `henkel`, `spitz`, `zeig` (Arm und Finger richten sich auf `an`). `hinten: true` für den abgewandten Arm.
 - Ein Wechsel ersetzt ganze Felder: Wer `kopf` nennt, nennt ihn vollständig.
 - `dauer`: ganze Bilder ab 1, sonst 7. Sofort wechseln: 1. Fällt ein Wechsel in einen laufenden, geht es vom Zwischenstand weiter, ohne Sprung.
 - Gehaltenes Ding: `"hand": "hausherr.links"` statt `bei`. Es verschwindet mit seiner Figur. Austausch bei einem Ereignis: `bis` am alten, `ab` am neuen Ding.
 - `requisiten` und `haltung` ohne `look` werden abgewiesen. Tippfehler, unbekannte Dinge und fehlende Hände melden sich beim Laden.
+
+### Gehen, Tragen, Übergeben
+
+```json
+"requisiten": [{ "was": "pokal", "traegt": "moderator", "schwer": 0.8, "weg": [
+  { "ab": "@nimmt", "traegt": "gewinner", "dauer": 14 },
+  { "ab": "@senkt", "bei": [-0.27, 0.6, -1.12], "dauer": 24 }] }],
+"cast": [{ "who": "moderator", "on": [{ "word": "@kommt", "walk": "vor_pult" }] }]
+```
+
+- `walk` geht mit echten Schritten. Ohne `dur` ergibt sich die Dauer aus Bein, Strecke und Last. Zu kurze `dur` wird abgewiesen.
+- `weg`: Stationen eines Dings, je `bei` (mit `dreh`) oder `traegt`, dazu `dauer`, `kurve`, `bogen`. Der Besitz wechselt mit dem Beginn der Station.
+- `trage` in der Haltung sagt, wo die Figur Dinge hält: `{ "zu": [rechts, unten], "vor": Meter, "kipp": Grad }` ab Brust.
+- Hände greifen nicht von selbst: `"links": { "an": "pokal.griff_l", "griff": "henkel" }`.
+- `schwer` 0 bis 1: Träger lehnt sich zurück, geht in die Knie und macht kürzere, langsamere Schritte.
+- Ziele für `blick` und Hände: Dinge, Raumpunkte, `wer.kopf`, `wer.brust`, `wer.fuss`.
+- Hängende Hand: `zu` etwa y 742. Aufrecht stehen: `becken` etwa [0, -18].
+
+Vor jedem Render: `node scripts/bewegungsbogen.mjs <shots.json> out/bogen.svg` ansehen.
 
 ## 4. Regeln
 
@@ -62,9 +81,9 @@ Braucht `"fassung": 2` und `"look"`. Winkel in Grad, minus = Bild-links. Zeichen
 
 ## 5. Grenzen
 
-- Eine Figur, eine Kleidung (`hausherr`), Haare in einer Form. Hut, Brille, Bart fehlen.
+- Drei Figuren (`hausherr`, `moderator`, `gewinner`). Die beiden im Anzug sind noch nie gerendert worden. Hut und Brille fehlen.
 - Bewegung ist an einem Test gesehen (`mikrotest/`), nicht an einer Folge.
-- Gehen gibt es mit `haltung` noch nicht: `walk` verschiebt die Figur, die Beine bleiben stehen (Q-42).
+- Gehen passt quer und schräg zur Kamera, nicht direkt auf sie zu.
 - Reicht ein Arm nicht bis zum Ding, wird er gestreckt gezeichnet. `gelenke().zug` über 1 zeigt es, gemeldet wird es noch nicht.
 - Kaffee und Scherben sind gerechnete Bahnen, keine Simulation. Strahl und Spritzer werfen keinen Schatten.
 - `bahn`, `tu` und `straenge` sind Funktionen und gehen nur in Plänen aus Code, nicht in `shots.json`.

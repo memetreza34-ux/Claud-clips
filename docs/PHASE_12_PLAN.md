@@ -1,6 +1,6 @@
 # Plan Phase 12: Bewegung, die man wiederverwenden kann
 
-Stand 2026-12-23, geprüft an `252a637`. **Nur Plan, REVIEW_REQUIRED.** Kein Code geändert, nichts gerendert. Die Produktionssperre bleibt aktiv.
+Stand 2026-12-23. **A bis F umgesetzt, REVIEW_REQUIRED.** G (Render) ist gesperrt, die Produktionssperre bleibt aktiv. Der Plan unten ist der Stand vor der Umsetzung, Ergebnis und Abweichungen stehen in Abschnitt 9.
 
 ## 1. Kurzfassung
 
@@ -161,3 +161,34 @@ Meine Arbeitszeit für A bis F schätze ich auf ein bis zwei Stunden, vor allem 
 ## 9. Freigabe
 
 Vorschlag: A bis F ohne Render freigeben. Danach zeige ich den Strichfiguren-Bogen. G braucht ein eigenes Ja.
+
+## 9. Ergebnis A bis F
+
+![Bewegungsbogen](../mikrotest/pokal/bogen.png)
+
+Strichfiguren, gerechnet mit der echten Bühne und Kamera. Kein Remotion-Bild, kein Video. Neu erzeugen: `node scripts/bewegungsbogen.mjs mikrotest/pokal/shots.json out/bogen.svg`, mit `.html` zum Durchblättern.
+
+| Schritt | Umgesetzt | Wo |
+|---|---|---|
+| A | Lache startet beim ersten echten Aufprall (Bild 95). Ladeprüfung mit eigenen Schlüsseln, Typen, Zahlen, eindeutigen Namen | `ablauf.ts`, `kamera.ts`, `clip.ts`, `requisiten.ts` |
+| B | Schritte auf festen Tritten, Länge und Takt aus Bein, Strecke, Last | `src/lib/gang.ts` |
+| C | `traegt`, `weg`: Übergang beginnt immer an der aktuellen Lage | `requisiten.ts` |
+| D | Figurenziele, `zeig`, `schwer`. Reihenfolge Körper, Ding, Hände, Blick | `src/sets/auftritt.ts` |
+| E | `pokal`, drei Marken, `moderator` und `gewinner` | `requisiten.ts`, `buehne.ts`, `place.ts`, `figur.ts` |
+| F | Handlung nur in JSON, Bogen, Tests | `mikrotest/pokal/`, `tests/bewegung.test.mjs` |
+
+**Am Bogen gefunden und an der Ursache behoben**
+- Der Schuh hob beim Abrollen die Zehen statt der Ferse. Jetzt rollt er über den Ballen.
+- Gehen ohne Last sah nach Schleichen aus: Hüfte zu tief, Arme pendelten symmetrisch. Die Hüfte richtet sich jetzt nach der Reichweite der Beine.
+- Der Zeigende stach dem anderen in den Hals. Die Szene ist gespiegelt: Das Pult steht jetzt hinter ihm.
+- Der Pokal verdeckte Gesichter, die ferne Hand reichte beim Abstellen nicht hin (111 %). Jetzt fasst er vorher um.
+
+**Abweichungen vom Plan:** 270 statt 240 Bilder, sechs statt fünf Schritte, Laudator kommt von rechts.
+
+**Offen, nicht beschönigt**
+- Kleidung, Kahlkopf, Schnurrbart, Pokal und Überdeckung der Karten hat noch niemand gerendert gesehen.
+- Gehen ist für quer zur Kamera gebaut. Auf die Kamera zu wird es nicht überzeugen.
+- Der abgewandte Arm muss im Plan `hinten` heißen, automatisch geschieht es nicht.
+- Beim Aufrichten kommt der Kopf des Gewinners dem Laudator nah (Bild 190).
+- Im Tassen-Test stehen die Füße jetzt fest, Schuh und Knie sind leicht anders als in der gesehenen MP4.
+- Ob es sich lebendig anfühlt, entscheiden erst Bewegtbild und Augen, nicht diese Tests.

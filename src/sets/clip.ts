@@ -7,7 +7,8 @@ import { ShotCam, ShotRow, camOf, dofOf } from "../lib/room";
 import { Bild, Fahrt, KURVEN, fahrt, kameras } from "../lib/kamera";
 import type { Regie } from "../lib/regie";
 import { lichtplan } from "../lib/look";
-import { REQUISITEN } from "./requisiten";
+import { REQUISITEN, requisitFehler } from "./requisiten";
+import { gangFehler } from "./auftritt";
 import { haltungFehler } from "../lib/spiel";
 import { CAST, KOERPER, Plan, PlaceDef, PlaceWorld, Timing, dauerFehler, koerperpunkt, shotCam } from "./place";
 import { LIBRARY } from "./index";
@@ -24,41 +25,45 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
   const word = (id: number, w: string, nth?: number) => { try { T.beat(id, w, nth); } catch (e) { errs.push(T.fassung === 2 ? `Shot ${id}: ${(e as Error).message}` : `Shot ${id}: Wort "${w}" kommt im Text nicht vor`); } };
   plan.shots.forEach((s, i) => {
     const id = i + 1;
-    if (own[s.place]) return;
+    if (Object.hasOwn(own, s.place)) return;
     const p = places[s.place];
-    if (!p) { errs.push(`Shot ${id}: Ort "${s.place}" gibt es nicht (da: ${Object.keys(places).join(", ")})`); return; }
+    if (!Object.hasOwn(places, s.place)) { errs.push(`Shot ${id}: Ort "${s.place}" gibt es nicht (da: ${Object.keys(places).join(", ")})`); return; }
     for (const c of s.cam ?? []) {
       const [main] = c.split("|"), [name, w] = main.split("@");
-      if (!p.angles[name]) errs.push(`Shot ${id}: Winkel "${name}" gibt es in ${p.key} nicht (da: ${Object.keys(p.angles).join(", ")})`);
+      if (!Object.hasOwn(p.angles, name)) errs.push(`Shot ${id}: Winkel "${name}" gibt es in ${p.key} nicht (da: ${Object.keys(p.angles).join(", ")})`);
       if (w) word(id, w);
     }
     for (const w of [...(s.punch ?? []), ...(s.kick ?? [])]) word(id, w);
+    const spielt = (s.cast ?? []).filter((c) => c.haltung).map((c) => c.who), vorher = errs.length;
     for (const c of s.cast ?? []) {
-      if (!plan.people?.[c.who] && !CAST[c.who]) errs.push(`Shot ${id}: Person "${c.who}" fehlt (Stock: ${Object.keys(CAST).join(", ")}, oder unter "people" anlegen)`);
-      if (!p.marks[c.at]) errs.push(`Shot ${id}: Marke "${c.at}" gibt es in ${p.key} nicht (da: ${Object.keys(p.marks).join(", ")})`);
+      if (!Object.hasOwn(plan.people ?? {}, c.who) && !Object.hasOwn(CAST, c.who)) errs.push(`Shot ${id}: Person "${c.who}" fehlt (Stock: ${Object.keys(CAST).join(", ")}, oder unter "people" anlegen)`);
+      if (!Object.hasOwn(p.marks, c.at)) errs.push(`Shot ${id}: Marke "${c.at}" gibt es in ${p.key} nicht (da: ${Object.keys(p.marks).join(", ")})`);
       for (const ch of c.on ?? []) {
         word(id, ch.word, ch.nth);
-        if (ch.walk && !p.marks[ch.walk]) errs.push(`Shot ${id}: Marke "${ch.walk}" gibt es in ${p.key} nicht`);
+        if (ch.walk && !Object.hasOwn(p.marks, ch.walk)) errs.push(`Shot ${id}: Marke "${ch.walk}" gibt es in ${p.key} nicht`);
         const d = dauerFehler(ch.dauer); if (d) errs.push(`Shot ${id}: "${c.who}" ${d}`);
-        if (ch.haltung && ch.kurve && !KURVEN[ch.kurve]) errs.push(`Shot ${id}: "${c.who}" Kurve "${ch.kurve}" gibt es nicht (${Object.keys(KURVEN).join(", ")})`);
+        if (ch.haltung && ch.kurve !== undefined && !Object.hasOwn(KURVEN, ch.kurve)) errs.push(`Shot ${id}: "${c.who}" Kurve "${ch.kurve}" gibt es nicht (${Object.keys(KURVEN).join(", ")})`);
         if (ch.haltung && !c.haltung) errs.push(`Shot ${id}: "${c.who}" wechselt die haltung, beginnt aber ohne`);
       }
       for (const h of [c.haltung, ...(c.on ?? []).map((x) => x.haltung)]) if (h) {
         if (plan.fassung !== 2 || plan.look === undefined) errs.push(`Shot ${id}: haltung braucht "fassung": 2 und einen "look"`);
-        errs.push(...haltungFehler(h, s.requisiten).map((e) => `Shot ${id}: "${c.who}" ${e}`));
+        errs.push(...haltungFehler(h, s.requisiten, spielt).map((e) => `Shot ${id}: "${c.who}" ${e}`));
       }
     }
     if (s.requisiten?.length && (plan.fassung !== 2 || plan.look === undefined)) errs.push(`Shot ${id}: requisiten brauchen "fassung": 2 und einen "look"`);
     for (const r of s.requisiten ?? []) {
       const n = r.name ?? r.was; if (!Object.hasOwn(REQUISITEN, r.was)) { errs.push(`Shot ${id}: Requisit "${r.was}" gibt es nicht (da: ${Object.keys(REQUISITEN).join(", ")})`); continue; }
-      if ([r.bei, r.hand, r.bahn].filter(Boolean).length !== 1) errs.push(`Shot ${id}: Requisit "${n}" braucht entweder bei oder hand`);
-      if (r.hand && !(s.cast ?? []).some((c) => c.haltung && ["links", "rechts"].some((q) => r.hand === `${c.who}.${q}`))) errs.push(`Shot ${id}: Requisit "${n}": Hand "${r.hand}" gehört zu keiner Figur mit haltung (wer.links oder wer.rechts)`);
+      errs.push(...requisitFehler(r, spielt, (w) => T.beat(id, w)).map((e) => `Shot ${id}: Requisit "${n}": ${e}`));
+      if (s.requisiten!.filter((x) => (x.name ?? x.was) === n).length > 1 && s.requisiten!.find((x) => (x.name ?? x.was) === n) === r) errs.push(`Shot ${id}: Requisit "${n}" gibt es mehrfach, gib jedem einen eigenen "name"`);
+      if (spielt.includes(n)) errs.push(`Shot ${id}: Requisit "${n}" heißt wie eine Figur`);
       for (const w of [r.ab, r.bis]) if (w) word(id, w);
     }
     for (const [n, w] of Object.entries(s.fx ?? {})) {
-      if (!p.effects?.[n]) errs.push(`Shot ${id}: Effekt "${n}" gibt es in ${p.key} nicht (da: ${Object.keys(p.effects ?? {}).join(", ") || "keine"})`);
+      if (!Object.hasOwn(p.effects ?? {}, n)) errs.push(`Shot ${id}: Effekt "${n}" gibt es in ${p.key} nicht (da: ${Object.keys(p.effects ?? {}).join(", ") || "keine"})`);
       if (w) word(id, w);
     }
+    // Gänge erst rechnen, wenn Marken, Zeiten und Dinge stimmen
+    if (errs.length === vorher) for (const c of s.cast ?? []) if (c.haltung) errs.push(...gangFehler({ def: p, T, plans: plan.shots }, id, c).map((e) => `Shot ${id}: "${c.who}" ${e}`));
     if (s.crowd && !p.crowd) errs.push(`Shot ${id}: ${p.key} hat keinen Bereich für "crowd"`);
   });
   return errs;

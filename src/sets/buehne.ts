@@ -88,6 +88,9 @@ export const buehne: PlaceDef = {
   marks: {
     pult: { x: 0.2, z: -1.7, y: STAGE_Y, note: "auf der Bühne links neben dem Pult, ganze Figur (Winkel saal, pult)" },
     buehne_links: { x: -1.6, z: -1.9, y: STAGE_Y, facing: 1, note: "links auf der Bühne (Winkel saal)" },
+    auftritt_rechts: { x: 1.65, z: -1.2, y: STAGE_Y, facing: -1, note: "am rechten Bühnenrand, vor dem Pult vorbei zur Mitte gehen" },
+    vor_pult: { x: 0.24, z: -1.2, y: STAGE_Y, facing: -1, note: "vor dem Pult, links daneben: Pult bleibt hinter der Person sichtbar und in Zeigeweite" },
+    mitte_links: { x: -0.65, z: -1.2, y: STAGE_Y, facing: 1, note: "gegenüber der Marke vor_pult, Abstand für eine Übergabe" },
     saal_links: { x: -1.4, z: 0.75, scale: 0.95, note: "in der ersten Reihe links, sitzend (mode sit, Winkel saal)" },
     saal_rechts: { x: 1.3, z: 0.75, scale: 0.95, note: "in der ersten Reihe rechts, sitzend (mode sit, Winkel saal)" },
   },

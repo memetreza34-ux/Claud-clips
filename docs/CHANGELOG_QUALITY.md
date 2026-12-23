@@ -1,5 +1,15 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 12, Schritte A bis F (2026-12-23, REVIEW_REQUIRED)
+
+Kein Render, kein Ton, keine neue Bibliothek. Ergebnis und offene Punkte: [PHASE_12_PLAN.md](PHASE_12_PLAN.md) Abschnitt 9.
+
+- Gehen auf festen Tritten (`src/lib/gang.ts`), Tragen, Übergeben und Abstellen über `traegt` und `weg`, Zeigen, Gewicht (`src/sets/auftritt.ts`)
+- Kaffeelache startet beim ersten Aufprall, strengere Ladeprüfung: Q-40 bis Q-43
+- Pokal, drei Bühnenmarken, zwei Figuren im Anzug (noch nie gerendert)
+- Pokal-Test nur in `mikrotest/pokal/shots.json`, Bewegungsbogen mit `scripts/bewegungsbogen.mjs`
+- `npm test`: 287 bestanden, 0 fehlgeschlagen, 1 übersprungen
+
 ## Phase 12, Plan (2026-12-23, REVIEW_REQUIRED)
 
 Nur Dokumentation. Kein Code, kein Render.

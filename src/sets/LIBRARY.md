@@ -131,6 +131,9 @@ Festliche Bühne einer Preisverleihung: rote Vorhänge, Rednerpult mit Mikrofon,
 **Marken**
 - `pult`: auf der Bühne links neben dem Pult, ganze Figur (Winkel saal, pult)
 - `buehne_links`: links auf der Bühne (Winkel saal)
+- `auftritt_rechts`: am rechten Bühnenrand, vor dem Pult vorbei zur Mitte gehen
+- `vor_pult`: vor dem Pult, links daneben: Pult bleibt hinter der Person sichtbar und in Zeigeweite
+- `mitte_links`: gegenüber der Marke vor_pult, Abstand für eine Übergabe
 - `saal_links`: in der ersten Reihe links, sitzend (mode sit, Winkel saal)
 - `saal_rechts`: in der ersten Reihe rechts, sitzend (mode sit, Winkel saal)
 

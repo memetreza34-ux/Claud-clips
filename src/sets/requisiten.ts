@@ -7,6 +7,12 @@ import { untone } from "../videos/pigeon/shade";
 import { NOINK } from "../videos/pigeon/ink";
 import { Fluessigkeit, type Strang } from "../lib/fluessig";
 import type { V3 } from "../lib/room";
+import { KURVEN, type Kurve } from "../lib/kamera";
+
+/** Nächster Platz eines Dings: eine Stelle im Raum oder eine Figur, die es trägt. `ab`: Wort oder "@ereignis" */
+export type Station = { ab: string; dauer?: number; kurve?: Kurve; bei?: V3; dreh?: V3; traegt?: string; /** Umweg nach oben auf halbem Weg, Meter */ bogen?: number };
+/** Lage im Raum. Drehung als Quaternion, damit Übergänge den kürzesten Weg nehmen */
+export type DingLage = { bei: V3; q: THREE.Quaternion };
 
 export type RequisitPlan = {
   was: keyof typeof REQUISITEN; /** eigener Name, wenn dasselbe Ding zweimal vorkommt */ name?: string;
@@ -14,6 +20,7 @@ export type RequisitPlan = {
   /** Drehung in Grad um x, y, z */ dreh?: V3; groesse?: number;
   /** Nur in Plänen aus Code: Lage je Bild statt bei (Heben, Fallen), und was sich im Ding selbst bewegt */ bahn?: (f: number) => { bei: V3; dreh?: V3 }; tu?: (g: THREE.Group, f: number) => void;
   /** nur für „fluessig“: Größe der Fläche in Metern und ihre Stränge je Bild */ flaeche?: [number, number]; liegt?: boolean; straenge?: (f: number) => Strang[];
+  /** Figur, die es am Anfang trägt, und wohin es danach wandert (docs/FIGUREN.md) */ traegt?: string; weg?: Station[]; /** 0 leicht bis 1 kaum zu halten: wirkt auf Haltung und Schritte des Trägers */ schwer?: number;
   /** sichtbar ab oder bis zu diesem Wort oder "@ereignis" */ ab?: string; bis?: string;
 };
 type Bau = { note: string; punkte: Record<string, V3>; bau: (g: THREE.Group, r?: RequisitPlan) => void };
@@ -58,6 +65,12 @@ export const REQUISITEN = {
   tasse_bricht: { note: "Tasse ohne Henkel, noch voll", punkte: { rand: [0, HOCH, 0], mitte: [0, HOCH / 2, 0] }, bau: (g) => {
     (REQUISITEN.tasse_ohne_henkel as Bau).bau(g); dazu(g, new THREE.CylinderGeometry(R1 - 0.011, R1 - 0.011, 0.004, 40).translate(0, HOCH - 0.018, 0), stoff("Kaffee", KAFFEE), 0);
   } },
+  pokal: { note: "großer goldener Pokal auf dunklem Sockel, zwei Griffe, 50 cm hoch", punkte: { griff_l: [-0.17, 0.34, 0], griff_r: [0.17, 0.34, 0], fuss_l: [-0.085, 0.035, 0], fuss_r: [0.085, 0.035, 0], mitte: [0, 0.28, 0], rand: [0, 0.5, 0] }, bau: (g) => {
+    const gold = stoff("Gold", "#f2b632"), dunkel = stoff("Sockel", "#3a2a3c");
+    dazu(g, new THREE.BoxGeometry(0.19, 0.075, 0.15).translate(0, 0.0375, 0), dunkel); dazu(g, new THREE.BoxGeometry(0.1, 0.032, 0.005).translate(0, 0.038, 0.077), gold, 0);
+    for (const s of [-1, 1]) dazu(g, new THREE.TorusGeometry(0.066, 0.0135, 12, 32).scale(0.8, 1.2, 1).translate(s * 0.118, 0.34, 0), gold);
+    dazu(g, new THREE.LatheGeometry([[0, 0.075], [0.07, 0.076], [0.066, 0.095], [0.026, 0.125], [0.02, 0.165], [0.034, 0.185], [0.078, 0.225], [0.112, 0.3], [0.124, 0.39], [0.13, 0.485], [0.138, 0.5], [0.122, 0.5], [0.112, 0.4], [0, 0.36]].map(([x, y]) => new THREE.Vector2(x, y)), 48), gold);
+  } },
   fluessig: { note: "fließende Flüssigkeit auf einer unsichtbaren Fläche, braucht straenge (nur aus Code)", punkte: { mitte: [0, 0, 0] }, bau: (g, r) => { g.add(new Fluessigkeit(...(r?.flaeche ?? [1, 1]), { liegt: r?.liegt })); } },
   henkel: { note: "nur der Henkel, Ursprung am Griff, offene Seite nach links", punkte: { mitte: [-0.03, 0, 0] }, bau: (g) => {
     dazu(g, bogen(-GRIFF[0], -GRIFF[1]), stoff("Tasse", TASSE)); for (const s of [-1, 1]) dazu(g, tropfen(0.0135).scale(0.75, 1, 1).translate(0.079 - GRIFF[0] + 1.2 * 0.048 * Math.cos(Math.PI * 0.58), s * 0.048 * Math.sin(Math.PI * 0.58), 0), stoff("Ton", TON), 0.004);
@@ -91,17 +104,62 @@ export const REQUISITEN = {
 } as const satisfies Record<string, Bau>;
 
 const drehung = (r: { dreh?: V3 }) => new THREE.Euler(...((r.dreh ?? [0, 0, 0]).map((d) => (d * Math.PI) / 180) as V3));
-/** Punkt eines frei stehenden Requisits im Raum, ohne gebaute Welt: "tasse.henkel" */
-export const requisitPunkt = (liste: RequisitPlan[] | undefined, name: string, f = 0): V3 => {
+const qVon = (dreh?: V3) => new THREE.Quaternion().setFromEuler(drehung({ dreh }));
+export const STATION_DAUER = 12;
+const zeitlich = (r: RequisitPlan, zeit: (w: string) => number) => (r.weg ?? []).map((s) => ({ s, at: zeit(s.ab) })).sort((a, b) => a.at - b.at);
+/** wer das Ding auf Bild f hat. Immer genau einer oder keiner; beim Übergeben wechselt der Besitz mit dem Beginn der Station */
+export const besitzer = (r: RequisitPlan, f: number, zeit: (w: string) => number): string | null => zeitlich(r, zeit).reduce<string | null>((w, { s, at }) => (f >= at ? s.traegt ?? null : w), r.traegt ?? null);
+/** Lage auf Bild f. Jede Station beginnt an der Lage, die das Ding in diesem Bild hat: kein Sprung, auch wenn sich beide Träger bewegen.
+ *  `trage` = wo eine Figur Dinge hält; sie kennt nur ihren Körper, nicht das Ding. Deshalb kann kein Kreis entstehen */
+export const dingLage = (r: RequisitPlan, f: number, zeit: (w: string) => number, trage: (wer: string) => DingLage): DingLage => {
+  const ziel = (s: { bei?: V3; dreh?: V3; traegt?: string }): DingLage => (s.traegt !== undefined ? trage(s.traegt) : { bei: s.bei!, q: qVon(s.dreh) });
+  return zeitlich(r, zeit).filter(({ at }) => f >= at).reduce((von, { s, at }) => {
+    const t = Math.min(1, (f - at) / (s.dauer ?? STATION_DAUER)), u = KURVEN[s.kurve ?? "weich"](t), z = ziel(s), h = (s.bogen ?? 0) * Math.sin(Math.PI * t);
+    return { bei: von.bei.map((x, i) => x + (z.bei[i] - x) * u + (i === 1 ? h : 0)) as V3, q: von.q.clone().slerp(z.q, u) };
+  }, ziel(r));
+};
+/** Punkt eines Requisits im Raum: "tasse.henkel". `lage` kennt Dinge, die getragen werden oder wandern */
+export const requisitPunkt = (liste: RequisitPlan[] | undefined, name: string, f = 0, lage?: (r: RequisitPlan) => DingLage | undefined): V3 => {
   const [n, teil] = name.split("."), r = liste?.find((x) => (x.name ?? x.was) === n); if (!r) throw new Error(`Requisit „${n}“ steht nicht in dieser Einstellung${liste?.length ? ` (da: ${liste.map((x) => x.name ?? x.was).join(", ")})` : ""}`);
-  const ort = r.bahn?.(f) ?? r, { bei } = ort; if (!bei) throw new Error(`„${name}“: ${n} wird gehalten und hat keinen festen Platz`);
-  const P = (REQUISITEN[r.was] as Bau).punkte, p = P[teil ?? "mitte"]; if (!p) throw new Error(`„${name}“: ${teil} gibt es nicht (${Object.keys(P).join(", ")})`);
-  const v = new THREE.Vector3(...p).multiplyScalar(r.groesse ?? 1).applyEuler(drehung(ort)); return [bei[0] + v.x, bei[1] + v.y, bei[2] + v.z];
+  const L = lage?.(r), ort: { bei?: V3; dreh?: V3 } = L ?? r.bahn?.(f) ?? (r.traegt !== undefined ? { bei: [0, 0, 0] } : r), { bei } = ort; if (!bei) throw new Error(`„${name}“: ${n} wird gehalten und hat keinen festen Platz`);
+  const P = (REQUISITEN[r.was] as Bau).punkte, p = Object.hasOwn(P, teil ?? "mitte") ? P[teil ?? "mitte"] : null; if (!p) throw new Error(`„${name}“: ${teil} gibt es nicht (${Object.keys(P).join(", ")})`);
+  const v = new THREE.Vector3(...p).multiplyScalar(r.groesse ?? 1).applyQuaternion(L?.q ?? qVon(ort.dreh)); return [bei[0] + v.x, bei[1] + v.y, bei[2] + v.z];
 };
 export const baueRequisit = (r: RequisitPlan) => { const g = new THREE.Group(); (REQUISITEN[r.was] as Bau).bau(g, r); g.rotation.copy(drehung(r)); g.scale.setScalar(r.groesse ?? 1); if (r.bei) g.position.set(...r.bei); g.visible = false; return g; };
 /** Lage und Eigenleben eines Dings auf Bild f */
 export const bewege = (g: THREE.Group, r: RequisitPlan, f: number) => {
-  if (r.bahn) { const o = r.bahn(f); g.position.set(...o.bei); g.rotation.copy(drehung(o)); }
+  if (r.bahn) { const o = r.bahn(f); if (![...o.bei, ...(o.dreh ?? [])].every(Number.isFinite)) throw new Error(`Requisit „${r.name ?? r.was}“: bahn liefert auf Bild ${f} keine gültige Zahl`); g.position.set(...o.bei); g.rotation.copy(drehung(o)); }
   if (r.straenge) (g.children[0] as Fluessigkeit).zeige(r.straenge(f));
   r.tu?.(g, f);
+};
+const FELDER = ["was", "name", "bei", "hand", "dreh", "groesse", "bahn", "tu", "flaeche", "liegt", "straenge", "traegt", "weg", "schwer", "ab", "bis"], STATION = ["ab", "dauer", "kurve", "bei", "dreh", "traegt", "bogen"];
+/** Prüfung beim Laden, damit Fehler im Plan nicht erst beim Rendern auffallen. `figuren`: alle mit haltung in dieser Einstellung */
+export const requisitFehler = (r: RequisitPlan, figuren: string[], zeit: (w: string) => number): string[] => {
+  const e: string[] = [], tripel = (x: unknown) => Array.isArray(x) && x.length === 3 && x.every(Number.isFinite), o = r as unknown as Record<string, unknown>;
+  const unbekannt = (x: object, k: string[], wo: string) => Object.keys(x).filter((y) => !k.includes(y)).forEach((y) => e.push(`${wo}Feld „${y}“ gibt es nicht (${k.join(", ")})`));
+  unbekannt(r, FELDER, "");
+  for (const k of ["bahn", "tu", "straenge"]) if (o[k] !== undefined && typeof o[k] !== "function") e.push(`„${k}“ ist Code und geht nicht in shots.json${k === "bahn" ? ", nimm dort „weg“" : ""}`);
+  for (const k of ["bei", "dreh"]) if (o[k] !== undefined && !tripel(o[k])) e.push(`„${k}“ braucht drei Zahlen`);
+  if (r.groesse !== undefined && !(Number.isFinite(r.groesse) && r.groesse > 0)) e.push("„groesse“ muss eine Zahl über 0 sein");
+  if (r.schwer !== undefined && !(Number.isFinite(r.schwer) && r.schwer >= 0 && r.schwer <= 1)) e.push("„schwer“ muss zwischen 0 und 1 liegen");
+  if (r.was === "fluessig" && r.straenge === undefined) e.push("„fluessig“ braucht straenge und geht nur aus Code");
+  if ([r.bei, r.hand, r.bahn, r.traegt].filter((x) => x !== undefined).length !== 1) e.push("braucht genau eins von bei, hand, traegt (oder bahn aus Code)");
+  if (r.hand !== undefined && !figuren.some((w) => r.hand === `${w}.links` || r.hand === `${w}.rechts`)) e.push(`Hand "${r.hand}" gehört zu keiner Figur mit haltung (wer.links oder wer.rechts)`);
+  const traeger = (w: unknown) => { if (w !== undefined && !figuren.includes(w as string)) e.push(`„traegt“: ${JSON.stringify(w)} ist keine Figur mit haltung (da: ${figuren.join(", ") || "keine"})`); };
+  traeger(r.traegt);
+  if (r.weg === undefined) return e;
+  if (!Array.isArray(r.weg) || !r.weg.length) return [...e, "„weg“ braucht eine Liste von Stationen"];
+  if (r.hand !== undefined || r.bahn !== undefined) e.push("„weg“ geht nur mit bei oder traegt am Anfang");
+  const z = r.weg.map((s, i) => {
+    const wo = `Station ${i + 1}: `; unbekannt(s, STATION, wo); traeger(s.traegt);
+    if ((s.bei !== undefined) === (s.traegt !== undefined)) e.push(`${wo}braucht entweder bei oder traegt`);
+    if (s.bei !== undefined && !tripel(s.bei)) e.push(`${wo}„bei“ braucht drei Zahlen`);
+    if (s.dreh !== undefined && (!tripel(s.dreh) || s.traegt !== undefined)) e.push(`${wo}„dreh“ braucht drei Zahlen und gilt nur mit bei`);
+    if (s.dauer !== undefined && (!Number.isInteger(s.dauer) || s.dauer < 1)) e.push(`${wo}dauer muss eine ganze Zahl ab 1 sein`);
+    if (s.kurve !== undefined && (!Object.hasOwn(KURVEN, s.kurve) || s.kurve === "impuls")) e.push(`${wo}Kurve „${s.kurve}“ geht hier nicht (${Object.keys(KURVEN).filter((k) => k !== "impuls").join(", ")})`);
+    if (s.bogen !== undefined && !Number.isFinite(s.bogen)) e.push(`${wo}„bogen“ ist keine Zahl`);
+    try { return zeit(s.ab); } catch { e.push(`${wo}Zeitpunkt „${s.ab}“ gibt es nicht`); return NaN; }
+  });
+  r.weg.forEach((s, i) => { if (i && z[i] < z[i - 1] + (r.weg![i - 1].dauer ?? STATION_DAUER)) e.push(`Station ${i + 1} beginnt, bevor Station ${i} angekommen ist`); });
+  return e;
 };

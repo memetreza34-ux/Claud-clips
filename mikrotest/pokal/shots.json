@@ -1,0 +1,126 @@
+{
+  "fassung": 2,
+  "look": "wal",
+  "ende": {"bild": 270},
+  "ereignisse": {
+    "stolz": {"ab": {"bild": 4}},
+    "kommt": {"ab": {"bild": 8}},
+    "sieht": {"ab": {"bild": 34}},
+    "bereit": {"ab": {"bild": 88}},
+    "reicht": {"ab": {"bild": 108}},
+    "fasst": {"ab": {"bild": 112}},
+    "nimmt": {"ab": {"bild": 126}},
+    "schwer": {"ab": {"nach": "nimmt", "plus": 3}},
+    "wankt": {"ab": {"bild": 140}},
+    "kippt": {"ab": {"bild": 150}},
+    "senkt": {"ab": {"bild": 158}},
+    "steht": {"ab": {"nach": "senkt", "plus": 24}, "treffer": true},
+    "auf": {"ab": {"nach": "steht", "plus": 6}},
+    "zeigt": {"ab": {"bild": 200}},
+    "sieht_pokal": {"ab": {"bild": 216}},
+    "sieht_pult": {"ab": {"bild": 228}},
+    "zu_uns": {"ab": {"bild": 246}}
+  },
+  "shots": [
+    {
+      "place": "buehne",
+      "light": "warm",
+      "zweck": "Ein Preis wird überreicht",
+      "motive": ["gewinner.kopf"],
+      "kamera": [{"von": {"pos": [0.3, 1.75, 3.35], "look": [0.3, 1.44, -1.2], "fov": 54, "blur": 2}}, {"zu": {"pos": [-0.1, 1.6, 2.4], "look": [-0.12, 1.42, -1.2], "fov": 46, "blur": 2}, "ab": {"nach": "kommt", "plus": 42}, "dauer": 62}],
+      "requisiten": [{"was": "pokal", "traegt": "moderator", "schwer": 0.8, "weg": [{"ab": "@nimmt", "traegt": "gewinner", "dauer": 14}, {"ab": "@senkt", "bei": [-0.27, 0.6, -1.12], "dauer": 24, "kurve": "weich"}]}],
+      "cast": [
+        {
+          "who": "moderator",
+          "at": "auftritt_rechts",
+          "haltung": {
+            "dreh": -40,
+            "kopf": {"dreh": -42, "nick": 2, "neig": 0, "vor": -4, "hoch": 0},
+            "miene": "ruhig",
+            "blick": {"an": "gewinner.kopf"},
+            "trage": {"zu": [-108, 128], "vor": 0.14, "kipp": 0},
+            "fuesse": [{"x": 254, "zeh": -1}, {"x": 338, "zeh": -1}],
+            "rechts": {"an": "pokal.griff_r", "griff": "henkel", "finger": 180},
+            "links": {"an": "pokal.fuss_l", "griff": "flach", "finger": -20, "hinten": true},
+            "becken": [0, -18]
+          },
+          "on": [
+            {"word": "@kommt", "walk": "vor_pult"},
+            {"word": "@reicht", "haltung": {"trage": {"zu": [-168, 112], "vor": 0.14, "kipp": 0}, "beuge": -9, "miene": "vorfreude"}, "dauer": 16},
+            {
+              "word": "@schwer",
+              "haltung": {"beuge": 6, "rechts": {"zu": [408, 700], "griff": "offen", "finger": 100, "bogen": [14, -30]}, "links": {"zu": [206, 650], "griff": "offen", "finger": 130, "hinten": true}},
+              "dauer": 12
+            },
+            {"word": "@senkt", "haltung": {"beuge": 0, "rechts": {"zu": [386, 742], "griff": "locker", "finger": 90}, "links": {"zu": [214, 742], "griff": "locker", "finger": 90, "hinten": true}}, "dauer": 16},
+            {"word": "@senkt", "haltung": {"blick": {"an": "pokal.mitte"}, "kopf": {"dreh": -44, "nick": 14, "neig": 0, "vor": -6, "hoch": 0}}, "dauer": 10},
+            {"word": "@zeigt", "haltung": {"beuge": 3, "rechts": {"an": [0.95, 1.74, -1.6], "griff": "zeig", "bogen": [10, -30]}, "dreh": -6}, "dauer": 13},
+            {"word": "@zeigt", "haltung": {"blick": {"an": [0.95, 1.74, -1.6]}, "kopf": {"dreh": 34, "nick": 2, "neig": 3, "vor": 4, "hoch": 0}, "miene": "vorfreude"}, "dauer": 7},
+            {"word": "@zu_uns", "haltung": {"blick": {"an": "gewinner.kopf"}, "kopf": {"dreh": -36, "nick": 0, "neig": -5, "vor": -6, "hoch": 0}}, "dauer": 10}
+          ]
+        },
+        {
+          "who": "gewinner",
+          "at": "mitte_links",
+          "haltung": {
+            "dreh": 14,
+            "kopf": {"dreh": 8, "nick": -4, "neig": 0, "vor": 0, "hoch": 2},
+            "miene": "vorfreude",
+            "blick": [0, 0],
+            "trage": {"zu": [122, 150], "vor": 0.14, "kipp": 0},
+            "rund": -6,
+            "fuesse": [{"x": 246, "zeh": -1}, {"x": 346, "zeh": 1}],
+            "rechts": {"zu": [396, 742], "griff": "locker", "finger": 85},
+            "links": {"zu": [204, 742], "griff": "locker", "finger": 95},
+            "becken": [0, -18]
+          },
+          "on": [
+            {"word": "@stolz", "haltung": {"schulter": 4, "rund": -9, "links": {"zu": [278, 545], "griff": "zeig", "finger": -20, "bogen": [-30, -20]}}, "dauer": 12},
+            {"word": "@sieht", "haltung": {"blick": {"an": "pokal.mitte"}}, "dauer": 4},
+            {"word": "@sieht", "haltung": {"kopf": {"dreh": 44, "nick": 2, "neig": 0, "vor": 6, "hoch": 0}, "dreh": 40}, "dauer": 14},
+            {"word": "@sieht", "haltung": {"links": {"zu": [212, 738], "griff": "locker", "finger": 92, "bogen": [-24, 0]}, "schulter": 0, "rund": -4}, "dauer": 22},
+            {
+              "word": "@bereit",
+              "haltung": {"beuge": 5, "schulter": 6, "rechts": {"zu": [450, 560], "griff": "offen", "finger": -10, "hinten": true, "bogen": [10, -30]}, "links": {"zu": [350, 590], "griff": "offen", "finger": -10, "bogen": [10, -30]}},
+              "dauer": 18
+            },
+            {"word": "@fasst", "haltung": {"beuge": 9, "rechts": {"an": "pokal.fuss_r", "griff": "flach", "finger": 200, "hinten": true}, "links": {"an": "pokal.griff_l", "griff": "henkel", "finger": 0}}, "dauer": 12},
+            {"word": "@schwer", "haltung": {"miene": "schreck"}, "dauer": 4},
+            {"word": "@schwer", "haltung": {"kopf": {"dreh": 40, "nick": 12, "neig": 4, "vor": 4, "hoch": -4}, "beuge": 0}, "dauer": 9},
+            {"word": "@wankt", "haltung": {"trage": {"zu": [118, 182], "vor": 0.14, "kipp": 7}, "becken": [12, 2], "beuge": 7, "schulter": -8, "kopf": {"dreh": 38, "nick": 16, "neig": 6, "vor": 6, "hoch": -6}}, "dauer": 10},
+            {"word": "@wankt", "haltung": {"rechts": {"an": "pokal.griff_r", "griff": "henkel", "finger": 0, "hinten": true}}, "dauer": 9},
+            {"word": "@kippt", "haltung": {"trage": {"zu": [128, 176], "vor": 0.14, "kipp": -5}, "becken": [-14, -4], "beuge": -6, "kopf": {"dreh": 36, "nick": 10, "neig": -7, "vor": 2, "hoch": -2}}, "dauer": 9},
+            {"word": "@senkt", "haltung": {"beuge": 42, "rund": 16, "becken": [-26, 104], "kopf": {"dreh": 42, "nick": 26, "neig": 6, "vor": 10, "hoch": 0}, "trage": {"zu": [128, 176], "vor": 0.14, "kipp": 0}}, "dauer": 17},
+            {
+              "word": "@auf",
+              "haltung": {
+                "beuge": 4,
+                "rund": 8,
+                "becken": [0, -14],
+                "schulter": -6,
+                "miene": "ruhig",
+                "kopf": {"dreh": 34, "nick": 8, "neig": 0, "vor": 4, "hoch": 0},
+                "rechts": {"zu": [388, 742], "griff": "locker", "finger": 85},
+                "links": {"zu": [208, 742], "griff": "locker", "finger": 92}
+              },
+              "dauer": 22
+            },
+            {"word": "@zeigt", "haltung": {"blick": {"an": "moderator.kopf"}}, "dauer": 4},
+            {"word": "@sieht_pokal", "haltung": {"blick": {"an": "pokal.rand"}, "kopf": {"dreh": 30, "nick": 20, "neig": 3, "vor": 6, "hoch": 0}}, "dauer": 8},
+            {"word": "@sieht_pult", "haltung": {"blick": {"an": [0.95, 1.74, -1.6]}, "kopf": {"dreh": 46, "nick": -2, "neig": -3, "vor": 5, "hoch": 2}}, "dauer": 11},
+            {"word": "@zu_uns", "haltung": {"blick": [0, 0.02], "miene": "ertappt"}, "dauer": 4},
+            {"word": "@zu_uns", "haltung": {"kopf": {"dreh": -2, "nick": 4, "neig": -7, "vor": 0, "hoch": -3}, "dreh": 16, "schulter": -14, "rund": 14}, "dauer": 16}
+          ]
+        }
+      ]
+    },
+    {
+      "place": "buehne",
+      "ab": {"nach": "schwer", "plus": -1},
+      "weiter": true,
+      "zweck": "Das Gewicht ist angekommen",
+      "motive": ["gewinner.kopf"],
+      "kamera": [{"von": {"pos": [-0.18, 1.12, 1.95], "look": [-0.21, 1.36, -1.2], "fov": 50, "blur": 3}}, {"zu": {"pos": [0.12, 1.5, 2.85], "look": [0.06, 1.36, -1.2], "fov": 49, "blur": 3}, "ab": {"nach": "auf"}, "dauer": 22}]
+    }
+  ]
+}

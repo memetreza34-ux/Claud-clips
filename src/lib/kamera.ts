@@ -26,7 +26,7 @@ const FELDER = ["von", "zu", "vor", "seit", "hoch", "schwenk", "neigen", "kreis"
 const ZAHLEN = ["vor", "seit", "hoch", "schwenk", "neigen", "kreis", "heben", "zoom", "rolle", "unschaerfe", "stoss"] as const;
 /** impuls geht hin und wieder zurück, feder schwingt einmal leicht über und setzt sich */
 export const KURVEN: Record<Kurve, (u: number) => number> = {
-  linear: (u) => u, weich: glide, ausklang: ease.out, anlauf: (u) => u * u * u, feder: (u) => ease.back(u, 1.2), impuls: (u) => (u >= 1 ? 0 : Math.sin(Math.PI * u) ** 2),
+  linear: (u) => u, weich: (u) => glide(u), ausklang: (u) => ease.out(u), anlauf: (u) => u * u * u, feder: (u) => ease.back(u, 1.2), impuls: (u) => (u >= 1 ? 0 : Math.sin(Math.PI * u) ** 2),
 };
 const STOSS = [1, -0.85, 0.7, -0.5, 0.32, -0.18, 0.08];
 export const NAH = 0.25, FOV: [number, number] = [6, 90], STEIL = 86;
@@ -81,7 +81,7 @@ export const fahrt = (schritte: Schritt[], U: Umfeld, wo = "Kamera", hinweis: (t
     ZAHLEN.filter((k) => s[k] !== undefined && !Number.isFinite(s[k])).forEach((k) => fehler.push(`${w}: ${k} ist keine Zahl`));
     if (!i && s.von === undefined) fehler.push(`${w}: „von“ fehlt, womit beginnt das Bild?`);
     if (i && s.von !== undefined) fehler.push(`${w}: „von“ geht nur im ersten Schritt. Hart schneiden heißt: neue Einstellung`);
-    if (s.kurve !== undefined && !KURVEN[s.kurve]) fehler.push(`${w}: Kurve „${s.kurve}“ gibt es nicht (${Object.keys(KURVEN).join(", ")})`);
+    if (s.kurve !== undefined && !Object.hasOwn(KURVEN, s.kurve)) fehler.push(`${w}: Kurve „${s.kurve}“ gibt es nicht (${Object.keys(KURVEN).join(", ")})`);
     if (s.dauer !== undefined && (!Number.isInteger(s.dauer) || s.dauer < 1)) fehler.push(`${w}: dauer muss eine ganze Zahl ab 1 sein`);
     if (s.dauer !== undefined && s.bis !== undefined) fehler.push(`${w}: dauer oder bis, nicht beides`);
     if (s.zoom !== undefined && (s.zoom < FOV[0] || s.zoom > FOV[1])) fehler.push(`${w}: zoom ${s.zoom} liegt außerhalb ${FOV[0]} bis ${FOV[1]} Grad`);

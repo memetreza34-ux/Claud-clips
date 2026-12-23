@@ -62,12 +62,14 @@ export const luft = (f: number): Strang[] => {
   }
   return s;
 };
+/** erstes Bild, auf dem Kaffee den Tisch berührt. Nur Teilchen zählen, die schon geflossen sind */
+export const AUFPRALL = (() => { let f = KNACK; while (!strahl.some((p) => p.f <= f && wo(p, f)[1] < TISCH + 0.004)) f++; return f; })();
 /** Lache auf dem Tisch: wächst schnell, wird langsam, sucht sich zwei Wege zur Kante. Fläche liegt, y zeigt nach hinten */
 export const LACHE: V3 = [-0.5, TISCH + 0.0135, -0.5];
 const LAEUFE = [{ x: -0.335, ab: 17 }, { x: -0.555, ab: 27 }];
 export const lache = (f: number): Strang[] => {
-  const [cx, , cz] = LACHE, s: Strang[] = [], erste = strahl.find((p) => wo(p, f)[1] < TISCH + 0.004), auf = (x: number, z: number, r: number) => { if (r > 0.004) s.push(tropfen(x - cx, -(z - cz), r)); };
-  if (erste) { const t = k01((f - KNACK - 9) / 22), x = wo(strahl[0], strahl[0].f + 9)[0]; auf(x - 0.005, M0[2], 0.034 * aus(t)); auf(x - 0.04, M0[2] + 0.01, 0.024 * aus(t)); auf(x + 0.03, M0[2] + 0.012, 0.016 * aus(t * 1.3 - 0.3)); }
+  const [cx, , cz] = LACHE, s: Strang[] = [], auf = (x: number, z: number, r: number) => { if (r > 0.004) s.push(tropfen(x - cx, -(z - cz), r)); };
+  if (f >= AUFPRALL) { const t = k01((f - AUFPRALL + 1) / 22), x = wo(strahl[0], AUFPRALL)[0]; auf(x - 0.005, M0[2], 0.034 * aus(t)); auf(x - 0.04, M0[2] + 0.01, 0.024 * aus(t)); auf(x + 0.03, M0[2] + 0.012, 0.016 * aus(t * 1.3 - 0.3)); }
   const t = f - TREFFER; if (t < 0) return s;
   [[0, 0, 0.1, 9], [-0.1, 0.02, 0.085, 14], [0.09, 0.03, 0.075, 13], [-0.18, -0.02, 0.055, 22], [0.02, 0.1, 0.075, 20], [-0.09, 0.11, 0.06, 26], [0.15, -0.03, 0.045, 20], [-0.02, -0.08, 0.05, 18], [0.1, 0.11, 0.05, 24]].forEach(([x, z, r, d]) => { const u = aus((t + 1) / d); auf(ORT[0] + x * u, ORT[2] + z * u, r * u); });
   for (const L of LAEUFE) { const u = weich((t - L.ab + 14) / 14), z0 = ORT[2] + 0.1; if (u > 0) s.push([L.x + (ORT[0] - L.x) * 0.3 - cx, -(z0 - cz), 0.04 * u, L.x - cx, -(mix(z0, KANTE - 0.004, u) - cz), 0.026 * u]); }
