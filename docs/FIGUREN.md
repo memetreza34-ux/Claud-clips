@@ -1,6 +1,6 @@
 # Spielende Figuren
 
-Stand Phase 07 + 08 (2026-12-23), REVIEW_REQUIRED. Geprüft an drei Standbildern in der Küche. **Von Arman noch nicht angenommen.** Bewegung ist ungeprüft.
+Stand Phase 07 + 08 (2026-12-23), REVIEW_REQUIRED. Drei Standbilder und ein Bewegungstest in der Küche. **Als visuelle Arbeitsgrundlage angenommen** (`252a637`). Klang, Gehen und mehrere Figuren sind offen, siehe [Plan Phase 12](PHASE_12_PLAN.md).
 Code: `src/lib/figur.ts` (Gelenke, Zeichnung), `src/lib/spiel.ts` (Raum, Griff, Blick), `src/sets/requisiten.ts` (Dinge). Alte Clips laufen unverändert.
 
 ## 1. Befund an den Bildern
@@ -64,7 +64,7 @@ Braucht `"fassung": 2` und `"look"`. Winkel in Grad, minus = Bild-links. Zeichen
 
 - Eine Figur, eine Kleidung (`hausherr`), Haare in einer Form. Hut, Brille, Bart fehlen.
 - Bewegung ist an einem Test gesehen (`mikrotest/`), nicht an einer Folge.
-- Gehen gibt es mit `haltung` noch nicht.
+- Gehen gibt es mit `haltung` noch nicht: `walk` verschiebt die Figur, die Beine bleiben stehen (Q-42).
 - Reicht ein Arm nicht bis zum Ding, wird er gestreckt gezeichnet. `gelenke().zug` über 1 zeigt es, gemeldet wird es noch nicht.
 - Kaffee und Scherben sind gerechnete Bahnen, keine Simulation. Strahl und Spritzer werfen keinen Schatten.
 - `bahn`, `tu` und `straenge` sind Funktionen und gehen nur in Plänen aus Code, nicht in `shots.json`.

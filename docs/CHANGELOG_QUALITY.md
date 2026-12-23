@@ -1,5 +1,13 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 12, Plan (2026-12-23, REVIEW_REQUIRED)
+
+Nur Dokumentation. Kein Code, kein Render.
+
+- [PHASE_12_PLAN.md](PHASE_12_PLAN.md): was vom Mikrotest wiederverwendbar ist, Lösung für Gehen, Tragen und Übergeben, zweiter Mikrotest „Der Pokal“
+- gemeldete Fehler nachgestellt, weitere gefunden: Q-40 bis Q-43, alle offen
+- 07 + 08: visuelle Arbeitsgrundlage von ChatGPT angenommen, eingetragen
+
 ## Bewegungstest Tasse (2026-12-23, REVIEW_REQUIRED)
 
 Ein freigegebener Test, 7,8 s, eine Einstellung ohne Schnitt, 1080×1920, 30 Bilder/s, Renderzeit 72 s. Datei nur lokal: `out/mikrotest/tasse_bewegung.mp4`.

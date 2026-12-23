@@ -49,6 +49,10 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-37 | Letzter Untertitel blieb in der Stille stehen | P3 | S | niedrig | 13 | Code + Test | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
 | Q-38 | Unsicherheit von Beginn und Ende verwechselt | P2 | S | niedrig | 06, 13 | Code + Test | VERIFIED (ChatGPT, Technik, `cd62b98`) |
 | Q-39 | Tiefenunschärfe zeichnet das ganze Bild weich, auch die scharfe Figur | P1 | S | mittel | 10, 12 | Messung + Bild | REVIEW_REQUIRED (10a) |
+| Q-40 | `lache()` im Mikrotest zeigt Kaffee vor dem ersten Aufprall | P3 | S | niedrig | 12 | Code + Messung | OPEN |
+| Q-41 | Ladeprüfung lässt falsche Namen, Felder und Funktionen durch | P2 | S | niedrig | 12 | Code + Messung | OPEN |
+| Q-42 | Füße spielender Figuren hängen am Körper und rutschen | P1 | M | mittel | 12 | Code + Messung | OPEN |
+| Q-43 | Dinge können den Besitzer nicht wechseln, Figuren kennen einander nicht | P1 | M | mittel | 12 | Code | OPEN |
 
 ## Details
 
@@ -313,3 +317,25 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Messung (Brücke, Kantenstärke der Figur):** ohne Unschärfe 149,5 · vorher 23,4, egal wohin scharf gestellt wurde · nachher 146,2 bei richtiger Schärfe, 57 bis 90 daneben.
 - **Umgesetzt:** Clips mit Look halten die Tiefenkarte bis zum Ende (`InkPass.tiefeHalten`). Test in `tests/bild.test.mjs`.
 - **Grenze:** Alte Clips behalten den Fehler, damit ihr Bild gleich bleibt.
+
+### Q-40 Kaffeelache zu früh
+- **Ort:** `mikrotest/ablauf.ts` `lache()`, gefunden von ChatGPT
+- **Ursache:** Die Suche nach dem ersten Tropfen auf dem Tisch zählt auch Tropfen mit, die noch nicht geflossen sind. Lache ab Bild 92, echter Aufprall Bild 95.
+- **Lösung:** nur geflossene Tropfen zählen und die Uhr beim ersten Aufprall starten, sonst erscheint die Lache mit 1,5 cm Radius auf einen Schlag. Regressionstest.
+
+### Q-41 Lücken in der Ladeprüfung
+- **Ort:** `src/sets/clip.ts` `checkPlan()`, `src/lib/kamera.ts` `fahrt()`
+- **Ursache:** Namen werden mit `!X[name]` geprüft. Eingebaute Namen wie `constructor` gelten dadurch als vorhanden: Kurven, Orte, Marken, Personen. Bei Requisiten fehlt die Prüfung von Feldern, Zahlen, doppelten Namen und der Funktionen `bahn`, `tu`, `straenge`.
+- **Auswirkung:** ungültige Haltung oder Absturz erst beim Rendern.
+- **Lösung:** [Plan Phase 12](PHASE_12_PLAN.md) 4.5.
+
+### Q-42 Füße rutschen
+- **Ort:** `src/sets/place.ts` `castState()`, `stage()`; `src/lib/figur.ts` `gelenke()`
+- **Ursache:** Füße sind Zeichenmaße auf der Karte. Die Karte wandert beim `walk` und dreht sich zur Kamera.
+- **Messung (gerechnet, kein Bild):** 40 mm je Bild beim Gehen, 2 bis 10 cm im Stand bei schwenkender Kamera.
+- **Lösung:** feste Tritte im Raum, Plan 4.1.
+
+### Q-43 Kein Besitzerwechsel
+- **Ort:** `src/sets/requisiten.ts` `requisitPunkt()`, `src/sets/place.ts` `stage()`
+- **Ursache:** Ein Ding gehört für die ganze Einstellung einem Ort oder einer Hand. Ziele für Hand und Blick sind nur Raumpunkte und Requisiten.
+- **Lösung:** Stationen und Figurenziele, Plan 4.2 und 4.3.
