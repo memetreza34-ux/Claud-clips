@@ -164,10 +164,10 @@ test("Standard ist harter Schnitt; geplante Blende deckt lückenlos", () => {
   for (let f = 0; f < T.TOTAL; f++) { const da = w.filter((x) => f >= x.von && f < x.b && deckkraft(x, f) > 0); assert.ok(da.some((x) => deckkraft(x, f) === 1), `Lücke ${f}`); assert.equal(da.length, f >= 33 && f < 45 ? 2 : 1, `Bild ${f}`); }
   assert.deepEqual(laeufe(w, (id) => T.SHOTS[id - 1] && ["hof", "hof", "feld"][id - 1]).map((l) => l.map((x) => x.id)), [[1], [2], [3]]);
 });
-test("unmögliche Blenden sind Fehler, Blende mit Lichtwechsel ein Hinweis", () => {
+test("unmögliche Blenden sind Fehler, Blende mit Lichtwechsel ist erlaubt (Q-06 behoben)", () => {
   const p = (n, o = {}) => () => mit({}, { shots: [{}, { ab: { bild: 10 } }, { ab: { bild: 20 }, uebergang: { blende: n }, ...o }] });
   assert.throws(p(11), /drei Bilder lägen übereinander/); assert.doesNotThrow(p(10)); assert.throws(p(0), /1 bis 60/); assert.throws(() => mit({}, { shots: [{ uebergang: { blende: 8 } }] }), /vor dem ersten Bild/);
-  assert.match(p(5, { light: "night" })().hinweise.join(), /Q-06/);
+  assert.doesNotMatch(p(5, { light: "night" })().hinweise.join(), /Q-06|Blende/);
 });
 test("Schnitte im selben Ort teilen eine Bühne, das Bild wechselt genau auf dem Schnitt", () => {
   const l = laeufe(fenster([{ id: 1, a: 0, b: 40 }, { id: 2, a: 40, b: 55 }, { id: 3, a: 55, b: 90 }], () => 0), (id) => (id < 3 ? "hof" : "feld"));

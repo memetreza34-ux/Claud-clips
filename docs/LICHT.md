@@ -1,0 +1,87 @@
+# Licht und Look neuer Clips
+
+Stand Phase 10a (2026-12-23). Technisch geprüft, **noch an keinem Bild geprüft**. Code: `src/lib/look.ts`. Alte Clips laufen unverändert.
+
+## 1. Reihenfolge der Entscheidung
+
+Später gewinnt:
+
+1. **Look-Profil:** `"look": "wal"` oben im Plan. Eine Einstellung darf ein anderes nennen (`"look": "lampen"`).
+2. **Stimmung:** `light` = `day`, `warm`, `golden` oder `night`.
+3. **Sonne des Orts:** wenn der Ort in der Bibliothek eine eigene hat.
+4. **Abweichung:** `licht` an der Einstellung, darin `wechsel`.
+
+Ob ein Ort innen liegt, ändert nichts mehr. Dunkle Räume wählt man bewusst.
+Eigene Orte dürfen unter einem Look kein `ownLight`, `charLook`, `grade`, `poolLook`, `ink`, `bloom` oder `atmos` setzen. Das bricht mit einer Meldung ab.
+
+## 2. Profile
+
+| Profil | Bild | Stand |
+|---|---|---|
+| `wal` (Standard neuer Clips) | hell, kräftig, freundlich, violette Schatten, drinnen wie draußen | Lichtwerte und Nachbearbeitung aus dem Wal-Video. Himmel und Wolken je Stimmung aus der neuen Engine, denn der Wal hatte keinen gemeinsamen Himmel |
+| `lampen` | dunkler Raum, den sichtbare Lampen ausleuchten, auch auf Gesichtern | Vorschlag, nie gesehen |
+
+Beide: Belichtung 1,0, Sättigung +0,12, Bloom 0,5. Kein Dunst, kein Korn. Diese drei Regler gibt es im Plan nicht: Sie ersetzen kein Licht.
+
+## 3. Welche Entscheidung für welches Bild
+
+| Das Bild soll … | So |
+|---|---|
+| freundlich und klar sein (Wal am Kai) | `wal`, `day` oder `warm`, sonst nichts |
+| Form und Tiefe zeigen | Sonne von der Seite: `sonne: [60, 30]`. Über 105° liegt alles flach im Licht |
+| Abend, Abschied, Pointe mit langem Schatten | `golden`, `sonne: [40, 12]` |
+| bedrohlich wirken (Ratten im Keller) | `look: "lampen"`, `night`, eine sichtbare Lampe am Ort |
+| eine Figur in den Schatten stellen | `figur: {"schattenhell": 0.52}` (Wert aus dem Ratten-Amt; Profil: 0,82–0,88) |
+| eine Figur insgesamt dunkler zeigen | `figur: {"hell": 0.8}`. `staerke` allein ändert Figuren nicht |
+| Vorn und hinten trennen | zuerst Farbe und Licht am Ort, dann `dunst: {"ab": 12, "bis": 60, "max": 0.3}` |
+| eine Wendung zeigen (Strom fällt aus) | `wechsel` am Ereignis |
+
+Kontrast entsteht durch `schattenhell` unter 1, nicht durch weniger Licht. Weiße Köpfe bleiben weiß: Die hellste Farbe einer Figur unter Lampen ist begrenzt.
+
+## 4. Im Plan
+
+```json
+{
+  "fassung": 2, "look": "wal",
+  "ereignisse": { "stromweg": { "ab": { "zeile": 0, "wort": "los" } } },
+  "shots": [
+    { "place": "kueche", "light": "warm", "zweck": "alles gut",
+      "licht": { "sonne": [60, 30], "wechsel": [{ "ab": "stromweg", "dauer": 6, "auf": "night", "look": "lampen" }] } },
+    { "weiter": true, "place": "kueche", "ab": { "zeile": 1 }, "zweck": "Reaktion, Licht bleibt dunkel" },
+    { "place": "kueche", "ab": { "zeile": 2 }, "light": "night", "look": "lampen", "zweck": "Figur im Schatten", "licht": { "figur": { "schattenhell": 0.52 } } }
+  ]
+}
+```
+
+| Feld in `licht` | Bedeutung | Bereich |
+|---|---|---|
+| `sonne` | [Seite, Höhe] in Grad. 0 = Gegenlicht, 90 = rechts, -90 = links, 180 = hinter der Kamera | -180–180, 3–88 |
+| `staerke`, `schattenhell` | Hauptlicht und Schatten der Welt, 1 = Profil | 0,1–2 und 0,1–3 |
+| `lampen` | Lampen auf Wänden und Dingen | 0–4 |
+| `dunst` | `ab`, `bis` in Metern, `max` als Anteil | |
+| `figur` | `hell` 0,3–1,2 · `schattenhell` 0,2–1 · `verlauf` 0–4 · `lampen` 0–2 · `wirft` ja/nein | |
+| `wechsel` | Liste: `ab`, dazu `dauer` oder `bis`, dann `auf` (Stimmung), `look` oder Werte von oben | |
+
+- Die Sonne richtet sich nach der **ersten** Einstellung am Ort. Fahrten und Schnitte bewegen sie nicht.
+- Licht ändert sich nur an einem Schnitt mit neuer Angabe oder in einem `wechsel`.
+- Mit `weiter` läuft das Licht durch.
+- Falsche Namen, Zahlen außerhalb des Bereichs und überlappende Wechsel brechen ab. Es wird nichts still angepasst.
+- Hinweis bei Sonnensprung am Schnitt: Ist er Absicht, `"bewusst": ["licht"]`.
+- `node scripts/export_shots.mjs <name>` zeigt unter `regie.licht`, was gilt.
+
+## 5. Technik: jede Zeichenfläche hat ihr eigenes Licht
+
+Bei einer Blende laufen zwei Bühnen gleichzeitig. Früher schrieben beide in dieselben Lichtwerte, die spätere gewann (Q-06).
+Jetzt meldet `CodeShort` jede Zeichenfläche mit `eigenesLicht(renderer)` an. three.js hält Materialwerte ohnehin je Renderer getrennt und übergibt ihn an `onBeforeCompile`.
+Gemeinsame Materialien und Zwischenspeicher bleiben deshalb nutzbar. Es gibt keine Kopien und keinen neuen Shader je Bild.
+
+Regel für neue Materialien: Lichtwerte nur über `satzVon(renderer)` binden, nie direkt `TONE` oder `CHAR`.
+
+## 6. Grenzen
+
+- Alte Clips mit Blenden behalten den Fehler Q-06, damit ihr Bild gleich bleibt.
+- Orte der Bibliothek reagieren nicht auf die Stimmung: Ein gemaltes helles Fenster bleibt nachts hell.
+- `wirft`: Figuren sind flache Karten. Bei Sonne von der Seite ist ihr Schatten schmal.
+- Kontaktschatten sind in jedem Profil gleich stark. Lampen werfen keine Schatten.
+- Während eines Sonnenwechsels springt die gemalte Schattenseite runder Teile in Stufen von 45°.
+- `kueche`, `schwimmbad` und `buehne` geben eine Sonne über 105° an. Gerechnet wird wie bisher mit 105°, jetzt mit Hinweis.

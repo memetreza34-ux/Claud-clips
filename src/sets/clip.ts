@@ -6,6 +6,7 @@ import { OwnSet } from "../lib/CodeShort";
 import { ShotCam, ShotRow, camOf, dofOf } from "../lib/room";
 import { Bild, Fahrt, fahrt, kameras } from "../lib/kamera";
 import type { Regie } from "../lib/regie";
+import { lichtplan } from "../lib/look";
 import { CAST, KOERPER, Plan, PlaceDef, PlaceWorld, Timing, koerperpunkt, shotCam } from "./place";
 import { LIBRARY } from "./index";
 
@@ -108,7 +109,13 @@ export const librarySets = (plan: Plan, T: Timing, PSHOTS: ShotRow[], opts: Clip
   const SETS: Record<number, OwnSet> = Object.fromEntries(PSHOTS.map((s, i) => [s.id, make[plan.shots[i].place]]));
   /** old plans: every change of place crossfades. A Regieplan names its crossfades itself (T.BLENDEN), the default is a cut. */
   const XF = new Set(T.fassung === 2 ? [] : PSHOTS.filter((s, i) => i > 0 && plan.shots[i].place !== plan.shots[i - 1].place).map((s) => s.id));
-  return { SETS, XF };
+  /** Look und Licht für CodeShort (`look={LOOK}`), undefined ohne "look" im Plan */
+  const LOOK = T.fassung === 2 ? lichtplan(plan, T as unknown as Regie) : undefined;
+  if (LOOK) for (const key of new Set(plan.shots.map((s) => s.place))) {
+    const sun = own[key] ? undefined : places[key].sun;
+    if (sun && Math.abs(sun[0]) > 105 && plan.shots.some((s, i) => s.place === key && T.QUELLE![i] === i + 1 && !s.licht?.sonne)) (T as unknown as Regie).hinweise.push(`Ort ${key}: Die Bibliothek nennt ${sun[0]}° für die Sonne, gerechnet wird wie bisher mit 105°. Anders: licht.sonne in der Einstellung`);
+  }
+  return { SETS, XF, LOOK };
 };
 
 /** a library place with something added for one clip: more geometry, a gag in tick, extra angles or marks */

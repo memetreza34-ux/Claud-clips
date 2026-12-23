@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { Outfit, Expr, ArmPose, Hold, FrontOpts, Pen, bodyFront, lastHands } from "../videos/pigeon/toon";
 import { SU } from "../videos/pigeon/cast";
 import type { Schritt } from "../lib/kamera";
+import type { SzenenLicht } from "../lib/look";
 import {
   RoomWorld, ShotCam, ShotRow, Stage, V3, LEAD, LiveCanvas, blinkAt, contact, personAt, q, clamp01,
 } from "../lib/room";
@@ -59,7 +60,7 @@ export type CastPlan = {
 };
 export type ShotPlan = {
   /** lines, cam, beats, punch, kick: plans without "fassung". Fassung 2 (docs/REGIE.md) uses kamera, weiter, motive. */
-  lines?: number[]; kamera?: Schritt[]; weiter?: boolean; motive?: string[]; bewusst?: string[]; blick?: Record<string, string>; place: string; light?: ShotRow["light"]; mood?: string; ambience?: string;
+  lines?: number[]; kamera?: Schritt[]; weiter?: boolean; motive?: string[]; bewusst?: string[]; look?: string; licht?: SzenenLicht; blick?: Record<string, string>; place: string; light?: ShotRow["light"]; mood?: string; ambience?: string;
   /** camera: angle names; "angle@Wort" moves there on that word, "|cut" or "|whip" instead of a glide */
   cam?: string[];
   /** false: no automatic beat moves (a shot whose framing must stay, e.g. following a fall) */
@@ -74,7 +75,7 @@ export type ShotPlan = {
   /** text on the place's boards, e.g. {"tafel": "WARUM?"} */
   text?: Record<string, string>;
 };
-export type Plan = { fassung?: number; people?: Record<string, Outfit>; shots: ShotPlan[] };
+export type Plan = { fassung?: number; /** Look-Profil, docs/LICHT.md */ look?: string; people?: Record<string, Outfit>; shots: ShotPlan[] };
 export type Timing = {
   beat: (id: number, w: string, nth?: number) => number; A: (id: number) => number; B: (id: number) => number;
   /** phrase / word start frames in a shot (camera beat moves land on them) */

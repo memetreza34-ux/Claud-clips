@@ -65,7 +65,7 @@ def voice_paragraphs(script: Path) -> list[list[int]]:
     return groups
 
 
-PLATZHALTER = {"fassung": 2, "szenen": {}, "ereignisse": {}, "shots": [{"place": "labor", "light": "warm", "kamera": [{"von": "weit"}]}]}
+PLATZHALTER = {"fassung": 2, "look": "wal", "szenen": {}, "ereignisse": {}, "shots": [{"place": "labor", "light": "warm", "kamera": [{"von": "weit"}]}]}
 NOTIZ = {"Funktion": "zweck", "Handlung": "handlung", "Vorher": "vorher", "Nachher": "nachher", "Blick": "schwerpunkt", "Bild zum Ton": "bildton",
          "Reaktion": "reaktion", "Anschluss": "anschluss", "Frage": "frage"}
 
@@ -92,7 +92,7 @@ def regieplan(name: str, proj: Path, lines: list[dict], old: dict, long: bool) -
             if [z for g in gruppen for z in g] != list(range(len(lines))):
                 gruppen = [[i] for i in range(len(lines))]
             szenen = [("", g, {}) for g in gruppen]
-        plan = {"fassung": 2, "szenen": namen, "ereignisse": {}, "shots": shots}
+        plan = {"fassung": 2, "look": "wal", "szenen": namen, "ereignisse": {}, "shots": shots}
         letzte, still = -1, 0
         for i, (_, z, notiz) in enumerate(szenen, 1):
             if z:
@@ -192,20 +192,20 @@ import {{ librarySets }} from "../../sets/clip";
 import {{ Plan }} from "../../sets/place";
 import {{ PSHOTS, T }} from "./shots";
 
-export const {{ SETS }} = librarySets(plan as unknown as Plan, T, PSHOTS);
+export const {{ SETS, LOOK }} = librarySets(plan as unknown as Plan, T, PSHOTS);
 ''')
     write(src / f"{comp}.tsx", f'''// "{a.title or name}" ({fmt}, {w}x{h}), built entirely in code on src/lib/CodeShort.tsx.
 import React from "react";
 import mix from "../../../projects/{name}/audio/mix.wav";
 import {{ CodeShort }} from "../../lib/CodeShort";
 import {{ BLENDEN, PSHOTS, TOTAL, spoken }} from "./shots";
-import {{ SETS }} from "./sets";
+import {{ LOOK, SETS }} from "./sets";
 
 export const {comp.upper()}_FRAMES = TOTAL;
 /** frames of white flashes (big hits) and of the orange afterglow; fill in from the shot plan */
 const FLASHES: number[] = [];
 export const {comp}: React.FC = () => (
-  <CodeShort shots={{PSHOTS}} sets={{SETS}} blenden={{BLENDEN}} audio={{mix}} words={{spoken}} captions="{fmt}" flashes={{FLASHES}} />
+  <CodeShort shots={{PSHOTS}} sets={{SETS}} look={{LOOK}} blenden={{BLENDEN}} audio={{mix}} words={{spoken}} captions="{fmt}" flashes={{FLASHES}} />
 );
 ''')
 

@@ -29,17 +29,17 @@ schreib("voice/words.json", words);
 
 test("--shots legt eine Einstellung je Szene an, auch die stille am Ende, und lässt einen bearbeiteten Plan in Ruhe", () => {
   assert.match(gut(los("python3", "scripts/new_short.py", "probeclip", "--shots")), /3 Einstellungen, eine je Szene/);
-  const p = lies("shots.json"); assert.deepEqual(p.shots.map((s) => s.ab), [undefined, { zeile: 2 }, { zeile: 2, ende: true, plus: 0 }]); assert.deepEqual(p.szenen["1"], { zeilen: [0, 1], zweck: "Aufbau" });
+  const p = lies("shots.json"); assert.deepEqual(p.shots.map((s) => s.ab), [undefined, { zeile: 2 }, { zeile: 2, ende: true, plus: 0 }]); assert.equal(p.look, "wal"); assert.deepEqual(p.szenen["1"], { zeilen: [0, 1], zweck: "Aufbau" });
   p.shots[0].notiz = "von Hand"; schreib("shots.json", p); gut(los("python3", "scripts/new_short.py", "probeclip", "--shots")); assert.deepEqual(lies("shots.json"), p);
 });
 
 const PLAN = {
-  fassung: 2, vorlauf: 6, ende: { nach: "faellt", plus: 90 }, ereignisse: { faellt: { ab: { zeile: 2, wort: "fällt" }, dauer: 30, treffer: true, ton: { sfx: "thud" } }, schaut: { ab: { nach: "faellt", plus: 15 }, dauer: 10 } },
+  fassung: 2, look: "wal", vorlauf: 6, ende: { nach: "faellt", plus: 90 }, ereignisse: { faellt: { ab: { zeile: 2, wort: "fällt" }, dauer: 30, treffer: true, ton: { sfx: "thud" } }, schaut: { ab: { nach: "faellt", plus: 15 }, dauer: 10 } },
   shots: [
     { place: "labor", zweck: "Ort", kamera: [{ von: "pult" }, { vor: 0.3, ab: { zeile: 1 }, dauer: 40 }], motive: ["chef.kopf"], fx: { toast: "@faellt" }, cast: [{ who: "chef", at: "pult", on: [{ word: "@schaut", expr: "shock" }] }] },
     { ab: { zeile: 2, wort: "das" }, place: "labor", weiter: true, kamera: [{ von: "kante" }] },
     { ab: "schaut", place: "labor", weiter: true, kamera: [{ von: { pos: [0, 1.5, 3], look: "chef.kopf", fov: 30 } }, { stoss: 0.5 }], motive: ["chef.kopf"] },
-    { ab: { nach: "faellt", plus: 60 }, place: "kueche", zweck: "Ausklang", kamera: [{ von: { pos: [0, 1.4, 2.4], look: [0, 1, -1], fov: 40 } }], uebergang: { blende: 10 } },
+    { ab: { nach: "faellt", plus: 60 }, place: "kueche", light: "night", look: "lampen", licht: { figur: { hell: 0.9 }, wechsel: [{ ab: { nach: "faellt", plus: 65 }, dauer: 15, auf: "warm" }] }, zweck: "Ausklang", kamera: [{ von: { pos: [0, 1.4, 2.4], look: [0, 1, -1], fov: 40 } }], uebergang: { blende: 10 } },
   ],
 };
 const lade = async (f) => (await import(pathToFileURL(path.join(D, "scripts", f)).href));
@@ -71,6 +71,13 @@ test("Wirkung der Bühne läuft über den Schnitt weiter und trifft ihr Ereignis
   const { laden } = await lade("ts_bundle.mjs"), { SETS } = await laden('export { SETS } from "./src/videos/probeclip/sets.ts";'), w = SETS[1].make({});
   assert.deepEqual([1, 2, 3].map((id) => w.effectAt(id, "toast")), [120, 120, 120]); assert.deepEqual([164, 165].map((f) => w.castAt(2, f, 0).expr), ["neutral", "shock"]); assert.equal(w.castAt(3, 170, 0).expr, "shock");
 });
+test("Look aus dem Plan kommt im Export, in LOOK und in der gebauten Bühne an", async () => {
+  const e = JSON.parse(gut(los("node", "scripts/export_shots.mjs", "probeclip"))); assert.equal(e.regie.licht.look, "wal"); assert.deepEqual(e.regie.licht.einstellungen.map((x) => [x.id, x.look, x.light, x.wechsel]), [[1, "wal", "warm", []], [4, "lampen", "night", [[215, 230]]]]);
+  const { laden } = await lade("ts_bundle.mjs"), { SETS, LOOK, eigenesLicht, THREE } = await laden('export { SETS, LOOK } from "./src/videos/probeclip/sets.ts"; export { eigenesLicht } from "./src/videos/pigeon/cardshade.ts"; export * as THREE from "three";');
+  const an = (id, f) => { const s = eigenesLicht({}), w = SETS[id].make({}); w.beleuchten(s, LOOK); assert.equal(w.inside, true); w.update(id, f, new THREE.PerspectiveCamera(40, 9 / 16), new THREE.Scene()); return [s.TONE.uLitCol.value.toArray(), s.TONE.uLampK.value, +s.KARTE.uGain.value.toFixed(4)]; };
+  assert.deepEqual(an(1, 0), [[1.62, 1.3, 0.98], 1, 1.03]); assert.deepEqual(an(3, 200), an(1, 0)); assert.deepEqual(an(4, 210), [[1, 0.82, 0.62], 1.3, 0.927]); assert.deepEqual(an(4, 235)[0], [0.82, 0.6, 0.38]);
+  const p = structuredClone(PLAN); p.look = "walfisch"; p.shots[0].licht = { bloom: 3 }; schreib("shots.json", p); const r = los("node", "scripts/export_shots.mjs", "probeclip"); assert.equal(r.status, 1); assert.match(r.stderr, /look „walfisch“ gibt es nicht/); assert.match(r.stderr, /Feld „bloom“/); schreib("shots.json", PLAN);
+});
 test("kamera_pruefen und code_check sehen den Plan", () => {
   const k = JSON.parse(gut(los("node", "scripts/kamera_pruefen.mjs", "probeclip", "--json"))); assert.equal(k.bilder, 240); assert.equal(k.motive, 2); assert.ok(k.offen.some((x) => /Verdeckung/.test(x)));
   const falsch = structuredClone(PLAN); falsch.shots[2].kamera = [{ von: { pos: [0, 1.5, 3], look: [0, 1.5, 9], fov: 30 } }]; schreib("shots.json", falsch);
@@ -82,4 +89,4 @@ test("Fehler im Plan halten Export und code_check an", () => {
   const r = los("node", "scripts/export_shots.mjs", "probeclip"); assert.equal(r.status, 1); assert.match(r.stderr, /Einstellung 1, Kamera: Winkel „gibtsnicht“/); assert.match(r.stderr, /Einstellung 2, Kamera: .*Blickpunkt/);
   const c = los("python3", "scripts/code_check.py", "probeclip"); assert.equal(c.status, 1); assert.match(c.stdout, /gibtsnicht/); schreib("shots.json", PLAN);
 });
-test("die erzeugten Dateien bestehen die Typprüfung", () => { gut(los(process.execPath, "node_modules/typescript/bin/tsc", "--noEmit", "-p", ".")); assert.match(readFileSync(path.join(D, "src/videos/probeclip/ProbeclipShort.tsx"), "utf8"), /blenden=\{BLENDEN\}/); });
+test("die erzeugten Dateien bestehen die Typprüfung", () => { gut(los(process.execPath, "node_modules/typescript/bin/tsc", "--noEmit", "-p", ".")); assert.match(readFileSync(path.join(D, "src/videos/probeclip/ProbeclipShort.tsx"), "utf8"), /look=\{LOOK\} blenden=\{BLENDEN\}/); });

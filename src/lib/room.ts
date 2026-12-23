@@ -7,12 +7,13 @@
 // where per frame from stage().
 import * as THREE from "three";
 import type { AtmosLook } from "./atmos";
+import type { LichtPlan } from "./look";
 import { Batch, quad, boxGeo, V } from "../videos/pigeon/build";
 import { Pen, fxContact } from "../videos/pigeon/toon";
-import { LIGHTS, LOOK, LightPreset } from "../videos/pigeon/lights";
+import { LIGHTS, LOOK, LightPreset, type WorldLook } from "../videos/pigeon/lights";
 import { cloudHD, ctex } from "../videos/pigeon/paint";
 
-const LOOK_NIGHT = {
+export const LOOK_NIGHT = {
   sky: { c: ["#1d2c5e", "#162450", "#111c42", "#0c1535", "#080e28"], e: [0, 4, 12, 24, 45] },
   water: { near: "#0c2548", mid: "#133a6e", far: "#1a4a82", crest: "#4da2c8", trough: "#081832", glint: "#dce8ff", shade: [0.32, 0.36, 0.62] as [number, number, number] },
   cloud: { lit: "#4c5c94", mid: "#354173", shade: "#222952" },
@@ -38,16 +39,17 @@ const WARM: LightPreset = { ...LIGHTS.day, az: 70, el: 24, lit: [1.7, 1.32, 0.96
 const lightOf = (l: "day" | "golden" | "night" | "warm") => (l === "golden" ? EVENING : l === "night" ? NIGHT : l === "warm" ? WARM : LIGHTS.day);
 /** interiors (no sky dome): the reference's rooms are dark and rich, lit by lamps you can see. Deeper shade, a warm but
  *  lower key so the lamp pools read, characters a touch darker (look probe 2026-12-09). Exteriors keep the presets above. */
-const INSIDE: Record<ShotRow["light"], LightPreset> = {
+export const INSIDE: Record<ShotRow["light"], LightPreset> = {
   day: { ...WARM, az: 60, el: 30, lit: [1.3, 1.12, 0.9], shade: [0.13, 0.13, 0.25], lift: [0.02, 0.02, 0.06], charTint: [1.0, 0.93, 0.84], charShade: 0.8 },
   warm: { ...WARM, el: 30, lit: [0.82, 0.6, 0.38], shade: [0.1, 0.075, 0.13], lift: [0.01, 0.01, 0.04], charTint: [1.0, 0.89, 0.76], charShade: 0.78 },
   golden: { ...EVENING, lit: [1.35, 0.92, 0.58], shade: [0.11, 0.09, 0.22], lift: [0.02, 0.02, 0.07], charTint: [1.0, 0.85, 0.7], charShade: 0.78 },
   night: { ...NIGHT, lit: [1.0, 0.82, 0.62], shade: [0.07, 0.09, 0.24], lift: [0.01, 0.02, 0.07], charShade: 0.76 },
 };
 /** practical lamps in rooms: stronger, so their pools carry the light */
-const LAMP_INSIDE = 1.3;
+export const LAMP_INSIDE = 1.3;
 export const isNight = (SH: ShotRow[], id: number) => SH[id - 1].light === "night";
-import { TONE, CHAR, untone } from "../videos/pigeon/shade";
+import { TONE as TONE_ALLE, CHAR as CHAR_ALLE, untone, type LichtSatz } from "../videos/pigeon/shade";
+import { CARD_K } from "../videos/pigeon/cardshade";
 import { NOINK } from "../videos/pigeon/ink";
 import { Pool, Actor, Fx, Place, FxPlace } from "../videos/pigeon/cast";
 export type ShotRow = { id: number; a: number; b: number; light: "day" | "golden" | "night" | "warm" };
@@ -308,7 +310,11 @@ type SkyRig = {
   clouds: THREE.Mesh[];
   cloudMaps: Record<"day" | "golden" | "night", THREE.Texture[]>;
   showSun: boolean | ((id: number) => boolean);
+  /** der Ort bestimmt selbst, wann die Sonnenscheibe zu sehen ist */ eigeneSonne: boolean;
 };
+
+/** auf dem kürzesten Weg von a nach b */
+const drehe = (a: THREE.Vector3, b: THREE.Vector3, u: number) => (u <= 0 ? a : u >= 1 ? b : a.applyQuaternion(new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(a, b), u)).normalize());
 
 // ---------------- world ----------------
 export abstract class RoomWorld {
@@ -382,7 +388,7 @@ export abstract class RoomWorld {
         clouds.push(m); R.add(m);
       }
     }
-    this.skyRig = { dome, mat, sunDisc, sunHalo, clouds, cloudMaps, showSun: opts.showSun ?? ((id) => this.PSHOTS[id - 1]?.light === "golden") };
+    this.skyRig = { dome, mat, sunDisc, sunHalo, clouds, cloudMaps, showSun: opts.showSun ?? ((id) => this.PSHOTS[id - 1]?.light === "golden"), eigeneSonne: opts.showSun !== undefined };
     if (!this.fog) this.setFog(opts.fogNear ?? 14, opts.fogFar ?? 140);
   }
   /** floating dust in the light (interiors) */
@@ -394,6 +400,29 @@ export abstract class RoomWorld {
   /** a set's own light on top of the preset (brighter, less saturated rooms) */
   protected ownLight: Partial<LightPreset> | null = null;
   private lightFor(l: ShotRow["light"]) { const L = this.inside ? INSIDE[l] : lightOf(l); return this.ownLight ? { ...L, ...this.ownLight } : L; }
+
+  /** Lichtwerte dieser Welt. Ohne eigenesLicht() (alte Clips) die gemeinsamen. */
+  private satz: Pick<LichtSatz, "TONE" | "CHAR"> & Partial<LichtSatz> = { TONE: TONE_ALLE, CHAR: CHAR_ALLE };
+  private lichtplan: LichtPlan | null = null;
+  /** Neue Clips (CodeShort): eigener Lichtsatz der Zeichenfläche, dazu der Lichtplan (src/lib/look.ts). Mit Lichtplan gelten nur Profil,
+   *  Sonne des Orts und Plan. Alte Schalter am Ort wären eine zweite, unsichtbare Entscheidung und werden deshalb abgewiesen. */
+  beleuchten(satz: LichtSatz, plan?: LichtPlan) {
+    if (plan) {
+      const w = this as unknown as Record<string, unknown>, alt = ["ownLight", "charLook", "grade", "poolLook", "ink", "bloom", "atmos"].filter((k) => w[k] !== undefined && w[k] !== null);
+      if (alt.length) throw new Error(`Look „${plan.look}“: Der Ort setzt selbst ${alt.join(", ")}. Mit Look-Profil gehört das in den Plan („licht“, docs/LICHT.md)`);
+    }
+    this.satz = satz; this.lichtplan = plan ?? null;
+  }
+  private winkelSonne(id: number, azDeg: number, elDeg: number) {
+    const c = this.camAt(id, this.PSHOTS[id - 1].a), fw = V(c.look[0] - c.pos[0], 0, c.look[2] - c.pos[2]).normalize(), rt = V(-fw.z, 0, fw.x), az = rad(azDeg), el = rad(elDeg);
+    return fw.multiplyScalar(Math.cos(az)).addScaledVector(rt, Math.sin(az)).multiplyScalar(Math.cos(el)).setY(Math.sin(el)).normalize();
+  }
+  /** Richtung zur Sonne nach Lichtplan. Achse ist immer die erste Einstellung am Ort, nie die laufende Kamera. */
+  private planSonne(S: { winkel: [number, number]; fest: boolean }, achse: number) {
+    // shotSun() trägt seinen Standard selbst in sunCache ein; vom Ort stammt die Sonne nur, wenn sie anders gesetzt wurde
+    return !S.fest && this.sunCache.has(achse) && !this.standardSonne.has(achse) ? this.sunCache.get(achse)!.clone() : this.winkelSonne(achse, ...S.winkel);
+  }
+  private standardSonne = new Set<number>();
 
   constructor(protected camAt: (id: number, f: number) => Cam, protected PSHOTS: ShotRow[]) {
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(3072, 3072);
@@ -416,14 +445,16 @@ export abstract class RoomWorld {
       const az = rad(sh.light === "golden" ? 15 : sh.light === "night" ? -35 : sh.light === "warm" ? 65 : L.az);
       const el = rad(sh.light === "golden" ? 9 : sh.light === "night" ? 28 : L.el);
       s = fw.multiplyScalar(Math.cos(az)).addScaledVector(rt, Math.sin(az)).multiplyScalar(Math.cos(el)).setY(Math.sin(el)).normalize();
-      this.sunCache.set(id, s);
+      this.sunCache.set(id, s); this.standardSonne.add(id);
     }
     return s;
   }
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
-    const sh = this.PSHOTS[id - 1], L = this.lightFor(sh.light), K = lookOf(sh.light);
-    TONE.uLampK.value = this.inside ? LAMP_INSIDE : 1;
+    const sh = this.PSHOTS[id - 1], { TONE, CHAR, KARTE } = this.satz, P = this.lichtplan?.stand(id, f), Z = P?.z;
+    const L = Z ? Z.licht : this.lightFor(sh.light), K: Pick<WorldLook, "sky" | "bounce" | "sat"> = Z ? { sky: Z.himmel, bounce: Z.bounce, sat: Z.sat } : lookOf(sh.light);
+    TONE.uLampK.value = Z ? Z.lampen : this.inside ? LAMP_INSIDE : 1;
+    if (Z && KARTE) { KARTE.uFigLampe.value = Z.figurLampen; KARTE.uGain.value = CARD_K.uGain.value * Z.figurHell; }
     const c = this.camAt(id, f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
     cam.fov = c.fov; cam.near = 0.12; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
@@ -439,7 +470,7 @@ export abstract class RoomWorld {
     } else {
       this.whipVel = [0, 0];
     }
-    const focus = V(...c.look), dist = cam.position.distanceTo(focus), sunDir = this.shotSun(id);
+    const focus = V(...c.look), dist = cam.position.distanceTo(focus), sunDir = P ? drehe(this.planSonne(P.von, P.achse), this.planSonne(P.nach, P.achse), P.u) : this.shotSun(id);
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
     this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI;
     let Rr = THREE.MathUtils.clamp(dist * 1.15 + 4, 7, 36);
@@ -466,7 +497,8 @@ export abstract class RoomWorld {
       const e = K.sky.e.map((deg) => THREE.MathUtils.degToRad(deg));
       su.e.value.set(e[1], e[2], e[3], e[4]);
       this.skyRig.dome.position.copy(cam.position);
-      const showSun = typeof this.skyRig.showSun === "function" ? this.skyRig.showSun(id) : this.skyRig.showSun;
+      const scheibe = Z && !this.skyRig.eigeneSonne ? Z.scheibe : 1;
+      const showSun = Z && !this.skyRig.eigeneSonne ? scheibe > 0 : typeof this.skyRig.showSun === "function" ? this.skyRig.showSun(id) : this.skyRig.showSun;
       this.skyRig.sunDisc.visible = this.skyRig.sunHalo.visible = showSun;
       if (showSun) {
         this.skyRig.sunDisc.position.copy(cam.position).addScaledVector(sunDir, 900);
@@ -474,12 +506,14 @@ export abstract class RoomWorld {
         this.skyRig.sunHalo.position.copy(this.skyRig.sunDisc.position);
         this.skyRig.sunHalo.scale.setScalar(2 * 900 * Math.tan(THREE.MathUtils.degToRad(24)));
         (this.skyRig.sunHalo.material as THREE.SpriteMaterial).color.set(L.sunDisc === "#000000" ? "#fff0cc" : L.sunDisc).multiplyScalar(1.3);
+        for (const s of [this.skyRig.sunDisc, this.skyRig.sunHalo]) (s.material as THREE.SpriteMaterial).opacity = scheibe;
       }
-      const cSet = sh.light === "golden" ? this.skyRig.cloudMaps.golden : sh.light === "night" ? this.skyRig.cloudMaps.night : this.skyRig.cloudMaps.day;
+      const cSet = Z ? this.skyRig.cloudMaps[Z.wolken] : sh.light === "golden" ? this.skyRig.cloudMaps.golden : sh.light === "night" ? this.skyRig.cloudMaps.night : this.skyRig.cloudMaps.day;
       for (let i = 0; i < this.skyRig.clouds.length; i++) {
         const m = this.skyRig.clouds[i], mat = m.material as THREE.MeshBasicMaterial;
         m.lookAt(cam.position.x, m.position.y, cam.position.z);
         mat.map = cSet[i % 4];
+        if (Z) mat.opacity = Z.wolkenDeckung;
       }
     }
     if (this.fog) {
@@ -515,7 +549,7 @@ export abstract class RoomWorld {
       const ph = 6.28 * hashOf(p.key.split("|")[0] + ai);
       a.mesh.rotation.set(0, Math.atan2(cam.position.x - p.x, cam.position.z - p.z), (p.roll ?? 0) + 0.006 * Math.sin(f / 29 + ph));
       a.mesh.scale.set(p.mirror ? -s : s, s * (1 + 0.004 * Math.sin(f / 16 + ph)), s);
-      a.mesh.castShadow = L.actorShadow || sh.light === "golden";
+      a.mesh.castShadow = L.actorShadow || (!Z && sh.light === "golden");
       used.push(a);
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = false;

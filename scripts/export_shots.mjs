@@ -2,7 +2,7 @@
 //
 // usage: node scripts/export_shots.mjs <name> [ziel.json]     (ohne Ziel: Ausgabe auf stdout)
 // Ergebnis: {"clip", "total", "shots": [{"id", "a", "b"}], "xfade": [[a, b], ...] | null}; xfade null = nicht bestimmbar.
-// Clips mit Regieplan (docs/REGIE.md) zusätzlich: "regie": {vorlauf, ende_sprache, ereignisse, toene, hinweise}. Hier wird auch die
+// Clips mit Regieplan (docs/REGIE.md) zusätzlich: "regie": {vorlauf, ende_sprache, ereignisse, toene, hinweise, licht}. Hier wird auch die
 // Kamera jeder Einstellung aufgebaut, ein Fehler im Plan hält also schon den Export an.
 // Fehlt etwas oder passt es nicht zusammen: Meldung, Ende mit 1, und es wird nichts geschrieben.
 import { spawnSync } from "node:child_process";
@@ -36,10 +36,10 @@ export const einstellungen = async (name, o = {}) => {
   const mangel = pruefen(S.PSHOTS, total);
   if (mangel.length) throw new Error(mangel.join("; "));
   if (S.T?.fassung === 2) {
-    if (existsSync(path.join(ROOT, dir, "sets.ts"))) S = await laden(`export * from "./${dir}/shots.ts"; import "./${dir}/sets.ts";`, o);
+    if (existsSync(path.join(ROOT, dir, "sets.ts"))) S = await laden(`export * from "./${dir}/shots.ts"; export * as SETZT from "./${dir}/sets.ts";`, o);
     const T = S.T, shots = S.PSHOTS.map(({ id, a, b }) => ({ id, a, b }));
     return { clip: name, total, shots, xfade: shots.filter((s) => T.BLENDEN[s.id]).map((s) => [s.a - T.BLENDEN[s.id], s.a]),
-      regie: { vorlauf: T.VORLAUF, ende_sprache: T.SPRACHENDE, ereignisse: T.EREIGNISSE, toene: T.TOENE, hinweise: [...new Set(T.hinweise)] } };
+      regie: { vorlauf: T.VORLAUF, ende_sprache: T.SPRACHENDE, ereignisse: T.EREIGNISSE, toene: T.TOENE, hinweise: [...new Set(T.hinweise)], ...(S.SETZT?.LOOK ? { licht: { look: S.SETZT.LOOK.look, einstellungen: S.SETZT.LOOK.protokoll } } : {}) } };
   }
   let XF = S.XF, hinweis;
   if (!XF && existsSync(path.join(ROOT, dir, "sets.ts"))) {

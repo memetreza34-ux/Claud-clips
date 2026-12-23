@@ -17,6 +17,15 @@ export const CHAR = {
   uBodyGrad: { value: 0.2 }, uSideTint: { value: new THREE.Vector3(0.92, 0.9, 0.96) },
 };
 
+/** Licht je Zeichenfläche (Q-06). three.js führt Materialwerte pro Renderer getrennt und nennt onBeforeCompile den Renderer: Wer hier
+ *  angemeldet ist (eigenesLicht in cardshade.ts), bindet seinen eigenen Satz, auch an gemeinsam benutzte Materialien. Alle anderen
+ *  (alte Clips) teilen sich weiter TONE und CHAR. */
+export type LichtSatz = { TONE: typeof TONE; CHAR: typeof CHAR; KARTE: Record<string, { value: number }> };
+export const SAETZE = new WeakMap<object, LichtSatz>();
+/** Renderer, die schon ein Material mit dem gemeinsamen Licht übersetzt haben: für eine Anmeldung ist es dann zu spät */
+export const GEMEINSAM = new WeakSet<object>();
+export const satzVon = (renderer: object) => { const s = SAETZE.get(renderer); if (!s) GEMEINSAM.add(renderer); return s; };
+
 // directional light 0 = the sun = the only shadow caster (three sorts shadow-casting lights first). Only the
 // UNROLLED index 0 compiles the shadow block, so sunVis is written once.
 export const LFB = THREE.ShaderChunk.lights_fragment_begin
@@ -63,8 +72,8 @@ const DECL = "#include <common>\nuniform vec3 uLitCol; uniform vec3 uShadeCol; u
 
 /** Lambert (or Phong: its specular term is kept, masked by the shadow) -> two-tone. Call once per material. */
 export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMaterial>(m: T, liftK = 1): T {
-  m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, TONE);
+  m.onBeforeCompile = (sh, renderer) => {
+    Object.assign(sh.uniforms, satzVon(renderer)?.TONE ?? TONE);
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", DECL + `\n#define LIFT_K ${liftK.toFixed(3)}`)
       .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)

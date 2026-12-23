@@ -21,10 +21,14 @@ import { Kit } from "../videos/pigeon/build";
 import { loadProps, loadModels } from "../videos/pigeon/props";
 import { Captions } from "./Captions";
 import { ShotRow } from "./room";
+import { eigenesLicht } from "../videos/pigeon/cardshade";
+import type { LichtSatz } from "../videos/pigeon/shade";
+import { nachbearbeiten, type LichtPlan } from "./look";
 import { FADE, aktuell, deckkraft, fenster, laeufe, type Fenster } from "./schnitt";
 
 type World = { root: THREE.Object3D; whipVel?: [number, number]; inside?: boolean; grade?: GradeParams; poolLook?: PoolLook; atmos?: AtmosLook | ((id: number, f: number) => AtmosLook | undefined);
-  /** per-world look overrides: thinner ink in rooms, a softer bloom */ ink?: InkOptions; bloom?: number; update: (id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) => THREE.Vector3 };
+  /** per-world look overrides: thinner ink in rooms, a softer bloom */ ink?: InkOptions; bloom?: number;
+  /** eigener Lichtsatz und Lichtplan (RoomWorld), nur in neuen Clips */ beleuchten?: (satz: LichtSatz, plan?: LichtPlan) => void; update: (id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) => THREE.Vector3 };
 type Dof = (id: number, f: number) => { cInf: number; focus?: (f: number) => [number, number, number] };
 /** one place: a key (shots with the same key share nothing but the code), how to build it, its depth of field */
 export type OwnSet = { key: string; make: (kit: Kit) => World; dof: Dof };
@@ -32,6 +36,7 @@ type Word = { w: string; s: number; e: number };
 export type CodeShortProps = {
   shots: ShotRow[]; sets: Record<number, OwnSet>; /** alte Clips: diese Einstellungen blenden 8 Bilder ein */ xf?: Set<number>;
   /** Clips mit Regieplan: Länge der Blende je Einstellung, alles andere ist harter Schnitt */ blenden?: Record<number, number>; audio: string; words: Word[];
+  /** Look und Licht aus dem Plan (LOOK aus sets.ts, src/lib/look.ts). Ersetzt `wal` und alle Look-Werte der Orte. */ look?: LichtPlan;
   captions?: "short" | "long" | "none"; flashes?: number[]; glowAt?: number; background?: string;
   /** whale look (2026-12-21): ignore the worlds' own muted grade, thin ink, soft bloom, haze and grain; bright, saturated, thick lines */ wal?: boolean;
   /** shots rendered in Blender (scripts/blender/render.py): shot id -> folder under public/ holding <clip frame>.jpg,
@@ -104,9 +109,15 @@ const applyGrade = (fx: GradeEffect, light: ShotRow["light"], inside = false) =>
   }
 };
 
-const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet; h: number; light: ShotRow["light"]; wal?: boolean }> = ({ id, f, kit, warm, set, h, light, wal }) => {
-  const { camera, scene } = useThree();
-  const world = useMemo(() => set.make(kit), [kit, set]);
+const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet; h: number; light: ShotRow["light"]; wal?: boolean; look?: LichtPlan; eigen: boolean }> = ({ id, f, kit, warm, set, h, light, wal, look, eigen }) => {
+  const { camera, scene, gl } = useThree();
+  const world = useMemo(() => {
+    const w = set.make(kit);
+    // jede Zeichenfläche hat ihr eigenes Licht, sonst färbt die nächste Einstellung schon im Vorlauf die alte um (Q-06)
+    if (w.beleuchten && (look || eigen)) w.beleuchten(eigenesLicht(gl), look);
+    else if (look) throw new Error(`Look „${look.look}“: Ort „${set.key}“ ist kein RoomWorld aus src/lib/room.ts und kennt keinen Lichtplan`);
+    return w;
+  }, [kit, set, gl, look, eigen]);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
     haze: new HazeRays(),
@@ -145,21 +156,22 @@ const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet
     </EffectComposer>
   ), [fx]);
   const cam = camera as THREE.PerspectiveCamera;
-  const target = world.update(id, f, cam, scene);
+  const target = world.update(id, f, cam, scene), Z = look?.stand(id, f).z;
   noInkFallback(world.root);
-  { const at = wal ? undefined : typeof world.atmos === "function" ? world.atmos(id, f) : world.atmos; fx.haze.set(at, f, cam); fx.grain.set(at?.grain ?? 0, f); }
+  { const at = Z ? Z.dunst : wal ? undefined : typeof world.atmos === "function" ? world.atmos(id, f) : world.atmos; fx.haze.set(at, f, cam); fx.grain.set(at?.grain ?? 0, f); }
   const d = set.dof(id, f);
   cam.getWorldDirection(fwd);
   if (d.focus) fpt.set(...d.focus(f)); else fpt.copy(target);
   // light pool around the subject: its screen position, nudged up toward the faces
   scr.copy(fpt).project(cam);
-  fx.pool.set((scr.x + 1) / 2, (scr.y + 1) / 2 + 0.05, cam.aspect, (wal ? undefined : world.poolLook) ?? (world.inside && !wal ? POOL_INSIDE : POOLS[light]));
+  fx.pool.set((scr.x + 1) / 2, (scr.y + 1) / 2 + 0.05, cam.aspect, Z ? Z.pool : (wal ? undefined : world.poolLook) ?? (world.inside && !wal ? POOL_INSIDE : POOLS[light]));
   fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
   fx.lens.cInf = d.cInf;
   const wv = world.whipVel;
   fx.whip.setVel(wv ? wv[0] : 0, wv ? wv[1] : 0);
   { const tag = fx as unknown as { _own?: unknown }; if (tag._own !== world) { tag._own = world; if (world.ink && !wal) fx.ink.set(world.ink); if (world.bloom !== undefined && !wal) fx.bloom.intensity = world.bloom; } }
-  if (wal) applyGrade(fx.grade, light === "night" ? "night" : "day", false);
+  if (Z) nachbearbeiten(fx, gl, Z);
+  else if (wal) applyGrade(fx.grade, light === "night" ? "night" : "day", false);
   else if (world.grade) { const g = fx.grade as unknown as { _light?: string }; if (g._light !== "own") { fx.grade.set(world.grade); fx.grade.amount = 1; g._light = "own"; } }
   else applyGrade(fx.grade, light, !!world.inside);
   return (
@@ -191,7 +203,7 @@ const ShotView: React.FC<{ lauf: Fenster[]; kit: Kit; p: CodeShortProps }> = ({ 
     <AbsoluteFill style={{ opacity: alpha }}>
       <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: p.wal ? 1.3 : 1.0 }}
         camera={{ fov: 40, near: 0.2, far: 1500 }}>
-        <Inner id={id} f={Math.max(a, f)} kit={kit} warm={warm} set={set} h={height} light={sh.light} wal={p.wal} />
+        <Inner id={id} f={Math.max(a, f)} kit={kit} warm={warm} set={set} h={height} light={sh.light} wal={p.wal} look={p.look} eigen={!!p.blenden} />
       </ThreeCanvas>
     </AbsoluteFill>
   );
@@ -200,6 +212,7 @@ const ShotView: React.FC<{ lauf: Fenster[]; kit: Kit; p: CodeShortProps }> = ({ 
 export const CodeShort: React.FC<CodeShortProps> = (p) => {
   const f = useCurrentFrame();
   const kit = useKit(p.models);
+  if (p.look && p.wal) throw new Error("CodeShort: look oder wal, nicht beides. wal ist der alte Schalter und ändert nur die Nachbearbeitung");
   const teile = useMemo(() => {
     const B = p.blenden, w = fenster(p.shots, (id) => (B ? B[id] ?? 0 : p.xf?.has(id) ? FADE : 0));
     return B ? laeufe(w, (id) => p.sets[id]) : w.map((x) => [x]);

@@ -2,6 +2,7 @@
 // Reihenfolge: Sprachzeiten -> Ereignisse -> Einstellungen. Es gibt keine zweite Uhr: Alle Zeiten kommen aus lines.json und
 // words.json, alle Werkzeuge (auch Python, über scripts/export_shots.mjs) lesen das Ergebnis von hier.
 // Intervalle sind immer [a, b): a gehört dazu, b nicht mehr. Pläne ohne "fassung" laufen unverändert über makeTiming.
+import type { SzenenLicht } from "./look";
 import { FPS, type Line, type Shot, type Word, strip } from "./timing";
 
 /** Ein Zeitpunkt. Text = Name eines Ereignisses (dessen Beginn). Sonst genau ein Bezug, dazu `plus` in Bildern.
@@ -26,6 +27,7 @@ export type Szene = { zeilen?: [number, number] } & Partial<Record<Notiz, string
 export type RegieShot = {
   /** Beginn: `ab`, oder kurz `lines` (Beginn der ersten genannten Zeile). Das Ende ist immer der Beginn der nächsten Einstellung. */
   lines?: number[]; ab?: Anker; szene?: string; place: string; light?: string;
+  /** Look und Licht, geprüft in src/lib/look.ts */ look?: string; licht?: SzenenLicht;
   /** dieselbe Bühne wie die Einstellung davor (Figuren, Effekte, Licht laufen weiter), nur eine andere Kamera */ weiter?: boolean;
   uebergang?: "schnitt" | { blende: number }; /** Zustände, die am Anfang der Einstellung zu sehen sind */ zustand?: Record<string, string>;
   blick?: Record<string, Seite>; richtung?: Record<string, Seite>; /** Hinweise, die hier Absicht sind */ bewusst?: string[];
@@ -34,21 +36,21 @@ export type Seite = "links" | "rechts";
 /** Punkt im Raum für Kamera und Bildprüfung, in Metern. weg: von Stelle zu Stelle, davor und danach steht er. */
 export type PunktPlan = { pos?: [number, number, number]; weg?: { ab: Anker; pos: [number, number, number] }[]; /** Breite, Höhe, Tiefe um den Punkt */ groesse?: [number, number, number] };
 export type RegiePlan = {
-  fassung?: number; vorlauf?: number; ende?: Anker; zustaende?: Record<string, string>;
+  fassung?: number; /** Look-Profil (docs/LICHT.md) */ look?: string; vorlauf?: number; ende?: Anker; zustaende?: Record<string, string>;
   szenen?: Record<string, Szene>; ereignisse?: Record<string, Ereignis>; punkte?: Record<string, PunktPlan>; shots: RegieShot[];
 };
 /** redaktionelle Notizen, alle freiwillig */
 export const NOTIZEN = ["zweck", "motiv", "handlung", "vorher", "nachher", "schwerpunkt", "frage", "reaktion", "bildton", "anschluss", "notiz"] as const;
 export type Notiz = (typeof NOTIZEN)[number];
-export const BEWUSST = ["achse", "anschnitt", "sprung", "zustand", "bewegung", "kurz", "blende", "drehung", "naehe"];
+export const BEWUSST = ["achse", "anschnitt", "sprung", "zustand", "bewegung", "kurz", "blende", "drehung", "naehe", "licht"];
 
 const BEZUG = ["zeile", "szene", "gruppe", "pause", "nach", "bild", "sekunde"] as const;
 const ERLAUBT = {
-  plan: ["fassung", "vorlauf", "ende", "zustaende", "szenen", "ereignisse", "shots", "people", "punkte", "raender"],
+  plan: ["fassung", "look", "vorlauf", "ende", "zustaende", "szenen", "ereignisse", "shots", "people", "punkte", "raender"],
   anker: [...BEZUG, "wort", "nr", "ende", "plus", "ersatz"],
   ereignis: ["ab", "dauer", "bis", "treffer", "was", "setzt", "ton", "grund"], ton: ["sfx", "gain", "pan", "plus"], szene: ["zeilen", ...NOTIZEN],
   shot: ["lines", "ab", "szene", "place", "light", "uebergang", "zustand", "blick", "richtung", "bewusst", ...NOTIZEN,
-    "weiter", "mood", "ambience", "kamera", "cast", "crowd", "fx", "text", "motive"],
+    "weiter", "mood", "ambience", "kamera", "cast", "crowd", "fx", "text", "motive", "look", "licht"],
 };
 /** Kamera-Automatik alter Pläne; in Fassung 2 wird jede Bewegung als Schritt in `kamera` geplant */
 const ALT: Record<string, string> = { cam: "kamera", beats: "kamera", punch: "kamera: zoom", kick: "kamera: stoss" };
@@ -252,8 +254,6 @@ export const regie = (lines: (Line & { gruppe?: number; unsicher?: { grund: stri
     if (!i) { f0("Einstellung 1: vor dem ersten Bild gibt es nichts zu überblenden"); return; }
     if (st[i] - d < st[i - 1]) { f0(`Einstellung ${id}: Blende (${d} Bilder) ist länger als Einstellung ${i} (${st[i] - st[i - 1]} Bilder), drei Bilder lägen übereinander`); return; }
     BLENDEN[id] = d;
-    if (s.bewusst?.includes("blende")) return;
-    if (LICHTER[i] !== LICHTER[i - 1] || s.place !== plan.shots[i - 1].place) h0(`Einstellung ${id}: Blende zwischen verschiedenen Orten oder Lichtern. Beide Bilder teilen sich bis Phase 10a ein Licht (Q-06), das alte Bild kann schon ${d + 10} Bilder vor dem Wechsel umfärben. Ein Schnitt ist sicher`);
   });
 
   // ---------- Zustände und Anschlüsse ----------
