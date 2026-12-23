@@ -18,5 +18,5 @@ Gemessen am Wal-Video: Sättigung 41, Helligkeit 136. Rattenschwanz v7 kam nur a
 1. Pro Satz eine Einstellung (Beschreibung des Wals, keine Pflicht: neue Clips nach [REGIE.md](REGIE.md)). Die Kamera landet auf dem Schlüsselwort, bei Pointen gibt es Push und Ruck.
 2. Figuren groß ins Bild. Arme sind gezeichnet (Posen), keine 3D-Arme.
 3. Die Grundfarben der Orte sind kräftig: knallige Flächen statt beige und grau.
-4. Kein Dunst, kein Grain. Licht über die Wal-Presets.
-5. Look-Schalter `wal` in `src/lib/CodeShort.tsx` (Probe: Komposition `RattenschwanzWal`).
+4. Kein Dunst, kein Grain. Licht über die Wal-Presets: `"look": "wal"` im Plan ([LICHT.md](LICHT.md)).
+5. Den alten Schalter `wal` in `CodeShort` nicht mehr benutzen: Er ändert nur die Nachbearbeitung.

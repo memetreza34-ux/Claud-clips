@@ -81,7 +81,9 @@ Render-Kern zweimal (`bridge`, `pigeon`), Audio-Mischung viermal (`mix_audio`, `
 **Empfehlung:** `src/lib` ist die technische Basis, `whalefull` ist das Look-Ziel. `whalefull` selbst weiterzubauen wäre ein Rückschritt.
 Der Wal-Look hängt an wenigen Zahlen (Licht, Farbe, Leerlauf, Kamera) und lässt sich als Profil übernehmen.
 
-**Der Schalter `wal` in `CodeShort` leistet das noch nicht.** Er ändert nur die Nachbearbeitung: Sättigung +0,32 statt +0,12, Belichtung 1,3 statt 1,0.
+**Umgesetzt in 10a:** Licht, Farbe und Nachbearbeitung des Wals sind ein Profil in `src/lib/look.ts` ([LICHT.md](LICHT.md)). Am Bild ungeprüft. Leerlauf gehört zu 08.
+
+**Der alte Schalter `wal` in `CodeShort` leistet das nicht.** Er bleibt nur für alte Clips. Er ändert nur die Nachbearbeitung: Sättigung +0,32 statt +0,12, Belichtung 1,3 statt 1,0.
 Lichtwerte, Innenraum-Abdunklung, Punch, `direct` und Leerlauf bleiben die der neuen Engine. Er gleicht dunkles Licht also mit Farbe aus (Q-05).
 
 Was `whalefull` hat und der Engine fehlt (beim Weiterbau verloren gegangen): die hellen Lichtwerte, das Zoom-Limit von 6 %, der lebendige Leerlauf
@@ -92,9 +94,8 @@ Bewusst ersetzt wurde der alte Ruck (`kicks`), weil er flackerte.
 
 | Schritt | Phase | Risiko |
 |---|---|---|
-| Look-Profil in `src/lib` (Licht, Farbe, Leerlauf, Kamera), Wal-Werte als erstes Profil | 10 | mittel, alte Clips behalten ihr Profil |
-| `seedSun`-Grenze pro Clip abschaltbar (`direct` spielt in neuen Plänen keine Rolle mehr) | 10 | niedrig |
-| `TONE`/`CHAR` pro Szene statt global (Q-06) | 10 | mittel, betrifft alle Materialien |
+| Look-Profil in `src/lib`, Wal-Werte als erstes Profil: Licht und Farbe erledigt (10a), Leerlauf offen | 08 | mittel, alte Clips behalten ihr Verhalten |
+| Sonne ohne 105°-Grenze: im Plan erledigt (10a), drei Orte der Bibliothek offen | 10b | niedrig |
 | Orte pro Clip nur einmal bauen (Q-16): neue Clips im selben Ort erledigt, Rückkehr nach einem Ortswechsel offen | 17 | hoch |
 | Render-Kern aus `pigeon/` nach `src/engine/` mit Weiterleitungen | 19 | mittel, rein mechanisch |
 | `toastrick/puppet.ts` und `toastprobe/toast.ts` nach `src/lib` | 07/19 | niedrig |

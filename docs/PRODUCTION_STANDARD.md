@@ -56,7 +56,7 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
    bei jedem Aufruf selbst. Die Freigabe gilt nur für genau den Text, dem Arman zugestimmt hat, samt wirksamer Aussprache (`Freigabe-Text:`), und wird nie
    ohne sein Ja eingetragen. Alte Projekte: dieselben zwei Zeilen in `projects/<name>/FREIGABE.txt`. Ein freigegebenes Skript wird nicht für eine WARN umgeschrieben.
 5. Sprachregie ausfüllen ([STIMME.md](STIMME.md)). Hörproben, Arman gibt die Stimme frei, dann `tts.py` und immer direkt danach `words.py`.
-6. Handlung, Kamera und Schnitt planen (`shots.json`, [REGIE.md](REGIE.md)), Code prüfen (`code_check.py`), ein Standbild pro Einstellung.
+6. Handlung, Kamera und Schnitt planen (`shots.json`, [REGIE.md](REGIE.md)), Licht wählen ([LICHT.md](LICHT.md)), Code prüfen (`code_check.py`), ein Standbild pro Einstellung.
 7. Ton (`mix_audio.py`), Draft, Arman schaut, Final mit QA.
 8. Auf die T7 schieben. Lehre in `CHECKLIST.md`, neue **Regel** hierher.
 
@@ -96,5 +96,5 @@ Diese Punkte widersprechen sich in den Quellen. Sie werden in der genannten Phas
 |---|---|---|---|
 | Kamera im selben Ort | eine Einstellung pro Satz (`WAL_REZEPT` 1) | eine durchgehende Fahrt (`RICK_REZEPT` 5, `TUTORIAL_ANALYSE_2` 3) | entschieden: nach Handlung, ohne Vorgabe ([REGIE.md](REGIE.md)) |
 | Arme | gezeichnete Posen (`WAL_REZEPT` 2) | 3D-Arme (`lib/limbs.ts`, `toastrick/puppet.ts`) | 07, 08 |
-| Dunst und Korn | keine (`WAL_REZEPT` 4) | ja (`TUTORIAL_ANALYSE`, Politur) | 10 |
+| Dunst und Korn | keine (`WAL_REZEPT` 4) | ja (`TUTORIAL_ANALYSE`, Politur) | Standard ohne beides, Dunst planbar ([LICHT.md](LICHT.md)); am Bild offen, 10b |
 | Sättigung | Wal-Niveau, 41 (`WAL_REZEPT`) | Referenz hell 26–38 (`look_ref.json`) | 10; Orientierung in `QUALITY_STANDARD.md` 4 (andere Messskala) |

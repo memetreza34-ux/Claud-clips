@@ -26,7 +26,7 @@ Animated story clips for YouTube, TikTok and Instagram, built entirely in code: 
 - Ask before deleting files, pushing, posting or spending money.
 
 ## How to make a clip (only when the production lock is lifted)
-Topic: `docs/THEMEN.md` and `IDEAS.md`. Script: `docs/SKRIPT_HANDBUCH.md`. Directing, camera, cuts: `docs/REGIE.md`. Picture: `docs/WAL_REZEPT.md`. Steps: follow the skill `.agents/skills/neuer-clip/SKILL.md` (Claude: `/neuer-clip`, Codex: `$neuer-clip`, Antigravity:
+Topic: `docs/THEMEN.md` and `IDEAS.md`. Script: `docs/SKRIPT_HANDBUCH.md`. Directing, camera, cuts: `docs/REGIE.md`. Light and look: `docs/LICHT.md`. Picture: `docs/WAL_REZEPT.md`. Steps: follow the skill `.agents/skills/neuer-clip/SKILL.md` (Claude: `/neuer-clip`, Codex: `$neuer-clip`, Antigravity:
 the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles/`. Reusable places:
 `.agents/skills/neuer-clip/SETS.md`. Lessons from every clip: `CHECKLIST.md` (archive, not binding).
 

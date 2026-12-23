@@ -14,19 +14,19 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-02 | Skriptprüfer verlangt das Gegenteil des Rick-Rezepts | P1 | M | niedrig | 04 | Messung | REVIEW_REQUIRED |
 | Q-03 | Sprechtempo-Schalter wirkt bei der eigenen Stimme nicht | P1 | M | mittel | 14 | Code | REVIEW_REQUIRED (14a), Klang ungeprüft |
 | Q-04 | Alle Pausen werden auf 0,10 s gekürzt | P2 (war P1) | M | mittel | 14 | Code + Messung | REVIEW_REQUIRED (14a), Klang ungeprüft |
-| Q-05 | Schalter `wal` stellt den Wal-Look nicht her | P1 | M | mittel | 10 | Code | OPEN |
-| Q-06 | Licht-Uniforms sind global, Überblendungen teilen sich das Licht | P1 | M | mittel | 10 | Vermutung | OPEN |
-| Q-07 | Kamera wird ungefragt gedreht | P1 | S | niedrig | 11 | Code | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
-| Q-08 | Sonnenwinkel über 105° werden still gekappt | P2 | S | mittel | 10 | Code | OPEN |
-| Q-09 | Kamera-Automatik aus festen Tabellen | P2 | M | mittel | 11 | Code | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
-| Q-10 | Immer dieselbe 8-Bild-Überblendung | P2 | M | niedrig | 13 | Code | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
-| Q-11 | Eine Einstellung pro Sprachzeile als Vorgabe | P1 (war P2) | M | niedrig | 06 | Code | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
+| Q-05 | Schalter `wal` stellt den Wal-Look nicht her | P1 | M | mittel | 10 | Code + Test | REVIEW_REQUIRED (10a), am Bild ungeprüft |
+| Q-06 | Licht-Uniforms sind global, Überblendungen teilen sich das Licht | P1 | M | mittel | 10 | Code + Test | REVIEW_REQUIRED (10a), am Bild ungeprüft |
+| Q-07 | Kamera wird ungefragt gedreht | P1 | S | niedrig | 11 | Code | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
+| Q-08 | Sonnenwinkel über 105° werden still gekappt | P2 | S | mittel | 10 | Code | REVIEW_REQUIRED (10a) |
+| Q-09 | Kamera-Automatik aus festen Tabellen | P2 | M | mittel | 11 | Code | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
+| Q-10 | Immer dieselbe 8-Bild-Überblendung | P2 | M | niedrig | 13 | Code | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
+| Q-11 | Eine Einstellung pro Sprachzeile als Vorgabe | P1 (war P2) | M | niedrig | 06 | Code | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
 | Q-12 | Mimik: 14 feste Gesichter, kein Übergang, kein Sprechen | P1 | L | mittel | 08 | Code | OPEN |
 | Q-13 | Leerlauf der Figuren fast abgeschaltet | P3 (war P2) | S | niedrig | 08 | Code | OPEN |
 | Q-14 | `code_check` meldet „clean“, ohne viel zu prüfen | P2 | M | niedrig | 18 | Code | VERIFIED (18a) |
 | Q-15 | QA kennt die Einstellungen neuer Clips nicht | P2 | S | niedrig | 18 | Code + Messung | VERIFIED (18a) |
 | Q-16 | Jeder Ort wird pro Einstellung neu gebaut | P2 | L | hoch | 17 | Code | IN_PROGRESS (selber Ort in neuen Clips erledigt) |
-| Q-17 | Figuren reagieren nur schwach auf Szenenschatten | P1 | M | mittel | 07, 10 | Code | OPEN |
+| Q-17 | Figuren reagieren nur schwach auf Szenenschatten | P1 | M | mittel | 07, 10 | Code | IN_PROGRESS (Regler und Lampen in 10a) |
 | Q-18 | Geräusche hängen still an der T7 | P2 | S | niedrig | 15 | Code | OPEN |
 | Q-19 | Musik mit festem Tempo und fester Tonart im Ersatzweg | P3 | M | niedrig | 15 | Code | OPEN |
 | Q-20 | 6 alte TypeScript-Fehler in `bridge` | P3 | S | niedrig | 18 | Messung | VERIFIED (18a) |
@@ -36,18 +36,18 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-24 | Zeilen werden einzeln gesprochen, Satzmelodie beginnt immer neu | P2 | M | mittel | 14 | Code, Wirkung vermutet | REVIEW_REQUIRED (14a), Klang ungeprüft |
 | Q-25 | Falsche Aussage in `TUTORIAL_ANALYSE_2.md` | P3 | S | niedrig | 01 | Code | VERIFIED |
 | Q-26 | Widersprüchliche aktive Regeln | P1 | S | niedrig | 01 | Code | VERIFIED |
-| Q-27 | Licht wechselt über die Geschichte zu wenig | P3 | M | niedrig | 06, 10 | Messung | OPEN |
+| Q-27 | Licht wechselt über die Geschichte zu wenig | P3 | M | niedrig | 06, 10 | Messung | IN_PROGRESS (planbar seit 10a) |
 | Q-28 | Kein Lernkreislauf: keine Zuschauerdaten, zu viele Änderungen auf einmal | P1 | S | niedrig | 21 | Messung | OPEN |
 | Q-29 | Referenzbasis lückenhaft und einseitig | P2 | S | niedrig | 02 | Messung | OPEN |
 | Q-30 | Untertitel hinkt bei schnellen Wörtern nach | P3 | S | niedrig | 16 | Code + Messung | OPEN |
 | Q-31 | Wortsuche greift ins erste Wort der nächsten Einstellung | P2 | S | mittel | 18a | Code + Messung | VERIFIED (18a) |
 | Q-32 | Ton und Bild rechnen Einstellungen getrennt | P3 | S | niedrig | 15 | Code + Messung | OPEN |
-| Q-33 | `flight` verliert geplante Schnitte ohne Meldung | P2 | S | mittel | 06, 11, 13 | Code + Test | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
-| Q-34 | Wort über den ganzen Clip gezählt, Einsatz landet am falschen Ort | P2 | S | niedrig | 06, 11, 13 | Code + Messung | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
+| Q-33 | `flight` verliert geplante Schnitte ohne Meldung | P2 | S | mittel | 06, 11, 13 | Code + Test | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
+| Q-34 | Wort über den ganzen Clip gezählt, Einsatz landet am falschen Ort | P2 | S | niedrig | 06, 11, 13 | Code + Messung | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
 | Q-35 | Alte Zeitmarken konnten mit neuer Stimme weiterlaufen | P1 | M | mittel | 14 | Code + Test | REVIEW_REQUIRED (14a) |
 | Q-36 | Alter Mix und alte Renderteile konnten zu neuer Stimme gelangen | P2 | S | niedrig | 14, 17 | Code | REVIEW_REQUIRED (14a) |
-| Q-37 | Letzter Untertitel blieb in der Stille stehen | P3 | S | niedrig | 13 | Code + Test | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
-| Q-38 | Unsicherheit von Beginn und Ende verwechselt | P2 | S | niedrig | 06, 13 | Code + Test | REVIEW_REQUIRED (06 + 11 + 13, Korrektur) |
+| Q-37 | Letzter Untertitel blieb in der Stille stehen | P3 | S | niedrig | 13 | Code + Test | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
+| Q-38 | Unsicherheit von Beginn und Ende verwechselt | P2 | S | niedrig | 06, 13 | Code + Test | VERIFIED (ChatGPT, Technik, `cd62b98`) |
 
 ## Details
 
@@ -89,12 +89,24 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** `wal` ändert nur die Nachbearbeitung (Sättigung 0,32, Belichtung 1,3). Die Lichtwerte bleiben die dunkleren neuen, in Räumen zusätzlich `INSIDE`. Im Original sind es Sättigung 0,12, Belichtung 1,0 und hellere Schatten.
 - **Auswirkung:** Grelle Farbe über dunklem Licht statt des hellen Wal-Bilds. `WAL_REZEPT.md` Regel 4 („Licht über die Wal-Presets“) ist mit `src/lib` derzeit nicht erfüllbar.
 - **Lösung:** Look-Profil mit den echten Wal-Werten. Danach Standbild gegen `whalefull` messen.
+- **Umgesetzt (10a):** `"look": "wal"` im Plan. Test: dieselben Lichtwerte, dieselbe Sonne und dieselbe Nachbearbeitung wie der Wal-Code, in allen vier Stimmungen, innen und außen. Der alte Schalter bleibt für alte Clips.
+- **Rechenbeispiel, kein Bild:** mittelbraune Wand innen, Helligkeit 0–255, ohne Sättigung, Bloom und Kontaktschatten. Nacht fehlt, dort nutzt der alte Schalter eine andere Kurve.
+
+| Stimmung | alt mit `wal`: Licht / Schatten | Profil `wal`: Licht / Schatten |
+|---|---|---|
+| warm | 160 / 43 | 198 / 119 |
+| golden | 193 / 62 | 188 / 140 |
+| day | 206 / 77 | 207 / 124 |
+
 
 ### Q-06 Licht-Uniforms sind global
 - **Ort:** `src/videos/pigeon/shade.ts` `TONE`, `CHAR`; gesetzt in `src/lib/room.ts` `update()`
 - **Ursache:** Alle Orte teilen dieselben Uniform-Objekte. Beim Ortswechsel sind 18 Bilder lang (`PRE` 10 + `FADE` 8) zwei Orte gleichzeitig aktiv. Der zuletzt berechnete bestimmt das Licht für beide.
 - **Auswirkung:** Die alte Einstellung kann etwa 0,6 s vor dem Wechsel das Licht der neuen annehmen, zum Beispiel Tag zu Nacht. Bei gleichem Licht unsichtbar.
 - **Lösung:** zuerst mit zwei Standbildern beweisen (Bild vor und nach Beginn der 18 Bilder). Dann Uniforms pro Szene oder Setzen in `onBeforeRender`.
+- **Bestätigt (10a):** mit dem echten three.js-Renderer ohne Bild. Rechnen erst beide Bühnen und zeichnen dann, bekommt die Tagwand 1,30/1,06/0,82 (Nacht) statt 1,58/1,50/1,33. Ob der Browser im Film immer in dieser Reihenfolge arbeitet, ist nicht gemessen.
+- **Umgesetzt (10a):** ein Lichtsatz je Zeichenfläche ([LICHT.md](LICHT.md) 5). Gilt für Clips mit `look` und für geplante Blenden. Alte Clips behalten das alte Verhalten.
+- **Aufwand:** ein kleiner Satz Zahlen je Zeichenfläche, keine Kopien von Material. Wirkung auf Speicher und Renderzeit geschätzt vernachlässigbar, nicht gemessen.
 
 ### Q-07 Kamera wird ungefragt gedreht
 - **Ort:** `src/lib/room.ts` `direct()`, `DIRECT_YAW`, `DIRECT_PITCH`, `camOf()`
@@ -108,6 +120,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** Werte über 105° werden auf 105° gesetzt. Kommentar und `CHECKLIST.md` empfehlen weiterhin 125°. 18 Orte in `ratten`, `gestank` und `millenium` geben mehr als 105° an.
 - **Auswirkung:** Frontallicht von vorn ist unmöglich, Einstellungen verhalten sich anders als geschrieben.
 - **Lösung:** Grenze als Warnung statt Zwang, oder Parameter `force`.
+- **Umgesetzt (10a):** `licht.sonne` im Plan gilt genau, über 105° mit Hinweis. `kueche`, `schwimmbad` und `buehne` rechnen weiter mit 105°, melden es aber. Alte Clips unverändert.
 
 ### Q-09 Kamera-Automatik aus festen Tabellen
 - **Ort:** `src/sets/place.ts` `shotCam()`, `lens()`, `BEAT_*`; `src/lib/room.ts` `PUNCH_K`, `DRIFT`
@@ -171,6 +184,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** Karten empfangen Schatten, aber `charShade` 0,76–0,88 dunkelt nur um 12–24 % ab. Lampen (`lamps.ts`) wirken nur auf Zwei-Ton-Materialien. Mit `charLook` (0,52) gibt es einen Hebel, den bisher nur `rattenwal/amt.ts` nutzt.
 - **Auswirkung:** Figuren sehen aus wie aufgeklebt.
 - **Lösung:** `charLook` ins Look-Profil, Raumfarbe und nächste Lampe in die Kartenfarbe einrechnen.
+- **Teilweise (10a):** `figur.schattenhell`, `figur.hell` und Lampen auf Figuren sind planbar. Vorher trafen Lampen Figuren gar nicht. Offen: schmaler Schlagschatten der Karten, Stärke des Kontaktschattens, Urteil am Bild.
 
 ### Q-18 Geräusche hängen an der T7
 - **Ort:** `scripts/mix_audio.py` `SAMPLES`, `kenney()`
@@ -225,6 +239,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Beleg:** Helligkeitsspanne im Clip: Referenz 78 (37–102), Wal 63, Rattenwal v1 52, Rattenschwanz v7 46, Ratten v2 29. Nur Ratten v2 liegt außerhalb der Referenz (Werte in Phase 02 korrigiert).
 - **Auswirkung (Vermutung):** Alle Teile der Geschichte fühlen sich gleich an.
 - **Lösung:** Lichtplan pro Clip (Tageszeit, Stimmung je Abschnitt) schon im Bildplan.
+- **Teilweise (10a):** Stimmung, Look und `wechsel` sind planbar. Ob ein Clip sie nutzt, entscheidet die Regie.
 
 ### Q-28 Kein Lernkreislauf
 - **Beleg:** Alle `projects/*/RESULTS.md` sind leer. Zwischen zwei Clips änderten sich Thema, Text, Licht, Kamera und Figuren zugleich.

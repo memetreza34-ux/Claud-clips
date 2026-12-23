@@ -42,7 +42,7 @@ Claude writes only the IDEAS.md card, SCRIPT.md and shots.json. The detailed ste
    `python3 scripts/words.py projects/<name>/voice` (takes the recording over; without it the old one stays), then `python3 scripts/new_short.py <name> --shots`.
    Speech groups and pauses: table `## Sprachregie` in SCRIPT.md, never inside the spoken text. After any change: `tts.py ... --redo`, then `words.py` (`docs/STIMME.md`).
 4. **Shot plan = the whole clip** (no set code): start from `## Szenen` in SCRIPT.md (what happens), then read ONLY `src/sets/LIBRARY.md` (places, angles, marks, people,
-   boards) and `docs/REGIE.md`, then fill `projects/<name>/shots.json` (`"fassung": 2`): first `ereignisse` (what happens
+   boards), `docs/REGIE.md` and `docs/LICHT.md` (`look`, `light`, `licht`), then fill `projects/<name>/shots.json` (`"fassung": 2`): first `ereignisse` (what happens
    when), then per shot `ab` or `lines`, `place`, `light`, `mood`, `ambience`, `kamera` (steps), `motive`, `cast` (who on
    which mark, face/arms, `on` changes, `walk` to a mark), `crowd`, `text` for boards. Own people under top-level `"people"`.
    Cut because something happens, not on a quota. Check: `node scripts/kamera_pruefen.mjs <name>`. A wrong name or word stops the render

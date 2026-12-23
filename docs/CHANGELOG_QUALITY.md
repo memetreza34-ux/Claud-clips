@@ -1,5 +1,19 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 10a: Licht und Look-Profile (2026-12-23, REVIEW_REQUIRED)
+
+Ohne Bild, Video oder Ton. Anleitung: [LICHT.md](LICHT.md). Eigener Branch `feat/look-licht-10a`, Basis `cd62b98`.
+
+- neu `look.ts`: Profile `wal` und `lampen`, eine feste Reihenfolge der Entscheidungen, `licht` und `wechsel` im Plan (Q-05, Q-27)
+- jede Zeichenfläche hat ihr eigenes Licht (`shade.ts`, `cardshade.ts`, `cast.ts`; Q-06)
+- Lampen treffen in neuen Clips auch Figuren, Schatten auf Figuren ist einstellbar (Q-17 teilweise)
+- Sonnenwinkel aus dem Plan gelten genau, gekappte Orte melden sich (Q-08)
+- `new_short.py` legt neue Clips mit `"look": "wal"` an, `export_shots.mjs` zeigt das geltende Licht
+- Tests: `look`, `buehne` (zwei echte Bühnen gleichzeitig, ohne Grafikkarte), `licht_alt` (14 alte Clips gegen `cd62b98`)
+- Phasen 06, 11, 13 und Q-38 nach Gegenprüfung auf VERIFIED (Technik)
+
+Nicht geändert: alte Clips und ihr Licht, Pläne, Skripte, Aufnahmen, Produktionssperre.
+
 ## Phasen 06 + 11 + 13, Korrektur nach Gegenprüfung (2026-12-23, REVIEW_REQUIRED)
 
 - Beginn und Ende eines Ereignisses haben je eine eigene Unsicherheit, `nach` prüft das Ende (Q-38)

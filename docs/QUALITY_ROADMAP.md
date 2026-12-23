@@ -11,14 +11,14 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 03 | Themenauswahl und Ideenfindung | VERIFIED (ChatGPT, Commit `0d70b73`) | [THEMEN.md](THEMEN.md), `IDEAS.md` neu geführt |
 | 04 | Skriptsystem und Storytelling | VERIFIED (ChatGPT, mit 04b, Commit `b57688d`) | Q-02, [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md), [Analyse](SKRIPT_ANALYSE.md) |
 | 05 | Humor, Spannung und Zuschauerbindung | VERIFIED (ChatGPT, Commit `0d70b73`) | Handbuch Abschnitte 5 bis 8 |
-| 06 | Storyboard und visuelle Regie | REVIEW_REQUIRED (nach Korrektur Q-38, am Bild ungeprüft) | Q-11, Q-34, Q-38, [REGIE.md](REGIE.md) |
+| 06 | Storyboard und visuelle Regie | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-11, Q-34, Q-38, [REGIE.md](REGIE.md) |
 | 07 | Charakterdesign | OPEN | Q-17, Arme |
 | 08 | Mimik, Gestik und Körperanimation | OPEN | Q-12, Q-13 |
 | 09 | 3D-Welten und Objektdetails | OPEN | Q-23 |
-| 10 | Beleuchtung, Materialien und Farben | OPEN | Q-05, Q-06, Q-08, Q-17 |
-| 11 | Kameraführung und Perspektiven | REVIEW_REQUIRED (am Bild ungeprüft) | Q-07, Q-09, Q-33, [REGIE.md](REGIE.md) 5 |
+| 10 | Beleuchtung, Materialien und Farben | 10a REVIEW_REQUIRED (am Bild ungeprüft), 10b OPEN | Q-05, Q-06, Q-08, Q-17, Q-27, [LICHT.md](LICHT.md) |
+| 11 | Kameraführung und Perspektiven | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-07, Q-09, Q-33, [REGIE.md](REGIE.md) 5 |
 | 12 | Bewegung, Physik und Animation | OPEN | |
-| 13 | Schnitt, Übergänge und Timing | REVIEW_REQUIRED (am Bild ungeprüft) | Q-10, Q-16 teilweise, Q-37, [REGIE.md](REGIE.md) 6 |
+| 13 | Schnitt, Übergänge und Timing | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-10, Q-16 teilweise, Q-37, [REGIE.md](REGIE.md) 6 |
 | 14 | Stimme und Sprachqualität | 14a VERIFIED (ChatGPT, Technik, Commit `ea89bd5`; Klang ungeprüft), 14b OPEN | Q-01, Q-03, Q-04, Q-24, Q-35, Q-36, [Aufbau](STIMME.md), [Ausgangsanalyse](PHASE_14A_ANALYSE.md) |
 | 15 | Sounddesign und Musik | OPEN | Q-18, Q-19, Q-32 |
 | 16 | Untertitel und Typografie | OPEN | |
@@ -41,6 +41,16 @@ Text und Regie kommen deshalb früher. Damit liegt die ursprüngliche Reihenfolg
 - **06 + 11 + 13 zusammen:** Ausschnitt, Fahrt und Schnitt sind eine Entscheidung (Q-07, Q-09, Q-10, Q-11).
 - **10a vor 07 + 08:** nur Look-Profil und Licht pro Szene (Q-05, Q-06). Figuren sind sonst nicht beurteilbar. 10b ist der Feinschliff.
 - **Prüfpunkt nach 10a:** ein bis drei Standbilder einzeln freigeben. Derzeit nicht freigegeben.
+
+### Vorschlag für den Prüfpunkt (nicht gerendert, keine Freigabe)
+
+| Bild | Erwarteter Unterschied | Frage |
+|---|---|---|
+| 1. Außen, `wal`, `day`: Figur neben einem Gegenstand | helle violette Schatten, kein ausgeblichener Himmel | Ist das der Wal-Look? Vergleich mit einem vorhandenen Wal-Bild |
+| 2. Küche, `warm`: Figur, Tisch, Kontaktschatten; einmal `wal`, einmal `lampen` | `wal` deutlich hellere Schatten, `lampen` dunkel mit Lampenlicht auf dem Gesicht | Wirkt die Figur im Raum oder aufgeklebt? Taugt `lampen`? |
+| 3. Mitte einer Blende Tag zu Nacht | Tagbühne bleibt taghell, Nachtbühne nachtblau | Ist Q-06 auch im echten Browser weg? |
+
+Aufwand: vier Bilder auf dem Mac, keine Kosten, ein kleiner Probeplan. Renderzeit nicht gemessen.
 
 ## Entscheidungen nach Phase 02 (ChatGPT, 2026-12-22)
 

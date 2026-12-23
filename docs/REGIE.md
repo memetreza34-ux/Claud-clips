@@ -115,7 +115,8 @@ Ein Schnitt, der nicht auf sein Bild passt, bricht dann ab. Ohne `streng` steht 
 - Überblendung nur auf Wunsch: `"uebergang": {"blende": 12}` (1–60 Bilder). Sie liegt vor dem Beginn der neuen Einstellung. Das kommende Bild steht währenddessen auf seinem ersten Bild.
 - `"weiter": true`: dieselbe Bühne wie davor, nur eine andere Kamera. Figuren, Effekte und Licht laufen durch. `cast`, `crowd`, `fx`, `text` und `light` dann weglassen.
 - Folgen Einstellungen im selben Ort hart aufeinander, wird der Ort nicht neu aufgebaut.
-- Blenden zwischen verschieden beleuchteten Orten gibt das Programm als Hinweis aus: Beide teilen sich bis Phase 10a das Licht (Q-06).
+- Blenden zwischen verschieden beleuchteten Orten sind erlaubt: Jede Bühne hat ihr eigenes Licht.
+- `look`, `light`, `licht` und geplante Lichtwechsel: [LICHT.md](LICHT.md).
 - Match Cut, Reaktionsschnitt und Schnitt in der Bewegung sind Entscheidungen der Regie, kein Schalter.
 
 **Anschluss:** Mit `setzt`, `zustand`, `blick` und `richtung` (`links`, `rechts`) prüft das Programm, ob ein zerdrücktes Auto zerdrückt bleibt und ob Blick und Laufrichtung zusammenpassen.
@@ -127,7 +128,7 @@ Freiwillige Notizen: `zweck`, `motiv`, `handlung`, `vorher`, `nachher`, `schwerp
 
 - `node scripts/kamera_pruefen.mjs <name>` rechnet jedes Bild mit der Kamera, die three.js wirklich bekommt: Liegen die `motive` im Bild, frei von Untertitel und Bedienelementen? Dazu Blickraum, Achsensprung, fast gleiche Bilder, zu schnelle Drehung.
 - `python3 scripts/code_check.py <name>` enthält diese Prüfung.
-- Hinweise ändern nichts am Bild. Was Absicht ist, kommt in `bewusst`: `achse`, `anschnitt`, `sprung`, `zustand`, `bewegung`, `kurz`, `blende`, `drehung`, `naehe`.
+- Hinweise ändern nichts am Bild. Was Absicht ist, kommt in `bewusst`: `achse`, `anschnitt`, `sprung`, `zustand`, `bewegung`, `kurz`, `blende`, `drehung`, `naehe`, `licht`.
 - **Nicht prüfbar:** ob etwas davor steht, ob es gut aussieht, ob der Witz sitzt.
 
 ## 8. Welche Darstellung wofür
