@@ -14,8 +14,8 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-02 | Skriptprüfer verlangt das Gegenteil des Rick-Rezepts | P1 | M | niedrig | 04 | Messung | REVIEW_REQUIRED |
 | Q-03 | Sprechtempo-Schalter wirkt bei der eigenen Stimme nicht | P1 | M | mittel | 14 | Code | REVIEW_REQUIRED (14a), Klang ungeprüft |
 | Q-04 | Alle Pausen werden auf 0,10 s gekürzt | P2 (war P1) | M | mittel | 14 | Code + Messung | REVIEW_REQUIRED (14a), Klang ungeprüft |
-| Q-05 | Schalter `wal` stellt den Wal-Look nicht her | P1 | M | mittel | 10 | Code + Test | REVIEW_REQUIRED (10a), am Bild ungeprüft |
-| Q-06 | Licht-Uniforms sind global, Überblendungen teilen sich das Licht | P1 | M | mittel | 10 | Code + Test | REVIEW_REQUIRED (10a), am Bild ungeprüft |
+| Q-05 | Schalter `wal` stellt den Wal-Look nicht her | P1 | M | mittel | 10 | Code + Test + Bild | REVIEW_REQUIRED (10a), Urteil von Arman offen |
+| Q-06 | Licht-Uniforms sind global, Überblendungen teilen sich das Licht | P1 | M | mittel | 10 | Code + Test + Bild | REVIEW_REQUIRED (10a) |
 | Q-07 | Kamera wird ungefragt gedreht | P1 | S | niedrig | 11 | Code | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
 | Q-08 | Sonnenwinkel über 105° werden still gekappt | P2 | S | mittel | 10 | Code | REVIEW_REQUIRED (10a) |
 | Q-09 | Kamera-Automatik aus festen Tabellen | P2 | M | mittel | 11 | Code | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
@@ -48,6 +48,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-36 | Alter Mix und alte Renderteile konnten zu neuer Stimme gelangen | P2 | S | niedrig | 14, 17 | Code | REVIEW_REQUIRED (14a) |
 | Q-37 | Letzter Untertitel blieb in der Stille stehen | P3 | S | niedrig | 13 | Code + Test | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
 | Q-38 | Unsicherheit von Beginn und Ende verwechselt | P2 | S | niedrig | 06, 13 | Code + Test | VERIFIED (ChatGPT, Technik, `cd62b98`) |
+| Q-39 | Tiefenunschärfe zeichnet das ganze Bild weich, auch die scharfe Figur | P1 | S | mittel | 10, 12 | Messung + Bild | REVIEW_REQUIRED (10a) |
 
 ## Details
 
@@ -184,7 +185,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** Karten empfangen Schatten, aber `charShade` 0,76–0,88 dunkelt nur um 12–24 % ab. Lampen (`lamps.ts`) wirken nur auf Zwei-Ton-Materialien. Mit `charLook` (0,52) gibt es einen Hebel, den bisher nur `rattenwal/amt.ts` nutzt.
 - **Auswirkung:** Figuren sehen aus wie aufgeklebt.
 - **Lösung:** `charLook` ins Look-Profil, Raumfarbe und nächste Lampe in die Kartenfarbe einrechnen.
-- **Teilweise (10a):** `figur.schattenhell`, `figur.hell` und Lampen auf Figuren sind planbar. Vorher trafen Lampen Figuren gar nicht. Offen: schmaler Schlagschatten der Karten, Stärke des Kontaktschattens, Urteil am Bild.
+- **Teilweise (10a):** `figur.schattenhell`, `figur.hell` und Lampen auf Figuren sind planbar. Vorher trafen Lampen Figuren gar nicht. Nach der Sichtprobe: Figuren werfen Schatten in voller Breite (unsichtbare Karte zur Sonne). Offen: Lampen werfen keine Schatten, Stärke des Kontaktschattens, Urteil von Arman.
 
 ### Q-18 Geräusche hängen an der T7
 - **Ort:** `scripts/mix_audio.py` `SAMPLES`, `kenney()`
@@ -305,3 +306,10 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Gleicher Fehler an weiteren Stellen:** Zeilenende und Pausenbeginn galten immer als sicher. Geräusche aus `cues.json` und Kamerastöße auf unsicheren Ereignissen liefen ohne Fehler durch.
 - **Umgesetzt:** `unsicher` und `unsicherEnde` getrennt, auch im Export. Regressionstests in `tests/regie.test.mjs` und `tests/test_regie.py`.
 - **Bekannte Grenze:** „x dauert bis y“ und „y beginnt mit x“ zusammen meldet weiter einen Kreis, obwohl es lösbar wäre. Es wird abgewiesen, nie falsch gerechnet. Ausweg: y an dieselbe Sprachstelle hängen wie x.
+
+### Q-39 Tiefenunschärfe zeichnet alles weich
+- **Ort:** `src/lib/CodeShort.tsx`, Kette der Nachbearbeitung
+- **Ursache:** Die Effekte schreiben abwechselnd in zwei Puffer. An einem hängt die Tiefenkarte. Seit der Dunst-Schritt vor der Unschärfe steht, wird sie überschrieben, bevor die Hauptunschärfe sie liest. Die sieht dann überall „unendlich weit“. Das Wal-Video hatte den Schritt nicht und war deshalb knackig.
+- **Messung (Brücke, Kantenstärke der Figur):** ohne Unschärfe 149,5 · vorher 23,4, egal wohin scharf gestellt wurde · nachher 146,2 bei richtiger Schärfe, 57 bis 90 daneben.
+- **Umgesetzt:** Clips mit Look halten die Tiefenkarte bis zum Ende (`InkPass.tiefeHalten`). Test in `tests/bild.test.mjs`.
+- **Grenze:** Alte Clips behalten den Fehler, damit ihr Bild gleich bleibt.

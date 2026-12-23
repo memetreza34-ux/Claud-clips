@@ -14,7 +14,8 @@ type RGB = [number, number, number];
 /** alles, was Welt, Figuren und Nachbearbeitung für ein Bild brauchen */
 export type Zustand = {
   licht: LightPreset; himmel: { c: string[]; e: number[] }; wolken: "day" | "golden" | "night"; wolkenDeckung: number; scheibe: number;
-  bounce: RGB; sat: number; lampen: number; /** Lampen treffen Figuren */ figurLampen: number; figurHell: number;
+  bounce: RGB; sat: number; lampen: number; /** Lampen treffen Figuren */ figurLampen: number; figurHell: number; /** Figuren werfen einen Schlagschatten */ figurWirft: boolean;
+  /** Fenster von innen: Farbe draußen, Tageslicht das hereinfällt (1 = wie gebaut), Nachtbild (Mond, helle Fenster gegenüber) */ fenster: { farbe: string; licht: number; nacht: number };
   belichtung: number; saettigung: number; bloom: number; vignette: { offset: number; darkness: number }; grade: GradeParams; pool: PoolLook; dunst: AtmosLook;
 };
 export type LookProfil = { name: string; zweck: string; /** hat Arman diesen Look am fertigen Bild angenommen? */ stand: string; stimmungen: Record<Stimmung, Zustand & { sonne: [number, number] }> };
@@ -30,15 +31,19 @@ const WAL_NACHT: LightPreset = { ...LIGHTS.day, el: 35, lit: [1.3, 1.06, 0.82], 
   ground: "#2a2440", hemiI: 0.35, fog: "#1e2a55", actorShadow: false };
 const HELL: Record<Stimmung, LightPreset> = { day: LIGHTS.day, warm: WAL_WARM, golden: WAL_ABEND, night: WAL_NACHT };
 
+/** Nacht mit Lampen: schwaches blaues Mondlicht statt einer zweiten warmen Sonne. Warm ist nur, was eine Lampe trifft. */
+const LAMPEN_NACHT: LightPreset = { ...INSIDE.night, lit: [0.08, 0.13, 0.34], shade: [0.04, 0.065, 0.19], lift: [0.004, 0.008, 0.03], charTint: [0.72, 0.82, 1.08], sideTint: [0.7, 0.78, 1.0], sunCol: "#9db8ff", sunI: 0.8 };
+const FENSTER: Record<Stimmung, Zustand["fenster"]> = { day: { farbe: "#bfe3ff", licht: 1, nacht: 0 }, warm: { farbe: "#cfe8ff", licht: 1, nacht: 0 }, golden: { farbe: "#ffc78c", licht: 0.8, nacht: 0 }, night: { farbe: "#1b2a5c", licht: 0, nacht: 1 } };
+
 /** Nachbearbeitung des Wals. Gilt für jede Stimmung: Tag und Nacht unterscheiden sich durch Licht, nicht durch Regler am Ende. */
 const bild = () => ({ belichtung: 1, saettigung: 0.12, bloom: 0.5, vignette: { offset: 0.32, darkness: 0.42 }, grade: GRADES.day,
   pool: { strength: 0, radius: 0.6, shade: [1, 1, 1] as RGB, warm: [1, 1, 1] as RGB }, dunst: { haze: [0, 0, 0] as RGB, near: 1, far: 2, max: 0 } });
 // Der Wal hatte keinen gemeinsamen Himmel. Farben und Wolken je Stimmung stammen aus der neuen Engine.
 const HIMMEL = { day: LOOK.day.sky, warm: LOOK.day.sky, golden: LOOK.golden.sky, night: LOOK_NIGHT.sky };
-const profil = (name: string, zweck: string, stand: string, licht: Record<Stimmung, LightPreset>, lampen: number, figurLampen: number): LookProfil => ({
+const profil = (name: string, zweck: string, stand: string, licht: Record<Stimmung, LightPreset>, lampen: Record<Stimmung, number>, figur: Record<Stimmung, [hell: number, lampen: number]>): LookProfil => ({
   name, zweck, stand, stimmungen: Object.fromEntries((Object.keys(HELL) as Stimmung[]).map((s) => [s, {
     ...bild(), licht: licht[s], himmel: HIMMEL[s], wolken: s === "golden" || s === "night" ? s : "day", wolkenDeckung: 1, scheibe: s === "golden" ? 1 : 0,
-    bounce: [0, 0, 0] as RGB, sat: LOOK.day.sat * 1.1, lampen, figurLampen, figurHell: 1,
+    bounce: [0, 0, 0] as RGB, sat: LOOK.day.sat * 1.1, lampen: lampen[s], figurHell: figur[s][0], figurLampen: figur[s][1], figurWirft: true, fenster: FENSTER[s],
     sonne: [s === "golden" ? 40 : s === "night" ? -35 : licht[s].az, licht[s].el] as [number, number],
   }])) as LookProfil["stimmungen"],
 });
@@ -47,8 +52,8 @@ const fest = <T>(o: T): T => { if (o && typeof o === "object" && !Object.isFroze
 const kopie = <T>(o: T): T => structuredClone(o);
 
 export const PROFILE: Record<string, LookProfil> = fest(kopie({
-  wal: profil("wal", "hell, kräftig, freundlich, drinnen wie draußen", "Werte des Wal-Videos, das Arman gefallen hat; in der neuen Engine noch nicht am Bild geprüft", HELL, 1, 0),
-  lampen: profil("lampen", "dunkler Raum, den sichtbare Lampen ausleuchten, auch auf Gesichtern", "Vorschlag, nie am Bild geprüft", INSIDE, LAMP_INSIDE, 0.5),
+  wal: profil("wal", "hell, kräftig, freundlich, drinnen wie draußen", "Werte des Wal-Videos, das Arman gefallen hat; in der neuen Engine noch nicht am Bild geprüft", HELL, { day: 1, warm: 1, golden: 1, night: 1 }, { day: [1, 0], warm: [1, 0], golden: [1, 0], night: [1, 0] }),
+  lampen: profil("lampen", "dunkler Raum, den sichtbare Lampen ausleuchten, auch auf Gesichtern", "Vorschlag, von Arman noch nicht angenommen", { ...INSIDE, night: LAMPEN_NACHT }, { day: LAMP_INSIDE, warm: LAMP_INSIDE, golden: LAMP_INSIDE, night: 0.8 }, { day: [1, 0.5], warm: [1, 0.5], golden: [1, 0.5], night: [0.36, 0.55] }),
 }));
 
 // ---------- Plan ----------
@@ -60,7 +65,7 @@ export type LichtWerte = {
   /** Lampen auf Wänden und Dingen, 1 = wie am Ort gebaut */ lampen?: number;
   /** Dunst trennt Ebenen: beginnt bei ab, voll bei bis (Meter ab Kamera), max = Anteil. null = keiner */ dunst?: { ab: number; bis: number; max: number } | null;
   figur?: { /** ganze Figur, 1 = Profil */ hell?: number; /** was im Schlagschatten übrig bleibt, 1 = kein Schatten */ schattenhell?: number; /** Verlauf zur Schattenseite, 1 = Profil */ verlauf?: number; /** Lampen auf Figuren, 0 = keine */ lampen?: number;
-    /** Figur wirft einen Schlagschatten. Bei Sonne quer zur Kamera ist die flache Karte schmal, der Schatten auch */ wirft?: boolean };
+    /** Figur wirft einen Schlagschatten, sonst ja */ wirft?: boolean };
 };
 export type LichtWechsel = LichtWerte & { ab: Anker; /** Bilder */ dauer?: number; bis?: Anker; auf?: Stimmung; look?: string };
 export type SzenenLicht = LichtWerte & { /** geplante Änderung innerhalb der Einstellung */ wechsel?: LichtWechsel[] };
@@ -98,7 +103,7 @@ export const loese = (w: Wahl): { z: Zustand; sonne: Sonne } => {
   const st = w.staerke ?? 1, sh = w.schattenhell ?? 1;
   L.lit = mal(L.lit, st); L.sunI *= st; L.shade = mal(L.shade, sh); L.lift = mal(L.lift, sh);
   z.lampen *= w.lampen ?? 1; z.figurLampen = F.lampen ?? z.figurLampen; z.figurHell *= F.hell ?? 1;
-  L.charShade = F.schattenhell ?? L.charShade; L.charGrad *= F.verlauf ?? 1; L.bodyGrad *= F.verlauf ?? 1; L.actorShadow = F.wirft ?? L.actorShadow;
+  L.charShade = F.schattenhell ?? L.charShade; L.charGrad *= F.verlauf ?? 1; L.bodyGrad *= F.verlauf ?? 1; z.figurWirft = F.wirft ?? z.figurWirft;
   // Dunst in der Farbe des Horizonts, damit ferne Flächen im Himmel verschwinden und nicht in einem fremden Grau
   const h = new THREE.Color(z.himmel.c[0]); z.dunst = { haze: [h.r, h.g, h.b], near: w.dunst?.ab ?? 1, far: w.dunst?.bis ?? 2, max: w.dunst?.max ?? 0 };
   return { z, sonne: { winkel: w.sonne ?? sonne, fest: !!w.sonne } };

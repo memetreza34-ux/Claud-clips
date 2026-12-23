@@ -301,6 +301,10 @@ const build = (w: PlaceWorld) => {
         const q = bunt.getPoint(k / 10), tri = new THREE.BufferGeometry().setFromPoints([V(-0.08, 0, 0), V(0.08, 0, 0), V(0, -0.17, 0)]);
         tri.computeVertexNormals(); tri.translate(q.x, q.y, q.z);
         p.add(tri, [mat.red, mat.flagB, mat.brass][k % 3]);
+        if (w.neu) { // Rückseite, sonst sieht die Kamera am Deck nur die Umrisse
+          const h = new THREE.BufferGeometry().setFromPoints([V(0.08, 0, 0), V(-0.08, 0, 0), V(0, -0.17, 0)]);
+          h.computeVertexNormals(); h.translate(q.x, q.y, q.z); p.add(h, [mat.red, mat.flagB, mat.brass][k % 3]);
+        }
       }
       p.build(segment);
       segment.position.z = z;

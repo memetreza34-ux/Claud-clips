@@ -36,6 +36,7 @@ export type Umfeld = {
   a: number; b: number;
   /** kritisch: eine unsichere Zeit ist ein Fehler (Stoß = Treffer) */ zeit: (k: Anker, wo: string, kritisch?: boolean) => number;
   winkel?: (name: string) => { pos: V3; look: V3; fov: number; focus?: V3; blur?: number };
+  /** worauf scharf gestellt wird, wenn ein Winkel der Bibliothek nichts sagt (planKameras: das erste Motiv) */ scharf?: Punkt;
   /** Punkt mit Namen auf Bild f */ punkt?: (name: string, f: number) => V3;
 };
 const G = Math.PI / 180;
@@ -63,7 +64,8 @@ export const fahrt = (schritte: Schritt[], U: Umfeld, wo = "Kamera", hinweis: (t
       if (!U.winkel) { fehler.push(`${w}: Winkelnamen gibt es nur für Orte der Bibliothek`); return () => ({ pos: [0, 0, 1], look: [0, 0, 0], fov: 40, roll: 0, focus: null, blur: 5 }); }
       // 1.45: so stark zeichnet die Bibliothek ihre Winkel seit jeher (dofOf in room.ts)
       const x = versuch(() => U.winkel!(b), { pos: [0, 0, 1] as V3, look: [0, 0, 0] as V3, fov: 40, focus: undefined as V3 | undefined, blur: 5 });
-      return () => ({ pos: [...x.pos], look: [...x.look], fov: x.fov, roll: 0, focus: x.focus ?? null, blur: 1.45 * (x.blur ?? 5) });
+      const scharf = x.focus || U.scharf === undefined ? null : punktVon(U.scharf, w);
+      return (f) => ({ pos: [...x.pos], look: [...x.look], fov: x.fov, roll: 0, focus: x.focus ?? (scharf && scharf(f)), blur: 1.45 * (x.blur ?? 5) });
     }
     if (!tripel(b?.pos) || !Number.isFinite(b?.fov)) { fehler.push(`${w}: braucht pos [x, y, z], look und fov`); return () => ({ pos: [0, 0, 1], look: [0, 0, 0], fov: 40, roll: 0, focus: null, blur: 5 }); }
     const look = punktVon(b.look, w), focus = b.focus === undefined ? null : punktVon(b.focus, w);

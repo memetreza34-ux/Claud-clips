@@ -1,6 +1,6 @@
 # Licht und Look neuer Clips
 
-Stand Phase 10a (2026-12-23). Technisch geprüft, **noch an keinem Bild geprüft**. Code: `src/lib/look.ts`. Alte Clips laufen unverändert.
+Stand Phase 10a (2026-12-23). An vier Standbildern geprüft und nachgebessert (Brücke Tag, Küche Tag, Küche Nacht, Blende). **Von Arman noch nicht angenommen.** Code: `src/lib/look.ts`. Alte Clips laufen unverändert.
 
 ## 1. Reihenfolge der Entscheidung
 
@@ -19,7 +19,7 @@ Eigene Orte dürfen unter einem Look kein `ownLight`, `charLook`, `grade`, `pool
 | Profil | Bild | Stand |
 |---|---|---|
 | `wal` (Standard neuer Clips) | hell, kräftig, freundlich, violette Schatten, drinnen wie draußen | Lichtwerte und Nachbearbeitung aus dem Wal-Video. Himmel und Wolken je Stimmung aus der neuen Engine, denn der Wal hatte keinen gemeinsamen Himmel |
-| `lampen` | dunkler Raum, den sichtbare Lampen ausleuchten, auch auf Gesichtern | Vorschlag, nie gesehen |
+| `lampen` | dunkler Raum, den sichtbare Lampen ausleuchten, auch auf Gesichtern | Vorschlag. Nur `night` am Bild geprüft: schwaches blaues Mondlicht, warm ist allein die Lampe |
 
 Beide: Belichtung 1,0, Sättigung +0,12, Bloom 0,5. Kein Dunst, kein Korn. Diese drei Regler gibt es im Plan nicht: Sie ersetzen kein Licht.
 
@@ -57,7 +57,7 @@ Kontrast entsteht durch `schattenhell` unter 1, nicht durch weniger Licht. Weiß
 |---|---|---|
 | `sonne` | [Seite, Höhe] in Grad. 0 = Gegenlicht, 90 = rechts, -90 = links, 180 = hinter der Kamera | -180–180, 3–88 |
 | `staerke`, `schattenhell` | Hauptlicht und Schatten der Welt, 1 = Profil | 0,1–2 und 0,1–3 |
-| `lampen` | Lampen auf Wänden und Dingen | 0–4 |
+| `lampen` | Lampen auf Wänden und Dingen, unter 1 dimmt auch Birne und Schirm, 0 = Lampe aus | 0–4 |
 | `dunst` | `ab`, `bis` in Metern, `max` als Anteil | |
 | `figur` | `hell` 0,3–1,2 · `schattenhell` 0,2–1 · `verlauf` 0–4 · `lampen` 0–2 · `wirft` ja/nein | |
 | `wechsel` | Liste: `ab`, dazu `dauer` oder `bis`, dann `auf` (Stimmung), `look` oder Werte von oben | |
@@ -77,11 +77,18 @@ Gemeinsame Materialien und Zwischenspeicher bleiben deshalb nutzbar. Es gibt kei
 
 Regel für neue Materialien: Lichtwerte nur über `satzVon(renderer)` binden, nie direkt `TONE` oder `CHAR`.
 
-## 6. Grenzen
+## 6. Schärfe und Schatten der Figuren
+
+- **Schärfe:** Nennt ein Winkel der Bibliothek keinen Schärfepunkt, ist das **erste** `motive` scharf. Eigener Punkt: `focus` im Bild oder Schritt `schaerfe`.
+- **Schatten:** Jede Figur wirft einen, in voller Breite und zur Sonne passend. Aus mit `figur: {"wirft": false}`.
+- **Orte mit Ausbau:** `PlaceWorld.neu` ist nur mit Look wahr. Neue Ausstattung alter Orte gehört dahinter, sonst ändern sich alte Clips.
+
+## 7. Grenzen
 
 - Alte Clips mit Blenden behalten den Fehler Q-06, damit ihr Bild gleich bleibt.
-- Orte der Bibliothek reagieren nicht auf die Stimmung: Ein gemaltes helles Fenster bleibt nachts hell.
-- `wirft`: Figuren sind flache Karten. Bei Sonne von der Seite ist ihr Schatten schmal.
-- Kontaktschatten sind in jedem Profil gleich stark. Lampen werfen keine Schatten.
+- Fenster folgen der Stimmung nur, wenn der Ort sie anmeldet (`userData.fenster`, `addLamp(… fenster: true)`). Das kann bisher nur `kueche`.
+- Lampen direkt an einem Schirm brennen ihn weiß aus. Lösung für neue Orte: `twoTone(material, 1, false)` und `leuchtet()` wie in `kueche`.
+- Kontaktschatten sind in jedem Profil gleich stark. Lampen werfen keine Schatten: Unter einem Tisch bleibt der Boden hell.
+- `lampen: 0` schaltet auch das Tageslicht durchs Fenster ab, nicht die Sonne.
 - Während eines Sonnenwechsels springt die gemalte Schattenseite runder Teile in Stufen von 45°.
 - `kueche`, `schwimmbad` und `buehne` geben eine Sonne über 105° an. Gerechnet wird wie bisher mit 105°, jetzt mit Hinweis.

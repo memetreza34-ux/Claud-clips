@@ -57,6 +57,8 @@ import { drawPigeon, PigeonOpts } from "../videos/pigeon/pcast";
 import { FrontOpts, SideOpts, Outfit, bodyFront, bodySide } from "../videos/pigeon/toon";
 
 export type V3 = [number, number, number];
+/** Nahgrenze der Kamera. Tiefenunschärfe übernimmt sie nur beim Aufbau der Zeichenfläche, CodeShort muss denselben Wert setzen */
+export const KAMERA_NAH = 0.12;
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const glide = (u: number) => { const x = clamp01(u); return x * x * x * (x * (6 * x - 15) + 10); };
 /** easing from the cartoon-short-kit (motion.js): overshoot-and-settle, wind-up-then-go, fast start, damped spring */
@@ -412,7 +414,19 @@ export abstract class RoomWorld {
       if (alt.length) throw new Error(`Look „${plan.look}“: Der Ort setzt selbst ${alt.join(", ")}. Mit Look-Profil gehört das in den Plan („licht“, docs/LICHT.md)`);
     }
     this.satz = satz; this.lichtplan = plan ?? null;
+    if (plan) {
+      this.root.traverse((o) => { if (o.userData.fenster !== undefined) this.fenster.push(o); if (o.userData.leuchtet) this.leuchten.push(o as THREE.Mesh); });
+      // tiefer am Himmel, sonst sieht eine Kamera auf Augenhöhe nie eine Wolke
+      this.skyRig?.clouds.forEach((m, i) => { m.position.y = 62 + ((i * 5) % 4) * 17; });
+      // und doppelt so viele: Zwischen neun Wolken ist die Lücke breiter als ein Hochformatbild
+      for (const m of [...(this.skyRig?.clouds ?? [])]) {
+        const n = new THREE.Mesh(m.geometry, (m.material as THREE.Material).clone()), a = Math.atan2(m.position.z, m.position.x) + Math.PI / 9;
+        n.position.set(Math.cos(a) * 560, m.position.y + 14, Math.sin(a) * 560); n.scale.copy(m.scale).multiplyScalar(0.8); n.layers.set(NOINK); this.skyRig!.clouds.push(n); this.root.add(n);
+      }
+    }
   }
+  private fenster: THREE.Object3D[] = [];
+  private leuchten: THREE.Mesh[] = [];
   private winkelSonne(id: number, azDeg: number, elDeg: number) {
     const c = this.camAt(id, this.PSHOTS[id - 1].a), fw = V(c.look[0] - c.pos[0], 0, c.look[2] - c.pos[2]).normalize(), rt = V(-fw.z, 0, fw.x), az = rad(azDeg), el = rad(elDeg);
     return fw.multiplyScalar(Math.cos(az)).addScaledVector(rt, Math.sin(az)).multiplyScalar(Math.cos(el)).setY(Math.sin(el)).normalize();
@@ -454,10 +468,15 @@ export abstract class RoomWorld {
     const sh = this.PSHOTS[id - 1], { TONE, CHAR, KARTE } = this.satz, P = this.lichtplan?.stand(id, f), Z = P?.z;
     const L = Z ? Z.licht : this.lightFor(sh.light), K: Pick<WorldLook, "sky" | "bounce" | "sat"> = Z ? { sky: Z.himmel, bounce: Z.bounce, sat: Z.sat } : lookOf(sh.light);
     TONE.uLampK.value = Z ? Z.lampen : this.inside ? LAMP_INSIDE : 1;
+    for (const o of Z ? this.leuchten : []) { const m = o.material as THREE.MeshBasicMaterial & { emissive?: THREE.Color }; (m.emissive ?? m.color).copy(o.userData.aus).lerp(o.userData.leuchtet, Math.min(1, Z!.lampen)); }
+    for (const o of Z ? this.fenster : []) { // Licht, Scheibe oder Nachtbild hinter der Scheibe
+      if (o instanceof THREE.PointLight) o.intensity = o.userData.fenster * Z!.fenster.licht;
+      else { const m = (o as THREE.Mesh).material as THREE.MeshBasicMaterial; if (o.userData.fenster !== "scheibe") { m.opacity = o.userData.fenster === "nacht" ? Z!.fenster.nacht : 1 - Z!.fenster.nacht; o.visible = m.opacity > 0; } else m.color.set(Z!.fenster.farbe); }
+    }
     if (Z && KARTE) { KARTE.uFigLampe.value = Z.figurLampen; KARTE.uGain.value = CARD_K.uGain.value * Z.figurHell; }
     const c = this.camAt(id, f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
-    cam.fov = c.fov; cam.near = 0.12; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.fov = c.fov; cam.near = KAMERA_NAH; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     cam.layers.enable(NOINK);
     if (c.whip && f > sh.a) {
       const cp = this.camAt(id, f - 1);
@@ -529,7 +548,7 @@ export abstract class RoomWorld {
     const light = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
     IDLE_F = f;
     const st = this.stage(id, f, light);
-    if (this.dust) for (let i = 0; i < 18; i++) {
+    if (this.dust && !Z) for (let i = 0; i < 18; i++) { // mit Look aus: scharf gestellt sind es weiße Punkte an der Wand
       // motes around the look point: slow sideways sway, a slow rise that wraps
       const h1 = hashOf("d" + i), h2 = hashOf("e" + i), h3 = hashOf("g" + i);
       const y = ((h2 + f * 0.0016 * (0.6 + h3)) % 1) * 1.6 - 0.6;
@@ -549,10 +568,11 @@ export abstract class RoomWorld {
       const ph = 6.28 * hashOf(p.key.split("|")[0] + ai);
       a.mesh.rotation.set(0, Math.atan2(cam.position.x - p.x, cam.position.z - p.z), (p.roll ?? 0) + 0.006 * Math.sin(f / 29 + ph));
       a.mesh.scale.set(p.mirror ? -s : s, s * (1 + 0.004 * Math.sin(f / 16 + ph)), s);
-      a.mesh.castShadow = L.actorShadow || (!Z && sh.light === "golden");
+      a.mesh.castShadow = !Z && (L.actorShadow || sh.light === "golden");
+      if (Z) a.schatten(Z.figurWirft ? sunDir : null);
       used.push(a);
     }
-    for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = false;
+    for (let i = ai; i < this.actors.length; i++) { this.actors[i].mesh.visible = false; this.actors[i].schatten(null); }
     let fi = 0;
     const fused: Fx[] = [];
     for (const p of st.fx) {

@@ -15,7 +15,7 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 07 | Charakterdesign | OPEN | Q-17, Arme |
 | 08 | Mimik, Gestik und Körperanimation | OPEN | Q-12, Q-13 |
 | 09 | 3D-Welten und Objektdetails | OPEN | Q-23 |
-| 10 | Beleuchtung, Materialien und Farben | 10a REVIEW_REQUIRED (am Bild ungeprüft), 10b OPEN | Q-05, Q-06, Q-08, Q-17, Q-27, [LICHT.md](LICHT.md) |
+| 10 | Beleuchtung, Materialien und Farben | 10a REVIEW_REQUIRED (Sichtprobe nachgebessert, Urteil offen), 10b OPEN | Q-05, Q-06, Q-08, Q-17, Q-27, [LICHT.md](LICHT.md) |
 | 11 | Kameraführung und Perspektiven | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-07, Q-09, Q-33, [REGIE.md](REGIE.md) 5 |
 | 12 | Bewegung, Physik und Animation | OPEN | |
 | 13 | Schnitt, Übergänge und Timing | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-10, Q-16 teilweise, Q-37, [REGIE.md](REGIE.md) 6 |
@@ -40,7 +40,7 @@ Text und Regie kommen deshalb früher. Damit liegt die ursprüngliche Reihenfolg
 - **14a, Entscheidung zur Stimme:** Satzweise sprechen, Pausen, Tempo. Alle Bildzeiten hängen daran. Braucht Armans Freigabe für wenige Hörproben. 14b ist der Ausbau.
 - **06 + 11 + 13 zusammen:** Ausschnitt, Fahrt und Schnitt sind eine Entscheidung (Q-07, Q-09, Q-10, Q-11).
 - **10a vor 07 + 08:** nur Look-Profil und Licht pro Szene (Q-05, Q-06). Figuren sind sonst nicht beurteilbar. 10b ist der Feinschliff.
-- **Prüfpunkt nach 10a:** ein bis drei Standbilder einzeln freigeben. Derzeit nicht freigegeben.
+- **Prüfpunkt nach 10a:** vier Standbilder, von Arman freigegeben. Erste Runde zeigte sechs Fehler, die zweite Runde ist nachgebessert. Annahme durch Arman und ChatGPT offen.
 
 ### Vorschlag für den Prüfpunkt (nicht gerendert, keine Freigabe)
 

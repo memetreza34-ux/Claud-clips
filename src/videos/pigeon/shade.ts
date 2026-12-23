@@ -71,15 +71,16 @@ const TWO_TONE = /* glsl */ `
 const DECL = "#include <common>\nuniform vec3 uLitCol; uniform vec3 uShadeCol; uniform vec3 uShadeLift; uniform float uLambert; uniform float uSideK; uniform float uTerm; uniform vec3 uBounce; uniform float uSat; uniform float uLampK;";
 
 /** Lambert (or Phong: its specular term is kept, masked by the shadow) -> two-tone. Call once per material. */
-export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMaterial>(m: T, liftK = 1): T {
+/** lampen = false: Punktlichter treffen dieses Material nicht (Lampenschirm direkt an seiner Birne, sonst brennt er weiß aus) */
+export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMaterial>(m: T, liftK = 1, lampen = true): T {
   m.onBeforeCompile = (sh, renderer) => {
     Object.assign(sh.uniforms, satzVon(renderer)?.TONE ?? TONE);
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", DECL + `\n#define LIFT_K ${liftK.toFixed(3)}`)
       .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
-      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n" + TWO_TONE);
+      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n" + (lampen ? TWO_TONE : TWO_TONE.replace("alb * lampSum * uLampK", "alb * lampSum * 0.0")));
   };
-  m.customProgramCacheKey = () => "twoTone6_" + liftK.toFixed(3);
+  m.customProgramCacheKey = () => "twoTone6_" + liftK.toFixed(3) + (lampen ? "" : "_ohneLampen");
   return m;
 }
 

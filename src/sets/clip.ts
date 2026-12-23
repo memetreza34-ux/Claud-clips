@@ -72,7 +72,7 @@ export const planKameras = (plan: Plan, T: Regie, place: string, def?: PlaceDef,
       F[id] = fahrt(s.kamera?.length ? s.kamera : [{ von: namen[0] as Bild }], {
         a: T.A(id), b: T.B(id), zeit: T.frame,
         winkel: def && ((n) => { const a = def.angles[n]; if (!a) throw new Error(`${wo}: Winkel „${n}“ gibt es in ${def.key} nicht (da: ${namen.join(", ")})`); return a; }),
-        punkt: punkt ?? punktIn(plan, T, id, def),
+        punkt: punkt ?? punktIn(plan, T, id, def), scharf: def && s.motive?.[0],
       }, wo, (h) => { if (!s.bewusst?.includes("bewegung")) T.hinweise.push(h); });
     } catch (e) { errs.push((e as Error).message); }
   });
@@ -93,7 +93,7 @@ export const librarySets = (plan: Plan, T: Timing, PSHOTS: ShotRow[], opts: Clip
     const def = places[key];
     if (T.fassung === 2) {
       const K = planKameras(plan, T as unknown as Regie, key, def);
-      make[key] = { key, make: (_k: Kit) => new PlaceWorld(def, K.cam, PSHOTS, plan.shots, T, people, def.extra), dof: K.dof };
+      make[key] = { key, make: (_k: Kit) => new PlaceWorld(def, K.cam, PSHOTS, plan.shots, T, people, def.extra, plan.look !== undefined), dof: K.dof };
       continue;
     }
     const CAMS: Record<number, ShotCam> = {};

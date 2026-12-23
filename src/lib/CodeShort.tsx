@@ -20,7 +20,7 @@ import { LightPool, POOLS, PoolLook } from "./pool";
 import { Kit } from "../videos/pigeon/build";
 import { loadProps, loadModels } from "../videos/pigeon/props";
 import { Captions } from "./Captions";
-import { ShotRow } from "./room";
+import { KAMERA_NAH, ShotRow } from "./room";
 import { eigenesLicht } from "../videos/pigeon/cardshade";
 import type { LichtSatz } from "../videos/pigeon/shade";
 import { nachbearbeiten, type LichtPlan } from "./look";
@@ -131,6 +131,7 @@ const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet
     sat: new HueSaturationEffect({ saturation: wal ? 0.32 : 0.08 }),
     vig: new VignetteEffect(wal ? { offset: 0.32, darkness: 0.42 } : { offset: 0.34, darkness: 0.36 }),
   }), [camera, scene, h, wal]);
+  if (look) fx.ink.tiefeHalten();
   useEffect(() => () => fx.ink.dispose(), [fx]);
   useEffect(() => {
     let n = 0;
@@ -202,7 +203,7 @@ const ShotView: React.FC<{ lauf: Fenster[]; kit: Kit; p: CodeShortProps }> = ({ 
   return (
     <AbsoluteFill style={{ opacity: alpha }}>
       <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: p.wal ? 1.3 : 1.0 }}
-        camera={{ fov: 40, near: 0.2, far: 1500 }}>
+        camera={{ fov: 40, near: p.look ? KAMERA_NAH : 0.2, far: 1500 }}>
         <Inner id={id} f={Math.max(a, f)} kit={kit} warm={warm} set={set} h={height} light={sh.light} wal={p.wal} look={p.look} eigen={!!p.blenden} />
       </ThreeCanvas>
     </AbsoluteFill>

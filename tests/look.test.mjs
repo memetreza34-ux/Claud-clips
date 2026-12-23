@@ -86,7 +86,7 @@ test("Licht steht bei Kamerafahrt und Schnitt still, nur der Plan bewegt es", ()
 });
 test("Abweichungen wirken einzeln, Profile bleiben unverändert", () => {
   const vorher = JSON.stringify(L.PROFILE), w = { look: "wal", light: "warm" }, b = L.loese(w).z, z = L.loese({ ...w, staerke: 0.5, schattenhell: 0.5, lampen: 2, dunst: { ab: 4, bis: 20, max: 0.3 }, figur: { hell: 0.8, schattenhell: 0.52, verlauf: 2, lampen: 0.4, wirft: true } }).z;
-  nah(z.licht.lit, [0.81, 0.65, 0.49], "lit"); nah(z.licht.shade, [0.15, 0.135, 0.24], "shade"); assert.deepEqual([z.lampen, z.figurLampen, z.figurHell, z.licht.charShade, z.licht.actorShadow, z.licht.charGrad, z.dunst.max], [2, 0.4, 0.8, 0.52, true, b.licht.charGrad * 2, 0.3]);
+  nah(z.licht.lit, [0.81, 0.65, 0.49], "lit"); nah(z.licht.shade, [0.15, 0.135, 0.24], "shade"); assert.deepEqual([z.lampen, z.figurLampen, z.figurHell, z.licht.charShade, z.figurWirft, z.licht.charGrad, z.dunst.max], [2, 0.4, 0.8, 0.52, true, b.licht.charGrad * 2, 0.3]);
   assert.deepEqual([z.belichtung, z.bloom, z.saettigung], [b.belichtung, b.bloom, b.saettigung]); assert.equal(JSON.stringify(L.PROFILE), vorher); assert.throws(() => { L.PROFILE.wal.stimmungen.day.licht.lit[0] = 9; }, TypeError);
   const m = L.mische(b, z, 0.5); assert.deepEqual([m.dunst.near, m.dunst.max], [4, 0.15]); assert.equal(L.mische(b, z, 0), b); assert.equal(L.mische(b, z, 1), z);
 });

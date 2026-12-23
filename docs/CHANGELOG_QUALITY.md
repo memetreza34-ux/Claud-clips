@@ -1,5 +1,17 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 10a, Korrektur nach Sichtprobe (2026-12-23, REVIEW_REQUIRED)
+
+Vier Standbilder, kein Video, kein Ton. Alles gilt nur für Clips mit `look`.
+
+- Tiefenunschärfe zeichnete das ganze Bild weich, Ursache behoben (Q-39)
+- scharf ist das erste `motive`, wenn der Winkel nichts anderes sagt
+- Figuren werfen Schatten in voller Breite passend zur Sonne (Q-17)
+- `lampen` bei Nacht: schwaches Mondlicht statt zweiter warmer Sonne, dunkles Fenster ohne Tageslicht, Lampenschirm behält seine Farbe
+- `kueche`: Fliesen, Bord, Töpfe, Vorhang, Blick aus dem Fenster, ruhiger Teppich auf dem Boden statt schwebend, keine Staubpunkte
+- `bruecke`: Wimpel gefüllt. Alle Orte mit Himmel: mehr und tiefere Wolken
+- Test `bild`, `licht_alt` weiter ohne Abweichung
+
 ## Phase 10a: Licht und Look-Profile (2026-12-23, REVIEW_REQUIRED)
 
 Ohne Bild, Video oder Ton. Anleitung: [LICHT.md](LICHT.md). Eigener Branch `feat/look-licht-10a`, Basis `cd62b98`.

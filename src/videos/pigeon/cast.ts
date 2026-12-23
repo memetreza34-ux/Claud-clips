@@ -83,8 +83,25 @@ export class Actor {
     parent.add(this.mesh);
     ROOTS.add(parent);
   }
-  bind() { const t = this.r?.tex; if (t) { this.mat.map = t; this.dmat.map = t; } }
+  bind() { const t = this.r?.tex; if (t) { this.mat.map = t; this.dmat.map = t; if (this.wurf) { (this.wurf.material as THREE.MeshBasicMaterial).map = t; (this.wurf.customDepthMaterial as THREE.MeshDepthMaterial).map = t; } } }
+  private wurf: THREE.Mesh | null = null;
+  /** Schlagschatten für Clips mit Look: eine unsichtbare zweite Karte, die zur Sonne schaut. Die sichtbare Karte schaut zur Kamera und wäre bei
+   *  Seitenlicht nur ein Strich. `sonne` null = kein Schatten. Nach dem Stellen von mesh aufrufen. */
+  schatten(sonne: THREE.Vector3 | null) {
+    if (!sonne) { if (this.wurf) this.wurf.visible = false; return; }
+    if (!this.wurf) {
+      const d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: blank, alphaTest: 0.15, side: THREE.DoubleSide });
+      // Die Figur darf sich nicht selbst beschatten: Der Schatten beginnt erst WURF_AB Meter hinter der Karte (Sonnenkamera 5 bis 160 m, room.ts)
+      d.onBeforeCompile = (sh) => { const v = "float fragCoordZ = 0.5 * vHighPrecisionZW[0] / vHighPrecisionZW[1] + 0.5;"; if (!sh.fragmentShader.includes(v)) throw new Error("cast.ts: three depth shader changed"); sh.fragmentShader = sh.fragmentShader.replace(v, `${v}\n\tfragCoordZ += ${(WURF_AB / 155).toFixed(6)};`); };
+      d.customProgramCacheKey = () => "kartenwurf";
+      // alphaTest niedrig: In der groben Schattenkarte verschwänden sonst Arme und Beine
+      const m = new THREE.Mesh(this.mesh.geometry, new THREE.MeshBasicMaterial({ map: blank, alphaTest: 0.15, side: THREE.DoubleSide, colorWrite: false, depthWrite: false }));
+      m.customDepthMaterial = d; m.castShadow = true; m.rotation.order = "YXZ"; m.layers.set(NOINK); this.mesh.parent!.add(m); this.wurf = m;
+    }
+    const m = this.wurf; m.visible = this.mesh.visible; m.position.copy(this.mesh.position); m.scale.copy(this.mesh.scale); m.rotation.set(0, Math.atan2(sonne.x, sonne.z), this.mesh.rotation.z);
+  }
 }
+const WURF_AB = 0.3;
 /** unlit effect card: hard cut-out (ink drawings), soft see-through (dust, mist) or a multiply ground blob */
 export class Fx {
   mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; soft: THREE.MeshBasicMaterial; blob: THREE.MeshBasicMaterial; r: Req | null = null;

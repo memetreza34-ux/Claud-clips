@@ -75,7 +75,7 @@ test("Look aus dem Plan kommt im Export, in LOOK und in der gebauten Bühne an",
   const e = JSON.parse(gut(los("node", "scripts/export_shots.mjs", "probeclip"))); assert.equal(e.regie.licht.look, "wal"); assert.deepEqual(e.regie.licht.einstellungen.map((x) => [x.id, x.look, x.light, x.wechsel]), [[1, "wal", "warm", []], [4, "lampen", "night", [[215, 230]]]]);
   const { laden } = await lade("ts_bundle.mjs"), { SETS, LOOK, eigenesLicht, THREE } = await laden('export { SETS, LOOK } from "./src/videos/probeclip/sets.ts"; export { eigenesLicht } from "./src/videos/pigeon/cardshade.ts"; export * as THREE from "three";');
   const an = (id, f) => { const s = eigenesLicht({}), w = SETS[id].make({}); w.beleuchten(s, LOOK); assert.equal(w.inside, true); w.update(id, f, new THREE.PerspectiveCamera(40, 9 / 16), new THREE.Scene()); return [s.TONE.uLitCol.value.toArray(), s.TONE.uLampK.value, +s.KARTE.uGain.value.toFixed(4)]; };
-  assert.deepEqual(an(1, 0), [[1.62, 1.3, 0.98], 1, 1.03]); assert.deepEqual(an(3, 200), an(1, 0)); assert.deepEqual(an(4, 210), [[1, 0.82, 0.62], 1.3, 0.927]); assert.deepEqual(an(4, 235)[0], [0.82, 0.6, 0.38]);
+  assert.deepEqual(an(1, 0), [[1.62, 1.3, 0.98], 1, 1.03]); assert.deepEqual(an(3, 200), an(1, 0)); assert.deepEqual(an(4, 210), [[0.08, 0.13, 0.34], 0.8, 0.3337]); assert.deepEqual(an(4, 235)[0], [0.82, 0.6, 0.38]);
   const p = structuredClone(PLAN); p.look = "walfisch"; p.shots[0].licht = { bloom: 3 }; schreib("shots.json", p); const r = los("node", "scripts/export_shots.mjs", "probeclip"); assert.equal(r.status, 1); assert.match(r.stderr, /look „walfisch“ gibt es nicht/); assert.match(r.stderr, /Feld „bloom“/); schreib("shots.json", PLAN);
 });
 test("kamera_pruefen und code_check sehen den Plan", () => {

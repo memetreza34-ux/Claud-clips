@@ -112,6 +112,7 @@ export class PlaceWorld extends RoomWorld {
     readonly T: Timing,
     readonly people: Record<string, Outfit>,
     extra?: (w: PlaceWorld) => void,
+    /** Clip mit Look: Orte dürfen hier mehr bauen. Alte Clips behalten ihr Bild. */ readonly neu = false,
   ) {
     super(camAt, PSHOTS);
     def.build(this);

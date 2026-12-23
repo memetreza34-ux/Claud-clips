@@ -321,7 +321,14 @@ export class InkPass extends Pass {
     this.maskMat.uniforms.pxScale.value = height / 1920; // widths are specified at 1080x1920
   }
 
+  private tiefe: THREE.WebGLRenderTarget | null = null;
+  /** Tiefenkarte des Bildes bis zum Ende der Nachbearbeitung behalten (Clips mit Look). Sonst löscht sie jeder Effekt, der in denselben Puffer
+   *  zurückschreibt. In CodeShort traf das die Hauptunschärfe: Sie sah überall „unendlich weit“ und zeichnete auch die scharfe Figur weich (Q-39). */
+  tiefeHalten() { this.world.onBeforeRender = (_r, _s, _c, ziel: unknown) => { if (this.tiefe && ziel === this.tiefe) this.tiefe.resolveDepthBuffer = true; }; this.haelt = true; }
+  private haelt = false;
+
   override render(renderer: THREE.WebGLRenderer, inputBuffer: THREE.WebGLRenderTarget) {
+    if (this.haelt) { this.tiefe = inputBuffer; inputBuffer.resolveDepthBuffer = false; }
     const scene = this.world, cam = this.cam;
     const autoClear = renderer.autoClear, shadowAuto = renderer.shadowMap.autoUpdate;
     const mask = cam.layers.mask, override = scene.overrideMaterial, background = scene.background;
