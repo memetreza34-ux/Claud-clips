@@ -1,12 +1,20 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
-## Stand am 23.12.2026 · 06/11/13 technisch VERIFIED · 10a freigegeben
+## Stand am 23.12.2026 · Phase 10a Code-Review abgeschlossen · Sichtprobe ausstehend
 
-**Claude Code – jetzt [Auftrag Phase 10a](docs/AUFTRAG_10A.md) lesen und umsetzen.** Auf dem Arbeitsbranch mit `git fetch origin main` und `git show origin/main:docs/AUFTRAG_10A.md` lesen. Basis cd62b982 auf feat/regie-kamera-schnitt. Empfohlen neuer isolierter Branch feat/look-licht-10a aus dieser Basis. Nicht von feat/quality-overhaul abzweigen (enthält Regie nicht).
+Arbeitsbranch `feat/look-licht-10a`, geprüfter Commit `1d4d73eacd4eab8967aa296b6128561d9dd44bbd`, Basis `cd62b982`. ChatGPT hat den Vergleich und die zentralen Licht-/Renderpfade sowie die Tests im Quellcode gesichtet. Profile, Lichtplanung und Renderer-Isolation sind plausibel umgesetzt. Claude meldet 258 erfolgreiche Tests; ChatGPT konnte den vollständigen npm-Lauf und echte GPU-Bilder hier nicht selbst reproduzieren. Legacy-Lichttests vergleichen je Einstellung Anfang/Mitte/Ende, keine vollständigen Pixelrender. Kein visuelles VERIFIED. Phase 10a bleibt REVIEW_REQUIRED bis zur Sichtprobe und Armans Urteil.
 
-Technische Prüfung e782619 bis cd62b982. Q-38 korrigiert, Beginn und Ende getrennt. ChatGPT hat 28 isolierte Node-Tests (extrahierte room-Rechenfunktionen, ohne Three-Projektion) und 5 Python-Tests erfolgreich durchgeführt. Claude meldet 221/0/1 im vollständigen Lauf. Kamerastoß bei unsicherer Zeit als kritischer Treffer angenommen. Bekannter Zyklus bleibt abgewiesen. Keine Sichtprüfung oder vollständige npm-Prüfung durch ChatGPT.
+### Nächster Auftrag: 10a-Sichtprobe (erst nach Armans ausdrücklichem Ja)
 
-01–05, 04b, 18a, 14a und 06/11/13 technisch abgeschlossen. 10a: echte Wal-Lichtwerte/Profil und Isolation TONE/CHAR (Q-05/06), Legacy schützen. 10a weiterhin ohne Medien; nach Review separat maximal drei Standbilder entscheiden. Hörvergleich A/B/C noch offen, spätestens vor endgültigen Schnittzeiten. Keine Modell-Downloads, Medien, Merge oder Force-Push. Lokale Änderungen rattenwal, room.ts und vendor schützen. Danach Review, anschließend 07/08.
+- Nach Zustimmung genau vier lokale Render-Standbilder der bestehenden Engine in 9:16 erstellen: A außen bei Tag mit `wal`; B Küche bei Tag mit `wal`; C dieselbe Küche mit `lampen` bei Nacht; D Mittelpunkt einer Überblendung zwischen Tag und Nacht, mit zwei tatsächlich gleichzeitig aktiven Renderern. Keine neue Welt, keine neuen Figuren, keine KI-Medien.
+- B/C mit identischer Kamera, Geometrie, Figur, Körperhaltung und Ausschnitt. Bei A und der Küche möglichst Figur und sichtbare Licht-/Schattenflächen im Bild. D soll die getrennte Beleuchtung prüfen; keine bloße nachträgliche Bildmontage. Framepositionen und Blendanteil dokumentieren.
+- Vorher Arbeitsbranch und Commit prüfen, lokale Änderungen an rattenwal, room.ts und vendor schützen (isolierte Arbeitskopie). Bestehende Medien, Skripte und Pläne nicht überschreiben. Nur lokale Standbilder; keine Modellaufrufe, TTS, MP4, Vollproduktion, Merges, Force-Pushes oder zusätzlichen kostenpflichtigen Dienste.
+- Vier PNGs mit eindeutigen Namen, nach Möglichkeit 1080×1920, plus optional ein Kontaktbogen aus denselben vier Bildern. Bilder wirklich ansehen; Komposition, Farbwirkung, Tiefe, Figureinbindung, Schatten, Lampen, Tageszeiten, störend helle Nachtfenster und Überblendung beurteilen. Bekanntes Limit: Lampen werfen keine Schlagschatten, Kontakt-/gemalte Schatten haben Einschränkungen. Nicht verbergen oder durch beliebige Farbregler kaschieren.
+- Ergebnis: Bilder Arman zeigen, Einstellungen/Frames/Commit und gemessene Zeiten angeben, vorhandene Probleme priorisieren und maximal konkrete Korrekturvorschläge machen. Keine weitere Phase oder weitere Render ohne Zustimmung. Nach der Probe erst Arman und ChatGPT entscheiden, ob 10a visuell akzeptiert wird.
+- Danach 07/08 (Figuren und Schauspiel); anschließend nach gesonderter Freigabe ein repräsentativer 5–10-s-Mikrotest mit Handlung, Kamera, Licht und möglichst vorhandenem Ton. Hörvergleich A/B/C separat freigeben, spätestens vor endgültigen Schnittzeiten. Keine vollständigen Shorts bis Phase 20 und Freigabe.
+- Normaler Denkaufwand mittel; hoch nur für komplexe Figuren-/Bewegungsprobleme oder hartnäckige Fehler. Weniger neue Regeln, mehr überprüfbare visuelle Wirkung. Produktionssperre bleibt AKTIV; keine Umgehung. Sollte sie auch die angefragten vier Standbilder blockieren, erst Arman um eine eng begrenzte Entscheidung bitten.
+
+01–05, 04b, 18a, 14a und 06/11/13 technisch abgeschlossen. Q-38 überprüft; unsichere Zeit bei kritischen Treffern blockiert, Beginn/Ende getrennt. 10a führt Wal-/Lampen-Profile und renderer-eigenes Licht ein, Legacy bleibt erhalten. Der ursprüngliche technische Auftrag steht in [docs/AUFTRAG_10A.md](docs/AUFTRAG_10A.md).
 
 ## Kreativer Auftrag von Arman · 22.12.2026
 
@@ -25,7 +33,7 @@ Bei jeder relevanten Phase aktuelle Tutorials, Skills, Modelle und MCPs auf konk
 
 ## Ziel und Grenzen
 
-Eigenständige animierte Erklärgeschichten mit Ricks Clips als Qualitätsreferenz. Three.js, Remotion, eigene 2D-Figuren in 3D-Welten und deutsche Stimme. Zeit und Credits sparen. Bis zur von Arman freigegebenen Endproduktion keine Shorts, Testvideos, MP4-Vorschauen oder neue Sprachproduktion. Nur günstige Prüfungen und ausdrücklich angeforderte Standbilder. Keine KI-Bilder oder KI-Videos. Keine ungefragten Pushes, Löschungen, Kosten oder Merges.
+Eigenständige animierte Erklärgeschichten mit Ricks Clips als Qualitätsreferenz. Three.js, Remotion, eigene 2D-Figuren in 3D-Welten und deutsche Stimme. Zeit und Credits sparen. Bis zur von Arman freigegebenen Endproduktion keine vollständigen Shorts. Standbilder, kurze Mikrotests und Hörproben ausschließlich nach jeweils ausdrücklicher, eng begrenzter Freigabe von Arman; keine eigenmächtige Aufhebung der Produktionssperre. Keine KI-Bilder oder KI-Videos. Keine ungefragten Pushes, Löschungen, Kosten oder Merges.
 
 Die erste Analyse basierte auf Code, Skripten und Timings. Fertige T7-Videos wurden nicht gesichtet. Prüfansätze sind wiederkehrende Skriptformeln bei Wal und Fledermäusen, ein Shot je Sprachzeile als Vorgabe, 14 Überblendungen bei 19 Wal-Shots und widersprüchliche Sprachvorgaben. Kreative Empfehlungen bleiben Hypothesen bis zur Sichtprüfung.
 
