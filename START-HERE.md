@@ -1,24 +1,18 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
-## Stand am 23.12.2026 · 07/08 Korrektur technisch gegengeprüft · Sichtprobe bewertet · Mikrotest vorgeschlagen
+## Stand am 23.12.2026 · Mikrotest gerendert · Medienreview ausstehend
 
-Arbeitsbranch `feat/look-licht-10a`, Commit `2ee40219bff122b3df1ad071fafd3de2aa59b7e4`, Korrektur von `c4c951e`. Einstieg: `docs/FIGUREN.md`. Neuer Gelenk-/Figurenpfad (figur.ts, spiel.ts, place.ts, requisiten.ts), Blick, Griff, Mimik, Haltungswechsel und Requisiten, ruhigere Küche. Vorherigen Fokus-Prüffall aus 10a behoben (nur mit Look).
+Arbeitsbranch `feat/look-licht-10a`, Commit `252a637668ec6b6e5de6b066ce65c41684238511`. Einstieg: `docs/FIGUREN.md`. Claude meldet einen lokalen Mikrotest (7,8 s, Tassenhandlung, vorhandene Geräusche, keine neue Stimme oder Musik). Datei: `/Users/arman/claud-clips-work/Claud-clips-look/out/mikrotest/tasse_bewegung.mp4`. Nicht auf GitHub. Arman soll die MP4 direkt hochladen.
 
-**Gegenprüfung:** ChatGPT hat den Diff gelesen und sechs isolierte Testgruppen aus extrahierten Originalfunktionen mit Node 24 (kleine Timing-/Bibliotheksattrappen) ausgeführt, 6/6 bestanden: ungültige Dauer, Dauer 1/Standard, Überlappung (Frame 24 = 3,52°, 25 = 5° statt 10°), unsortierte/dreifache Überlappung, Requisiten-Gate Fassung 2 + Look und Prüfung der Dauer beim Laden. Sichtbarkeit gehaltener Dinge bei versteckter Figur und Umrisshülle bei rand=0 im Code korrigiert, entsprechende Repo-Tests vorhanden. Zusätzliche Hand-Fokus-Interpolation im Diff nachvollziehbar, nicht unabhängig im vollständigen Render geprüft. Kein vollständiger npm-Lauf/GPU-Render durch ChatGPT. Kein weiterer technischer Arbeitsauftrag. Übergabe basiert auf Commit 2ee4021.
+**Gegenprüfung:** ChatGPT hat den Diff gelesen. Isolierter Node-24-Test der Originalfunktionen aus mikrotest/ablauf.ts (tropfen als äquivalente Tupelfunktion): alle 234 Frames ohne nichtfinite Koordinaten oder negative Strangradien, maximal 39 Stränge pro Flüssigkeitsfläche; Übergänge tasse→haengt bei Frame 82 und haengt→faellt bei Frame 103 stetig; Treffer Frame 111. Konkrete kleine Abweichung: lache() prüft zukünftige Partikel ohne p.f<=f, zeigt im Test ab Frame 92 eine Lache, tatsächlicher erster bereits emittierter Partikel erreicht Tisch erst Frame 95. In späteren Korrekturen minimal beheben und Regressionstest ergänzen. Robustheit vor regulärer Wiederverwendung: Kurvennamen nur anhand eigener Schlüssel prüfen, code-only Felder bahn/tu/straenge nicht ungeprüft aus JSON akzeptieren. Kein vollständiger npm-Lauf/GPU-Render durch ChatGPT.
 
-### Sichtprobe 07/08 – ChatGPT-Urteil am 23.12.2026
+**Status REVIEW_REQUIRED:** Die tatsächliche Bewegung, Bildqualität, Handkontakt, Klang, Timing sowie Pointe sind noch nicht gesichtet. Kein weiterer Render oder neue Phase beauftragt. Erst MP4 ansehen; danach gezielt entscheiden, ob kleiner Fix genügt oder eine weitere Bewegungsprobe nötig ist. Produktionssperre bleibt AKTIV, kein Merge/Force-Push.
 
-Drei Screenshots der lokalen Bilder `1_greifen.png`, `2_henkel_bricht.png`, `3_reaktion.png` aus out/probe07 gesehen (nicht Original-PNGs, nicht in Bewegung). Deutlich bessere Handlung, Blick, Hand-Objekt-Interaktion und Mimik als 10a. Bild 2 am stärksten; Bild 3 verständliche Pointe. Noch überlange Arme, dünne Beine, geometrischer Raum, Kaffee wirkt als kompakte Masse. Kein endgültig freigegebener Figurenlook, aber als Arbeitsgrundlage für Mikrotest empfohlen. 07/08 bleibt REVIEW_REQUIRED bis Armans Entscheidung und Bewegungssichtung; 09/10b später.
+### Vorherige Sichtprobe 07/08
 
-### Nächster vorgeschlagener Auftrag: ein Mikrotest (erst nach Armans ausdrücklicher Freigabe)
+Drei Screenshots (1 Greifen, 2 Henkel bricht, 3 Reaktion) aus Commit 2ee4021 gesehen. Handlung, Blick, Hand-Objekt-Interaktion und Mimik deutlich verbessert gegenüber 10a. Bild 2 am stärksten; Bild 3 verständliche Pointe. Überlange Arme, dünne Beine, geometrischer Raum und kompakte Flüssigkeit noch auffällig. Figuren nur als Arbeitsgrundlage für den Mikrotest angenommen, keine endgültige visuelle Freigabe. Frühere isolierte Gegenprüfung 2ee4021: 6/6 Testgruppen bestanden (Dauer, Überlappungen, Requisiten-Gate, Ladeprüfung).
 
-- Aus genau derselben Küche und Tassenhandlung einen zusammenhängenden 5–10-s-Test bauen (etwa 7–8 s). Figur, Ort, Look, Gegenstand und visuelle Pointe erhalten; vorhandene Probe nutzen statt neuen Clip.
-- Ablauf: kurzer Moment vor dem Greifen, Hand erreicht Henkel, Tasse wird angehoben, Henkel bricht sichtbar, Tasse fällt/kippt, Kaffee folgt der Bewegung, Figur reagiert, Pointe kurz stehen lassen. Gewicht, Beschleunigung, Handkontakt, Blickwechsel, lesbare Silhouette und Kontinuität priorisieren. Kein Wackeln, kein hektischer Schnitt, kein beliebiger Zoom. Kleine Proportions-/Kontaktkorrekturen nur wenn für Bewegungslesbarkeit nötig.
-- Eine lokale MP4, 9:16, möglichst 1080×1920, 30 fps (falls Renderzeit zu hoch, günstige Vorschau und Auflösung benennen). Nur vorhandene lokale Geräusche falls Arman im Auftrag freigibt, ansonsten stumm; keine neue Stimme oder Musikproduktion. Keine vollständige Folge.
-- Vor Render kurz technische Checks; nach Render ganzen Test selbst ansehen, Zeit und Commit angeben, insbesondere Übergänge, Handkontakt, Flüssigkeit, Schatten und mögliche Durchdringungen kritisch beurteilen. Clip Arman zeigen und stoppen. Keine weitere Runde ohne Freigabe.
-- Produktionssperre bleibt AKTIV, Ausnahme nur der explizit von Arman genehmigte Mikrotest. Keine kostenpflichtigen Dienste, Modell-Downloads, neue TTS, Merge/Force-Push. Lokale Änderungen rattenwal, room.ts und vendor schützen; alte Clips unverändert. Denkaufwand hoch falls für Bewegung nötig, sonst mittel.
-
-01–05, 04b, 18a, 14a und 06/11/13 technisch abgeschlossen. Hörvergleich A/B/C offen, vor endgültigen Schnittzeiten. Ursprünglicher 10a-Auftrag: [docs/AUFTRAG_10A.md](docs/AUFTRAG_10A.md).
+01–05, 04b, 18a, 14a und 06/11/13 technisch abgeschlossen. Hörvergleich A/B/C offen, vor endgültigen Schnittzeiten. 09/10b später. Ursprünglicher 10a-Auftrag: [docs/AUFTRAG_10A.md](docs/AUFTRAG_10A.md). Alte Clips und lokale Änderungen rattenwal, room.ts und vendor schützen.
 
 ## Kreativer Auftrag von Arman · 22.12.2026
 
