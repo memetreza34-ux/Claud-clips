@@ -197,7 +197,7 @@ Strichfiguren, gerechnet mit der echten Bühne und Kamera. Kein Remotion-Bild, k
 
 ![Bilder aus dem Render](../mikrotest/pokal/bilder.jpg)
 
-Acht unversehrte Bilder und vier zerstörte (unten rechts).
+Acht unversehrte Bilder und vier zerstörte (rechts).
 
 **Nicht bestanden.** Ein Render, 270 Bilder, 1080×1920, 30 Bilder/s, 9 s, nur lokal: `out/mikrotest/pokal_bewegung.mp4`. 16 Bilder sind zerstört: 73–76, 78, 80, 91, 93, 95, 122, 123, 132, 135, 145, 167, 236. Dort wiederholt sich eine Bildkachel. Im Lauf blitzt das Bild. Handlung und Aussehen sind an den übrigen 254 Bildern beurteilbar.
 
