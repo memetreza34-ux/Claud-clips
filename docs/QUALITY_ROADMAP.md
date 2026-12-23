@@ -17,7 +17,7 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 09 | 3D-Welten und Objektdetails | OPEN | Q-23 |
 | 10 | Beleuchtung, Materialien und Farben | 10a REVIEW_REQUIRED (Sichtprobe nachgebessert, Urteil offen), 10b OPEN | Q-05, Q-06, Q-08, Q-17, Q-27, [LICHT.md](LICHT.md) |
 | 11 | Kameraführung und Perspektiven | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-07, Q-09, Q-33, [REGIE.md](REGIE.md) 5 |
-| 12 | Bewegung, Physik und Animation | REVIEW_REQUIRED (A bis F umgesetzt, G gesperrt) | Q-40 bis Q-43, [Plan](PHASE_12_PLAN.md) |
+| 12 | Bewegung, Physik und Animation | REVIEW_REQUIRED (A bis F angenommen; G gerendert, aber technisch fehlerhaft: Q-45) | Q-40 bis Q-43, [Plan](PHASE_12_PLAN.md) |
 | 13 | Schnitt, Übergänge und Timing | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-10, Q-16 teilweise, Q-37, [REGIE.md](REGIE.md) 6 |
 | 14 | Stimme und Sprachqualität | 14a VERIFIED (ChatGPT, Technik, Commit `ea89bd5`; Klang ungeprüft), 14b OPEN | Q-01, Q-03, Q-04, Q-24, Q-35, Q-36, [Aufbau](STIMME.md), [Ausgangsanalyse](PHASE_14A_ANALYSE.md) |
 | 15 | Sounddesign und Musik | OPEN | Q-18, Q-19, Q-32 |

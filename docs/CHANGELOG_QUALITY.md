@@ -1,5 +1,14 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 12, Schritt G: Pokal-Test (2026-12-24, REVIEW_REQUIRED, Render fehlerhaft)
+
+- ein freigegebener Render, 9 s. **16 von 270 Bildern zerstört** (Q-45), nicht erneut gerendert
+- Q-44 behoben: gleiche Uhr für Prüfung und Bild
+- Bühne mit Look neu ausgestattet, Jackett, Hemd, Haarkranz, Pokal mit Medaille, Bildausschnitt korrigiert
+- `scripts/bildfehler.py` findet zerstörte Bilder, `film.mjs` prüft damit nach jedem Render
+- `npm test`: 291 bestanden, 0 fehlgeschlagen, 1 übersprungen
+- Einzelheiten: [PHASE_12_PLAN.md](PHASE_12_PLAN.md) Abschnitt 10
+
 ## Phase 12, Schritte A bis F (2026-12-23, REVIEW_REQUIRED)
 
 Kein Render, kein Ton, keine neue Bibliothek. Ergebnis und offene Punkte: [PHASE_12_PLAN.md](PHASE_12_PLAN.md) Abschnitt 9.

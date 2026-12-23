@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { lam } from "../videos/pigeon/build";
 import { untone } from "../videos/pigeon/shade";
+import { ctex } from "../videos/pigeon/paint";
 import { NOINK } from "../videos/pigeon/ink";
 import { Fluessigkeit, type Strang } from "../lib/fluessig";
 import type { V3 } from "../lib/room";
@@ -37,6 +38,7 @@ const dazu = (g: THREE.Group, geo: THREE.BufferGeometry, mat: THREE.Material, ra
   const p = u.attributes.position, n = u.attributes.normal; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * rand, p.getY(i) + n.getY(i) * rand, p.getZ(i) + n.getZ(i) * rand);
   const h = new THREE.Mesh(u, new THREE.MeshBasicMaterial({ color: untone("#241726"), side: THREE.BackSide })); h.layers.set(NOINK); g.add(h); return m;
 };
+const medaille = () => ctex("rqMedaille", 128, 128, (g) => { g.fillStyle = "#f7d774"; g.fillRect(0, 0, 128, 128); g.fillStyle = "#a5434e"; g.beginPath(); for (let i = 0; i < 10; i++) { const w = (i * Math.PI) / 5 - Math.PI / 2, r = i % 2 ? 21 : 48; g.lineTo(64 + r * Math.cos(w), 66 + r * Math.sin(w)); } g.fill(); });
 const R0 = 0.062, R1 = 0.08, HOCH = 0.15, GRIFF: V3 = [0.136, 0.078, 0];
 /** Becherwand mit frei wählbarem oberem Rand (Bruchkante) */
 const wand = (oben: (w: number) => number, von = 0, bis = Math.PI * 2, n = 48) => {
@@ -66,10 +68,12 @@ export const REQUISITEN = {
     (REQUISITEN.tasse_ohne_henkel as Bau).bau(g); dazu(g, new THREE.CylinderGeometry(R1 - 0.011, R1 - 0.011, 0.004, 40).translate(0, HOCH - 0.018, 0), stoff("Kaffee", KAFFEE), 0);
   } },
   pokal: { note: "großer goldener Pokal auf dunklem Sockel, zwei Griffe, 50 cm hoch", punkte: { griff_l: [-0.17, 0.34, 0], griff_r: [0.17, 0.34, 0], fuss_l: [-0.085, 0.035, 0], fuss_r: [0.085, 0.035, 0], mitte: [0, 0.28, 0], rand: [0, 0.5, 0] }, bau: (g) => {
-    const gold = stoff("Gold", "#f2b632"), dunkel = stoff("Sockel", "#3a2a3c");
+    const gold = stoff("Gold", "#f2b632"), tief = stoff("GoldT", "#b06f22"), dunkel = stoff("Sockel", "#4a3348");
     dazu(g, new THREE.BoxGeometry(0.19, 0.075, 0.15).translate(0, 0.0375, 0), dunkel); dazu(g, new THREE.BoxGeometry(0.1, 0.032, 0.005).translate(0, 0.038, 0.077), gold, 0);
     for (const s of [-1, 1]) dazu(g, new THREE.TorusGeometry(0.066, 0.0135, 12, 32).scale(0.8, 1.2, 1).translate(s * 0.118, 0.34, 0), gold);
     dazu(g, new THREE.LatheGeometry([[0, 0.075], [0.07, 0.076], [0.066, 0.095], [0.026, 0.125], [0.02, 0.165], [0.034, 0.185], [0.078, 0.225], [0.112, 0.3], [0.124, 0.39], [0.13, 0.485], [0.138, 0.5], [0.122, 0.5], [0.112, 0.4], [0, 0.36]].map(([x, y]) => new THREE.Vector2(x, y)), 48), gold);
+    for (const [y, r] of [[0.452, 0.1295], [0.176, 0.027]]) dazu(g, new THREE.TorusGeometry(r, 0.006, 8, 40).rotateX(Math.PI / 2).translate(0, y, 0), tief, 0);
+    dazu(g, new THREE.CylinderGeometry(0.043, 0.043, 0.012, 32).rotateX(Math.PI / 2 + 0.13).translate(0, 0.35, 0.119), tief, 0.004); dazu(g, new THREE.CircleGeometry(0.037, 32).rotateX(0.13).translate(0, 0.349, 0.1265), lam("rqMedaille", () => ({ map: medaille() })), 0);
   } },
   fluessig: { note: "fließende Flüssigkeit auf einer unsichtbaren Fläche, braucht straenge (nur aus Code)", punkte: { mitte: [0, 0, 0] }, bau: (g, r) => { g.add(new Fluessigkeit(...(r?.flaeche ?? [1, 1]), { liegt: r?.liegt })); } },
   henkel: { note: "nur der Henkel, Ursprung am Griff, offene Seite nach links", punkte: { mitte: [-0.03, 0, 0] }, bau: (g) => {

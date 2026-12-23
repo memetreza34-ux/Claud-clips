@@ -10,7 +10,7 @@ import { lichtplan } from "../lib/look";
 import { REQUISITEN, requisitFehler } from "./requisiten";
 import { gangFehler } from "./auftritt";
 import { haltungFehler } from "../lib/spiel";
-import { CAST, KOERPER, Plan, PlaceDef, PlaceWorld, Timing, dauerFehler, koerperpunkt, shotCam } from "./place";
+import { CAST, KOERPER, Plan, PlaceDef, PlaceWorld, Timing, dauerFehler, koerperpunkt, shotCam, einsatz } from "./place";
 import { LIBRARY } from "./index";
 
 export type ClipOpts = {
@@ -53,7 +53,7 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
     if (s.requisiten?.length && (plan.fassung !== 2 || plan.look === undefined)) errs.push(`Shot ${id}: requisiten brauchen "fassung": 2 und einen "look"`);
     for (const r of s.requisiten ?? []) {
       const n = r.name ?? r.was; if (!Object.hasOwn(REQUISITEN, r.was)) { errs.push(`Shot ${id}: Requisit "${r.was}" gibt es nicht (da: ${Object.keys(REQUISITEN).join(", ")})`); continue; }
-      errs.push(...requisitFehler(r, spielt, (w) => T.beat(id, w)).map((e) => `Shot ${id}: Requisit "${n}": ${e}`));
+      errs.push(...requisitFehler(r, spielt, (w) => einsatz(T, id, w)).map((e) => `Shot ${id}: Requisit "${n}": ${e}`));
       if (s.requisiten!.filter((x) => (x.name ?? x.was) === n).length > 1 && s.requisiten!.find((x) => (x.name ?? x.was) === n) === r) errs.push(`Shot ${id}: Requisit "${n}" gibt es mehrfach, gib jedem einen eigenen "name"`);
       if (spielt.includes(n)) errs.push(`Shot ${id}: Requisit "${n}" heißt wie eine Figur`);
       for (const w of [r.ab, r.bis]) if (w) word(id, w);

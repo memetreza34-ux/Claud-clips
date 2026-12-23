@@ -70,6 +70,10 @@ test("Kaffeelache beginnt erst mit dem ersten echten Aufprall, klein, und wird n
   assert.ok(A.AUFPRALL > A.KNACK); for (let f = 0; f < A.AUFPRALL; f++) assert.equal(A.lache(f).length, 0, `Bild ${f}`);
   assert.ok(gross(A.AUFPRALL) > 0 && gross(A.AUFPRALL) < 0.006); for (let f = A.AUFPRALL; f < A.AUFPRALL + 20; f++) assert.ok(gross(f + 1) >= gross(f) - 1e-9, `Bild ${f}`);
 });
+test("Stationen werden beim Laden mit derselben Uhr geprüft wie im Bild: Wörter setzen 2 Bilder früher ein, Ereignisse genau", () => {
+  const p = (ab) => ({ cast: [{ who: "gewinner", at: "pult", haltung: {} }], requisiten: [{ was: "pokal", bei: [0, 0.6, -1.2], weg: [{ ab: "@a", traegt: "gewinner", dauer: 12 }, { ab, bei: [0, 0.6, -1] }] }] });
+  assert.match(pruef(p("b"), { "@a": 10, b: 22 }), /bevor/); assert.match(pruef(p("b"), { "@a": 10, b: 23 }), /bevor/); assert.equal(pruef(p("b"), { "@a": 10, b: 24 }), ""); assert.equal(pruef(p("@b"), { "@a": 10, "@b": 22 }), "");
+});
 test("Ladeprüfung: geerbte Namen, falsche Typen und unmögliche Stationen fallen auf, gültige Pläne bleiben gültig", () => {
   const f = (at = "pult", on = [], x = {}) => ({ who: "gewinner", at, haltung: {}, on, ...x }), p = (x) => ({ cast: [f()], requisiten: [{ was: "pokal", bei: [0, 0.6, -1.2], ...x }] });
   assert.equal(pruef(p({})), ""); assert.equal(pruef(p({ weg: [{ ab: "@a", traegt: "gewinner" }, { ab: "@b", bei: [0, 0.6, -1] }] }), { "@a": 5, "@b": 40 }), "");

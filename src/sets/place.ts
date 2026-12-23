@@ -98,8 +98,8 @@ export const CAST: Record<string, Anzug> = {
   /** spielende Figur (haltung): morgens zu Hause im Mantel */
   hausherr: { skin: "#fbe6d2", jacket: "#efe4cd", pants: "#e3d6bb", buttons: "#b06a5c", boots: "#7c2f3e", hair: "#6b4230", mantel: "#a63f4c", aufschlag: "#e8c9a0" },
   /** spielende Figuren (haltung) im Anzug, z. B. Bühne, Büro, Amt */
-  moderator: { skin: "#f4d3b4", jacket: "#2f4a86", pants: "#26355e", boots: "#2b2436", hair: "#d9d4d2", hemd: "#f6f1e6", tie: "#d8a02c", moustache: "#d9d4d2", frisur: "glatze" },
-  gewinner: { skin: "#fbe6d2", jacket: "#3f8f7a", pants: "#4a4358", boots: "#5a3328", hair: "#8c4a26", hemd: "#fff6df", tie: "#c8483c", frisur: "glatt" },
+  moderator: { skin: "#fbdcc2", jacket: "#3f5f9e", pants: "#34466f", buttons: "#8fa3cf", boots: "#3a2c3e", tuch: "#e8c25a", hair: "#d9d4d2", hemd: "#f6f1e6", tie: "#d8a02c", moustache: "#d9d4d2", frisur: "glatze" },
+  gewinner: { skin: "#fbe6d2", jacket: "#4f9a80", pants: "#5d5168", boots: "#74432f", tuch: "#fff6df", hair: "#8c4a26", hemd: "#fff6df", tie: "#c8483c", frisur: "glatt" },
   forscher: { ...base, jacket: "#5d86b0", pants: "#3a3f55", hat: "bald", hair: "#9a8f90", coat: "#f1efe8", glasses: "#2a2a34", tie: "#c0503a", build: "thin" },
   assistent: { ...base, jacket: "#cd763f", pants: "#484965", hat: "beanie", cap: "#3a6a9a", glasses: "#2a2a34", build: "thin" },
   passant: { ...base, jacket: "#a83b45", pants: "#5e4d76", hat: "fedora", cap: "#5a4636", coat: "#9a7a52", tie: "#2f3f6e" },

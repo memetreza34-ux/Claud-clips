@@ -109,7 +109,7 @@ export const gelenke = (h: Haltung, seed = 1) => {
 // ---------------- Zeichnen ----------------
 /** welche Lage gezeichnet wird: alles, oder nur ein Arm (bis zur Handfläche) oder nur die Finger davor */
 export type Lage = "alles" | "koerper" | "arm_links" | "arm_rechts" | "finger_links" | "finger_rechts";
-export type Anzug = Outfit & { /** Morgenmantel: Farbe und Aufschlag */ mantel?: string; aufschlag?: string; /** Jackett aus `jacket` über einem Hemd in dieser Farbe, dazu feste Schuhe */ hemd?: string; /** Haarform, sonst vom Bett zerzaust */ frisur?: "glatt" | "glatze" };
+export type Anzug = Outfit & { /** Morgenmantel: Farbe und Aufschlag */ mantel?: string; aufschlag?: string; /** Jackett aus `jacket` über einem Hemd in dieser Farbe, dazu feste Schuhe */ hemd?: string; /** Einstecktuch */ tuch?: string; /** Haarform, sonst vom Bett zerzaust */ frisur?: "glatt" | "glatze" };
 const MUND = "#5a1e28", ZUNGE = "#e2707a", SCHATTEN: [number, number, number] = [0.66, 0.62, 0.74], HAUT: [number, number, number] = [0.93, 0.8, 0.82];
 
 const kreis = (c: P2, r: number): P2[] => Array.from({ length: 28 }, (_, i) => weg(c, (i / 28) * 2 * Math.PI, r));
@@ -189,11 +189,10 @@ const rumpf = (p: Pen, o: Anzug, h: Haltung, j: ReturnType<typeof gelenke>, lich
       const ta = s0 > 0.1 ? -0.42 : 0.5; p.poly([T(ta - 0.2, 0.62), T(ta + 0.2, 0.62), T(ta + 0.19, 0.48), T(ta - 0.19, 0.48)], mix(stoff, INK, 0.12), 1.4 * U);
     }
     if (o.hemd && !o.mantel) {
-      const q = 1 - 0.25 * Math.abs(s0); p.poly([T(s0 - 0.36 * q, 1.03), T(s0 + 0.36 * q, 1.03), T(s0 + 0.03, 0.36), T(s0 - 0.03, 0.36)], o.hemd, 1.4 * U);
-      if (o.tie) { p.poly([T(s0 - 0.09, 0.95), T(s0 + 0.09, 0.95), T(s0 + 0.12, 0.52), T(s0, 0.42), T(s0 - 0.12, 0.52)], o.tie, 1.6 * U); p.poly([T(s0 - 0.12, 1), T(s0 + 0.12, 1), T(s0 + 0.07, 0.89), T(s0 - 0.07, 0.89)], o.tie, 1.6 * U); }
-      for (const s of [-1, 1]) p.poly([T(s0 + s * 0.3 * q, 1.04), T(s0 + s * 0.62 * q, 0.96), T(s0 + s * 0.7 * q, 0.76), T(s0 + s * 0.52 * q, 0.72), T(s0 + s * 0.02, 0.32)], mix(stoff, INK, 0.14), 1.7 * U);
-      p.stroke([T(s0, 0.33), T(s0 + 0.02, 0.12), T(s0 + 0.08, -0.05)], 1.8 * U, dunkel); for (const t of [0.27, 0.14]) p.dot(...T(s0 + 0.09, t), 2 * U, dunkel);
-      const ta = s0 > 0.1 ? -0.46 : 0.5; p.poly([T(ta - 0.17, 0.2), T(ta + 0.17, 0.2), T(ta + 0.17, 0.13), T(ta - 0.17, 0.13)], mix(stoff, INK, 0.2), 1.3 * U);
+      const q = 1 - 0.25 * Math.abs(s0); p.poly([T(s0 - 0.5 * q, 1.03), T(s0 + 0.5 * q, 1.03), T(s0 + 0.36 * q, 0.7), T(s0 + 0.03, 0.27), T(s0 - 0.03, 0.27), T(s0 - 0.36 * q, 0.7)], o.hemd, 1.4 * U);
+      if (o.tie) { p.poly([T(s0 - 0.07, 0.9), T(s0 + 0.07, 0.9), T(s0 + 0.13, 0.46), T(s0, 0.34), T(s0 - 0.13, 0.46)], o.tie, 1.7 * U); p.poly([T(s0 - 0.13, 0.98), T(s0 + 0.13, 0.98), T(s0 + 0.075, 0.85), T(s0 - 0.075, 0.85)], o.tie, 1.7 * U); }
+      for (const s of [-1, 1]) p.poly([T(s0 + s * 0.4 * q, 1.05), T(s0 + s * 0.78 * q, 0.96), T(s0 + s * 0.84 * q, 0.74), T(s0 + s * 0.62 * q, 0.7), T(s0 + s * 0.7 * q, 0.64), T(s0 + s * 0.05, 0.22), T(s0 - s * 0.01, 0.27), T(s0 + s * 0.27 * q, 0.68)], mix(stoff, INK, 0.16), 1.7 * U);
+      const e = s0 > 0.1 ? -0.44 : 0.62; if (o.tuch) p.poly([T(e - 0.12, 0.62), T(e - 0.06, 0.73), T(e, 0.65), T(e + 0.07, 0.72), T(e + 0.12, 0.61)], o.tuch, 1.4 * U); p.stroke([T(e - 0.17, 0.605), T(e + 0.17, 0.6)], 2 * U, dunkel);
     }
     if (h.fleck) { // nasser Kaffee: dunkler Kern mit Spritzern
       const k = h.fleck; for (const [s, t, r] of [[0.02, 0.5, 7.5], [0.1, 0.44, 5], [-0.09, 0.45, 4.6], [0.03, 0.39, 4.4], [-0.05, 0.57, 3], [0.3, 0.6, 3.4], [-0.32, 0.6, 2.8], [0.33, 0.33, 2.6], [0.04, 0.23, 4]]) { const c = T(s0 + s, t); p.ell(c[0], c[1], r * U * k, r * 0.92 * U * k, "#6b3a1c", 0); }
@@ -208,6 +207,15 @@ const rumpf = (p: Pen, o: Anzug, h: Haltung, j: ReturnType<typeof gelenke>, lich
     tuch(p, K, stoff, licht, j.ruecken(0.55));
     p.clip(K, () => { const x = xu + s0 * b1 * 0.75, xo = x0 + s0 * b0; p.stroke([[xo, y0], [mitte([xo, y0], [x, y1], 0.6)[0] + 3, y0 + (y1 - y0) * 0.6], [x + 5, y1 + 14]], 1.9 * U, dunkel); for (const q of [-0.55, 0.42]) p.stroke([[x0 + q * b0, y0 + 26], [xu + q * b1 * 1.1, y1 - 8]], 1.3 * U, dunkel); });
     p.poly(K, null, ow * 0.8);
+  }
+  if (o.hemd && !o.mantel) { // Schöße des Jacketts: hängen von der Taille über die Hüfte, vorn offen
+    const R = T(1, 0.3), L = T(-1, 0.3), yu = j.becken[1] + 0.2 * j.HH, xm = (R[0] + L[0]) / 2, b0 = (R[0] - L[0]) / 2, b1 = b0 * 1.1, xu = j.becken[0] + h.schwung * 0.5, xo = xm + s0 * b0, xs = xu + s0 * b1 * 0.85, K: P2[] = [];
+    for (let i = 0; i <= 6; i++) { const t = i / 6; K.push([R[0] + (xu + b1 - R[0]) * t ** 0.8, R[1] + (yu - 5 * U - R[1]) * t]); }
+    K.push([xu + b1 - 4 * U, yu], [xs + 13 * U, yu + 1.5 * U], [xs + 5 * U, yu - 3 * U], [xs + 1.5 * U, yu - 13 * U], [xs - 3 * U, yu - 2 * U], [xs - 10 * U, yu + 1.5 * U], [xu - b1 + 4 * U, yu]);
+    for (let i = 6; i >= 0; i--) { const t = i / 6; K.push([L[0] + (xu - b1 - L[0]) * t ** 0.8, L[1] + (yu - 5 * U - L[1]) * t]); }
+    tuch(p, K, stoff, licht, j.ruecken(0.55)); p.stroke(K.slice(0, -1).concat([K[K.length - 1]]), ow * 0.8);
+    p.stroke([[xo, (R[1] + L[1]) / 2 - 3 * U], mitte([xo, R[1]], [xs, yu], 0.55), [xs + 1.5 * U, yu - 13 * U]], 1.8 * U, dunkel); for (const t of [0.1, 0.45]) { const c = mitte([xo, (R[1] + L[1]) / 2], [xs, yu - 13 * U], t); p.dot(c[0] + 5 * U, c[1], 2.1 * U, dunkel); }
+    for (const s of [-1, 1]) { const x = xu + (s0 * 0.35 + s * 0.6) * b1, y = yu - 19 * U; if (Math.abs(x - xs) > 13 * U) p.poly([[x - 7.5 * U, y], [x + 7.5 * U, y], [x + 7 * U, y + 5 * U], [x - 7 * U, y + 5 * U]], mix(stoff, INK, 0.16), 1.4 * U); }
   }
   if (o.mantel) { // Gürtel mit Schleife
     const g: P2[] = []; for (let i = 0; i <= 10; i++) { const s = -0.99 + 1.98 * (i / 10); g.push(T(s, 0.235 - 0.025 * Math.cos(s * 1.5))); }
@@ -235,7 +243,8 @@ const kopf = (p: Pen, o: Anzug, h: Haltung, j: ReturnType<typeof gelenke>, licht
   const wirbel = -Math.PI / 2 - Math.sin(dreh * G) * 0.75;
   for (let i = 0; i <= 60; i++) { const w = wR + ((wL - wR) * i) / 60, d = w - wirbel, z = o.frisur ? 0 : (1 - Math.abs((((i * 0.31) % 1) + 1) % 1 - 0.35) * 1.5), st = Math.exp(-((d / 0.42) ** 2)) * 0.2 * Math.max(0, z) + 0.022 * Math.max(0, Math.sin(i * 1.7)), e = Math.abs(Math.cos(w)) ** (2 / 2.05), f = Math.abs(Math.sin(w)) ** (2 / (w < 0 ? 1.85 : 2.3)); oben.push([cx + Math.sign(Math.cos(w)) * e * A * (1.045 + st), cy + Math.sign(Math.sin(w)) * f * H.b * (1.05 + st)]); }
   if (o.frisur === "glatze") { // Haarkranz: nur seitlich und hinten
-    for (const s of [-1, 1]) { const V: P2[] = [], R: P2[] = [], e = 90 - s * dreh; for (let i = 0; i <= 14; i++) { const l = 74 + ((e - 74) * i) / 14; if (e < 78) break; V.push(auf(s * l, -0.36 - 0.05 * Math.sin(i * 1.4), i === 14 ? 1.05 : 1)); R.push(auf(s * l, Math.min(0.55, -0.02 + Math.max(0, l - 100) * 0.03), i === 14 ? 1.05 : 1)); } if (V.length) { const F = [...V, ...R.reverse()]; p.shadedFill(F, haar, ha, lichtK, H.a, 0.4, 0.8, 1.35); p.poly(F, null, ow * 0.72); } }
+    const B: [P2, number][] = []; for (const s of [-1, 1]) { const e = 90 - s * dreh; if (e < 72) continue; for (let l = 90; l <= Math.max(90, e) + 1; l += 13) for (const [y, r] of [[-0.36, 8], [-0.17, 9.5], [0.06, 8.5]]) if (l > 95 || y < 0 || e < 100) B.push([auf(s * Math.min(l, e), y + 0.03 * Math.sin(l + y * 9), 1.0), r * U]); }
+    for (const [c, r] of B) p.dot(...c, r + ow * 0.42, INK); for (const [c, r] of B) p.dot(...c, r, haar); for (const [c, r] of B) p.arc(c[0], c[1], r * 0.62, r * 0.62, 30, 110, 1.3 * U, ha);
     p.stroke([auf(-26, -0.72), auf(-12, -0.79), auf(4, -0.8)], 2.4 * U, mix(haut, "#ffffff", 0.6));
   } else {
   const F = [...L, ...oben]; p.shadedFill(F, haar, ha, lichtK, H.a, 0.4, 0.8, 1.35); p.poly(F, null, ow * 0.72);

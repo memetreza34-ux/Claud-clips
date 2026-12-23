@@ -1,6 +1,6 @@
 # Plan Phase 12: Bewegung, die man wiederverwenden kann
 
-Stand 2026-12-23. **A bis F umgesetzt, REVIEW_REQUIRED.** G (Render) ist gesperrt, die Produktionssperre bleibt aktiv. Der Plan unten ist der Stand vor der Umsetzung, Ergebnis und Abweichungen stehen in Abschnitt 9.
+Stand 2026-12-23. **A bis F umgesetzt, REVIEW_REQUIRED.** A bis F als Arbeitsgrundlage angenommen (`b807468`). G wurde einmal gerendert, Ergebnis in Abschnitt 10. Die Produktionssperre bleibt aktiv. Der Plan unten ist der Stand vor der Umsetzung, Ergebnis und Abweichungen stehen in Abschnitt 9.
 
 ## 1. Kurzfassung
 
@@ -186,9 +186,36 @@ Strichfiguren, gerechnet mit der echten Bühne und Kamera. Kein Remotion-Bild, k
 **Abweichungen vom Plan:** 270 statt 240 Bilder, sechs statt fünf Schritte, Laudator kommt von rechts.
 
 **Offen, nicht beschönigt**
-- Kleidung, Kahlkopf, Schnurrbart, Pokal und Überdeckung der Karten hat noch niemand gerendert gesehen.
+- Kleidung, Pokal und Überdeckung waren zu diesem Zeitpunkt noch nicht gerendert, siehe Abschnitt 10.
 - Gehen ist für quer zur Kamera gebaut. Auf die Kamera zu wird es nicht überzeugen.
 - Der abgewandte Arm muss im Plan `hinten` heißen, automatisch geschieht es nicht.
-- Beim Aufrichten kommt der Kopf des Gewinners dem Laudator nah (Bild 190).
+- Beim Aufrichten kommt der Kopf des Gewinners dem Laudator nah (Bild 190), in Abschnitt 10 behoben.
 - Im Tassen-Test stehen die Füße jetzt fest, Schuh und Knie sind leicht anders als in der gesehenen MP4.
 - Ob es sich lebendig anfühlt, entscheiden erst Bewegtbild und Augen, nicht diese Tests.
+
+## 10. Ergebnis G: Pokal-Test (2026-12-24)
+
+![Bilder aus dem Render](../mikrotest/pokal/bilder.jpg)
+
+Acht unversehrte Bilder und vier zerstörte (unten rechts).
+
+**Nicht bestanden.** Ein Render, 270 Bilder, 1080×1920, 30 Bilder/s, 9 s, nur lokal: `out/mikrotest/pokal_bewegung.mp4`. 16 Bilder sind zerstört: 73–76, 78, 80, 91, 93, 95, 122, 123, 132, 135, 145, 167, 236. Dort wiederholt sich eine Bildkachel. Im Lauf blitzt das Bild. Handlung und Aussehen sind an den übrigen 254 Bildern beurteilbar.
+
+- **Ursache:** nicht bewiesen. In 47 einzeln erzeugten Kontrollbildern trat es nicht auf, im Tassen-Video auch nicht. Während der Arbeit lief der Rechner durch andere Programme zeitweise mit Last über 50. Verdacht: der Browser mit drei Tabs unter Last.
+- **Vorsorge:** `film.mjs` rendert mit einem Tab und prüft danach jedes Bild (`scripts/bildfehler.py`). Ob das reicht, zeigt erst ein neuer Render. Der braucht eine neue Freigabe.
+
+**Vor dem Render geändert**
+- Stationen werden beim Laden mit derselben Uhr geprüft wie im Bild (`einsatz`), Regressionstest dazu.
+- Köpfe nicht mehr angeschnitten (Bild 136, 158), Abstand beim Bücken (190), Kamera 11 bis 18 cm höher ausgerichtet.
+- Leerfläche oben: Schabracke, Scheinwerfer, Schild. Unten: Bühnenkante und Publikum.
+- Bühne für Clips mit Look neu ausgestattet (`ausbau` in `buehne.ts`). Clips ohne Look behalten die alte.
+- Jackett mit Schößen, Hemd, Krawatte, Einstecktuch, Nadelstreifen, Haarkranz. Pokal mit Medaille.
+- Schlusshaltung: Hand am Rücken. Vorher sah es aus, als stecke sie im Pokal.
+- Ton: Aufnahmen von Kenney, Beifall und Raum aus den vorhandenen Bausteinen (`mikrotest/pokal/ton.mjs`). Schritte folgen dem Aufsetzen der Füße.
+
+**Schwächen im Bild**
+- Der Laudator schaut fast durchgehend gleich mürrisch, seine „Vorfreude“ verschwindet unter dem Schnurrbart.
+- Bild 196 bis 202: Die Hand zieht dicht über den Pokalrand.
+- Das Publikum sitzt starr und reagiert nicht.
+- Die Kamera steht von Bild 128 bis 188 still.
+- Ton nur gemessen (-20,6 LUFS, Spitze -1,5 dB), nicht gehört.

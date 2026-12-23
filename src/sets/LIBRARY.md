@@ -137,7 +137,7 @@ Festliche Bühne einer Preisverleihung: rote Vorhänge, Rednerpult mit Mikrofon,
 - `saal_links`: in der ersten Reihe links, sitzend (mode sit, Winkel saal)
 - `saal_rechts`: in der ersten Reihe rechts, sitzend (mode sit, Winkel saal)
 
-**Schrift-Flächen**: banner (sonst "IG-NOBELPREIS\nPHYSIK 1996")
+**Schrift-Flächen**: banner (sonst "PREISVERLEIHUNG"), banner (sonst "IG-NOBELPREIS\nPHYSIK 1996")
 
 **Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
 - `flieger`: Papierflieger segeln auf die Bühne (Winkel saal, pult)
