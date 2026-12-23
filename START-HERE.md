@@ -1,21 +1,17 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
-## Stand am 23.12.2026 · 07/08 Code-Review · Bildfreigabe offen
+## Stand am 23.12.2026 · 07/08 Korrektur technisch gegengeprüft · Sichtfreigabe offen
 
-Arbeitsbranch `feat/look-licht-10a`, Commit `c4c951e4f92023100334c03b329ee6680a9c72cd`. Einstieg: `docs/FIGUREN.md`. Neuer Gelenk-/Figurenpfad (figur.ts, spiel.ts, place.ts, requisiten.ts), Blick, Griff, Mimik, Haltungswechsel und Requisiten, ruhigere Küche. Vorherigen Fokus-Prüffall aus 10a behoben (nur mit Look). Figuren und Bewegung bleiben REVIEW_REQUIRED. Drei lokale PNGs (Greifen, Henkel bricht, Reaktion) noch nicht von ChatGPT gesehen. Arman soll sie in Chat hochladen. A/B/C aus 10a V2 gesehen: Look nur vorläufig brauchbar, Zielqualität nicht erreicht, D nicht gesehen. 10b/09 später.
+Arbeitsbranch `feat/look-licht-10a`, Commit `2ee40219bff122b3df1ad071fafd3de2aa59b7e4`, Korrektur von `c4c951e`. Einstieg: `docs/FIGUREN.md`. Neuer Gelenk-/Figurenpfad (figur.ts, spiel.ts, place.ts, requisiten.ts), Blick, Griff, Mimik, Haltungswechsel und Requisiten, ruhigere Küche. Vorherigen Fokus-Prüffall aus 10a behoben (nur mit Look).
 
-### Technische Gegenprüfung c4c951e (gezielte Korrektur nach Armans Auftrag)
+**Gegenprüfung:** ChatGPT hat den Diff gelesen und sechs isolierte Testgruppen aus extrahierten Originalfunktionen mit Node 24 (kleine Timing-/Bibliotheksattrappen) ausgeführt, 6/6 bestanden: ungültige Dauer, Dauer 1/Standard, Überlappung (Frame 24 = 3,52°, 25 = 5° statt 10°), unsortierte/dreifache Überlappung, Requisiten-Gate Fassung 2 + Look und Prüfung der Dauer beim Laden. Sichtbarkeit gehaltener Dinge bei versteckter Figur und Umrisshülle bei rand=0 im Code korrigiert, entsprechende Repo-Tests vorhanden. Zusätzliche Hand-Fokus-Interpolation im Diff nachvollziehbar, nicht unabhängig im vollständigen Render geprüft. Kein vollständiger npm-Lauf/GPU-Render durch ChatGPT. Kein weiterer technischer Arbeitsauftrag.
 
-ChatGPT hat die zentralen neuen Dateien und Tests gelesen und extrahierte Originalfunktionen mit Node 24 (TypeScript-Strip, kleine Testattrappen für Timing und Bibliothek) ausgeführt. Kein vollständiger npm-Lauf und kein GPU-Render. Drei reproduzierte Fälle:
-1. `spielstand` in src/sets/place.ts: `dauer: 0` am Anker erzeugt `u: NaN`. Dauer validieren (positive ganze Framezahl; falls 0 ausdrücklich als Sofortsprung gewollt, klar separat behandeln), negative/ungültige Werte abweisen.
-2. Zwei überlappende Haltungswechsel: 0°→10° ab Frame 20, Dauer 10; 10°→20° ab Frame 25, Dauer 10. Frame 24 = 3,52°, Frame 25 = 10° (Sprung). Entweder Überschneidungen eindeutig ablehnen oder aus der tatsächlichen Zwischenhaltung kontinuierlich weiterführen; auch Reihenfolge der Anker prüfen. Keine unnötige Umgestaltung.
-3. `checkPlan` in src/sets/clip.ts akzeptiert Fassung 2 ohne Look, Requisit Tasse mit bei, keine Haltung (Fehlerliste leer). Entsprechend angekündigtem Look-only-Umfang auch Requisiten ohne Look bzw. ohne Fassung 2 abweisen. 
-Ergänzende Prüffragen (Quellcode-Befund, nicht durch vollständigen Lauf bestätigt): gehaltenes Requisit einer ausgeblendeten Figur kann weiter sichtbar bleiben; `dazu` in src/sets/requisiten.ts enthält `if (!rand) return m;` versehentlich hinter //, vor unnötiger Hülle. Prüfen und nur bei bestätigtem Fehler beheben.
-Regressionstests mit alten Clips, ohne Look, Animationseckfällen. Kein weiterer Render für die Korrektur ohne Auftrag. Commit-/Testbericht nach gesonderter Push-Freigabe. Alte Clips und lokale Änderungen an rattenwal, room.ts und vendor schützen.
+### Nächste Aktion: Arman lädt die drei vorhandenen Standbilder hoch
 
-### Nächste visuelle Entscheidung
-
-Arman zeigt die drei Standbilder, ChatGPT bewertet sie nach Handlung aus dem Bild, Silhouette, Mimik, Greifen/Hand-Objekt-Kontakt, Perspektive, Raum und Farbgewicht. Kein neues Figuren-Redesign um seiner selbst willen. Eigenständige Cartoonwelt, keine Kopie fremder Figuren/Assets/konkreter Szenen. Erst danach entscheiden: Korrektur oder 5–10 Sekunden Bewegungstest mit klarer Handlung, Kameraführung und ggf. vorhandenem Ton; separate Freigabe nötig. Freigegebener Umfang der drei Standbilder bereits aufgebraucht. Keine neuen Medien, kein Ton, keine neuen Modelle, keine Kosten, Merges oder Force-Pushes. Produktionssperre AKTIV. Denkaufwand mittel, hoch gezielt bei Animation. Keine weiteren Phasen bis Arman entscheidet.
+- Greifen, Henkel bricht, Reaktion. ChatGPT hat sie noch nicht gesehen; bisher nur A/B/C aus 10a V2. Wal/Lampen-Nacht vorläufige Arbeitsgrundlagen, Zielqualität nicht erreicht.
+- Bilder nach allein aus dem Bild verständlicher Handlung, Silhouette, Mimik, Griff/Hand-Objekt-Kontakt, Perspektive, Raum und Farbgewicht prüfen. 07/08 bleibt REVIEW_REQUIRED bis zur visuellen Entscheidung. 10b/09 später.
+- Danach je nach Bildurteil: gezielte Korrektur oder einmaliger 5–10-s-Mikrotest derselben Handlung mit Kamera, Licht und ggf. vorhandenem Ton, **erst nach ausdrücklicher Freigabe durch Arman**. Standbilder beweisen keine gute Bewegung. Keine weiteren Render ohne Freigabe, keine Vollproduktion, TTS, Modell-Downloads, Kosten, Merges, Force-Pushes. Produktionssperre AKTIV. Alte Clips und lokale Änderungen an rattenwal, room.ts und vendor schützen.
+- Keine weiteren Phasen oder Umbauten bis Arman entscheidet. Eigene wiedererkennbare Cartoonwelt, hochwertige Inszenierung als Ziel, keine Kopie fremder Figuren, Assets oder konkreter Szenen. Denkaufwand mittel; hoch nur für komplexe Animation.
 
 01–05, 04b, 18a, 14a und 06/11/13 technisch abgeschlossen. Hörvergleich A/B/C offen, vor endgültigen Schnittzeiten. Ursprünglicher 10a-Auftrag: [docs/AUFTRAG_10A.md](docs/AUFTRAG_10A.md).
 
