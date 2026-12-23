@@ -1,17 +1,22 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
-## Stand am 23.12.2026 · 07/08 Korrektur technisch gegengeprüft · Sichtfreigabe offen
+## Stand am 23.12.2026 · 07/08 Korrektur technisch gegengeprüft · Sichtprobe bewertet · Mikrotest vorgeschlagen
 
 Arbeitsbranch `feat/look-licht-10a`, Commit `2ee40219bff122b3df1ad071fafd3de2aa59b7e4`, Korrektur von `c4c951e`. Einstieg: `docs/FIGUREN.md`. Neuer Gelenk-/Figurenpfad (figur.ts, spiel.ts, place.ts, requisiten.ts), Blick, Griff, Mimik, Haltungswechsel und Requisiten, ruhigere Küche. Vorherigen Fokus-Prüffall aus 10a behoben (nur mit Look).
 
-**Gegenprüfung:** ChatGPT hat den Diff gelesen und sechs isolierte Testgruppen aus extrahierten Originalfunktionen mit Node 24 (kleine Timing-/Bibliotheksattrappen) ausgeführt, 6/6 bestanden: ungültige Dauer, Dauer 1/Standard, Überlappung (Frame 24 = 3,52°, 25 = 5° statt 10°), unsortierte/dreifache Überlappung, Requisiten-Gate Fassung 2 + Look und Prüfung der Dauer beim Laden. Sichtbarkeit gehaltener Dinge bei versteckter Figur und Umrisshülle bei rand=0 im Code korrigiert, entsprechende Repo-Tests vorhanden. Zusätzliche Hand-Fokus-Interpolation im Diff nachvollziehbar, nicht unabhängig im vollständigen Render geprüft. Kein vollständiger npm-Lauf/GPU-Render durch ChatGPT. Kein weiterer technischer Arbeitsauftrag.
+**Gegenprüfung:** ChatGPT hat den Diff gelesen und sechs isolierte Testgruppen aus extrahierten Originalfunktionen mit Node 24 (kleine Timing-/Bibliotheksattrappen) ausgeführt, 6/6 bestanden: ungültige Dauer, Dauer 1/Standard, Überlappung (Frame 24 = 3,52°, 25 = 5° statt 10°), unsortierte/dreifache Überlappung, Requisiten-Gate Fassung 2 + Look und Prüfung der Dauer beim Laden. Sichtbarkeit gehaltener Dinge bei versteckter Figur und Umrisshülle bei rand=0 im Code korrigiert, entsprechende Repo-Tests vorhanden. Zusätzliche Hand-Fokus-Interpolation im Diff nachvollziehbar, nicht unabhängig im vollständigen Render geprüft. Kein vollständiger npm-Lauf/GPU-Render durch ChatGPT. Kein weiterer technischer Arbeitsauftrag. Übergabe basiert auf Commit 2ee4021.
 
-### Nächste Aktion: Arman lädt die drei vorhandenen Standbilder hoch
+### Sichtprobe 07/08 – ChatGPT-Urteil am 23.12.2026
 
-- Greifen, Henkel bricht, Reaktion. ChatGPT hat sie noch nicht gesehen; bisher nur A/B/C aus 10a V2. Wal/Lampen-Nacht vorläufige Arbeitsgrundlagen, Zielqualität nicht erreicht.
-- Bilder nach allein aus dem Bild verständlicher Handlung, Silhouette, Mimik, Griff/Hand-Objekt-Kontakt, Perspektive, Raum und Farbgewicht prüfen. 07/08 bleibt REVIEW_REQUIRED bis zur visuellen Entscheidung. 10b/09 später.
-- Danach je nach Bildurteil: gezielte Korrektur oder einmaliger 5–10-s-Mikrotest derselben Handlung mit Kamera, Licht und ggf. vorhandenem Ton, **erst nach ausdrücklicher Freigabe durch Arman**. Standbilder beweisen keine gute Bewegung. Keine weiteren Render ohne Freigabe, keine Vollproduktion, TTS, Modell-Downloads, Kosten, Merges, Force-Pushes. Produktionssperre AKTIV. Alte Clips und lokale Änderungen an rattenwal, room.ts und vendor schützen.
-- Keine weiteren Phasen oder Umbauten bis Arman entscheidet. Eigene wiedererkennbare Cartoonwelt, hochwertige Inszenierung als Ziel, keine Kopie fremder Figuren, Assets oder konkreter Szenen. Denkaufwand mittel; hoch nur für komplexe Animation.
+Drei Screenshots der lokalen Bilder `1_greifen.png`, `2_henkel_bricht.png`, `3_reaktion.png` aus out/probe07 gesehen (nicht Original-PNGs, nicht in Bewegung). Deutlich bessere Handlung, Blick, Hand-Objekt-Interaktion und Mimik als 10a. Bild 2 am stärksten; Bild 3 verständliche Pointe. Noch überlange Arme, dünne Beine, geometrischer Raum, Kaffee wirkt als kompakte Masse. Kein endgültig freigegebener Figurenlook, aber als Arbeitsgrundlage für Mikrotest empfohlen. 07/08 bleibt REVIEW_REQUIRED bis Armans Entscheidung und Bewegungssichtung; 09/10b später.
+
+### Nächster vorgeschlagener Auftrag: ein Mikrotest (erst nach Armans ausdrücklicher Freigabe)
+
+- Aus genau derselben Küche und Tassenhandlung einen zusammenhängenden 5–10-s-Test bauen (etwa 7–8 s). Figur, Ort, Look, Gegenstand und visuelle Pointe erhalten; vorhandene Probe nutzen statt neuen Clip.
+- Ablauf: kurzer Moment vor dem Greifen, Hand erreicht Henkel, Tasse wird angehoben, Henkel bricht sichtbar, Tasse fällt/kippt, Kaffee folgt der Bewegung, Figur reagiert, Pointe kurz stehen lassen. Gewicht, Beschleunigung, Handkontakt, Blickwechsel, lesbare Silhouette und Kontinuität priorisieren. Kein Wackeln, kein hektischer Schnitt, kein beliebiger Zoom. Kleine Proportions-/Kontaktkorrekturen nur wenn für Bewegungslesbarkeit nötig.
+- Eine lokale MP4, 9:16, möglichst 1080×1920, 30 fps (falls Renderzeit zu hoch, günstige Vorschau und Auflösung benennen). Nur vorhandene lokale Geräusche falls Arman im Auftrag freigibt, ansonsten stumm; keine neue Stimme oder Musikproduktion. Keine vollständige Folge.
+- Vor Render kurz technische Checks; nach Render ganzen Test selbst ansehen, Zeit und Commit angeben, insbesondere Übergänge, Handkontakt, Flüssigkeit, Schatten und mögliche Durchdringungen kritisch beurteilen. Clip Arman zeigen und stoppen. Keine weitere Runde ohne Freigabe.
+- Produktionssperre bleibt AKTIV, Ausnahme nur der explizit von Arman genehmigte Mikrotest. Keine kostenpflichtigen Dienste, Modell-Downloads, neue TTS, Merge/Force-Push. Lokale Änderungen rattenwal, room.ts und vendor schützen; alte Clips unverändert. Denkaufwand hoch falls für Bewegung nötig, sonst mittel.
 
 01–05, 04b, 18a, 14a und 06/11/13 technisch abgeschlossen. Hörvergleich A/B/C offen, vor endgültigen Schnittzeiten. Ursprünglicher 10a-Auftrag: [docs/AUFTRAG_10A.md](docs/AUFTRAG_10A.md).
 
