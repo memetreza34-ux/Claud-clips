@@ -1,0 +1,92 @@
+// Dinge, die im Spiel den Platz wechseln: stehen, gehalten werden, fallen, zerbrechen. Fest verbaute Ausstattung bleibt im Ort.
+// Ein Plan stellt sie je Einstellung auf ("requisiten", docs/FIGUREN.md). Ursprung ist der Standpunkt, beim Henkel der Griff.
+import * as THREE from "three";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { lam } from "../videos/pigeon/build";
+import { untone } from "../videos/pigeon/shade";
+import { NOINK } from "../videos/pigeon/ink";
+import type { V3 } from "../lib/room";
+
+export type RequisitPlan = {
+  was: keyof typeof REQUISITEN; /** eigener Name, wenn dasselbe Ding zweimal vorkommt */ name?: string;
+  /** Standpunkt im Raum, oder die Hand, die es hält: "wer.rechts" */ bei?: V3; hand?: string;
+  /** Drehung in Grad um x, y, z */ dreh?: V3; groesse?: number;
+  /** sichtbar ab oder bis zu diesem Wort oder "@ereignis" */ ab?: string; bis?: string;
+};
+type Bau = { note: string; punkte: Record<string, V3>; bau: (g: THREE.Group) => void };
+
+const TASSE = "#2f62cf", TON = "#f3ead8", KAFFEE = "#5b2f17";
+const stoff = (n: string, col: string, seiten = false) => lam(`rq${n}`, () => ({ color: col, ...(seiten ? { side: THREE.DoubleSide } : {}) }));
+/** kräftiger Umriss für Dinge, die eine Figur anfasst: so dick wie die Linien der Figuren, sonst wirken beide wie aus zwei Filmen */
+const RAND = 0.0105;
+const dazu = (g: THREE.Group, geo: THREE.BufferGeometry, mat: THREE.Material, rand = RAND) => {
+  const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; m.layers.set(NOINK); g.add(m); // Umriss kommt von der Hülle, nicht aus dem Tuschebild if (!rand) return m;
+  const roh = geo.clone(); roh.deleteAttribute("uv"); roh.deleteAttribute("normal"); const u = mergeVertices(roh, 1e-5); u.computeVertexNormals(); // gemeinsame Normalen, sonst reißt die Hülle an Kanten auf
+  const p = u.attributes.position, n = u.attributes.normal; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * rand, p.getY(i) + n.getY(i) * rand, p.getZ(i) + n.getZ(i) * rand);
+  const h = new THREE.Mesh(u, new THREE.MeshBasicMaterial({ color: untone("#241726"), side: THREE.BackSide })); h.layers.set(NOINK); g.add(h); return m;
+};
+const R0 = 0.062, R1 = 0.08, HOCH = 0.15, GRIFF: V3 = [0.136, 0.078, 0];
+/** Becherwand mit frei wählbarem oberem Rand (Bruchkante) */
+const wand = (oben: (w: number) => number, von = 0, bis = Math.PI * 2, n = 48) => {
+  const pos: number[] = [], idx: number[] = [], r = (y: number) => R0 + (R1 - R0) * (y / HOCH) ** 0.7;
+  for (let i = 0; i <= n; i++) { const w = von + ((bis - von) * i) / n, y = oben(w); for (const [q, Y] of [[0, 0], [0, y * 0.5], [0, y], [0.008, y], [0.008, 0.008]]) { const R = r(Y) - q; pos.push(R * Math.cos(w), Y, -R * Math.sin(w)); } }
+  for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) { const a = i * 5 + k, b = a + 5; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+};
+const bogen = (dx = 0, dy = 0) => new THREE.TorusGeometry(0.048, 0.0125, 12, 28, Math.PI * 1.16).rotateZ(-Math.PI * 0.58).scale(1.2, 1, 1).translate(0.079 + dx, 0.078 + dy, 0);
+const boden = (g: THREE.Group) => dazu(g, new THREE.CylinderGeometry(R0 - 0.001, R0 - 0.004, 0.008, 40).translate(0, 0.004, 0), stoff("Tasse", TASSE), 0);
+const becher = (g: THREE.Group) => { dazu(g, wand(() => HOCH), stoff("TasseW", TASSE, true)); boden(g); const rand = new THREE.TorusGeometry(R1 - 0.004, 0.006, 8, 40).rotateX(Math.PI / 2).translate(0, HOCH, 0); dazu(g, rand, stoff("Ton", TON), 0); };
+/** flache, runde Kaffeeform aus Randpunkten, als dickes Relief */
+const flecks = (pts: [number, number][], dicke: number) => {
+  const s = new THREE.Shape(); s.moveTo(...pts[0]); s.splineThru([...pts.slice(1), pts[0]].map(([x, y]) => new THREE.Vector2(x, y)));
+  return new THREE.ExtrudeGeometry(s, { depth: dicke, bevelEnabled: true, bevelSize: dicke * 0.6, bevelThickness: dicke * 0.5, bevelSegments: 3, curveSegments: 10 }).translate(0, 0, -dicke / 2);
+};
+const tropfen = (r: number) => new THREE.SphereGeometry(r, 16, 12);
+
+export const REQUISITEN = {
+  tasse: { note: "volle Kaffeetasse mit Henkel nach rechts (+x)", punkte: { henkel: GRIFF, rand: [0, HOCH, 0], mitte: [0, HOCH / 2, 0] }, bau: (g) => {
+    becher(g); dazu(g, bogen(), stoff("Tasse", TASSE)); dazu(g, new THREE.CylinderGeometry(R1 - 0.011, R1 - 0.011, 0.004, 40).translate(0, HOCH - 0.018, 0), stoff("Kaffee", KAFFEE), 0);
+  } },
+  tasse_ohne_henkel: { note: "dieselbe Tasse, Henkel abgebrochen: zwei helle Bruchstellen", punkte: { rand: [0, HOCH, 0], mitte: [0, HOCH / 2, 0] }, bau: (g) => {
+    becher(g); for (const y of [0.034, 0.122]) dazu(g, new THREE.CylinderGeometry(0.0125, 0.0145, 0.018, 14).rotateZ(-Math.PI / 2).translate(R0 + (y / HOCH) ** 0.7 * (R1 - R0) + 0.006, y, 0), stoff("Ton", TON));
+  } },
+  henkel: { note: "nur der Henkel, Ursprung am Griff, offene Seite nach links", punkte: { mitte: [-0.03, 0, 0] }, bau: (g) => {
+    dazu(g, bogen(-GRIFF[0], -GRIFF[1]), stoff("Tasse", TASSE)); for (const s of [-1, 1]) dazu(g, tropfen(0.0135).scale(0.75, 1, 1).translate(0.079 - GRIFF[0] + 1.2 * 0.048 * Math.cos(Math.PI * 0.58), s * 0.048 * Math.sin(Math.PI * 0.58), 0), stoff("Ton", TON), 0.004);
+  } },
+  scherben: { note: "zerbrochene Tasse: Boden mit gezackter Wand, drei Scherben daneben", punkte: { mitte: [0, 0.05, 0] }, bau: (g) => {
+    const zack = (w: number) => 0.062 + 0.034 * Math.abs(((w * 1.27 + 0.2) % 1) - 0.5) * 2 + 0.022 * Math.sin(w * 2 + 0.6);
+    const u = new THREE.Group(); dazu(u, wand(zack), stoff("TasseW", TASSE, true)); boden(u); u.rotation.set(0.1, 0.4, -0.16); g.add(u);
+    for (const [x, z, a, l, b, k] of [[0.2, 0.05, 0.3, 1.0, 1.4, 0.1], [-0.19, 0.09, 2.1, 0.7, -1.35, 0.08], [0.1, 0.17, 4.0, 0.6, 1.5, 0.06]] as number[][]) {
+      const s = new THREE.Group(), geo = wand((w) => k * (0.75 + 0.4 * Math.abs(Math.sin((w - a) * 3.4))), a, a + l, 14); geo.computeBoundingBox(); const c = geo.boundingBox!.getCenter(new THREE.Vector3()); geo.translate(-c.x, -c.y, -c.z);
+      dazu(s, geo, stoff("TasseW", TASSE, true)); s.rotation.set(b, a, 0.15); s.position.set(x, 0.022, z); g.add(s);
+    }
+  } },
+  kaffee_schwapp: { note: "Kaffee fliegt aus der kippenden Tasse, flach zur Kamera", punkte: { mitte: [0, 0.1, 0] }, bau: (g) => {
+    const m = stoff("KaffeeN", KAFFEE);
+    // ein Schwall im Bogen: über den Rand, hoch, dann nach unten. Einzelne Zungen sähen aus wie Finger
+    dazu(g, flecks([[0.055, -0.01], [0.035, 0.06], [-0.03, 0.115], [-0.12, 0.125], [-0.195, 0.08], [-0.232, 0.0], [-0.238, -0.07], [-0.222, -0.115], [-0.2, -0.075], [-0.188, -0.01], [-0.155, 0.035], [-0.115, 0.045], [-0.075, 0.015], [-0.055, -0.04]], 0.016), m, 0.008);
+    for (const [x, y, r] of [[-0.1, 0.185, 0.016], [-0.165, 0.165, 0.01], [-0.02, 0.17, 0.011], [-0.275, 0.05, 0.012], [-0.225, -0.155, 0.013]]) dazu(g, tropfen(r).scale(1, 1.25, 1).translate(x, y, 0), m, 0.006);
+  } },
+  kaffee_lache: { note: "Kaffeelache auf einer Platte, läuft nach vorn (+z) über die Kante", punkte: { mitte: [0, 0, 0] }, bau: (g) => {
+    const m = stoff("KaffeeN", KAFFEE), f = flecks([[-0.3, 0.02], [-0.22, 0.13], [-0.06, 0.15], [0.1, 0.12], [0.26, 0.14], [0.33, 0.03], [0.24, -0.08], [0.2, -0.3], [0.11, -0.3], [0.09, -0.12], [-0.02, -0.13], [-0.05, -0.3], [-0.11, -0.3], [-0.13, -0.11], [-0.26, -0.08]], 0.006).rotateX(-Math.PI / 2);
+    dazu(g, f, m, 0.004);
+    // an der Kante hängende Läufe und Tropfen darunter
+    for (const [x, l, w] of [[0.155, 0.2, 0.036], [-0.08, 0.11, 0.026]]) { dazu(g, new THREE.CapsuleGeometry(w * 0.72, l, 6, 14).scale(1, 1, 0.5).translate(x, -l / 2 - w * 0.72, 0.315), m); dazu(g, tropfen(w).scale(1, 1.15, 0.7).translate(x, -l - w * 0.72, 0.318), m); }
+    for (const [x, y, r] of [[0.155, -0.36, 0.02], [0.158, -0.56, 0.015], [-0.08, -0.3, 0.015]]) dazu(g, tropfen(r).scale(1, 1.5, 1).translate(x, y, 0.32), m, 0.004);
+  } },
+  kaffee_pfuetze: { note: "kleine Pfütze am Boden", punkte: { mitte: [0, 0, 0] }, bau: (g) => { dazu(g, flecks([[-0.17, 0], [-0.08, 0.075], [0.06, 0.06], [0.17, 0.02], [0.12, -0.06], [-0.05, -0.075]], 0.004).rotateX(-Math.PI / 2), stoff("KaffeeN", KAFFEE), 0.004); } },
+  dampf: { note: "zwei Dampfkringel über einer vollen Tasse", punkte: { mitte: [0, 0.1, 0] }, bau: (g) => {
+    for (const [x, h, s] of [[-0.028, 0.17, 1], [0.03, 0.13, -1]]) { const c = new THREE.CatmullRomCurve3([0, 1, 2, 3, 4].map((i) => new THREE.Vector3(x + s * 0.02 * Math.sin(i * 1.7), (h * i) / 4, 0)));
+      const m = new THREE.Mesh(new THREE.TubeGeometry(c, 24, 0.009, 8), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.75, depthWrite: false })); m.layers.set(NOINK); g.add(m); }
+  } },
+} satisfies Record<string, Bau>;
+
+const drehung = (r: RequisitPlan) => new THREE.Euler(...((r.dreh ?? [0, 0, 0]).map((d) => (d * Math.PI) / 180) as V3));
+/** Punkt eines frei stehenden Requisits im Raum, ohne gebaute Welt: "tasse.henkel" */
+export const requisitPunkt = (liste: RequisitPlan[] | undefined, name: string): V3 => {
+  const [n, teil] = name.split("."), r = liste?.find((x) => (x.name ?? x.was) === n); if (!r) throw new Error(`Requisit „${n}“ steht nicht in dieser Einstellung${liste?.length ? ` (da: ${liste.map((x) => x.name ?? x.was).join(", ")})` : ""}`);
+  if (!r.bei) throw new Error(`„${name}“: ${n} wird gehalten und hat keinen festen Platz`);
+  const P = (REQUISITEN[r.was] as Bau).punkte, p = P[teil ?? "mitte"]; if (!p) throw new Error(`„${name}“: ${teil} gibt es nicht (${Object.keys(P).join(", ")})`);
+  const v = new THREE.Vector3(...p).multiplyScalar(r.groesse ?? 1).applyEuler(drehung(r)); return [r.bei[0] + v.x, r.bei[1] + v.y, r.bei[2] + v.z];
+};
+export const baueRequisit = (r: RequisitPlan) => { const g = new THREE.Group(); (REQUISITEN[r.was] as Bau).bau(g); g.rotation.copy(drehung(r)); g.scale.setScalar(r.groesse ?? 1); if (r.bei) g.position.set(...r.bei); g.visible = false; return g; };

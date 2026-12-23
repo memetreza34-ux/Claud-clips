@@ -12,8 +12,8 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 04 | Skriptsystem und Storytelling | VERIFIED (ChatGPT, mit 04b, Commit `b57688d`) | Q-02, [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md), [Analyse](SKRIPT_ANALYSE.md) |
 | 05 | Humor, Spannung und Zuschauerbindung | VERIFIED (ChatGPT, Commit `0d70b73`) | Handbuch Abschnitte 5 bis 8 |
 | 06 | Storyboard und visuelle Regie | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-11, Q-34, Q-38, [REGIE.md](REGIE.md) |
-| 07 | Charakterdesign | OPEN | Q-17, Arme |
-| 08 | Mimik, Gestik und Körperanimation | OPEN | Q-12, Q-13 |
+| 07 | Charakterdesign | REVIEW_REQUIRED (eine Figur, drei Standbilder) | Q-17, [FIGUREN.md](FIGUREN.md) |
+| 08 | Mimik, Gestik und Körperanimation | REVIEW_REQUIRED (Haltung und Mimik am Standbild), Bewegung OPEN | Q-12, Q-13, [FIGUREN.md](FIGUREN.md) |
 | 09 | 3D-Welten und Objektdetails | OPEN | Q-23 |
 | 10 | Beleuchtung, Materialien und Farben | 10a REVIEW_REQUIRED (Sichtprobe nachgebessert, Urteil offen), 10b OPEN | Q-05, Q-06, Q-08, Q-17, Q-27, [LICHT.md](LICHT.md) |
 | 11 | Kameraführung und Perspektiven | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-07, Q-09, Q-33, [REGIE.md](REGIE.md) 5 |

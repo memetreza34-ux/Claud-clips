@@ -6,6 +6,7 @@
 // from the template's pool. Each set subclasses RoomWorld, builds its room in the constructor and returns who stands
 // where per frame from stage().
 import * as THREE from "three";
+import { Figurkarte, lagenVon } from "./spiel";
 import type { AtmosLook } from "./atmos";
 import type { LichtPlan } from "./look";
 import { Batch, quad, boxGeo, V } from "../videos/pigeon/build";
@@ -192,7 +193,7 @@ export const roomShell = (walls: Batch, things: Batch, M: ShellMats, holes: [num
 };
 
 // ---------------- placements ----------------
-export type Stage = { places: Place[]; fx: FxPlace[] };
+export type Stage = { places: Place[]; fx: FxPlace[]; figuren?: import("./spiel").FigurPlatz[] };
 /** frame of the stage being built (set by RoomWorld.update), for idle motion of anyone the stage does not animate */
 let IDLE_F = 0;
 const hashOf = (s: string) => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 9973; return h / 9973; };
@@ -425,6 +426,8 @@ export abstract class RoomWorld {
       }
     }
   }
+  /** Standort der Kamera im laufenden Bild, gesetzt vor stage() */ protected kamera = new THREE.Vector3();
+  private karten: Figurkarte[] = [];
   private fenster: THREE.Object3D[] = [];
   private leuchten: THREE.Mesh[] = [];
   private winkelSonne(id: number, azDeg: number, elDeg: number) {
@@ -546,7 +549,7 @@ export abstract class RoomWorld {
     this.tick(id, f);
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const light = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
-    IDLE_F = f;
+    IDLE_F = f; this.kamera.copy(cam.position);
     const st = this.stage(id, f, light);
     if (this.dust && !Z) for (let i = 0; i < 18; i++) { // mit Look aus: scharf gestellt sind es weiße Punkte an der Wand
       // motes around the look point: slow sideways sway, a slow rise that wraps
@@ -587,6 +590,13 @@ export abstract class RoomWorld {
       fused.push(e);
     }
     for (let i = fi; i < this.fxs.length; i++) this.fxs[i].mesh.visible = false;
+    let ki = 0;
+    for (const F of st.figuren ?? []) for (const l of lagenVon(F)) {
+      const k = this.karten[ki] ?? (this.karten[ki] = new Figurkarte(this.root)); ki++;
+      k.stelle(F, this.kamera, l.lage, l.anker, l.vor, (key, s, draw) => this.pool.req(key, 1000 * s, 1100 * s, s, draw), !l.anker);
+      k.schatten(!l.anker && Z?.figurWirft ? sunDir : null); used.push(k);
+    }
+    for (let i = ki; i < this.karten.length; i++) { this.karten[i].mesh.visible = false; this.karten[i].schatten(null); }
     this.pool.flush();
     for (const a of used) a.bind();
     for (const e of fused) e.bind();

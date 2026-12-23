@@ -50,12 +50,12 @@ const ERLAUBT = {
   anker: [...BEZUG, "wort", "nr", "ende", "plus", "ersatz"],
   ereignis: ["ab", "dauer", "bis", "treffer", "was", "setzt", "ton", "grund"], ton: ["sfx", "gain", "pan", "plus"], szene: ["zeilen", ...NOTIZEN],
   shot: ["lines", "ab", "szene", "place", "light", "uebergang", "zustand", "blick", "richtung", "bewusst", ...NOTIZEN,
-    "weiter", "mood", "ambience", "kamera", "cast", "crowd", "fx", "text", "motive", "look", "licht"],
+    "weiter", "mood", "ambience", "kamera", "cast", "requisiten", "crowd", "fx", "text", "motive", "look", "licht"],
 };
 /** Kamera-Automatik alter Pläne; in Fassung 2 wird jede Bewegung als Schritt in `kamera` geplant */
 const ALT: Record<string, string> = { cam: "kamera", beats: "kamera", punch: "kamera: zoom", kick: "kamera: stoss" };
 export const LICHT = ["day", "golden", "night", "warm"] as const;
-const BUEHNE = ["cast", "crowd", "fx", "text", "light"] as const;
+const BUEHNE = ["cast", "requisiten", "crowd", "fx", "text", "light"] as const;
 const bild = (s: number) => Math.round(s * FPS);
 const ganz = (x: unknown): x is number => Number.isInteger(x);
 

@@ -5,6 +5,9 @@
 import * as THREE from "three";
 import { Outfit, Expr, ArmPose, Hold, FrontOpts, Pen, bodyFront, lastHands } from "../videos/pigeon/toon";
 import { SU } from "../videos/pigeon/cast";
+import { HaltungPlan, Ziel, aufKarte, haltungAus, imRaum, zwischen } from "../lib/spiel";
+import { gelenke, type Anzug } from "../lib/figur";
+import { RequisitPlan, baueRequisit, requisitPunkt } from "./requisiten";
 import type { Schritt } from "../lib/kamera";
 import type { SzenenLicht } from "../lib/look";
 import {
@@ -49,6 +52,7 @@ export type CastChange = {
   mode?: "stand" | "sit" | "fall"; hide?: boolean; show?: boolean;
   /** take something in the right hand ("" = put it away) */
   hold?: Hold | "";
+  /** spielende Figur: neue Haltung, `dauer` Bilder Übergang (Standard 7). Nur was sich ändert */ haltung?: HaltungPlan; dauer?: number;
 };
 export type CastPlan = {
   who: string; at: string;
@@ -56,6 +60,7 @@ export type CastPlan = {
   hidden?: boolean; scale?: number;
   /** something in the right hand: clipboard, mug, paper, phone, book, wrench */
   hold?: Hold;
+  /** spielende Figur mit Gelenken statt fertiger Posen (docs/FIGUREN.md). expr, arms, look, facing, mode und hold gelten dann nicht */ haltung?: HaltungPlan;
   on?: CastChange[];
 };
 export type ShotPlan = {
@@ -68,6 +73,7 @@ export type ShotPlan = {
   /** words with a reaction zoom (punch) or an impact shake (kick) */
   punch?: string[]; kick?: string[];
   cast?: CastPlan[];
+  /** Dinge, die gegriffen werden, fallen oder zerbrechen (src/sets/requisiten.ts) */ requisiten?: RequisitPlan[];
   /** walkers in the background (places with a crowd area) */
   crowd?: number;
   /** place effects started on a word ("" = from the shot start), e.g. {"welle": "Teppich"} */
@@ -86,7 +92,9 @@ export type Timing = {
 // ---------- people ----------
 const base = { skin: "#fbf8f2", boots: "#2b2a3c", buttons: "#ffd987" };
 /** stock cast; a clip adds or overrides people in shots.json "people" */
-export const CAST: Record<string, Outfit> = {
+export const CAST: Record<string, Anzug> = {
+  /** spielende Figur (haltung): morgens zu Hause im Mantel */
+  hausherr: { skin: "#fbe6d2", jacket: "#efe4cd", pants: "#e3d6bb", buttons: "#b06a5c", boots: "#7c2f3e", hair: "#6b4230", mantel: "#a63f4c", aufschlag: "#e8c9a0" },
   forscher: { ...base, jacket: "#5d86b0", pants: "#3a3f55", hat: "bald", hair: "#9a8f90", coat: "#f1efe8", glasses: "#2a2a34", tie: "#c0503a", build: "thin" },
   assistent: { ...base, jacket: "#cd763f", pants: "#484965", hat: "beanie", cap: "#3a6a9a", glasses: "#2a2a34", build: "thin" },
   passant: { ...base, jacket: "#a83b45", pants: "#5e4d76", hat: "fedora", cap: "#5a4636", coat: "#9a7a52", tie: "#2f3f6e" },
@@ -152,6 +160,9 @@ export class PlaceWorld extends RoomWorld {
   /** where cast member `ci` of shot id stands at frame f and what it does */
   castAt(id: number, f: number, ci: number) { return castState(this, this.quelle(id), f, this.plan(id).cast![ci]); }
 
+  private dinge = new Map<RequisitPlan, THREE.Group>();
+  private ding(_id: number, r: RequisitPlan) { let g = this.dinge.get(r); if (!g) { g = baueRequisit(r); this.root.add(g); this.dinge.set(r, g); } return g; }
+
   protected tick(id: number, f: number) {
     const t = f - this.beginn(id), texts = this.plan(id)?.text ?? {};
     for (const [name, b] of Object.entries(this.boards)) {
@@ -170,6 +181,16 @@ export class PlaceWorld extends RoomWorld {
       if (s.hidden) return;
       const m0 = marks[c.at], y = m0.y ?? 0, scale = (c.scale ?? 1) * (m0.scale ?? 1);
       const outfit = this.people[c.who] ?? CAST[c.who];
+      if (c.haltung) {
+        const pos: V3 = [s.x, (s.y ?? y) + this.floorAt(s.x, s.z), s.z], P = spielstand(this, this.quelle(id), f, c), ort = (z: Ziel) => (typeof z === "string" ? requisitPunkt(plan.requisiten, z) : z), karte = (z: Ziel) => aufKarte(pos, scale, this.kamera, ort(z));
+        const anker = (q: "links" | "rechts") => { const z = P.nach[q]?.an ?? (P.u < 1 ? P.von[q]?.an : undefined); return z === undefined ? undefined : ort(z); };
+        const griff = { links: anker("links"), rechts: anker("rechts") };
+        const h = zwischen(haltungAus(P.von, karte), haltungAus(P.nach, karte), P.u);
+        (out.figuren ??= []).push({ name: `${this.def.key}-${c.who}-${ci}`, anzug: outfit, pos, scale, haltung: h, seed: 11 + ci * 7, licht: L, anker: griff });
+        for (const r of plan.requisiten ?? []) if (r.hand?.startsWith(`${c.who}.`)) { const q = r.hand.endsWith("links") ? "links" : "rechts", X = imRaum(pos, scale, this.kamera, h[q].zu, IN_DER_HAND); this.ding(id, r).position.copy(X); griff[q] ??= X.toArray(); }
+        for (const i of [0, 1]) { const X = imRaum(pos, scale, this.kamera, [h.fuesse[i].x + 14 * h.fuesse[i].zeh, 975]); contact(out, X.x, pos[1] + 0.003, X.z, 0.24 * scale); }
+        return;
+      }
       out.places.push(personAt(`${this.def.key}-${c.who}-${ci}`, outfit, s.x, s.z, {
         mode: s.walking && s.mode !== "fall" ? "stroll" : s.mode, phase: q((f % 24) / 24), expr: s.expr, arms: s.walking ? undefined : s.arms,
         look: s.look, facing: s.facing, blink: blinkAt(f, 11 + ci * 7, s.swaps), light: L, seed: 11 + ci * 7,
@@ -177,6 +198,8 @@ export class PlaceWorld extends RoomWorld {
       }, undefined, (s.y ?? y) + this.floorAt(s.x, s.z), false, scale));
       contact(out, s.x, (s.y ?? y) + this.floorAt(s.x, s.z) + 0.003, s.z, 0.5 * scale);
     });
+    for (const [r, g] of this.dinge) g.visible = false;
+    for (const r of plan.requisiten ?? []) this.ding(id, r).visible = !(r.ab && f < einsatz(this.T, this.quelle(id), r.ab)) && !(r.bis && f >= einsatz(this.T, this.quelle(id), r.bis));
     const crowd = this.def.crowd;
     if (crowd && plan.crowd) {
       const t = f - this.beginn(id), n = plan.crowd;
@@ -197,6 +220,14 @@ export class PlaceWorld extends RoomWorld {
 
 const einsatz = (T: Timing, id: number, word: string, nth?: number) => T.beat(id, word, nth) - (word.startsWith("@") ? 0 : LEAD);
 type Buehne = Pick<PlaceWorld, "def" | "T" | "people">;
+/** Abstand eines gehaltenen Dings vor der Körperkarte. Handfläche und Finger bekommen eigene Karten dahinter und davor (spiel.ts) */
+const IN_DER_HAND = 0.05;
+/** letzte und nächste Haltung einer spielenden Figur und wie weit der Übergang ist */
+export const spielstand = (w: Pick<PlaceWorld, "T">, id: number, f: number, c: CastPlan) => {
+  let von = c.haltung!, nach = von, u = 1;
+  for (const ch of c.on ?? []) { if (!ch.haltung) continue; const at = einsatz(w.T, id, ch.word, ch.nth); if (f < at) continue; von = nach; nach = { ...nach, ...ch.haltung }; const t = clamp01((f - at) / (ch.dauer ?? 7)); u = t * t * (3 - 2 * t); }
+  return { von, nach, u };
+};
 /** position, face and arms of one cast member at frame f (changes apply at their word minus LEAD, or exactly on an "@ereignis") */
 export const castState = (w: Buehne, id: number, f: number, c: CastPlan) => {
   const marks = w.def.marks, m0 = marks[c.at];
@@ -249,6 +280,12 @@ const koerper = (o: Outfit, fo: FrontOpts) => {
  *  returned apart); moving floors (def.floor) are only known to a built world, pass it as `welt`. */
 export const koerperpunkt = (w: Buehne, id: number, f: number, c: CastPlan, teil: string, welt?: PlaceWorld): { pos: V3; seit: number; weg: boolean } => {
   const s = castState(w, id, f, c), m0 = w.def.marks[c.at], k = (c.scale ?? 1) * (m0.scale ?? 1);
+  if (c.haltung) { // Gelenke statt Pose; eine Hand an einem Ding liegt dort, wo das Ding liegt
+    const P = spielstand(w, id, f, c), g = gelenke(zwischen(haltungAus(P.von), haltungAus(P.nach), P.u)), q = teil === "hand_l" ? "links" : "rechts", an = teil.startsWith("hand") ? P.nach[q]?.an : undefined;
+    if (an !== undefined) return { pos: typeof an === "string" ? requisitPunkt((w as Partial<PlaceWorld>).plans?.[id - 1]?.requisiten, an) : an, seit: 0, weg: s.hidden };
+    const [x, y] = teil === "kopf" ? g.kopf : teil === "brust" ? g.ruecken(0.6) : teil === "fuss" ? [300, 975] : g[q].h;
+    return { pos: [s.x, (s.y ?? m0.y ?? 0) + (welt?.floorAt(s.x, s.z) ?? 0) + (975 - y) * SU * k, s.z], seit: (x - 300) * SU * k, weg: s.hidden };
+  }
   const g = koerper(w.people[c.who] ?? CAST[c.who], { mode: s.walking && s.mode !== "fall" ? "stroll" : s.mode, arms: s.walking ? undefined : s.arms, seed: 1 });
   const [seit, hoch] = teil === "hand_l" || teil === "hand_r" ? g[teil] : [0, teil === "kopf" ? g.kopf : teil === "brust" ? g.brust : 0];
   return { pos: [s.x, (s.y ?? m0.y ?? 0) + (welt?.floorAt(s.x, s.z) ?? 0) + hoch * k, s.z], seit: seit * k, weg: s.hidden };

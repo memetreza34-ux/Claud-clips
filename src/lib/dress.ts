@@ -199,11 +199,11 @@ export const dress = (b: Batch, glow: Batch, root: THREE.Object3D) => {
       put(b, boxG(w, h * 0.45, 0.01), M.col(land), x + off[0], y - h, z + off[1], yaw);
     },
     /** wall shelf (back wall) from x0 to x1 with books, jars and bottles on it */
-    shelf(x0: number, x1: number, y: number, z: number, seed = 1, fill: "books" | "jars" = "books") {
+    shelf(x0: number, x1: number, y: number, z: number, seed = 1, fill: "books" | "jars" = "books", ton?: string[]) {
       put(b, boxG(x1 - x0, 0.03, 0.2), M.woodD(), (x0 + x1) / 2, y, z + 0.1);
       for (const x of [x0 + 0.05, x1 - 0.05]) put(b, boxG(0.03, 0.12, 0.18), M.woodD(), x, y - 0.12, z + 0.09);
       if (fill === "books") D.bookRow(x0 + 0.04, x1 - 0.04, y + 0.03, z + 0.1, seed);
-      else for (let x = x0 + 0.08, i = 0; x < x1 - 0.06; x += 0.13, i++) (i % 2 ? D.bottle(x, y + 0.03, z + 0.1, i + seed) : D.jar(x, y + 0.03, z + 0.1, 0.9, ["#a8c870", "#e0b060", "#c87060"][i % 3]));
+      else for (let x = x0 + 0.08, i = 0; x < x1 - 0.06; x += 0.13, i++) (i % 2 && !ton ? D.bottle(x, y + 0.03, z + 0.1, i + seed) : D.jar(x, y + 0.03, z + 0.1, ton ? [0.95, 0.75, 1.1, 0.85][i % 4] : 0.9, (ton ?? ["#a8c870", "#e0b060", "#c87060"])[i % (ton?.length ?? 3)]));
     },
     /** pipe from a to b */
     pipe(a: [number, number, number], c: [number, number, number], r = 0.06, hex = "#5a6670") {

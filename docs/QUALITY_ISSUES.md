@@ -21,7 +21,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-09 | Kamera-Automatik aus festen Tabellen | P2 | M | mittel | 11 | Code | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
 | Q-10 | Immer dieselbe 8-Bild-Überblendung | P2 | M | niedrig | 13 | Code | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
 | Q-11 | Eine Einstellung pro Sprachzeile als Vorgabe | P1 (war P2) | M | niedrig | 06 | Code | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
-| Q-12 | Mimik: 14 feste Gesichter, kein Übergang, kein Sprechen | P1 | L | mittel | 08 | Code | OPEN |
+| Q-12 | Mimik: 14 feste Gesichter, kein Übergang, kein Sprechen | P1 | L | mittel | 08 | Code + Test + Bild | IN_PROGRESS (Gesicht frei einstellbar mit Übergang, Sprechen fehlt) |
 | Q-13 | Leerlauf der Figuren fast abgeschaltet | P3 (war P2) | S | niedrig | 08 | Code | OPEN |
 | Q-14 | `code_check` meldet „clean“, ohne viel zu prüfen | P2 | M | niedrig | 18 | Code | VERIFIED (18a) |
 | Q-15 | QA kennt die Einstellungen neuer Clips nicht | P2 | S | niedrig | 18 | Code + Messung | VERIFIED (18a) |

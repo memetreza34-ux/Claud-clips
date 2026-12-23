@@ -79,7 +79,7 @@ Regel für neue Materialien: Lichtwerte nur über `satzVon(renderer)` binden, ni
 
 ## 6. Schärfe und Schatten der Figuren
 
-- **Schärfe:** Nennt ein Winkel der Bibliothek keinen Schärfepunkt, ist das **erste** `motive` scharf. Eigener Punkt: `focus` im Bild oder Schritt `schaerfe`.
+- **Schärfe (nur mit `look`):** Nennt ein Winkel der Bibliothek keinen Schärfepunkt, ist das **erste** `motive` scharf. Eigener Punkt: `focus` im Bild oder Schritt `schaerfe`.
 - **Schatten:** Jede Figur wirft einen, in voller Breite und zur Sonne passend. Aus mit `figur: {"wirft": false}`.
 - **Orte mit Ausbau:** `PlaceWorld.neu` ist nur mit Look wahr. Neue Ausstattung alter Orte gehört dahinter, sonst ändern sich alte Clips.
 

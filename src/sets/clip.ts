@@ -7,6 +7,8 @@ import { ShotCam, ShotRow, camOf, dofOf } from "../lib/room";
 import { Bild, Fahrt, fahrt, kameras } from "../lib/kamera";
 import type { Regie } from "../lib/regie";
 import { lichtplan } from "../lib/look";
+import { REQUISITEN } from "./requisiten";
+import { haltungFehler } from "../lib/spiel";
 import { CAST, KOERPER, Plan, PlaceDef, PlaceWorld, Timing, koerperpunkt, shotCam } from "./place";
 import { LIBRARY } from "./index";
 
@@ -37,7 +39,18 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
       for (const ch of c.on ?? []) {
         word(id, ch.word, ch.nth);
         if (ch.walk && !p.marks[ch.walk]) errs.push(`Shot ${id}: Marke "${ch.walk}" gibt es in ${p.key} nicht`);
+        if (ch.haltung && !c.haltung) errs.push(`Shot ${id}: "${c.who}" wechselt die haltung, beginnt aber ohne`);
       }
+      for (const h of [c.haltung, ...(c.on ?? []).map((x) => x.haltung)]) if (h) {
+        if (plan.fassung !== 2 || plan.look === undefined) errs.push(`Shot ${id}: haltung braucht "fassung": 2 und einen "look"`);
+        errs.push(...haltungFehler(h, s.requisiten).map((e) => `Shot ${id}: "${c.who}" ${e}`));
+      }
+    }
+    for (const r of s.requisiten ?? []) {
+      const n = r.name ?? r.was; if (!Object.hasOwn(REQUISITEN, r.was)) { errs.push(`Shot ${id}: Requisit "${r.was}" gibt es nicht (da: ${Object.keys(REQUISITEN).join(", ")})`); continue; }
+      if (!r.bei === !r.hand) errs.push(`Shot ${id}: Requisit "${n}" braucht entweder bei oder hand`);
+      if (r.hand && !(s.cast ?? []).some((c) => c.haltung && ["links", "rechts"].some((q) => r.hand === `${c.who}.${q}`))) errs.push(`Shot ${id}: Requisit "${n}": Hand "${r.hand}" gehört zu keiner Figur mit haltung (wer.links oder wer.rechts)`);
+      for (const w of [r.ab, r.bis]) if (w) word(id, w);
     }
     for (const [n, w] of Object.entries(s.fx ?? {})) {
       if (!p.effects?.[n]) errs.push(`Shot ${id}: Effekt "${n}" gibt es in ${p.key} nicht (da: ${Object.keys(p.effects ?? {}).join(", ") || "keine"})`);
@@ -54,7 +67,7 @@ export const punktIn = (plan: Plan, T: Regie, id: number, def?: PlaceDef) => (na
   const [wer, teil] = name.split("."), q = T.QUELLE[id - 1], cast = plan.shots[q - 1].cast ?? [], c = cast.find((x) => x.who === wer);
   if (!def || !c) throw new Error(`Punkt „${name}“: ${wer} steht nicht in Einstellung ${q}${cast.length ? ` (da: ${cast.map((x) => x.who).join(", ")})` : ""}`);
   if (!(KOERPER as readonly string[]).includes(teil)) throw new Error(`Punkt „${name}“: ${teil} gibt es nicht (${KOERPER.join(", ")})`);
-  return koerperpunkt({ def, T, people: plan.people ?? {} }, q, f, c, teil).pos;
+  return koerperpunkt({ def, T, people: plan.people ?? {}, plans: plan.shots } as never, q, f, c, teil).pos;
 };
 
 /** Kameras aller Einstellungen eines Ortes aus dem Regieplan. Auch für von Hand gebaute Orte (RoomWorld):
@@ -72,7 +85,7 @@ export const planKameras = (plan: Plan, T: Regie, place: string, def?: PlaceDef,
       F[id] = fahrt(s.kamera?.length ? s.kamera : [{ von: namen[0] as Bild }], {
         a: T.A(id), b: T.B(id), zeit: T.frame,
         winkel: def && ((n) => { const a = def.angles[n]; if (!a) throw new Error(`${wo}: Winkel „${n}“ gibt es in ${def.key} nicht (da: ${namen.join(", ")})`); return a; }),
-        punkt: punkt ?? punktIn(plan, T, id, def), scharf: def && s.motive?.[0],
+        punkt: punkt ?? punktIn(plan, T, id, def), scharf: def && plan.look !== undefined ? s.motive?.[0] : undefined, // nur Clips mit Look, wie alle Bildkorrekturen aus 10a
       }, wo, (h) => { if (!s.bewusst?.includes("bewegung")) T.hinweise.push(h); });
     } catch (e) { errs.push((e as Error).message); }
   });

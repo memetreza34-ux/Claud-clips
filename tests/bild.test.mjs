@@ -16,6 +16,10 @@ const KUECHE = { place: "kueche", kamera: [{ von: "tisch_total" }], cast: [{ who
 test("scharf ist das erste Motiv, wenn der Winkel keinen Schärfepunkt nennt", () => {
   const a = buehne({ ...BRUECKE, motive: ["forscher.kopf"] }), soll = M.koerperpunkt(a.w, 1, 5, a.w.plan(1).cast[0], "kopf").pos;
   assert.deepEqual(a.dof.focus(5), soll); assert.deepEqual(buehne(BRUECKE).dof.focus(5), M.LIBRARY.bruecke.angles.deck.look);
+  // Fassung 2 ohne Look: Motiv ändert nichts, ein eigener Schärfepunkt gilt trotzdem
+  const alt = { ...BRUECKE, motive: ["forscher.kopf"] }, P = [0, 3, -1];
+  assert.deepEqual(buehne(alt, null).dof.focus(5), M.LIBRARY.bruecke.angles.deck.look);
+  assert.deepEqual(buehne({ ...alt, kamera: [{ von: { pos: [0, 4, 4], look: [0, 3, 0], fov: 40, focus: P } }] }, null).dof.focus(5), P);
   // ein Schärfepunkt der Bibliothek und einer im Plan gehen vor
   assert.deepEqual(buehne({ ...BRUECKE, kamera: [{ von: "deck_nah" }], motive: ["forscher.fuss"] }).dof.focus(5), M.LIBRARY.bruecke.angles.deck_nah.focus);
   assert.deepEqual(buehne({ ...BRUECKE, kamera: [{ von: { pos: [0, 4, 4], look: [0, 3, 0], fov: 40, focus: [0, 3, -1] } }], motive: ["forscher.fuss"] }).dof.focus(5), [0, 3, -1]);

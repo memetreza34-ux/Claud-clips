@@ -26,6 +26,8 @@ const drawCal = (g: CanvasRenderingContext2D, text: string) => {
   for (let i = 0; i < 28; i++) g.fillText(String(i + 1), 26 + (i % 7) * 34, 110 + Math.floor(i / 7) * 52);
 };
 
+/** Vorratsgläser mit Look: zwei Töne statt fünf, damit Figur und Tasse die kräftigsten Farben bleiben */
+const TON = ["#e6d8bb", "#d2b48a", "#e6d8bb", "#8fae9f"];
 const bodenTex = () => ctex("kuBoden", 128, 128, (g) => {
   for (const [x, y] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { g.fillStyle = (x + y) % 2 ? "#e9d9b4" : "#d3b88a"; g.fillRect(x * 64, y * 64, 64, 64); g.strokeStyle = "rgba(110,80,60,0.35)"; g.lineWidth = 1.5; g.strokeRect(x * 64, y * 64, 64, 64); }
 });
@@ -34,7 +36,7 @@ const fliesenTex = () => ctex("kuFliesen", 128, 128, (g) => {
   g.strokeStyle = "#5fa88e"; g.lineWidth = 3; g.strokeRect(0, 0, 64, 64); g.strokeRect(64, 64, 64, 64); g.strokeRect(64, 0, 64, 64); g.strokeRect(0, 64, 64, 64);
 });
 const teppichTex = () => ctex("kuTeppich", 256, 160, (g) => {
-  g.fillStyle = "#84687e"; g.fillRect(0, 0, 256, 160); g.strokeStyle = "#e8cf9e"; g.lineWidth = 6; g.strokeRect(12, 12, 232, 136);
+  g.fillStyle = "#6f8d88"; g.fillRect(0, 0, 256, 160); g.strokeStyle = "#e8cf9e"; g.lineWidth = 6; g.strokeRect(12, 12, 232, 136);
   g.strokeStyle = "rgba(50,30,60,0.2)"; g.lineWidth = 1.5; for (let y = 24; y < 140; y += 8) { g.beginPath(); g.moveTo(20, y); g.lineTo(236, y); g.stroke(); }
 });
 /** Häuser und Bäume gegenüber; nachts mit Mond und hellen Fenstern. Nur Umrisse, die Himmelsfarbe kommt vom Look (Zustand.fenster) */
@@ -60,13 +62,14 @@ const ausbau = (w: PlaceWorld, fx: Batch, D: ReturnType<typeof dress>, M: Record
     m.position.set(-2.4, 1.925, nacht ? -3.08 : -3.09); m.layers.set(NOINK); m.userData.fenster = nacht ? "nacht" : "tag"; root.add(m);
   }
   // Vorhänge
-  for (const [x0, x1] of [[-3.34, -3.02], [-1.8, -1.48]]) for (let i = 0; i < 4; i++) { const t = (x1 - x0) / 4; zyl(M.red, 0.05, 0.05, 1.32, x0 + t * (i + 0.5), 1.27, -2.9); }
+  const stoff = lam("kuVorhang", () => ({ color: "#ead7ac" }));
+  for (const [x0, x1] of [[-3.34, -3.02], [-1.8, -1.48]]) for (let i = 0; i < 4; i++) { const t = (x1 - x0) / 4; zyl(stoff, 0.05, 0.05, 1.32, x0 + t * (i + 0.5), 1.27, -2.9); }
   zyl(dunkel, 0.018, 0.018, 0.01, -2.4, 2.6, -2.9);
   fx.add(new THREE.CylinderGeometry(0.016, 0.016, 2.0, 8).rotateZ(Math.PI / 2).translate(-2.4, 2.6, -2.88), dunkel);
   // Fliesenspiegel, Schranktüren mit Griffen, Sockel
   const fl = lam("kuFliesenM", () => ({ map: fliesenTex() })), band = (x0: number, x1: number, y1: number) => { const g = new THREE.PlaneGeometry(x1 - x0, y1 - 1.04), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (x1 - x0) / 0.3, uv.getY(i) * (y1 - 1.04) / 0.3); fx.add(g.translate((x0 + x1) / 2, (1.04 + y1) / 2, -2.985), fl); };
   band(-4, -1.5, 1.18); band(-1.5, 3, 1.52); b(weiss, [-1.5, 1.52, -3], [3, 1.55, -2.96]);
-  const tuer = lam("kuTuer", () => ({ color: "#92c3e4" }));
+  const tuer = lam("kuTuer", () => ({ color: "#9ccabb" }));
   for (let i = 0; i < 10; i++) { const x = -3.55 + i * 0.64; b(tuer, [x + 0.04, 0.2, -2.38], [x + 0.6, 0.62, -2.335]); b(tuer, [x + 0.04, 0.67, -2.38], [x + 0.6, 0.82, -2.335]); b(M.steel, [x + 0.25, 0.735, -2.335], [x + 0.39, 0.755, -2.31]); b(M.steel, [x + 0.52, 0.48, -2.335], [x + 0.54, 0.58, -2.31]); }
   b(dunkel, [-3.6, 0, -2.44], [2.9, 0.05, -2.42]);
   // Theke: Kräutertopf, Toaster, Kessel, Brotkasten, Schneidebrett, Obst
@@ -78,8 +81,7 @@ const ausbau = (w: PlaceWorld, fx: Batch, D: ReturnType<typeof dress>, M: Record
   zyl(weiss, 0.07, 0.15, 0.07, -1.25, 0.92, -2.62);
   for (const [dx, dz, c] of [[-0.05, 0, "#e3873a"], [0.05, 0.02, "#d8503c"], [0, -0.05, "#e8c04a"]] as [number, number, string][]) fx.add(new THREE.SphereGeometry(0.05, 10, 8).translate(-1.25 + dx, 1.02, -2.62 + dz), lam(`kuObst${c}`, () => ({ color: c })));
   // Wand zwischen Fenster und Hängeschrank: Bord mit Vorräten, darunter Hakenleiste mit Pfanne und Kellen, darüber die Uhr
-  D.shelf(-1.36, -0.08, 2.0, -2.99, 3, "jars");
-  D.clock(-0.42, 2.62, -2.97, 0.17);
+  D.shelf(-1.36, -0.08, 2.0, -2.99, 3, "jars", TON);
   b(dunkel, [-1.3, 1.74, -2.99], [-0.12, 1.77, -2.96]);
   const pfanne = (x: number, r: number) => { fx.add(new THREE.CylinderGeometry(r, r, 0.03, 20).rotateX(Math.PI / 2).translate(x, 1.74 - 0.17 - r, -2.95), M.ink); b(M.ink, [x - 0.012, 1.55, -2.955], [x + 0.012, 1.75, -2.94]); };
   pfanne(-0.28, 0.1); pfanne(-0.55, 0.075);
@@ -103,9 +105,9 @@ const build = (w: PlaceWorld) => {
     wall: lam("kuWall", () => ({ color: "#f1dcae" })),
     rail: lam("kuRail", () => ({ color: "#4f9c86" })),
     ceil: lam("kuCeil", () => ({ color: "#f4e6c8" })),
-    cab: lam("kuCab", () => ({ color: "#7fb3d8" })),
+    cab: w.neu ? lam("kuCabN", () => ({ color: "#86b7a8" })) : lam("kuCab", () => ({ color: "#7fb3d8" })),
     top: lam("kuTop", () => ({ color: "#f6efe2" })),
-    wood: lam("kuWood", () => ({ color: "#c08850" })),
+    wood: w.neu ? lam("kuWoodN", () => ({ color: "#b8957a" })) : lam("kuWood", () => ({ color: "#c08850" })),
     woodD: lam("kuWoodD", () => ({ color: "#7a5236" })),
     red: lam("kuRed", () => ({ color: "#d8503c" })),
     cream: lam("kuCream", () => ({ color: "#f3e4bf" })),
@@ -151,9 +153,10 @@ const build = (w: PlaceWorld) => {
   addLamp(root, [-0.95, 1.95, -0.65], { color: "#ffd59a", power: 2.6, reach: 3.2, bulb: 0.05, halo: 0.4 });
 
   const D = dress(fx, glow, root);
-  D.shelf(-3.9, -3.1, 2.0, -2.9, 5, "jars");
+  D.shelf(-3.9, -3.1, 2.0, -2.9, 5, "jars", w.neu ? TON : undefined);
   D.clock(0.9, 2.65, -2.95, 0.16);
-  D.mug(-0.75, 0.79, -0.45, "#3a6a9a");
+  // steht eine bewegliche Tasse im Plan, gäbe die feste nur eine zweite
+  if (!w.plans.some((s) => s.place === "kueche" && s.requisiten?.some((r) => r.was.startsWith("tasse")))) D.mug(-0.75, 0.79, -0.45, "#3a6a9a");
   if (w.neu) ausbau(w, fx, D, M);
   else D.rug(-0.95, -0.6, 2.4, 1.7, 2, 0.04);
   D.poster(-3.97, 1.9, -1.2, 0.5, 0.6, "notes", 3, "left");

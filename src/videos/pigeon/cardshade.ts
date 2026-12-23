@@ -117,6 +117,19 @@ export function cardShade(m: THREE.MeshLambertMaterial) {
   return m;
 }
 
+// Spielende Figuren (src/lib/spiel.ts) neigen sich: Kopf und Rumpf liegen nicht mehr fest in der Kartenmitte. Ihre Lage kommt je Karte mit.
+const KOPFZONE = "( 1.0 - smoothstep( 0.92, 1.12, length( ( vMapUv - uKopf.xy ) / uKopf.zw ) ) )";
+const zonen = (t: string, paare: [string, string][]) => paare.reduce((s, [a, b]) => { if (!s.includes(a)) throw new Error(`cardshade.ts: Stelle fehlt: ${a}`); return s.split(a).join(b); }, t);
+const CARD_FIGUR = zonen(CARD, [["smoothstep( 0.565, 0.6, vMapUv.y )", KOPFZONE], ["( vMapUv.x - 0.5 ) / hw", "mix( ( vMapUv.x - uRumpf.x ) / uRumpf.z, ( vMapUv.x - uKopf.x ) / uKopf.z, head )"], ["( vMapUv.y - 0.69 ) / 0.11", "( vMapUv.y - uKopf.y ) / uKopf.w"]]);
+const LAMPEN_FIGUR = zonen(LAMPEN, [["float lampHw = mix( 0.15, 0.2, smoothstep( 0.565, 0.6, vMapUv.y ) );", `float lampKopf = ${KOPFZONE};`], ["( vMapUv.x - 0.5 ) / lampHw", "mix( ( vMapUv.x - uRumpf.x ) / uRumpf.z, ( vMapUv.x - uKopf.x ) / uKopf.z, lampKopf )"]]);
+export function figurShade(m: THREE.MeshLambertMaterial, zone: { uKopf: { value: THREE.Vector4 }; uRumpf: { value: THREE.Vector4 } }) {
+  const vorher = m.onBeforeCompile;
+  m.onBeforeCompile = (sh, r) => { vorher(sh, r); if (!sh.fragmentShader.includes(CARD + LAMPEN)) throw new Error("Spielende Figuren brauchen einen Clip mit Look"); sh.uniforms.uKopf = zone.uKopf; sh.uniforms.uRumpf = zone.uRumpf; // nur Lage, Licht kommt weiter aus satzVon
+    sh.fragmentShader = sh.fragmentShader.replace("uniform vec3 uCharTint;", "uniform vec3 uCharTint; uniform vec4 uKopf; uniform vec4 uRumpf;").split(CARD + LAMPEN).join(CARD_FIGUR + LAMPEN_FIGUR); };
+  m.customProgramCacheKey = () => "figur1";
+  return m;
+}
+
 /** ground contact blob: multiplies what is already drawn (the ground); drawn after the ground and before the cards */
 export const blobMaterial = (map: THREE.Texture) => new THREE.MeshBasicMaterial({
   map, transparent: false, depthWrite: false, fog: false, toneMapped: false,

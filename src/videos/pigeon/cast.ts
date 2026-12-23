@@ -85,6 +85,8 @@ export class Actor {
   }
   bind() { const t = this.r?.tex; if (t) { this.mat.map = t; this.dmat.map = t; if (this.wurf) { (this.wurf.material as THREE.MeshBasicMaterial).map = t; (this.wurf.customDepthMaterial as THREE.MeshDepthMaterial).map = t; } } }
   private wurf: THREE.Mesh | null = null;
+  /** eigenes Bild für den Schatten, wenn die Figur aus mehreren Karten besteht */
+  protected wurfBild(t: THREE.Texture) { if (this.wurf) { (this.wurf.material as THREE.MeshBasicMaterial).map = t; (this.wurf.customDepthMaterial as THREE.MeshDepthMaterial).map = t; } }
   /** Schlagschatten für Clips mit Look: eine unsichtbare zweite Karte, die zur Sonne schaut. Die sichtbare Karte schaut zur Kamera und wäre bei
    *  Seitenlicht nur ein Strich. `sonne` null = kein Schatten. Nach dem Stellen von mesh aufrufen. */
   schatten(sonne: THREE.Vector3 | null) {
@@ -240,7 +242,7 @@ const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1) => {
 };
 
 // ---------------- crowd by shot ----------------
-export type Stage = { places: Place[]; fx: FxPlace[] };
+export type Stage = { places: Place[]; fx: FxPlace[]; /** spielende Figuren, src/lib/spiel.ts */ figuren?: import("../../lib/spiel").FigurPlatz[] };
 
 const exprMarch = (id: number, t: number, i: number, tau: number): { expr: Expr; look: number } => {
   const lau = i % 3 === 0, whi = i % 5 === 1, L = LEAD;

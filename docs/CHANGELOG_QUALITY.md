@@ -1,5 +1,18 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 07 + 08: Spielende Figur (2026-12-23, REVIEW_REQUIRED)
+
+Drei Standbilder, kein Video, kein Ton. Anleitung und Bildvergleich: [FIGUREN.md](FIGUREN.md).
+
+- Fokus-Prüffall aus der Gegenprüfung: Schärfe auf das erste `motive` galt auch in Fassung 2 ohne `look`. Jetzt nur mit `look`, drei Fälle im Test `bild`
+- neu `haltung` im `cast`: Drehung, Beuge, Gewicht, Kopf, Blick, Lider, Brauen, Mund, Hände und Füße einzeln
+- Hände greifen Dinge im Raum: Handfläche dahinter, Finger davor, aus jeder Kamera deckungsgleich
+- neu `requisiten`: Tasse, Henkel, Scherben, Kaffee, Dampf
+- `kueche` mit Look ruhiger: Schränke in der Farbe der Fliesen, blasses Holz, Gläser in drei Tönen
+- Test `figur`
+
+Nicht geändert: alte Clips, alte Figuren (`toon.ts`), Produktionssperre.
+
 ## Phase 10a, Korrektur nach Sichtprobe (2026-12-23, REVIEW_REQUIRED)
 
 Vier Standbilder, kein Video, kein Ton. Alles gilt nur für Clips mit `look`.
