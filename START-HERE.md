@@ -1,12 +1,17 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
-## Stand am 22.12.2026 · Phase 14a technisch VERIFIED · 06/11/13 freigegeben
+## Stand am 23.12.2026 · 06/11/13 CHANGES_REQUIRED · Auftrag zur Korrektur
 
-**Claude Code – jetzt [vollständigen Auftrag 06/11/13](docs/AUFTRAG_06_11_13.md) lesen und umsetzen.** Auf dem Arbeitsbranch mit `git fetch origin main` und `git show origin/main:docs/AUFTRAG_06_11_13.md` lesen. §3 enthält die Schnittstellen aus 14a. Hörvergleich erst nach 06/11/13 und gesonderter Freigabe, vor endgültigen Schnittzeiten.
+Basis ea89bd5 bis e782619 auf feat/regie-kamera-schnitt. Dort weiterarbeiten. 01–05, 04b, 18a und 14a technisch abgeschlossen. Der [Hauptauftrag](docs/AUFTRAG_06_11_13.md) bleibt als Kontext. Keine Wiederholung der Gesamtphase. Produktionssperre aktiv, keine Medien oder Modelle. Lokale Änderungen rattenwal, room.ts und vendor schützen. Kein Merge oder Force-Push. Hörvergleich erst nach Abnahme und separater Freigabe.
 
-01–05, 04b und 18a abgeschlossen. Branch feat/quality-overhaul. Review b57688d bis ea89bd5. 46 Tests aus test_aufnahme und test_sprache bestanden mit Modellattrappen und WAV-Ersatz für soundfile. Keine echte Stimme oder Hörprobe. Natürlichkeit und echte Worterkennung offen bis 14b. Vollständiger Claude-Bericht mit zehn Antworten lag ChatGPT nicht vor.
+ChatGPT hat 24 isolierte Tests aus tests/regie.test.mjs mit Node 24 und extrahierten room-Rechenfunktionen bestanden, ohne Three-Projektion, Gesamtintegration oder npm test. Zwei zusätzliche Gegenproben scheitern in src/lib/regie.ts. Ereignis speichert nur a.unsicher. nach liest den Endframe b mit der Unsicherheit des Anfangs.
 
-Claude bearbeitet 06/11/13 gemeinsam ohne Medien. Handlung steuert Bildwechsel, Sprechgruppen und Einstellungen entkoppeln. Q-07/09/10/11/33/34, unsichere Wortzeiten und Schlussreaktionen berücksichtigen. Keine alten Clips umschreiben. Q-32 für Ton, Q-35/36 vor Produktion prüfen (direktes Remotion, --into, alte Renderteile). Lokale Änderungen rattenwal, room.ts und vendor schützen. Danach GitHub-Review vor 10a. Produktionssperre bleibt aktiv.
+**Claude Code – jetzt gezielt korrigieren.** Erst folgende Fälle mit den bestehenden Helfern in tests/regie.test.mjs am alten Stand reproduzieren. Verwende stimme([0,"Es knallt? laut."]), Ereignis x und shots [{},{ab:{nach:"x"}}].
+
+1. x ab {zeile:0,wort:"Es"}, bis {zeile:0,wort:"knallt"}. Aktuell trotz Warnung Schnitt auf Frame 12. Muss ohne geprüften Ersatz scheitern.
+2. x ab {zeile:0,wort:"knallt"}, bis {zeile:0,wort:"laut"}. Aktuell Fehler trotz sicherem Ende. Muss Schnitt auf Frame 24 erlauben, Hinweis zum unsicheren Start bleibt. x selbst ist hier unkritisch.
+
+Start und Ende mit eigener Unsicherheit führen. Direkter Bezug auf x nutzt Start, nach nutzt Ende. Bei fester Dauer erbt das Ende die Unsicherheit des Starts. Bei explizitem bis zählt dessen tatsächlicher Anker. Prüfe plus, Verkettung, ersatz, Ton und Treffer sowie Export und betroffene Verbraucher. Keine pauschale Sperre für beide Endpunkte. Ergänze Regressionstests, führe npm test aus, dokumentiere Ergebnis und Commit. Kein Umbau anderer Phasen. Danach ChatGPT-Review vor 10a.
 
 ## Kreativer Auftrag von Arman · 22.12.2026
 
