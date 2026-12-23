@@ -34,7 +34,7 @@ export const NAH = 0.25, FOV: [number, number] = [6, 90], STEIL = 86;
 export type Stand = { pos: V3; look: V3; fov: number; roll: number; focus: V3 | null; blur: number };
 export type Umfeld = {
   a: number; b: number;
-  zeit: (k: Anker, wo: string) => number;
+  /** kritisch: eine unsichere Zeit ist ein Fehler (Stoß = Treffer) */ zeit: (k: Anker, wo: string, kritisch?: boolean) => number;
   winkel?: (name: string) => { pos: V3; look: V3; fov: number; focus?: V3; blur?: number };
   /** Punkt mit Namen auf Bild f */ punkt?: (name: string, f: number) => V3;
 };
@@ -85,7 +85,7 @@ export const fahrt = (schritte: Schritt[], U: Umfeld, wo = "Kamera", hinweis: (t
     if (s.zoom !== undefined && (s.zoom < FOV[0] || s.zoom > FOV[1])) fehler.push(`${w}: zoom ${s.zoom} liegt außerhalb ${FOV[0]} bis ${FOV[1]} Grad`);
     const tut = FELDER.slice(1, 16).filter((k) => k !== "mit" && s[k as keyof Schritt] !== undefined);
     if (!tut.length) { if (i) fehler.push(`${w}: tut nichts`); return; }
-    const a = s.ab === undefined ? U.a : versuch(() => U.zeit(s.ab!, w), U.a);
+    const a = s.ab === undefined ? U.a : versuch(() => U.zeit(s.ab!, w, !!s.stoss), U.a);
     const b = s.bis !== undefined ? versuch(() => U.zeit(s.bis!, `${w}, bis`), U.b) : a + (s.dauer ?? (s.stoss !== undefined && tut.length === 1 ? STOSS.length : s.folgen !== undefined && tut.length === 1 ? (a > U.a ? 12 : 0) : U.b - a));
     if (a < U.a || a >= U.b) fehler.push(`${w}: beginnt bei Bild ${a}, die Einstellung geht von ${U.a} bis ${U.b}`);
     else if (b < a) fehler.push(`${w}: endet (Bild ${b}) vor dem Beginn (Bild ${a})`);

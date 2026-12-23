@@ -49,12 +49,14 @@ def zeitplan(plan: dict, lines: list, words: list, cues: list, voice_s: float, e
         starts = [0.0] + [lines[x["lines"][0]]["start"] for x in s[1:]]
         return {"starts": starts, "ends": starts[1:] + [lines[-1]["end"] + 0.4], "total": max(voice_s, words[-1]["e"]) + 1.0,
                 "vorlauf": 0.0, "words": words, "ende": None, "toene": None}
-    vor, ev = e["regie"]["vorlauf"] / FPS, {x["name"]: x["a"] for x in e["regie"]["ereignisse"]}
+    vor, ev = e["regie"]["vorlauf"] / FPS, {x["name"]: x for x in e["regie"]["ereignisse"]}
     toene = [{**t, "t": t["bild"] / FPS} for t in e["regie"]["toene"]]
     for c in cues:
         if "frame" not in c and c.get("ereignis") not in ev:
             sys.exit(f"cues.json: {c} braucht „ereignis“ (da: {', '.join(ev) or 'keins'}) oder „frame“")
-        toene.append({**c, "t": max(0, (c["frame"] if "frame" in c else ev[c["ereignis"]]) + c.get("offset", 0)) / FPS})
+        if "frame" not in c and (u := ev[c["ereignis"]].get("unsicher")):
+            sys.exit(f"cues.json: Ereignis {c['ereignis']}: {u} hat keine sichere Zeit, bitte anhören und im Plan mit „ersatz“ eine geprüfte Stelle nennen")
+        toene.append({**c, "t": max(0, (c["frame"] if "frame" in c else ev[c["ereignis"]]["a"]) + c.get("offset", 0)) / FPS})
     total = e["total"] / FPS
     return {"starts": [s["a"] / FPS for s in e["shots"]], "ends": [s["b"] / FPS for s in e["shots"]], "total": total, "vorlauf": vor,
             "words": [{**w, "s": w["s"] + vor, "e": w["e"] + vor} for w in words], "ende": total, "toene": toene}

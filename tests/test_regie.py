@@ -26,6 +26,14 @@ class Ton(unittest.TestCase):
         with self.assertRaises(SystemExit):
             T.zeitplan({"fassung": 2, "shots": [{}, {}]}, LINES, WORDS, [{"shot": 1, "word": "kracht"}], 2.6, EXPORT)
 
+    def test_geraeusch_auf_unsicherem_ereignis_haelt_an(self):
+        def los(**u):
+            e = {**EXPORT, "regie": {**EXPORT["regie"], "ereignisse": [{"name": "treffer", "a": 30, "b": 40, **u}]}}
+            return T.zeitplan({"fassung": 2, "shots": [{}, {}]}, LINES, WORDS, [{"ereignis": "treffer", "sfx": "wood"}], 2.6, e)
+        with self.assertRaises(SystemExit):
+            los(unsicher="Wort „kracht“ (geschätzt)")
+        self.assertEqual(los(unsicherEnde="egal, das Geräusch liegt am Beginn")["toene"][1]["t"], 1.0)
+
     def test_alter_plan_rechnet_wie_bisher(self):
         z = T.zeitplan({"shots": [{"lines": [0]}, {"lines": [1]}]}, LINES, WORDS, [], 2.6)
         self.assertEqual((z["starts"], z["ends"], z["total"], z["toene"]), ([0.0, 2.0], [2.0, 2.9], 3.6, None))

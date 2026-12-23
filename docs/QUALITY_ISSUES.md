@@ -47,6 +47,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-35 | Alte Zeitmarken konnten mit neuer Stimme weiterlaufen | P1 | M | mittel | 14 | Code + Test | REVIEW_REQUIRED (14a) |
 | Q-36 | Alter Mix und alte Renderteile konnten zu neuer Stimme gelangen | P2 | S | niedrig | 14, 17 | Code | REVIEW_REQUIRED (14a) |
 | Q-37 | Letzter Untertitel blieb in der Stille stehen | P3 | S | niedrig | 13 | Code + Test | REVIEW_REQUIRED (06 + 11 + 13), am Bild ungeprüft |
+| Q-38 | Unsicherheit von Beginn und Ende verwechselt | P2 | S | niedrig | 06, 13 | Code + Test | REVIEW_REQUIRED (06 + 11 + 13, Korrektur) |
 
 ## Details
 
@@ -282,3 +283,10 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ort:** `src/lib/Captions.tsx`
 - **Ursache:** Ein Untertitel blieb bis zum nächsten Wort stehen, am Schluss bis zum Ende des Films. Bei einer stummen Schlussreaktion fällt das auf.
 - **Umgesetzt (06 + 11 + 13):** Neue Clips blenden ihn 0,4 s nach dem Wort aus. Alte Clips unverändert.
+
+### Q-38 Unsicherheit von Beginn und Ende verwechselt
+- **Ort:** `src/lib/regie.ts`, gefunden von ChatGPT an `e782619`
+- **Ursache:** Ein Ereignis merkte sich nur die Unsicherheit des Beginns. `nach` las damit das Ende falsch: Schnitt auf ein unsicheres Ende ging durch, Schnitt auf ein sicheres Ende wurde gesperrt.
+- **Gleicher Fehler an weiteren Stellen:** Zeilenende und Pausenbeginn galten immer als sicher. Geräusche aus `cues.json` und Kamerastöße auf unsicheren Ereignissen liefen ohne Fehler durch.
+- **Umgesetzt:** `unsicher` und `unsicherEnde` getrennt, auch im Export. Regressionstests in `tests/regie.test.mjs` und `tests/test_regie.py`.
+- **Bekannte Grenze:** „x dauert bis y“ und „y beginnt mit x“ zusammen meldet weiter einen Kreis, obwohl es lösbar wäre. Es wird abgewiesen, nie falsch gerechnet. Ausweg: y an dieselbe Sprachstelle hängen wie x.

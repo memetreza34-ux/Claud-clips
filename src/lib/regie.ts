@@ -58,7 +58,8 @@ const bild = (s: number) => Math.round(s * FPS);
 const ganz = (x: unknown): x is number => Number.isInteger(x);
 
 type Punkt = { f: number; unsicher?: string };
-export type Zeitpunkt = { name: string; a: number; b: number; unsicher?: string; treffer: boolean };
+/** unsicher gehört zu a, unsicherEnde zu b: Nur wer den jeweiligen Zeitpunkt benutzt, ist davon betroffen */
+export type Zeitpunkt = { name: string; a: number; b: number; unsicher?: string; unsicherEnde?: string; treffer: boolean };
 export type Ton = { ereignis: string; bild: number; sfx: string; gain?: number; pan?: number };
 
 export const regie = (lines: (Line & { gruppe?: number; unsicher?: { grund: string } })[], words: (Word & { unsicher?: { grund: string } })[], plan: RegiePlan) => {
@@ -103,10 +104,16 @@ export const regie = (lines: (Line & { gruppe?: number; unsicher?: { grund: stri
     if (e.dauer !== undefined && e.bis !== undefined) f0(`${hier}: dauer oder bis, nicht beides`);
     if (e.dauer !== undefined && (!ganz(e.dauer) || e.dauer < 1)) f0(`${hier}: dauer muss eine ganze Zahl ab 1 sein`);
     const a = punkt(e.ab, hier, !!(e.treffer || e.ton), w2), b = e.bis === undefined ? a && { ...a, f: a.f + (e.dauer ?? 0) } : punkt(e.bis, `${hier}, bis`, false, w2);
-    const z = a && b ? { name, a: a.f, b: b.f, treffer: !!e.treffer, ...(a.unsicher ? { unsicher: a.unsicher } : {}) } : null;
+    const z = a && b ? { name, a: a.f, b: b.f, treffer: !!e.treffer, ...(a.unsicher ? { unsicher: a.unsicher } : {}), ...(b.unsicher ? { unsicherEnde: b.unsicher } : {}) } : null;
     if (z && z.b < z.a) f0(`${hier}: endet (Bild ${z.b}) vor seinem Beginn (Bild ${z.a})`);
     fertig.set(name, z);
     return z;
+  };
+  /** Zeilenende: am Ende einer Sprechgruppe ist es das Ende der Aufnahme, sonst nur so sicher wie das letzte Wort (words.py) */
+  const endeVon = (n: number): { unsicher?: { grund: string } } => {
+    const l = lines[n], nach = lines[n + 1];
+    if (!nach || (l.gruppe !== undefined && nach.gruppe !== l.gruppe)) return {};
+    return { unsicher: words[soll.map((x) => x.z).lastIndexOf(n)]?.unsicher ?? (nach.unsicher?.grund === "ohne Pause" ? nach.unsicher : undefined) };
   };
   const roh = (k: Exclude<Anker, string>, wo: string, weg: string[]): Punkt | null => {
     const art = BEZUG.filter((x) => k[x] !== undefined);
@@ -129,7 +136,7 @@ export const regie = (lines: (Line & { gruppe?: number; unsicher?: { grund: stri
     }
     if (k.nr !== undefined) f0(`${wo}: „nr“ geht nur mit wort`);
     if (art[0] === "szene") { f0(`${wo}: szene braucht ein wort`); return null; }
-    const zl = (n: number, ende?: boolean) => ({ f: zeit(ende ? lines[n].end : lines[n].start), ...uns(ende ? {} : lines[n], `Beginn von Zeile ${n}`) });
+    const zl = (n: number, ende?: boolean) => ({ f: zeit(ende ? lines[n].end : lines[n].start), ...(ende ? uns(endeVon(n), `Ende von Zeile ${n}`) : uns(lines[n], `Beginn von Zeile ${n}`)) });
     if (art[0] === "zeile") return zeileDa(k.zeile, wo) ? zl(k.zeile!, k.ende) : null;
     if (art[0] === "pause") {
       if (!zeileDa(k.pause, wo)) return null;
@@ -144,7 +151,7 @@ export const regie = (lines: (Line & { gruppe?: number; unsicher?: { grund: stri
       return k.ende ? zl(drin[drin.length - 1], true) : zl(drin[0]);
     }
     if (k.ende) f0(`${wo}: „ende“ passt nicht zu ${art[0]}`);
-    if (art[0] === "nach") { const e = ereignis(k.nach!, wo, weg); return e && { f: e.b, ...(e.unsicher ? { unsicher: e.unsicher } : {}) }; }
+    if (art[0] === "nach") { const e = ereignis(k.nach!, wo, weg); return e && { f: e.b, ...(e.unsicherEnde ? { unsicher: e.unsicherEnde } : {}) }; }
     const v = art[0] === "bild" ? k.bild! : k.sekunde! * FPS;
     if (!(v >= 0) || (art[0] === "bild" && !ganz(v))) { f0(`${wo}: ${art[0]} ${k[art[0]]} ist ungültig`); return null; }
     h0(`${wo}: feste Stelle (${art[0]} ${k[art[0]]}) wandert bei einer neuen Aufnahme nicht mit`);
@@ -287,7 +294,7 @@ export const regie = (lines: (Line & { gruppe?: number; unsicher?: { grund: stri
   const frame = (k: Anker, wo = "Zeitpunkt", kritisch = false) => { fehler.length = 0; const p = punkt(k, wo, kritisch); if (fehler.length || !p) throw new Error(fehler.join("\n")); return p.f; };
   /** Wort (oder "@ereignis", "@ereignis.ende") in den Einstellungen von..bis. Mehrere Treffer ohne nth sind ein Fehler; nth zählt ab 0. */
   const wortZeit = (von: number, bis: number, w: string, nth?: number, kritisch = false) => {
-    if (w.startsWith("@")) { const [n, e] = w.slice(1).split("."), z = da(n); return e === "ende" ? z.b : z.a; }
+    if (w.startsWith("@")) { const [n, e] = w.slice(1).split("."), z = da(n), u = e === "ende" ? z.unsicherEnde : z.unsicher; if (kritisch && u) throw new Error(`${w}: ${u} hat keine sichere Zeit, bitte im Ereignis „ersatz“ nennen`); return e === "ende" ? z.b : z.a; }
     const wo = von === bis ? `Einstellung ${von}` : `Einstellung ${von} bis ${bis}`, key = strip(w), hits = wortIn(einst(von).a, einst(bis).b).filter((i) => strip(words[i].w) === key);
     if (!hits.length) throw new Error(`no word ${w} in shot ${von}: „${w}“ steht nicht in ${wo}`);
     if (nth === undefined && hits.length > 1) throw new Error(`„${w}“ steht ${hits.length}-mal in ${wo}, bitte nth angeben (ab 0) oder ein Ereignis benutzen`);

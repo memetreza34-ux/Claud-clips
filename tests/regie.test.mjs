@@ -92,6 +92,43 @@ test("unsichere Zeit: Hinweis bei Beiwerk, Fehler bei Schnitt, Treffer und Ton, 
   const T = los({ ab: { ...k, ersatz: { zeile: 0, wort: "laut", plus: -3 } }, treffer: true }, [{}, { ab: "x" }]); assert.equal(T.SHOTS[1].a, 21);
   assert.throws(() => los({ ab: { ...k, ersatz: k }, treffer: true }), /keine sichere Zeit/);
 });
+// Gegenproben von ChatGPT zu e782619: Beginn und Ende eines Ereignisses haben je eine eigene Unsicherheit
+const KN = stimme([0, "Es knallt? laut."]), wo = (wort, o) => ({ zeile: 0, wort, ...o }), knall = (ereignisse, shots = [{}], o = {}) => regie(...KN, plan({ ereignisse, shots, ...o }));
+test("nach liest die Unsicherheit des Endes: unsicheres Ende sperrt den Schnitt, unsicherer Beginn nicht", () => {
+  const E = { x: { ab: wo("Es"), bis: wo("knallt") } }, B = { x: { ab: wo("knallt"), bis: wo("laut") } };
+  assert.throws(() => knall(E, [{}, { ab: { nach: "x" } }]), /Einstellung 2: Wort „knallt“.*ersatz/); assert.throws(() => knall(E, [{}, { ab: { nach: "x", plus: 5 } }]), /ersatz/);
+  assert.equal(knall(E, [{}, { ab: { nach: "x", ersatz: wo("laut") } }]).SHOTS[1].a, 24);
+  assert.equal(knall({ x: { ab: wo("Es"), bis: wo("knallt", { ersatz: wo("laut", { plus: -2 }) }) } }, [{}, { ab: { nach: "x" } }]).SHOTS[1].a, 22);
+  const T = knall(B, [{}, { ab: { nach: "x" } }]); assert.equal(T.SHOTS[1].a, 24); assert.match(T.hinweise.join("\n"), /Ereignis x: Wort „knallt“/);
+  assert.deepEqual(T.EREIGNISSE.map((e) => [!!e.unsicher, !!e.unsicherEnde]), [[true, false]]); assert.deepEqual(knall(E).EREIGNISSE.map((e) => [!!e.unsicher, !!e.unsicherEnde]), [[false, true]]);
+  assert.throws(() => knall(B, [{}, { ab: "x" }]), /ersatz/); assert.equal(knall({ x: { ab: wo("Es", { plus: 3 }), bis: wo("knallt") } }, [{}, { ab: "x" }]).SHOTS[1].a, 3);
+  // sicheres Ende: ein vorsorglicher Ersatz bleibt unbenutzt; Filmende ist genauso kritisch wie ein Schnitt
+  assert.equal(knall(B, [{}, { ab: { nach: "x", ersatz: { bild: 5 } } }]).SHOTS[1].a, 24);
+  assert.throws(() => knall(E, [{}], { ende: { nach: "x", plus: 60 } }), /ende: Wort „knallt“/); assert.equal(knall(B, [{}], { ende: { nach: "x", plus: 60 } }).TOTAL, 84);
+});
+test("feste Dauer und Ketten geben die Unsicherheit weiter, Ton und Treffer hängen nur am Beginn", () => {
+  for (const x of [{ ab: wo("knallt"), dauer: 6 }, { ab: wo("knallt") }]) assert.throws(() => knall({ x }, [{}, { ab: { nach: "x" } }]), /ersatz/);
+  assert.equal(knall({ x: { ab: wo("knallt", { ersatz: wo("laut", { plus: -9 }) }), dauer: 6 } }, [{}, { ab: { nach: "x" } }]).SHOTS[1].a, 21);
+  const E = { x: { ab: wo("Es"), bis: wo("knallt") } }, B = { x: { ab: wo("knallt"), bis: wo("laut") } }, y = { ab: { nach: "x", plus: 2 }, dauer: 4 };
+  assert.throws(() => knall({ ...E, y }, [{}, { ab: { nach: "y" } }]), /ersatz/); assert.equal(knall({ ...B, y }, [{}, { ab: { nach: "y" } }]).SHOTS[1].a, 30);
+  assert.equal(knall({ ...B, y: { ab: "x", bis: { nach: "x" } } }, [{}, { ab: { nach: "y" } }]).SHOTS[1].a, 24); assert.throws(() => knall({ ...B, y: { ab: wo("Es"), bis: "x" } }, [{}, { ab: { nach: "y" } }]), /ersatz/);
+  for (const k of [{ treffer: true }, { ton: { sfx: "boom" } }]) {
+    assert.doesNotThrow(() => knall({ x: { ...E.x, ...k } })); assert.throws(() => knall({ x: { ...B.x, ...k } }), /ersatz/);
+    assert.throws(() => knall({ ...E, y: { ...y, ...k } }), /Ereignis y: .*ersatz/); assert.doesNotThrow(() => knall({ ...B, y: { ...y, ...k } }));
+  }
+});
+test("Zeilenende und Pause sind so unsicher wie das letzte Wort, außer am Ende der Aufnahme einer Gruppe", () => {
+  const los = (S, ab) => regie(...S, plan({ shots: [{}, { ab }] })), innen = stimme([0, "Es knallt?", 1], [2, "Dann Ruhe.", 1]), rand = stimme([0, "Es knallt?", 1], [2, "Dann Ruhe.", 2]);
+  for (const k of [{ zeile: 0, ende: true }, { pause: 0 }]) { assert.throws(() => los(innen, k), /Ende von Zeile 0.*ersatz/); assert.equal(los(innen, { ...k, ersatz: { bild: 20 } }).SHOTS[1].a, 20); assert.equal(los(rand, k).SHOTS[1].a, 21); }
+  assert.equal(los(innen, { pause: 0, ende: true }).SHOTS[1].a, 60); assert.equal(los(rand, { gruppe: 0, ende: true }).SHOTS[1].a, 21);
+  // zwischen den Zeilen war keine Pause messbar: dann ist auch das Ende davor nicht belegt
+  const ohne = stimme([0, "Es knallt", 1], [2, "Dann Ruhe.", 1]); ohne[0][1].unsicher = { grund: "ohne Pause", von: 0.5, bis: 2.1 }; assert.throws(() => los(ohne, { zeile: 0, ende: true }), /ohne Pause/);
+});
+test("Verbraucher im Clip: wortZeit kritisch und Kamerastoß", () => {
+  const T = knall({ x: { ab: wo("knallt"), bis: wo("laut") } }); assert.throws(() => T.wortZeit(1, 1, "@x", undefined, true), /keine sichere Zeit/); assert.equal(T.wortZeit(1, 1, "@x.ende", undefined, true), 24); assert.equal(T.wortZeit(1, 1, "@x"), 12);
+  const u = { a: 0, b: 60, zeit: T.frame }, von = { von: { pos: [0, 1, 5], look: [0, 1, 0], fov: 40 } };
+  assert.throws(() => fahrt([von, { stoss: 1, ab: "x" }], u), /keine sichere Zeit/); assert.doesNotThrow(() => fahrt([von, { stoss: 1, ab: { nach: "x" } }], u)); assert.doesNotThrow(() => fahrt([von, { vor: 0.3, ab: "x" }], u));
+});
 test("leere, vertauschte und zu späte Einstellungen, Ende vor der Sprache", () => {
   const s = (...shots) => () => mit({}, { shots });
   assert.throws(s({}, { ab: { zeile: 1 } }, { ab: { zeile: 1 } }), /beginnt bei Bild 45, Einstellung 2 aber erst bei 45/); assert.throws(s({}, { ab: { zeile: 2 } }, { ab: { zeile: 1 } }), /Reihenfolge/);

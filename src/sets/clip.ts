@@ -69,7 +69,7 @@ export const planKameras = (plan: Plan, T: Regie, place: string, def?: PlaceDef,
     }
     try {
       F[id] = fahrt(s.kamera?.length ? s.kamera : [{ von: namen[0] as Bild }], {
-        a: T.A(id), b: T.B(id), zeit: (k, w) => T.frame(k, w),
+        a: T.A(id), b: T.B(id), zeit: T.frame,
         winkel: def && ((n) => { const a = def.angles[n]; if (!a) throw new Error(`${wo}: Winkel „${n}“ gibt es in ${def.key} nicht (da: ${namen.join(", ")})`); return a; }),
         punkt: punkt ?? punktIn(plan, T, id, def),
       }, wo, (h) => { if (!s.bewusst?.includes("bewegung")) T.hinweise.push(h); });

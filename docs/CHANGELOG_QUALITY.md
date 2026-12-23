@@ -1,5 +1,10 @@
 # Änderungen im Qualitätsprojekt
 
+## Phasen 06 + 11 + 13, Korrektur nach Gegenprüfung (2026-12-23, REVIEW_REQUIRED)
+
+- Beginn und Ende eines Ereignisses haben je eine eigene Unsicherheit, `nach` prüft das Ende (Q-38)
+- ebenso geprüft: Zeilenende und Pausenbeginn, Geräusche aus `cues.json`, Kamerastöße, `wortZeit` mit `@ereignis`
+
 ## Phasen 06 + 11 + 13: Regie, Kamera, Schnitt (2026-12-22, REVIEW_REQUIRED)
 
 Ohne Bild, Video oder Ton. Anleitung: [REGIE.md](REGIE.md). Eigener Branch `feat/regie-kamera-schnitt`, Basis `ea89bd5`.

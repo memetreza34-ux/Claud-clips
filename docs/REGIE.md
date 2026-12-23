@@ -60,6 +60,8 @@ Mehrere Einstellungen in einem Satz, ein Satz über mehrere Einstellungen und ei
 - Steht ein Wort mehrfach da, ist `nr` Pflicht. Über den ganzen Clip wird nie gezählt.
 - Fehlende Wörter, Kreise und unbekannte Namen brechen ab, alle Fehler auf einmal.
 - Bei unsicherer Wortzeit (`unsicher`) gilt: Verzierung ist ein Hinweis, Schnitt, Treffer und Ton sind ein Fehler. Dann `"ersatz": {"zeile": 2}` angeben, eine Stelle, die jemand angehört hat.
+- Beginn und Ende eines Ereignisses zählen getrennt: `"x"` prüft den Beginn, `{"nach": "x"}` das Ende. Ohne `bis` ist das Ende so unsicher wie der Beginn. Ton und Treffer hängen am Beginn.
+- Zeilenende und Pausenbeginn innerhalb einer Sprechgruppe sind so unsicher wie das letzte Wort. Am Ende einer Gruppe sind sie sicher. Ein Kamerastoß zählt als Treffer.
 - In `cast`, `fx` und `text` heißt `"@faellt"` Beginn und `"@faellt.ende"` Ende des Ereignisses. Diese Bilder sind genau. Ein Wort ohne `@` setzt wie bisher 2 Bilder früher ein.
 
 ## 4. Stille, Pausen, Ende
