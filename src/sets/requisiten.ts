@@ -5,15 +5,18 @@ import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { lam } from "../videos/pigeon/build";
 import { untone } from "../videos/pigeon/shade";
 import { NOINK } from "../videos/pigeon/ink";
+import { Fluessigkeit, type Strang } from "../lib/fluessig";
 import type { V3 } from "../lib/room";
 
 export type RequisitPlan = {
   was: keyof typeof REQUISITEN; /** eigener Name, wenn dasselbe Ding zweimal vorkommt */ name?: string;
   /** Standpunkt im Raum, oder die Hand, die es hält: "wer.rechts" */ bei?: V3; hand?: string;
   /** Drehung in Grad um x, y, z */ dreh?: V3; groesse?: number;
+  /** Nur in Plänen aus Code: Lage je Bild statt bei (Heben, Fallen), und was sich im Ding selbst bewegt */ bahn?: (f: number) => { bei: V3; dreh?: V3 }; tu?: (g: THREE.Group, f: number) => void;
+  /** nur für „fluessig“: Größe der Fläche in Metern und ihre Stränge je Bild */ flaeche?: [number, number]; liegt?: boolean; straenge?: (f: number) => Strang[];
   /** sichtbar ab oder bis zu diesem Wort oder "@ereignis" */ ab?: string; bis?: string;
 };
-type Bau = { note: string; punkte: Record<string, V3>; bau: (g: THREE.Group) => void };
+type Bau = { note: string; punkte: Record<string, V3>; bau: (g: THREE.Group, r?: RequisitPlan) => void };
 
 const TASSE = "#2f62cf", TON = "#f3ead8", KAFFEE = "#5b2f17";
 const stoff = (n: string, col: string, seiten = false) => lam(`rq${n}`, () => ({ color: col, ...(seiten ? { side: THREE.DoubleSide } : {}) }));
@@ -52,6 +55,10 @@ export const REQUISITEN = {
   tasse_ohne_henkel: { note: "dieselbe Tasse, Henkel abgebrochen: zwei helle Bruchstellen", punkte: { rand: [0, HOCH, 0], mitte: [0, HOCH / 2, 0] }, bau: (g) => {
     becher(g); for (const y of [0.034, 0.122]) dazu(g, new THREE.CylinderGeometry(0.0125, 0.0145, 0.018, 14).rotateZ(-Math.PI / 2).translate(R0 + (y / HOCH) ** 0.7 * (R1 - R0) + 0.006, y, 0), stoff("Ton", TON));
   } },
+  tasse_bricht: { note: "Tasse ohne Henkel, noch voll", punkte: { rand: [0, HOCH, 0], mitte: [0, HOCH / 2, 0] }, bau: (g) => {
+    (REQUISITEN.tasse_ohne_henkel as Bau).bau(g); dazu(g, new THREE.CylinderGeometry(R1 - 0.011, R1 - 0.011, 0.004, 40).translate(0, HOCH - 0.018, 0), stoff("Kaffee", KAFFEE), 0);
+  } },
+  fluessig: { note: "fließende Flüssigkeit auf einer unsichtbaren Fläche, braucht straenge (nur aus Code)", punkte: { mitte: [0, 0, 0] }, bau: (g, r) => { g.add(new Fluessigkeit(...(r?.flaeche ?? [1, 1]), { liegt: r?.liegt })); } },
   henkel: { note: "nur der Henkel, Ursprung am Griff, offene Seite nach links", punkte: { mitte: [-0.03, 0, 0] }, bau: (g) => {
     dazu(g, bogen(-GRIFF[0], -GRIFF[1]), stoff("Tasse", TASSE)); for (const s of [-1, 1]) dazu(g, tropfen(0.0135).scale(0.75, 1, 1).translate(0.079 - GRIFF[0] + 1.2 * 0.048 * Math.cos(Math.PI * 0.58), s * 0.048 * Math.sin(Math.PI * 0.58), 0), stoff("Ton", TON), 0.004);
   } },
@@ -81,14 +88,20 @@ export const REQUISITEN = {
     for (const [x, h, s] of [[-0.028, 0.17, 1], [0.03, 0.13, -1]]) { const c = new THREE.CatmullRomCurve3([0, 1, 2, 3, 4].map((i) => new THREE.Vector3(x + s * 0.02 * Math.sin(i * 1.7), (h * i) / 4, 0)));
       const m = new THREE.Mesh(new THREE.TubeGeometry(c, 24, 0.009, 8), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.75, depthWrite: false })); m.layers.set(NOINK); g.add(m); }
   } },
-} satisfies Record<string, Bau>;
+} as const satisfies Record<string, Bau>;
 
-const drehung = (r: RequisitPlan) => new THREE.Euler(...((r.dreh ?? [0, 0, 0]).map((d) => (d * Math.PI) / 180) as V3));
+const drehung = (r: { dreh?: V3 }) => new THREE.Euler(...((r.dreh ?? [0, 0, 0]).map((d) => (d * Math.PI) / 180) as V3));
 /** Punkt eines frei stehenden Requisits im Raum, ohne gebaute Welt: "tasse.henkel" */
-export const requisitPunkt = (liste: RequisitPlan[] | undefined, name: string): V3 => {
+export const requisitPunkt = (liste: RequisitPlan[] | undefined, name: string, f = 0): V3 => {
   const [n, teil] = name.split("."), r = liste?.find((x) => (x.name ?? x.was) === n); if (!r) throw new Error(`Requisit „${n}“ steht nicht in dieser Einstellung${liste?.length ? ` (da: ${liste.map((x) => x.name ?? x.was).join(", ")})` : ""}`);
-  if (!r.bei) throw new Error(`„${name}“: ${n} wird gehalten und hat keinen festen Platz`);
+  const ort = r.bahn?.(f) ?? r, { bei } = ort; if (!bei) throw new Error(`„${name}“: ${n} wird gehalten und hat keinen festen Platz`);
   const P = (REQUISITEN[r.was] as Bau).punkte, p = P[teil ?? "mitte"]; if (!p) throw new Error(`„${name}“: ${teil} gibt es nicht (${Object.keys(P).join(", ")})`);
-  const v = new THREE.Vector3(...p).multiplyScalar(r.groesse ?? 1).applyEuler(drehung(r)); return [r.bei[0] + v.x, r.bei[1] + v.y, r.bei[2] + v.z];
+  const v = new THREE.Vector3(...p).multiplyScalar(r.groesse ?? 1).applyEuler(drehung(ort)); return [bei[0] + v.x, bei[1] + v.y, bei[2] + v.z];
 };
-export const baueRequisit = (r: RequisitPlan) => { const g = new THREE.Group(); (REQUISITEN[r.was] as Bau).bau(g); g.rotation.copy(drehung(r)); g.scale.setScalar(r.groesse ?? 1); if (r.bei) g.position.set(...r.bei); g.visible = false; return g; };
+export const baueRequisit = (r: RequisitPlan) => { const g = new THREE.Group(); (REQUISITEN[r.was] as Bau).bau(g, r); g.rotation.copy(drehung(r)); g.scale.setScalar(r.groesse ?? 1); if (r.bei) g.position.set(...r.bei); g.visible = false; return g; };
+/** Lage und Eigenleben eines Dings auf Bild f */
+export const bewege = (g: THREE.Group, r: RequisitPlan, f: number) => {
+  if (r.bahn) { const o = r.bahn(f); g.position.set(...o.bei); g.rotation.copy(drehung(o)); }
+  if (r.straenge) (g.children[0] as Fluessigkeit).zeige(r.straenge(f));
+  r.tu?.(g, f);
+};

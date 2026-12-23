@@ -27,26 +27,43 @@ export const aufKarte = (pos: V3, scale: number, cam: THREE.Vector3, X: V3): P2 
   const { n, r, P } = lageVon(pos, cam), d = new THREE.Vector3(...X).sub(cam), t = P.clone().sub(cam).dot(n) / d.dot(n), Y = d.multiplyScalar(t).add(cam).sub(P);
   return [300 + Y.dot(r) / (SU * scale), 975 - Y.y / (SU * scale)];
 };
+/** wie weit der Raumpunkt vor der Karte liegt, so dass imRaum(aufKarte(X), vorKarte(X)) wieder X ist */
+export const vorKarte = (pos: V3, scale: number, cam: THREE.Vector3, X: V3) => imRaum(pos, scale, cam, aufKarte(pos, scale, cam, X)).distanceTo(cam) - cam.distanceTo(new THREE.Vector3(...X));
 /** Gegenrichtung: gezeichneter Punkt in den Raum, `vor` Meter näher an der Kamera, im Bild an derselben Stelle */
 export const imRaum = (pos: V3, scale: number, cam: THREE.Vector3, [x, y]: P2, vor = 0): THREE.Vector3 => {
   const { r, P } = lageVon(pos, cam), Y = P.addScaledVector(r, (x - 300) * SU * scale); Y.y += (975 - y) * SU * scale; const d = cam.clone().sub(Y); return Y.addScaledVector(d, vor / d.length());
 };
 /** Plan zu vollständiger Haltung; `karte` rechnet Raumziele um (ohne Kamera, z.B. im Prüfer, bleiben sie weg) */
-export const haltungAus = (h: HaltungPlan, karte?: (z: Ziel) => P2): Haltung => {
-  const hand = (z: HandPlan | undefined, s: Hand): Hand => { const { an, ...rest } = z ?? {}; return { ...s, ...rest, ...(an !== undefined && karte ? { zu: karte(an) } : {}) }; };
+export type Karte = (z: Ziel) => P2 | [number, number, number];
+export const blickZu = (z: readonly number[], k: P2): P2 => { const d: P2 = [z[0] - k[0], z[1] - k[1]], l = Math.hypot(...d) || 1, st = Math.min(1, l / 170); return [(d[0] / l) * st, (d[1] / l) * st]; };
+export const haltungAus = (h: HaltungPlan, karte?: Karte): Haltung => {
+  const hand = (z: HandPlan | undefined, s: Hand): Hand => { const { an, ...rest } = z ?? {}; return { ...s, ...rest, ...(an !== undefined && karte ? ((k) => ({ zu: [k[0], k[1]] as P2, vor: k[2] ?? 0 }))(karte(an)) : {}) }; };
   const { miene, blick, kopf, links, rechts, ...rest } = h, H: Haltung = { ...STAND, ...rest, kopf: { ...STAND.kopf, ...kopf }, miene: typeof miene === "string" ? MIENEN[miene] : miene ?? STAND.miene, links: hand(links, STAND.links), rechts: hand(rechts, STAND.rechts), blick: [0, 0] };
   if (Array.isArray(blick)) H.blick = blick as P2;
-  else if (blick && karte) { const z = karte(blick.an), k = gelenke(H).kopf, d: P2 = [z[0] - k[0], z[1] - k[1]], l = Math.hypot(...d) || 1, st = Math.min(1, l / 170); H.blick = [(d[0] / l) * st, (d[1] / l) * st]; }
+  else if (blick && karte) H.blick = blickZu(karte(blick.an), gelenke(H).kopf);
   return H;
 };
 export { zwischen };
+/** Schritte einer Haltung in zeitlicher Folge: was sich ändert und wie weit (u). Der erste ist der Anfang. */
+export type Stufe = { neu: HaltungPlan; u: number; t: number };
+/** Jedes Feld läuft für sich: Augen dürfen fertig sein, während der Rumpf noch unterwegs ist. Nur so entsteht Überlappung statt Pose auf Pose */
+export const feldMischen = <T,>(stufen: Stufe[], k: keyof HaltungPlan, wert: (h: HaltungPlan) => T, unterwegs?: (x: T, s: Stufe) => T): T =>
+  stufen.slice(1).reduce((x, s) => { if (s.neu[k] === undefined) return x; const y = zwischen(x, wert(s.neu), s.u); return unterwegs ? unterwegs(y, s) : y; }, wert(stufen[0].neu));
+export const spielHaltung = (stufen: Stufe[], karte?: Karte): Haltung => {
+  const H = { ...STAND } as Record<string, unknown>;
+  const hand = (q: "links" | "rechts") => (x: unknown, s: Stufe) => { const b = s.neu[q]?.bogen, w = Math.sin(Math.PI * Math.min(1, s.t)), h = x as Hand; return b ? { ...h, zu: [h.zu[0] + b[0] * w, h.zu[1] + b[1] * w] as P2 } : h; };
+  for (const k of Object.keys(STAND) as (keyof Haltung)[]) if (k !== "blick" && stufen.some((s) => s.neu[k] !== undefined)) H[k] = feldMischen<unknown>(stufen, k, (h) => haltungAus({ [k]: h[k] } as HaltungPlan, karte)[k], k === "links" || k === "rechts" ? hand(k) : undefined);
+  const fertig = H as unknown as Haltung, kopf = gelenke(fertig).kopf;
+  fertig.blick = feldMischen(stufen, "blick", (h) => (Array.isArray(h.blick) ? (h.blick as P2) : h.blick && karte ? blickZu(karte(h.blick.an), kopf) : ([0, 0] as P2)));
+  return fertig;
+};
 /** Tippfehler im Plan sollen auffallen, statt still die Grundhaltung zu zeigen */
 export const haltungFehler = (h: HaltungPlan, da?: RequisitPlan[]): string[] => {
   const err: string[] = [], nur = (wo: string, o: object | undefined, k: string[]) => Object.keys(o ?? {}).filter((x) => !k.includes(x)).forEach((x) => err.push(`${wo}: „${x}“ gibt es nicht (${k.join(", ")})`));
-  nur("haltung", h, [...Object.keys(STAND), "fleck"]); nur("kopf", h.kopf, Object.keys(STAND.kopf));
+  nur("haltung", h, Object.keys(STAND)); nur("kopf", h.kopf, Object.keys(STAND.kopf));
   if (typeof h.miene === "string" && !Object.hasOwn(MIENEN, h.miene)) err.push(`miene „${h.miene}“ gibt es nicht (${Object.keys(MIENEN).join(", ")})`);
   const ziel = (z: Ziel | undefined) => { if (typeof z === "string") try { requisitPunkt(da, z); } catch (e) { err.push((e as Error).message); } };
-  for (const s of ["links", "rechts"] as const) { nur(s, h[s], ["zu", "an", "griff", "finger", "knick", "hinten"]); const g = h[s]?.griff; if (g && !GRIFFE.includes(g)) err.push(`griff „${g}“ gibt es nicht (${GRIFFE.join(", ")})`); ziel(h[s]?.an); }
+  for (const s of ["links", "rechts"] as const) { nur(s, h[s], ["zu", "an", "griff", "finger", "knick", "hinten", "vor", "bogen"]); const g = h[s]?.griff; if (g && !GRIFFE.includes(g)) err.push(`griff „${g}“ gibt es nicht (${GRIFFE.join(", ")})`); ziel(h[s]?.an); }
   if (h.blick && !Array.isArray(h.blick)) ziel(h.blick.an);
   return err;
 };

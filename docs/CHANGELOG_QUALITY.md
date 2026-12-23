@@ -1,5 +1,16 @@
 # Änderungen im Qualitätsprojekt
 
+## Bewegungstest Tasse (2026-12-23, REVIEW_REQUIRED)
+
+Ein freigegebener Test, 7,8 s, eine Einstellung ohne Schnitt, 1080×1920, 30 Bilder/s, Renderzeit 72 s. Datei nur lokal: `out/mikrotest/tasse_bewegung.mp4`.
+
+- Körperteile laufen einzeln (`spielHaltung`): Augen vor Kopf vor Rumpf. `kurve` je Wechsel, Hände fliegen Bögen (`bogen`), Lidschlag (`zu`), Saum hängt nach
+- Requisiten bewegen sich (`bahn`, `tu`), die Hand bleibt am bewegten Griff
+- fließender Kaffee (`src/lib/fluessig.ts`): Strahl, Aufschlag, Lache, Läufe an der Kante, Tropfen
+- Ton nur aus vorhandenen Aufnahmen und Klangfunktionen, keine Stimme, keine Musik
+- erster Render war stumm (Klangbausteine fehlen im Nebenordner), behoben und neu gerendert
+- Test `figur`: vier neue Fälle
+
 ## Phase 07 + 08, Korrektur nach Gegenprüfung (2026-12-23, REVIEW_REQUIRED)
 
 Nur Code und Tests, kein Render.

@@ -97,3 +97,23 @@ test("Ohne Rand keine Hülle: Kaffeespiegel, Tassenrand und Boden sind je ein Ne
 test("Jedes Requisit lässt sich bauen und hat endliche Maße", () => {
   for (const was of Object.keys(M.REQUISITEN)) { const g = M.baueRequisit({ was, bei: [0, 0, 0] }), b = new THREE.Vector3(); g.traverse((o) => { if (o.isMesh) { o.geometry.computeBoundingBox(); o.geometry.boundingBox.getSize(b); assert.ok(b.toArray().every(Number.isFinite) && b.length() > 0, was); } }); }
 });
+test("Körperteile laufen einzeln: Augen sind fertig, während der Rumpf noch unterwegs ist; Handbogen endet am Ziel", () => {
+  const T = { beat: (_, n) => ({ "@a": 10, "@b": 12 })[n] }, c = { who: "x", haltung: { beuge: 0, blick: [0, 0], links: { zu: [200, 600] } }, on: [{ word: "@a", dauer: 20, haltung: { beuge: 10, links: { zu: [100, 400], bogen: [0, -40] } } }, { word: "@b", dauer: 3, haltung: { blick: [1, 0] } }] };
+  const h = (f) => M.spielHaltung(M.spielstand({ T }, 1, f, c));
+  assert.equal(h(15).blick[0], 1); assert.ok(h(15).beuge > 0 && h(15).beuge < 5);
+  nah(h(20).links.zu, [150, 460]); nah(h(30).links.zu, [100, 400]); nah(h(10).links.zu, [200, 600]);
+});
+test("Impuls hinterlässt nichts, Lidschlag ist danach vorbei", () => {
+  const T = { beat: () => 0 }, c = { who: "x", haltung: { zu: 0 }, on: [{ word: "@a", dauer: 6, kurve: "impuls", haltung: { zu: 1 } }] }, z = (f) => M.spielHaltung(M.spielstand({ T }, 1, f, c)).zu;
+  assert.ok(z(3) > 0.99); assert.ok(z(6) < 1e-9); assert.ok(z(50) < 1e-9);
+});
+test("Hand am bewegten Ding: Griffpunkt folgt der Bahn", () => {
+  const r = [{ was: "tasse", bahn: (f) => ({ bei: [f, 0, 0], dreh: [0, 0, 90] }) }]; nah(M.requisitPunkt(r, "tasse.henkel", 2), [2 - 0.078, 0.136, 0]);
+});
+test("Mikrotest: Tasse, Henkel und Hand gehen ohne Sprung ineinander über, nichts fällt durch den Tisch", async () => {
+  const A = await laden(`export * from "./mikrotest/ablauf.ts";`), weg = (a, b) => Math.hypot(...a.bei.map((x, i) => x - b.bei[i]));
+  assert.ok(weg(A.tasse(A.KNACK), A.haengt(A.KNACK)) < 1e-6); assert.ok(weg(A.haengt(A.BRUCH), A.faellt(A.BRUCH)) < 1e-6);
+  for (let f = A.KNACK; f <= A.BRUCH; f++) nah(A.henkel(f).bei, M.requisitPunkt([{ was: "tasse", bahn: A.tasse }], "tasse.henkel", f));
+  for (let f = A.BRUCH; f <= A.TREFFER; f++) { const o = A.faellt(f), g = M.baueRequisit({ was: "tasse_ohne_henkel", bei: o.bei, dreh: o.dreh }); g.updateMatrixWorld(true); assert.ok(new THREE.Box3().setFromObject(g).min.y > 0.77, `Bild ${f}`); }
+  for (let f = 0; f < A.ENDE; f++) for (const s of [A.luft(f), A.lache(f), A.vorn(f), A.boden(f)]) assert.ok(s.length <= 72 && s.flat().every(Number.isFinite) && s.every((x) => x[2] >= 0 && x[5] >= 0), `Bild ${f}`);
+});

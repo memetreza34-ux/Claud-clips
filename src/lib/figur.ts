@@ -15,7 +15,8 @@ export type Miene = {
 export type Hand = {
   /** Ziel in Zeichenmaßen; ein Ziel im Raum ("an") rechnet spiel.ts dahin um */ zu: P2;
   griff?: Griff; /** Fingerrichtung, 0 = rechts, 90 = unten */ finger?: number; /** Ellbogen nach außen (1) oder innen (-1) */ knick?: number;
-  /** Arm vor oder hinter dem Körper */ hinten?: boolean;
+  /** Arm vor oder hinter dem Körper */ hinten?: boolean; /** Meter vor der Körperkarte, zur Kamera hin; ein Ziel im Raum setzt es selbst */ vor?: number;
+  /** Umweg der Hand auf halbem Weg, in Zeichenmaßen: Hände fliegen Bögen, keine Geraden */ bogen?: P2;
 };
 export type Fuss = { x: number; /** Höhe über dem Boden */ hoch?: number; /** Zehenrichtung -1 oder 1 */ zeh: number; /** Ferse angehoben, Grad */ ferse?: number };
 export type Haltung = {
@@ -27,7 +28,9 @@ export type Haltung = {
   /** Blick -1 bis 1 (rechts, unten) */ blick: P2;
   miene: Miene;
   links: Hand; rechts: Hand; fuesse: [Fuss, Fuss];
-  /** Kaffeefleck auf der Brust, 0 bis 1 */ fleck?: number;
+  /** Kaffeefleck auf der Brust, 0 bis 1 */ fleck: number;
+  /** Augen zusätzlich geschlossen, 0 bis 1: Blinzeln und Zusammenzucken */ zu: number;
+  /** Saum und Gürtelenden hängen nach, Zeichenmaße. Rechnet place.ts aus der Hüftbewegung */ schwung: number;
 };
 
 const m = (lid: number, unterlid: number, braue: P2, brauenwinkel: P2, mund: [number, number, number, number], pupille = 1): Miene =>
@@ -41,7 +44,8 @@ export const MIENEN = {
 
 export const STAND: Haltung = {
   dreh: 0, becken: [0, 0], beuge: 0, rund: 0, schulter: 0, kopf: { dreh: 0, nick: 0, neig: 0, vor: 0, hoch: 0 }, blick: [0, 0], miene: MIENEN.ruhig,
-  links: { zu: [180, 650], finger: 95 }, rechts: { zu: [420, 650], finger: 85 }, fuesse: [{ x: 250, zeh: -1 }, { x: 350, zeh: 1 }],
+  fleck: 0, zu: 0, schwung: 0,
+  links: { zu: [180, 650], finger: 95, vor: 0 }, rechts: { zu: [420, 650], finger: 85, vor: 0 }, fuesse: [{ x: 250, zeh: -1 }, { x: 350, zeh: 1 }],
 };
 
 // ---------------- Rechnen ----------------
@@ -170,12 +174,12 @@ const rumpf = (p: Pen, o: Anzug, h: Haltung, j: ReturnType<typeof gelenke>, lich
       const ta = s0 > 0.1 ? -0.42 : 0.5; p.poly([T(ta - 0.2, 0.62), T(ta + 0.2, 0.62), T(ta + 0.19, 0.48), T(ta - 0.19, 0.48)], mix(stoff, INK, 0.12), 1.4 * U);
     }
     if (h.fleck) { // nasser Kaffee: dunkler Kern mit Spritzern
-      const k = h.fleck; for (const [s, t, r] of [[0, 0.52, 13], [0.16, 0.44, 9], [-0.17, 0.43, 8], [0.05, 0.35, 7], [0.3, 0.6, 3.4], [-0.32, 0.6, 2.8], [0.33, 0.33, 2.6], [0.04, 0.23, 4]]) { const c = T(s0 + s, t); p.ell(c[0], c[1], r * U * k, r * 0.92 * U * k, "#6b3a1c", 0); }
+      const k = h.fleck; for (const [s, t, r] of [[0.02, 0.5, 7.5], [0.1, 0.44, 5], [-0.09, 0.45, 4.6], [0.03, 0.39, 4.4], [-0.05, 0.57, 3], [0.3, 0.6, 3.4], [-0.32, 0.6, 2.8], [0.33, 0.33, 2.6], [0.04, 0.23, 4]]) { const c = T(s0 + s, t); p.ell(c[0], c[1], r * U * k, r * 0.92 * U * k, "#6b3a1c", 0); }
     }
   });
   p.inkRing(K, ow, dick, 0.4);
   if (o.mantel) { // Schoß des Mantels: hängt senkrecht vom Gürtel, auch wenn der Oberkörper sich neigt
-    const y1 = j.becken[1] + 0.56 * j.HH, oR = T(1, 0.22), oL = T(-1, 0.22), b0 = (oR[0] - oL[0]) / 2, y0 = (oR[1] + oL[1]) / 2, zug = (h.fuesse[0].x + h.fuesse[1].x) / 2 - j.becken[0], x0 = (oR[0] + oL[0]) / 2, b1 = b0 * 1.12 + Math.abs(h.fuesse[1].x - h.fuesse[0].x) * 0.12, xu = j.becken[0] + zug * 0.35, K: P2[] = [];
+    const y1 = j.becken[1] + 0.56 * j.HH, oR = T(1, 0.22), oL = T(-1, 0.22), b0 = (oR[0] - oL[0]) / 2, y0 = (oR[1] + oL[1]) / 2, zug = (h.fuesse[0].x + h.fuesse[1].x) / 2 - j.becken[0], x0 = (oR[0] + oL[0]) / 2, b1 = b0 * 1.12 + Math.abs(h.fuesse[1].x - h.fuesse[0].x) * 0.12, xu = j.becken[0] + zug * 0.35 + h.schwung, K: P2[] = [];
     for (let i = 0; i <= 8; i++) { const t = i / 8; K.push([x0 + b0 + (xu + b1 - x0 - b0) * t ** 0.8, oR[1] + (y1 - oR[1]) * t]); }
     for (let i = 1; i < 12; i++) { const t = i / 12; K.push([xu + b1 - 2 * b1 * t, y1 + 7 * Math.sin(t * Math.PI) + 2.5 * Math.sin(t * 19)]); }
     for (let i = 8; i >= 0; i--) { const t = i / 8; K.push([x0 - b0 + (xu - b1 - x0 + b0) * t ** 0.8, oL[1] + (y1 - oL[1]) * t]); }
@@ -186,7 +190,7 @@ const rumpf = (p: Pen, o: Anzug, h: Haltung, j: ReturnType<typeof gelenke>, lich
   if (o.mantel) { // Gürtel mit Schleife
     const g: P2[] = []; for (let i = 0; i <= 10; i++) { const s = -0.99 + 1.98 * (i / 10); g.push(T(s, 0.235 - 0.025 * Math.cos(s * 1.5))); }
     const band = mix(o.aufschlag ?? stoff, INK, 0.08), k = T(s0, 0.215); p.band(g, band, 5.4 * U, 1.7 * U);
-    for (const [dx, dy] of [[-6, 21], [5, 25]]) p.poly(schlauch([k, [k[0] + dx * 0.5 * U, k[1] + dy * 0.55 * U], [k[0] + dx * U, k[1] + dy * U]], 4 * U, 5.4 * U), band, 1.8 * U);
+    for (const [dx, dy] of [[-6, 21], [5, 25]]) p.poly(schlauch([k, [k[0] + dx * 0.5 * U, k[1] + dy * 0.55 * U], [k[0] + dx * U + h.schwung * 0.8, k[1] + dy * U]], 4 * U, 5.4 * U), band, 1.8 * U);
     p.ell(k[0], k[1], 4.4 * U, 3.8 * U, band, 1.9 * U);
   }
 };
@@ -216,7 +220,7 @@ const kopf = (p: Pen, o: Anzug, h: Haltung, j: ReturnType<typeof gelenke>, licht
   ([-1, 1] as const).forEach((s, i) => {
     const l = s * 19.5; if (tief(l) < 0.12) return;
     const [x, y] = auf(l, -0.02), k = grenze(tief(l) * 1.12, 0.45, 1), rx = 10.4 * U * k, ry = 12.6 * U, rp = 4.7 * U * M.pupille, oval: P2[] = []; for (let q = 0; q < 40; q++) oval.push([x + rx * Math.cos(q * 9 * G), y + ry * Math.sin(q * 9 * G)]);
-    const lid = y - ry + 2 * ry * grenze(M.lid[i] - 0.02 + Math.max(0, h.blick[1]) * 0.14, 0, 1), unter = y + ry - 2 * ry * M.unterlid[i], zu = lid >= unter - 2;
+    const offen = 1 - grenze(h.zu, 0, 1), lid = y - ry + 2 * ry * grenze(1 - (1 - grenze(M.lid[i] - 0.02 + Math.max(0, h.blick[1]) * 0.14, 0, 1)) * offen, 0, 1), unter = y + ry - 2 * ry * M.unterlid[i], zu = lid >= unter - 2;
     if (zu) { p.arc(x, y + 2 * U, rx, 5 * U, 15, 165, 3.2 * U); } else {
       p.poly(oval, "#ffffff", 0);
       p.clip(oval, () => { const px = x + h.blick[0] * (rx - rp * 0.8), py = y + h.blick[1] * (ry - rp * 0.95); p.ell(px, py, rp * Math.max(0.75, k), rp * 1.16, INK, 0); p.poly([[x - rx - 9, y - ry - 9], [x + rx + 9, y - ry - 9], [x + rx + 9, lid], [x - rx - 9, lid]], mul(haut, [0.95, 0.86, 0.84]), 0); if (M.unterlid[i] > 0) p.poly([[x - rx - 9, y + ry + 9], [x + rx + 9, y + ry + 9], [x + rx + 9, unter + 2], [x, unter - 3], [x - rx - 9, unter + 2]], haut, 0); });

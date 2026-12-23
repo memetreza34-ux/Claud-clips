@@ -4,7 +4,7 @@
 import { Kit } from "../videos/pigeon/build";
 import { OwnSet } from "../lib/CodeShort";
 import { ShotCam, ShotRow, camOf, dofOf } from "../lib/room";
-import { Bild, Fahrt, fahrt, kameras } from "../lib/kamera";
+import { Bild, Fahrt, KURVEN, fahrt, kameras } from "../lib/kamera";
 import type { Regie } from "../lib/regie";
 import { lichtplan } from "../lib/look";
 import { REQUISITEN } from "./requisiten";
@@ -40,6 +40,7 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
         word(id, ch.word, ch.nth);
         if (ch.walk && !p.marks[ch.walk]) errs.push(`Shot ${id}: Marke "${ch.walk}" gibt es in ${p.key} nicht`);
         const d = dauerFehler(ch.dauer); if (d) errs.push(`Shot ${id}: "${c.who}" ${d}`);
+        if (ch.haltung && ch.kurve && !KURVEN[ch.kurve]) errs.push(`Shot ${id}: "${c.who}" Kurve "${ch.kurve}" gibt es nicht (${Object.keys(KURVEN).join(", ")})`);
         if (ch.haltung && !c.haltung) errs.push(`Shot ${id}: "${c.who}" wechselt die haltung, beginnt aber ohne`);
       }
       for (const h of [c.haltung, ...(c.on ?? []).map((x) => x.haltung)]) if (h) {
@@ -50,7 +51,7 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
     if (s.requisiten?.length && (plan.fassung !== 2 || plan.look === undefined)) errs.push(`Shot ${id}: requisiten brauchen "fassung": 2 und einen "look"`);
     for (const r of s.requisiten ?? []) {
       const n = r.name ?? r.was; if (!Object.hasOwn(REQUISITEN, r.was)) { errs.push(`Shot ${id}: Requisit "${r.was}" gibt es nicht (da: ${Object.keys(REQUISITEN).join(", ")})`); continue; }
-      if (!r.bei === !r.hand) errs.push(`Shot ${id}: Requisit "${n}" braucht entweder bei oder hand`);
+      if ([r.bei, r.hand, r.bahn].filter(Boolean).length !== 1) errs.push(`Shot ${id}: Requisit "${n}" braucht entweder bei oder hand`);
       if (r.hand && !(s.cast ?? []).some((c) => c.haltung && ["links", "rechts"].some((q) => r.hand === `${c.who}.${q}`))) errs.push(`Shot ${id}: Requisit "${n}": Hand "${r.hand}" gehört zu keiner Figur mit haltung (wer.links oder wer.rechts)`);
       for (const w of [r.ab, r.bis]) if (w) word(id, w);
     }

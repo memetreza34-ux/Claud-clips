@@ -63,7 +63,8 @@ Braucht `"fassung": 2` und `"look"`. Winkel in Grad, minus = Bild-links. Zeichen
 ## 5. Grenzen
 
 - Eine Figur, eine Kleidung (`hausherr`), Haare in einer Form. Hut, Brille, Bart fehlen.
-- Übergänge sind gebaut und gerechnet geprüft, aber nie als Bewegung gesehen.
+- Bewegung ist an einem Test gesehen (`mikrotest/`), nicht an einer Folge.
 - Gehen gibt es mit `haltung` noch nicht.
 - Reicht ein Arm nicht bis zum Ding, wird er gestreckt gezeichnet. `gelenke().zug` über 1 zeigt es, gemeldet wird es noch nicht.
-- Kaffee und Scherben sind feste Formen, keine Simulation.
+- Kaffee und Scherben sind gerechnete Bahnen, keine Simulation. Strahl und Spritzer werfen keinen Schatten.
+- `bahn`, `tu` und `straenge` sind Funktionen und gehen nur in Plänen aus Code, nicht in `shots.json`.

@@ -5,9 +5,10 @@
 import * as THREE from "three";
 import { Outfit, Expr, ArmPose, Hold, FrontOpts, Pen, bodyFront, lastHands } from "../videos/pigeon/toon";
 import { SU } from "../videos/pigeon/cast";
-import { HaltungPlan, Ziel, aufKarte, haltungAus, imRaum, zwischen } from "../lib/spiel";
+import { type HaltungPlan, type Karte, type Stufe, type Ziel, aufKarte, feldMischen, haltungAus, imRaum, spielHaltung, vorKarte } from "../lib/spiel";
+import { KURVEN, type Kurve } from "../lib/kamera";
 import { gelenke, type Anzug } from "../lib/figur";
-import { RequisitPlan, baueRequisit, requisitPunkt } from "./requisiten";
+import { RequisitPlan, baueRequisit, bewege, requisitPunkt } from "./requisiten";
 import type { Schritt } from "../lib/kamera";
 import type { SzenenLicht } from "../lib/look";
 import {
@@ -52,7 +53,7 @@ export type CastChange = {
   mode?: "stand" | "sit" | "fall"; hide?: boolean; show?: boolean;
   /** take something in the right hand ("" = put it away) */
   hold?: Hold | "";
-  /** spielende Figur: neue Haltung, `dauer` Bilder Übergang (Standard 7). Nur was sich ändert */ haltung?: HaltungPlan; dauer?: number;
+  /** spielende Figur: neue Haltung, `dauer` Bilder Übergang (Standard 7). Nur was sich ändert */ haltung?: HaltungPlan; dauer?: number; /** Verlauf wie bei der Kamera, sonst weich */ kurve?: Kurve;
 };
 export type CastPlan = {
   who: string; at: string;
@@ -182,12 +183,16 @@ export class PlaceWorld extends RoomWorld {
       const m0 = marks[c.at], y = m0.y ?? 0, scale = (c.scale ?? 1) * (m0.scale ?? 1);
       const outfit = this.people[c.who] ?? CAST[c.who];
       if (c.haltung) {
-        const pos: V3 = [s.x, (s.y ?? y) + this.floorAt(s.x, s.z), s.z], P = spielstand(this, this.quelle(id), f, c), ort = (z: Ziel) => (typeof z === "string" ? requisitPunkt(plan.requisiten, z) : z), karte = (z: Ziel) => aufKarte(pos, scale, this.kamera, ort(z));
-        const anker = (q: "links" | "rechts") => { const z = P.reduce<Ziel | undefined>((a, s) => s.h[q]?.an ?? a, undefined); return z === undefined ? undefined : ort(z); };
-        const griff = { links: anker("links"), rechts: anker("rechts") };
-        const h = spielHaltung(P, karte);
+        const pos: V3 = [s.x, (s.y ?? y) + this.floorAt(s.x, s.z), s.z], P = spielstand(this, this.quelle(id), f, c), ort = (z: Ziel) => (typeof z === "string" ? requisitPunkt(plan.requisiten, z, f) : z), karte: Karte = (z) => { const X = ort(z); return [...aufKarte(pos, scale, this.kamera, X), vorKarte(pos, scale, this.kamera, X)]; };
+        const h = spielHaltung(P, karte), griff: { links?: V3; rechts?: V3 } = {};
+        // Saum hängt der Hüfte ein paar Bilder nach
+        if ((c.on ?? []).some((x) => x.haltung)) { const v = spielHaltung(spielstand(this, this.quelle(id), f - 4, c)), hub = (x: typeof h) => x.becken[0] - x.beuge * 0.5; h.schwung = Math.max(-26, Math.min(26, (hub(v) - hub(h)) * 1.1)); }
+        for (const q of ["links", "rechts"] as const) if (Math.abs(h[q].vor ?? 0) > 1e-4) griff[q] = imRaum(pos, scale, this.kamera, h[q].zu, h[q].vor).toArray();
+        for (const r of plan.requisiten ?? []) if (r.hand?.startsWith(`${c.who}.`)) {
+          const q = r.hand.endsWith("links") ? "links" : "rechts", g = this.ding(id, r); griff[q] ??= imRaum(pos, scale, this.kamera, h[q].zu, IN_DER_HAND).toArray(); gehalten.add(r);
+          g.position.set(...griff[q]!); g.rotation.z = (((r.dreh?.[2] ?? 0) + 180 - (h[q].finger ?? 180)) * Math.PI) / 180;
+        }
         (out.figuren ??= []).push({ name: `${this.def.key}-${c.who}-${ci}`, anzug: outfit, pos, scale, haltung: h, seed: 11 + ci * 7, licht: L, anker: griff });
-        for (const r of plan.requisiten ?? []) if (r.hand?.startsWith(`${c.who}.`)) { const q = r.hand.endsWith("links") ? "links" : "rechts", X = imRaum(pos, scale, this.kamera, h[q].zu, IN_DER_HAND); this.ding(id, r).position.copy(X); griff[q] ??= X.toArray(); gehalten.add(r); }
         for (const i of [0, 1]) { const X = imRaum(pos, scale, this.kamera, [h.fuesse[i].x + 14 * h.fuesse[i].zeh, 975]); contact(out, X.x, pos[1] + 0.003, X.z, 0.24 * scale); }
         return;
       }
@@ -199,6 +204,7 @@ export class PlaceWorld extends RoomWorld {
       contact(out, s.x, (s.y ?? y) + this.floorAt(s.x, s.z) + 0.003, s.z, 0.5 * scale);
     });
     for (const [r, g] of this.dinge) g.visible = false;
+    for (const r of plan.requisiten ?? []) if (r.bahn || r.straenge || r.tu) bewege(this.ding(id, r), r, f);
     for (const r of plan.requisiten ?? []) this.ding(id, r).visible = (!r.hand || gehalten.has(r)) && !(r.ab && f < einsatz(this.T, this.quelle(id), r.ab)) && !(r.bis && f >= einsatz(this.T, this.quelle(id), r.bis));
     const crowd = this.def.crowd;
     if (crowd && plan.crowd) {
@@ -224,17 +230,12 @@ type Buehne = Pick<PlaceWorld, "def" | "T" | "people">;
 const IN_DER_HAND = 0.05;
 /** `dauer` eines Haltungswechsels: ganze Bilder ab 1. Ein harter Wechsel ist 1, 0 wäre eine Teilung durch null */
 export const dauerFehler = (d: unknown) => (d === undefined || (Number.isInteger(d) && (d as number) >= 1) ? null : `dauer ${typeof d === "number" ? d : JSON.stringify(d)} ist keine ganze Zahl ab 1 (sofort wechseln: 1)`);
-/** Haltungen einer spielenden Figur in zeitlicher Folge, jede mit ihrem Fortschritt u. Ein Wechsel, der in einen laufenden fällt,
- *  setzt auf dessen Zwischenstand auf: gemischt wird der Reihe nach, so springt nichts */
-export const spielstand = (w: Pick<PlaceWorld, "T">, id: number, f: number, c: CastPlan) => {
-  let stufen = [{ h: c.haltung!, u: 1 }];
-  const wechsel = (c.on ?? []).filter((ch) => ch.haltung).map((ch) => { const e = dauerFehler(ch.dauer); if (e) throw new Error(`"${c.who}": ${e}`); return { ch, at: einsatz(w.T, id, ch.word, ch.nth) }; }).sort((a, b) => a.at - b.at);
-  for (const { ch, at } of wechsel) { if (f < at) break; const t = clamp01((f - at) / (ch.dauer ?? 7)); const neu = { h: { ...stufen[stufen.length - 1].h, ...ch.haltung }, u: t * t * (3 - 2 * t) }; stufen = t === 1 ? [neu] : [...stufen, neu]; }
-  return stufen;
-};
-type Stufen = ReturnType<typeof spielstand>;
-const gemischt = <T>(stufen: Stufen, wert: (h: HaltungPlan) => T) => stufen.slice(1).reduce((x, s) => zwischen(x, wert(s.h), s.u), wert(stufen[0].h));
-export const spielHaltung = (stufen: Stufen, karte?: Parameters<typeof haltungAus>[1]) => gemischt(stufen, (h) => haltungAus(h, karte));
+/** Schritte einer spielenden Figur in zeitlicher Folge. Ein Wechsel, der in einen laufenden fällt, setzt auf dessen Zwischenstand
+ *  auf, je Feld für sich (spielHaltung). `impuls` geht hin und zurück und hinterlässt nichts */
+export const spielstand = (w: Pick<PlaceWorld, "T">, id: number, f: number, c: CastPlan): Stufe[] => [{ neu: c.haltung!, u: 1, t: 1 }, ...(c.on ?? []).filter((ch) => ch.haltung)
+  .map((ch) => { const e = dauerFehler(ch.dauer); if (e) throw new Error(`"${c.who}": ${e}`); return { ch, at: einsatz(w.T, id, ch.word, ch.nth) }; }).sort((a, b) => a.at - b.at)
+  .filter(({ at }) => f >= at).map(({ ch, at }) => { const t = clamp01((f - at) / (ch.dauer ?? 7)); return { neu: ch.haltung!, t, u: ch.kurve ? KURVEN[ch.kurve](t) : t * t * (3 - 2 * t) }; })];
+export { spielHaltung };
 /** position, face and arms of one cast member at frame f (changes apply at their word minus LEAD, or exactly on an "@ereignis") */
 export const castState = (w: Buehne, id: number, f: number, c: CastPlan) => {
   const marks = w.def.marks, m0 = marks[c.at];
@@ -289,7 +290,7 @@ export const koerperpunkt = (w: Buehne, id: number, f: number, c: CastPlan, teil
   const s = castState(w, id, f, c), m0 = w.def.marks[c.at], k = (c.scale ?? 1) * (m0.scale ?? 1);
   if (c.haltung) { // Gelenke statt Pose; eine Hand an einem Ding liegt dort, wo das Ding liegt
     const P = spielstand(w, id, f, c), q = teil === "hand_l" ? "links" : "rechts", ort = ([x, y]: readonly number[]) => ({ pos: [s.x, (s.y ?? m0.y ?? 0) + (welt?.floorAt(s.x, s.z) ?? 0) + (975 - y) * SU * k, s.z] as V3, seit: (x - 300) * SU * k });
-    if (teil.startsWith("hand")) return { ...gemischt(P, (h) => { const an = h[q]?.an; return an === undefined ? ort(haltungAus(h)[q].zu) : { pos: typeof an === "string" ? requisitPunkt((w as Partial<PlaceWorld>).plans?.[id - 1]?.requisiten, an) : an, seit: 0 }; }), weg: s.hidden };
+    if (teil.startsWith("hand")) return { ...feldMischen(P, q, (h) => { const an = h[q]?.an; return an === undefined ? ort(haltungAus(h)[q].zu) : { pos: typeof an === "string" ? requisitPunkt((w as Partial<PlaceWorld>).plans?.[id - 1]?.requisiten, an, f) : an, seit: 0 }; }), weg: s.hidden };
     const g = gelenke(spielHaltung(P));
     return { ...ort(teil === "kopf" ? g.kopf : teil === "brust" ? g.ruecken(0.6) : [300, 975]), weg: s.hidden };
   }
