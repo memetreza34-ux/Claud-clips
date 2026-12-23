@@ -1,6 +1,17 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
-## Stand am 23.12.2026 · Mikrotest gesichtet · visuelle Arbeitsgrundlage angenommen
+## Stand am 23.12.2026 · Phase 12: Plan geprüft, Umsetzung A–F empfohlen
+
+**Plan:** [docs/PHASE_12_PLAN.md](https://github.com/memetreza34-ux/Claud-clips/blob/4c4629a04871b1ccbdafbcae1a19fb67f2b060c2/docs/PHASE_12_PLAN.md), Commit `4c4629a04871b1ccbdafbcae1a19fb67f2b060c2` auf `feat/look-licht-10a`. ChatGPT hat den Plan gelesen und den Commit (nur fünf Doku-Dateien) verifiziert. Plan angenommen mit folgenden Präzisierungen. A–F zur Umsetzung empfohlen; Arman erteilt den Auftrag durch Weitergabe. G (Render) nicht freigegeben, Produktionssperre AKTIV.
+
+- A: lache kausal ab erstem tatsächlichen Aufprall wachsen lassen, nicht nur zukünftige Partikel ausfiltern. Validierung: eigene Schlüssel, eindeutige Namen, endliche Werte, gültige Feldtypen; strengere Regeln müssen alte gültige Pläne schützen.
+- B: Standfuß im Weltkoordinatensystem fixieren, Pixeltest relativ zum projizierten Bodenpunkt (nicht zu absoluten Bildschirmkoordinaten). Kein unrealistisches Bein-/Armstrecken. Gehdauer und Schrittlänge an Figur und Strecke anpassen, keine starren Pflichtwerte. Falls B nicht stabil ist, stoppen.
+- C/D: Feste Reihenfolge Körper/Besitz- und Objektbahn/Hände/Blick ohne Kreisbezug. An Übergabestationen Kontinuität der Weltposition UND Drehung prüfen; eindeutiger Besitzer pro Zeitpunkt, beide Hände dürfen gleichzeitig Kontakt haben. Gewicht und Tempo entlang der Handlung variieren. Reihenfolgeunabhängigkeit per Frame-Zufallsreihenfolge prüfen. Ungültige Stationen früh abweisen.
+- E/F: Pokal-Mikrotest als eigenständige Geschichte, zwei Figuren, andere Umgebung, Handlung nur in shots.json; neue allgemeine Assets/Engine erlaubt, kein pokalspezifischer Bewegungscode. Strichfiguren-Bogen als reine CPU-Diagnose (keine Remotion-/GPU-Bilder, kein Video, Audio oder TTS). Prüfen: Greifen, Schritte, Handkontakt, Übergabe, Sitzen/Gehen nicht künstlich erzwingen, Abstellen, Reaktion, klare Bildausschnitte. Falls der Bogen schlecht ist, zuerst Ursache beheben, nicht G starten.
+- Regressionstests und vorhandene alte Clip-Vergleiche ausführen; geschützte lokale Dateien nicht anfassen. Danach Commit(s) auf Arbeitsbranch nach Armans Auftrag pushen, Bericht mit Prüffällen und Bogen, Status REVIEW_REQUIRED. G erst nach gesonderter Freigabe. Keine neue Bibliothek, keine allgemeine Physikengine, keine Wiederholung der Tassenproduktion.
+- Die vorgeschlagene Story „Der Pokal“ ist angenommen als Testidee, nicht als universeller Produktionsstandard. Die Zeit-/Kontaktgrenzen sind technische Prüfhinweise, nicht ausreichend für redaktionelle Freigabe.
+
+## Vorheriger Stand · Mikrotest gesichtet · visuelle Arbeitsgrundlage angenommen
 
 Arbeitsbranch `feat/look-licht-10a`, Commit `252a637668ec6b6e5de6b066ce65c41684238511`. Einstieg: `docs/FIGUREN.md`. Claude meldet einen lokalen Mikrotest (7,8 s, Tassenhandlung, vorhandene Geräusche, keine neue Stimme oder Musik). Datei: `/Users/arman/claud-clips-work/Claud-clips-look/out/mikrotest/tasse_bewegung.mp4`. Nicht auf GitHub. Arman hat die MP4 am 23.12.2026 direkt im Chat bereitgestellt.
 
@@ -10,7 +21,7 @@ Arbeitsbranch `feat/look-licht-10a`, Commit `252a637668ec6b6e5de6b066ce65c416842
 
 **Referenzvergleich:** Gemäß docs/REFERENCE_ANALYSIS.md (20 Referenz-Bildbögen, keine Originalvideos) sind sichtbare Handlung, verändertes Schlüsselobjekt, klare Reaktion und Perspektivwechsel zentrale Qualitätsmerkmale. Die ersten drei werden demonstriert. Perspektivvielfalt, Interaktion mehrerer Figuren, Gehen und Wiederverwendung in anderen Orten sind nicht belegt. Arman will ausdrücklich eine eigene Welt als Grundlage, keine 1:1-Kopie von Rick.clips.
 
-**Empfohlener nächster Schritt:** Phase 12 klein halten: vorhandene Tassen-Korrektur (kausal korrekte Partikel/Lache), wiederverwendbare Bewegungsbausteine und sichere Validierung prüfen, keine neue Komplett-Engine. Ein zweiter, andersartiger, kurzer Test erst nach Armans ausdrücklicher Freigabe: etwa Figur geht auf eine andere Figur zu, übergibt Gegenstand, erkennbare Reaktion; anderer Ort, Perspektive nach Handlung. Danach Phase 09/10b. Kein weiterer Render, keine Hörprobe, keine neue Phase in Ausführung ohne Armans Auftrag. Produktionssperre bleibt AKTIV, kein Merge/Force-Push. 07/08 visuelle Arbeitsgrundlage angenommen; umfassende technische/mediale Freigabe der nicht getesteten Fähigkeiten sowie Klang bleiben offen.
+**Vorherige Empfehlung (durch Plan oben konkretisiert):** Phase 12 klein halten: vorhandene Tassen-Korrektur (kausal korrekte Partikel/Lache), wiederverwendbare Bewegungsbausteine und sichere Validierung prüfen, keine neue Komplett-Engine. Ein zweiter, andersartiger, kurzer Test erst nach Armans ausdrücklicher Freigabe: etwa Figur geht auf eine andere Figur zu, übergibt Gegenstand, erkennbare Reaktion; anderer Ort, Perspektive nach Handlung. Danach Phase 09/10b. Kein weiterer Render, keine Hörprobe, keine neue Phase in Ausführung ohne Armans Auftrag. Produktionssperre bleibt AKTIV, kein Merge/Force-Push. 07/08 visuelle Arbeitsgrundlage angenommen; umfassende technische/mediale Freigabe der nicht getesteten Fähigkeiten sowie Klang bleiben offen.
 
 ### Vorherige Sichtprobe 07/08
 
