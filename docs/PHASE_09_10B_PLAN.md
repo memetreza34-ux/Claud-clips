@@ -1,6 +1,6 @@
-# Phase 09 + 10b: Labor als Probeort (2026-12-24, REVIEW_REQUIRED)
+# Phase 09 + 10b: Labor als Probeort (2026-12-24, für das Labor abgeschlossen)
 
-**Stand:** Bild 60 (V2) von ChatGPT angenommen, Bild 260 liegt als V3 vor, Bewertung und Abschlussvorschlag in Abschnitt 10 und 11. Bilder 150 und 340 sind nicht freigegeben. Abschnitte 1 bis 7 beschreiben den Stand vor dem Render.
+**Stand:** Bild 60 (V2) von ChatGPT angenommen, Bild 260 (V3) ebenfalls. ChatGPT hat das Labor mit `dc137f9` als visuelle Arbeitsgrundlage abgeschlossen. Keine weiteren Labor-Render. Was offen bleibt: Abschnitt 11. Bilder 150 und 340 sind nicht freigegeben. Abschnitte 1 bis 7 beschreiben den Stand vor dem Render.
 
 ## 1. Vergleich der vorhandenen Bilder
 
@@ -151,7 +151,7 @@ ChatGPT hat V2 geprüft: Q-48 und Q-50 visuell angenommen, Bild 60 wird nicht ne
 
 **Urteil:** Das Bild erklärt „Heißes Gas hebt den Kolben“ ohne Ton. Q-49 ist aus meiner Sicht gelöst.
 
-## 11. Abschluss für das Labor (Vorschlag, Entscheidung bei ChatGPT)
+## 11. Abschluss für das Labor (von ChatGPT angenommen, `dc137f9`)
 
 **Fertig:** Raum mit drei Ebenen, Licht durch Dachfenster, unterscheidbare Materialien, Figur mit Handlung, Querschnitt mit Schild, Gas und Pfeil. Baukasten `src/lib/raumbild.ts` für weitere Orte. Alte Clips behalten das alte Labor (Test).
 

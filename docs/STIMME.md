@@ -76,6 +76,7 @@ Danach immer `words.py`. Zugeordnet wird über den Text: Eine neue Zeile am Anfa
 | geteilt | nur zusammen mit dem Nachbarwort erkannt |
 | ohne Pause | nur bei Zeilen: keine messbare Stille an der Grenze |
 
+**Auch Wörter ohne `unsicher` schwanken** mitten im Satz um mehrere Bilder (Q-51, [PHASE_14B_PLAN.md](PHASE_14B_PLAN.md) 4). Genaue Treffer nur auf Wörter nach einer hörbaren Pause.
 `code_check.py` warnt, wenn ein Schnitt oder `beat()` darauf liegt. Erkennt Whisper weniger als die Hälfte einer Gruppe, wird nichts übernommen.
 
 ## 5. Sprache und Tempo
@@ -86,7 +87,7 @@ Danach immer `words.py`. Zugeordnet wird über den Text: Eine neue Zeile am Anfa
 
 ## 6. Hörvergleich, vorbereitet, noch nicht erlaubt
 
-Braucht Armans Ja und die aufgehobene Produktionssperre. Gleiches Skript, gleiche Vorlage, gleicher Seed (Standard 2), Ziel außerhalb jedes `voice`-Ordners:
+Passage, Varianten, Blindtest, Freigabe und Befehle: [PHASE_14B_PLAN.md](PHASE_14B_PLAN.md). Kurz:
 
 | Variante | Gruppen | Pausen innen | Pause danach |
 |---|---|---|---|
@@ -94,8 +95,7 @@ Braucht Armans Ja und die aufgehobene Produktionssperre. Gleiches Skript, gleich
 | `--variante B` | nach Sprachregie | höchstens 0,10 s | wie bisher |
 | `--variante C` | nach Sprachregie | nach Plan, sonst natürlich | nach Plan |
 
-A gegen B zeigt nur die Gruppen, B gegen C nur die Pausen. B und C enthalten bei gleichem Seed dieselbe Sprache, falls das Modell wiederholbar arbeitet (ungeprüft).
-Reihenfolge verdeckt anhören. Ein Seed-Vergleich kommt getrennt. `words.py <Ordner>` misst danach, wie viele Wörter unsicher sind.
+B wird aus der Rohaufnahme von C geschnitten, ohne Modell. Ziel nie ein Ordner `voice`. `scripts/hoerprobe.py` mischt blind und misst die Wortzeiten nach.
 
 ## 7. Schnittstellen für Regie, Kamera und Schnitt (06, 11, 13)
 

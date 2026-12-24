@@ -14,12 +14,12 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 06 | Storyboard und visuelle Regie | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-11, Q-34, Q-38, [REGIE.md](REGIE.md) |
 | 07 | Charakterdesign | REVIEW_REQUIRED, visuelle Arbeitsgrundlage angenommen (ChatGPT, `252a637`); eine Figur, weitere offen | Q-17, [FIGUREN.md](FIGUREN.md) |
 | 08 | Mimik, Gestik und Körperanimation | REVIEW_REQUIRED, visuelle Arbeitsgrundlage angenommen (ChatGPT, `252a637`); Klang, Gehen und mehrere Figuren offen | Q-12, Q-13, [FIGUREN.md](FIGUREN.md) |
-| 09 | 3D-Welten und Objektdetails | REVIEW_REQUIRED für das Labor, Abschluss vorgeschlagen (Bild 60 angenommen, Bild 260 V3 offen). Andere Orte nach Bedarf je Geschichte | Q-23, Q-48 bis Q-50, [Plan](PHASE_09_10B_PLAN.md) |
-| 10 | Beleuchtung, Materialien und Farben | 10a REVIEW_REQUIRED (Sichtprobe nachgebessert, Urteil offen), 10b REVIEW_REQUIRED für das Labor, Abschluss vorgeschlagen | Q-05, Q-06, Q-08, Q-17, Q-27, [LICHT.md](LICHT.md) |
+| 09 | 3D-Welten und Objektdetails | Labor als visuelle Arbeitsgrundlage abgeschlossen (ChatGPT, `dc137f9`). Andere Orte nach Bedarf je Geschichte. Bewegung im Labor ungeprüft | Q-23, Q-48 bis Q-50, [Plan](PHASE_09_10B_PLAN.md) |
+| 10 | Beleuchtung, Materialien und Farben | 10a REVIEW_REQUIRED (Sichtprobe nachgebessert, Urteil offen), 10b für das Labor als visuelle Arbeitsgrundlage abgeschlossen (ChatGPT, `dc137f9`) | Q-05, Q-06, Q-08, Q-17, Q-27, [LICHT.md](LICHT.md) |
 | 11 | Kameraführung und Perspektiven | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-07, Q-09, Q-33, [REGIE.md](REGIE.md) 5 |
 | 12 | Bewegung, Physik und Animation | REVIEW_REQUIRED, technische Arbeitsgrundlage angenommen (ChatGPT, `5137040`); Bewegtbild und Ton nur teilweise beurteilt | Q-40 bis Q-47, [Plan](PHASE_12_PLAN.md) |
 | 13 | Schnitt, Übergänge und Timing | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-10, Q-16 teilweise, Q-37, [REGIE.md](REGIE.md) 6 |
-| 14 | Stimme und Sprachqualität | 14a VERIFIED (ChatGPT, Technik, Commit `ea89bd5`; Klang ungeprüft), 14b OPEN | Q-01, Q-03, Q-04, Q-24, Q-35, Q-36, [Aufbau](STIMME.md), [Ausgangsanalyse](PHASE_14A_ANALYSE.md) |
+| 14 | Stimme und Sprachqualität | 14a VERIFIED (ChatGPT, Technik, Commit `ea89bd5`; Klang ungeprüft), 14b IN_PROGRESS (Hörvergleich geplant, nichts gesprochen, wartet auf Armans Freigabe) | Q-01, Q-03, Q-04, Q-24, Q-35, Q-36, Q-51, [Plan 14b](PHASE_14B_PLAN.md), [Aufbau](STIMME.md), [Ausgangsanalyse](PHASE_14A_ANALYSE.md) |
 | 15 | Sounddesign und Musik | OPEN | Q-18, Q-19, Q-32 |
 | 16 | Untertitel und Typografie | OPEN | |
 | 17 | Rendergeschwindigkeit und Creditverbrauch | OPEN; dabei Renderprüfung in `render_short.py` einbauen ([Plan](PHASE_09_10B_PLAN.md) 7) | Q-16, Q-45 |

@@ -1,5 +1,13 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 14b: Hörvergleich vorbereitet (2026-12-24, wartet auf Freigabe, nichts gesprochen)
+
+- Passage, drei Varianten, Blindtest und Freigabevorschlag: [PHASE_14B_PLAN.md](PHASE_14B_PLAN.md)
+- `scripts/hoerprobe.py`: blind mischen, Urteil festhalten, Wortzeiten nachmessen
+- Q-51 gefunden: Wortzeiten schwanken mitten im Satz um mehrere Bilder. `words.py` noch unverändert
+- Phase 09 + 10b für das Labor abgeschlossen, Q-49 VERIFIED (ChatGPT)
+- `npm test`: 323 bestanden, 0 fehlgeschlagen, 1 übersprungen
+
 ## Phase 09 + 10b: Bild 260 V3, Abschluss vorbereitet (2026-12-24, REVIEW_REQUIRED)
 
 - Bild 260 einmal als V3 gerendert: Pfeil gefüllt, Deckel geschlossen, Gas ohne Lichtfleck. V1 und V2 erhalten

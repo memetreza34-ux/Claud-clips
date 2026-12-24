@@ -58,8 +58,9 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-46 | Renderprüfung bestand auch, wenn die Prüfung gar nicht lief | P1 | S | niedrig | 12 | Code + Test | REVIEW_REQUIRED |
 | Q-47 | Renderprüfung nahm `BESTANDEN 2700` für 270 Bilder an | P2 | S | niedrig | 12 | Code + Test | VERIFIED (ChatGPT, Technik) |
 | Q-48 | Hinweisschild unscharf und über dem Gewicht | P1 | S | niedrig | 09 | Bild 260 V2 + Test | VERIFIED (ChatGPT, Bild) |
-| Q-49 | Gas im Querschnitt wirkt wie ein fester Block, Richtung fehlt | P1 | S | mittel | 09 | Bild 260 V3 + Test | REVIEW_REQUIRED |
+| Q-49 | Gas im Querschnitt wirkt wie ein fester Block, Richtung fehlt | P1 | S | mittel | 09 | Bild 260 V3 + Test | VERIFIED (ChatGPT, Bild) |
 | Q-50 | Labor-Totale ohne Handlung, Figur steif | P2 | S | niedrig | 09 | Bild 60 V2 + Test | VERIFIED (ChatGPT, Bild) |
+| Q-51 | Wortzeiten mitten im Satz schwanken um mehrere Bilder | P1 | M | mittel | 14b | Messung an alten Aufnahmen | OPEN (Messart wartet auf Hörprüfung) |
 
 ## Details
 
@@ -371,4 +372,10 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 
 ### Q-48 bis Q-50 Befunde aus den Laborbildern
 - **Ort:** `src/sets/labor_neu.ts`, `src/lib/raumbild.ts`, `mikrotest/labor/shots.json`
-- **Ursache und Vorschlag:** [Plan](PHASE_09_10B_PLAN.md) Abschnitt 8, Umsetzung und V2 in Abschnitt 9, V3 in Abschnitt 10. Q-48 und Q-50 angenommen, Q-49 wartet auf die Gegenprüfung.
+- **Ursache und Vorschlag:** [Plan](PHASE_09_10B_PLAN.md) Abschnitt 8, Umsetzung und V2 in Abschnitt 9, V3 in Abschnitt 10. Alle drei von ChatGPT angenommen.
+
+### Q-51 Wortzeiten schwanken
+- **Ort:** `scripts/words.py` `transcribe()`, alle Treffer im Bild, die auf einem Wort mitten im Satz liegen
+- **Beleg:** Dieselbe alte Aufnahme mit etwas Stille davor ergibt andere Zeiten: 51 von 56 Wörtern weichen um mehr als 2 Bilder ab, Mitte 0,17 s. [Plan](PHASE_14B_PLAN.md) Abschnitt 4.
+- **Auswirkung:** Kleine Versätze zwischen Wort und Bild. Hörbarkeit und Sichtbarkeit in fertigen Clips nicht geprüft.
+- **Lösung:** Die zweite Messart von `whisper-cli` ist wiederholbar, meldet Wörter nach Pausen aber zu spät. Erst per Klickspur anhören, dann entscheiden. Alte Clips nicht ändern.
