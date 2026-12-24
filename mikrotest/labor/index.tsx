@@ -1,0 +1,12 @@
+// Nur Verdrahtung für die vier Vergleichsbilder aus docs/PHASE_09_10B_PLAN.md. Bilder erst nach Armans Einzelfreigabe. Kein Ton: labortest.wav gibt es nicht
+import React from "react";
+import { Composition, registerRoot, staticFile } from "remotion";
+import { CodeShort } from "../../src/lib/CodeShort";
+import { regie } from "../../src/lib/regie";
+import type { ShotRow } from "../../src/lib/room";
+import { librarySets } from "../../src/sets/clip";
+import type { Plan } from "../../src/sets/place";
+import json from "./shots.json";
+const plan = json as unknown as Plan, T = regie([{ id: 0, text: "Probe.", start: 0, end: 0.5 }], [{ w: "Probe.", s: 0, e: 0.5 }], plan as never), SHOTS = T.SHOTS.map((s, i) => ({ ...s, light: T.LICHT[i] })) as ShotRow[], { SETS, LOOK } = librarySets(plan, T as never, SHOTS);
+const Probe: React.FC = () => <CodeShort shots={SHOTS} sets={SETS} look={LOOK} blenden={T.BLENDEN} audio={staticFile("labortest.wav")} words={[]} captions="none" />;
+registerRoot(() => <Composition id="P" component={Probe} durationInFrames={T.TOTAL} fps={30} width={1080} height={1920} />);

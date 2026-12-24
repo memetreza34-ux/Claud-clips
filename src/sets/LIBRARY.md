@@ -31,6 +31,10 @@ Versuchslabor: hohe Stahlfenster, Messpult mit Monitor, Prüfstand auf Schienen,
 - `pruefstand`: tief auf den Prüfstand, Insert
 - `werkbank`: von oben auf die hintere Werkbank, Plan an der Wand
 - `maschine`: nah auf die Maschine mit Kolben, Insert
+- `ueberblick`: Totale: Rollwagen angeschnitten links vorn, Figur auf Marke mitte, Prüfstand und Wand mit Lichtfleck dahinter (nur mit Look)
+- `gesicht`: Nahaufnahme Kopf und Schultern auf Marke mitte (nur mit Look)
+- `schnittbild`: Objektaufnahme Schauzylinder, hochkant, mit Schild hinweis (nur mit Look)
+- `vergleich`: Objektaufnahme: zwei gleiche Gläser nebeneinander (nur mit Look)
 
 **Marken**
 - `pult`: vor dem Messpult (Winkel pult, pult_nah)
@@ -47,6 +51,9 @@ Versuchslabor: hohe Stahlfenster, Messpult mit Monitor, Prüfstand auf Schienen,
 **Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
 - `toast`: Butterbrot rutscht vom Messpult, halbe Drehung, landet auf der Butterseite (Winkel pult, kante)
 - `toast_zeitlupe`: dasselbe in Zeitlupe, über gut 2 Sekunden (Winkel kante)
+- `schnitt`: Abdeckung des Schauzylinders gleitet weg, Schnittkanten und Kolben sichtbar (Winkel schnittbild, nur mit Look)
+- `druck`: Gas dehnt sich aus und hebt den Kolben samt Gewicht (Winkel schnittbild, nur mit Look)
+- `vergleich`: rechtes Glas füllt sich, linkes bleibt (Winkel vergleich, nur mit Look)
 
 ## bruecke
 Moderne Fußgängerbrücke über einen breiten Stadtfluss, Uferpromenade mit Laternen, Häuserzeilen, Kuppelkirche dahinter. Für Stadt, Menschenmengen, Brücken, Ufer, draußen.

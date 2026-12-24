@@ -12,7 +12,7 @@ export const bereit = (python = PYTHON, skript = SKRIPT) => lauf(python, [skript
 export const pruefe = (video, bilder, python = PYTHON, skript = SKRIPT) => {
   if (!Number.isInteger(bilder) || bilder < 1) return { grund: `erwartete Bildzahl ungültig: ${bilder}`, text: "" };
   const r = lauf(python, [skript, "--bilder", String(bilder), video]);
-  return r.grund || r.text.includes(`BESTANDEN ${bilder}`) ? r : { ...r, grund: "Prüfung lief ohne Ergebnis" };
+  return r.grund || r.text.split(/\r?\n/).includes(`BESTANDEN ${bilder}`) ? r : { ...r, grund: "Prüfung lief ohne Ergebnis" };
 };
 /** Export unter vorläufigem Namen, der richtige Name erst nach bestandener Prüfung. Vorhandenes wird nie überschrieben */
 export const abnahme = (vorlaeufig, ziel, bilder, ...rest) => {

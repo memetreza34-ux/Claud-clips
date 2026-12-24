@@ -13,6 +13,10 @@ test("fehlendes Programm, Signal und Fehlercode sind Fehler, auch wenn status nu
 test("stille Prüfung und ungültige Bildzahl bestehen nicht", () => {
   assert.match(pruefe("x.mp4", 270, NODE, skript("stumm.cjs", "")).grund, /ohne Ergebnis/); for (const n of [0, NaN, undefined, 1.5]) assert.match(pruefe("x.mp4", n).grund, /ungültig/);
 });
+test("nur die ganze Zeile zählt: 2700 ist nicht 270", () => {
+  for (const [i, t] of ["BESTANDEN 2700", "BESTANDEN 270 fast", "NICHT BESTANDEN 270", "BESTANDEN 27"].entries()) assert.match(pruefe("x.mp4", 270, NODE, skript(`zeile${i}.cjs`, `console.log(${JSON.stringify(t)})`)).grund, /ohne Ergebnis/, t);
+  assert.equal(pruefe("x.mp4", 270, NODE, skript("zeile.cjs", "console.log('x.mp4: 0 kaputte Bilder\\nBESTANDEN 270')")).grund, null);
+});
 test("fehlerhafter Export bekommt nie den richtigen Namen, Vorhandenes bleibt erhalten", () => {
   const gut = skript("gut.cjs", "console.log('BESTANDEN 270')"), schlecht = skript("schlecht.cjs", "process.exit(1)"), z = path.join(D, "film.mp4");
   let r = abnahme(datei("a.mp4"), z, 270, NODE, schlecht); assert.ok(r.grund); assert.equal(r.datei, path.join(D, "film.FEHLER.mp4")); assert.equal(fs.existsSync(z), false);

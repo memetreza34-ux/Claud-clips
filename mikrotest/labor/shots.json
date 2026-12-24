@@ -1,0 +1,20 @@
+{
+  "fassung": 2,
+  "look": "wal",
+  "ende": {"bild": 360},
+  "ereignisse": {
+    "nah": {"ab": {"bild": 90}},
+    "schneidet": {"ab": {"bild": 180}},
+    "drueckt": {"ab": {"bild": 206}},
+    "gegen": {"ab": {"bild": 270}},
+    "fuellt": {"ab": {"bild": 280}}
+  },
+  "shots": [
+    {"place": "labor", "light": "day", "zweck": "Raum zeigen", "kamera": [{"von": "ueberblick"}], "text": {"plan": "VERSUCH 1"},
+      "cast": [{"who": "gewinner", "at": "mitte", "haltung": {"dreh": 25, "miene": "strahlt", "kopf": {"dreh": 18, "nick": 0, "neig": 3}}}]},
+    {"place": "labor", "light": "day", "ab": {"bild": 90}, "zweck": "Gesicht zeigen", "kamera": [{"von": "gesicht"}],
+      "cast": [{"who": "gewinner", "at": "mitte", "haltung": {"dreh": 25, "miene": "erstaunt", "kopf": {"dreh": 18, "nick": 0, "neig": 3}}}]},
+    {"place": "labor", "light": "day", "ab": {"bild": 180}, "zweck": "Erklären: Gas hebt den Kolben", "kamera": [{"von": "schnittbild"}], "fx": {"schnitt": "", "druck": "@drueckt"}, "text": {"hinweis": "HEISSES\nGAS"}},
+    {"place": "labor", "light": "day", "ab": {"bild": 270}, "zweck": "Erklären: vorher und nachher", "kamera": [{"von": "vergleich"}], "fx": {"vergleich": "@fuellt"}}
+  ]
+}

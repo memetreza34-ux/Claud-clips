@@ -17,7 +17,7 @@ import {
 } from "../lib/room";
 
 /** a tested camera position; blur = lens blur (0 on wides, 8-14 on close-ups), drift = slow move in camera space */
-export type Angle = { pos: V3; look: V3; fov: number; focus?: V3; blur?: number; drift?: V3; note: string };
+export type Angle = { pos: V3; look: V3; fov: number; focus?: V3; blur?: number; drift?: V3; note: string; /** nur für Clips mit Look: alte Pläne ohne cam wählen ihn nie von selbst */ neu?: true };
 /** a spot where a person can stand; y = floor height there, scale < 1 for people further back */
 export type Mark = { x: number; z: number; y?: number; scale?: number; facing?: -1 | 0 | 1; note: string };
 /** a surface that shows text from the shot plan ("text": {"<board>": "..."}); draw paints it (t = frames into shot) */
@@ -32,6 +32,8 @@ export type PlaceDef = {
   marks: Record<string, Mark>;
   /** key light per shot (az, el; see RoomWorld.seedSun); omitted = the engine's default per light */
   sun?: [number, number];
+  /** nur mit Look: Richtung zur Sonne fest im Raum. Nötig, wenn das Licht durch gebaute Öffnungen fällt; `sun` drehte sie mit der ersten Kamera */
+  sonne?: V3;
   /** camera feel: creep = slow zoom per frame, arrive = small push when a shot starts */
   /** box: where lens() may move the camera back to [x0, x1, zFront, yTop]; false = outdoors, no limit */
   cam?: { creep?: number; arrive?: boolean; box?: [number, number, number, number] | false; beats?: boolean };
@@ -131,6 +133,7 @@ export class PlaceWorld extends RoomWorld {
     def.build(this);
     extra?.(this);
     if (def.sun) for (const s of PSHOTS) if (plans[s.id - 1]?.place === def.key) this.seedSun(s.id, def.sun[0], def.sun[1]);
+    if (neu && def.sonne) this.fixSun(PSHOTS.filter((s) => plans[s.id - 1]?.place === def.key).map((s) => s.id), def.sonne);
     // Regieplan: several shots of one place under one light keep the first one's sun, or the shadows would jump at every cut
     if (T.fassung === 2) for (const s of PSHOTS) if (plans[s.id - 1]?.place === def.key) {
       const erste = PSHOTS.find((x) => plans[x.id - 1]?.place === def.key && x.light === s.light)!;
@@ -338,7 +341,7 @@ const BEAT_PAN = [0.18, -0.15, 0.05, 0.22, -0.2, 0.1];
 
 /** shot camera from the plan's angle list: first angle at the shot start, "name@Wort" moves on that word */
 export const shotCam = (def: PlaceDef, id: number, plan: ShotPlan, T: Timing, prevAngle?: string): ShotCam => {
-  const names = Object.keys(def.angles);
+  const names = Object.keys(def.angles).filter((n) => !def.angles[n].neu);
   let auto = names[(id - 1) % names.length];
   if (auto === prevAngle) auto = names[id % names.length];
   const list = plan.cam?.length ? plan.cam : [auto];

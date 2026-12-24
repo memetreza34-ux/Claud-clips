@@ -62,7 +62,7 @@ Kontrast entsteht durch `schattenhell` unter 1, nicht durch weniger Licht. Weiß
 | `figur` | `hell` 0,3–1,2 · `schattenhell` 0,2–1 · `verlauf` 0–4 · `lampen` 0–2 · `wirft` ja/nein | |
 | `wechsel` | Liste: `ab`, dazu `dauer` oder `bis`, dann `auf` (Stimmung), `look` oder Werte von oben | |
 
-- Die Sonne richtet sich nach der **ersten** Einstellung am Ort. Fahrten und Schnitte bewegen sie nicht.
+- Die Sonne richtet sich nach der **ersten** Einstellung am Ort. Fahrten und Schnitte bewegen sie nicht. Ausnahme: Orte mit eigener `sonne` (Labor), dort steht sie fest im Raum, damit das Licht durch die Fenster passt.
 - Licht ändert sich nur an einem Schnitt mit neuer Angabe oder in einem `wechsel`.
 - Mit `weiter` läuft das Licht durch.
 - Falsche Namen, Zahlen außerhalb des Bereichs und überlappende Wechsel brechen ab. Es wird nichts still angepasst.

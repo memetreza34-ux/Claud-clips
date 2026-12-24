@@ -1,5 +1,14 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 09 + 10b: Labor (2026-12-24, REVIEW_REQUIRED, kein Bild gerendert)
+
+- Labor mit Look neu: drei Raumebenen, Licht durch Dachfenster, Kontaktschatten, unterscheidbare Materialien, vier Winkel, Querschnitt und Vergleich
+- Baukasten für weitere Orte: `src/lib/raumbild.ts`. Alte Clips behalten das alte Labor (Test)
+- `scripts/raumprobe.mjs` prüft Orte ohne Bild
+- Q-47 behoben: Renderprüfung verlangt die ganze Ergebniszeile
+- `npm test`: 310 bestanden, 0 fehlgeschlagen, 1 übersprungen
+- Vier Standbilder vorgeschlagen, nicht freigegeben: [PHASE_09_10B_PLAN.md](PHASE_09_10B_PLAN.md)
+
 ## Phase 12, Schritt G2: erneuter Pokal-Test (2026-12-24, REVIEW_REQUIRED)
 
 - ein freigegebener Render, 9 s, ein Tab: **0 von 270 Bildern mit Kachelfehler**. Ursache des ersten Fehlers weiter unbewiesen

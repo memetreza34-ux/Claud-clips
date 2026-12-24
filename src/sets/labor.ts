@@ -9,6 +9,7 @@ import { dress } from "../lib/dress";
 import { addLamp } from "../lib/lamps";
 import { LiveCanvas, V3, roomShell } from "../lib/room";
 import { PlaceDef, PlaceWorld } from "./place";
+import { LABOR_SONNE, baueLabor, tickLabor } from "./labor_neu";
 
 const box = (batch: Batch, material: THREE.Material, lo: V3, hi: V3) => batch.add(boxGeo(V(...lo), V(...hi), 0, true), material);
 const beam = (batch: Batch, material: THREE.Material, from: V3, to: V3, radius: number, sides = 10) => {
@@ -91,7 +92,23 @@ export const tumble = (o: THREE.Object3D, t: number, dur: number, from: V3 = [-1
   o.rotation.set(2 * Math.PI * turns * Math.min(1, Math.max(0, u - 0.1) / 0.9) ** 1.3, 0.3, 0);
 };
 
+/** Butterbrot, in beiden Fassungen des Labors gleich */
+const brot = (w: PlaceWorld) => {
+  const root = w.root;
+  // a slice of buttered toast at the console's front edge; effect "toast" tips it off (tick below)
+  const toastB = new Batch(), toast = new THREE.Group();
+  box(toastB, lam("libLabToastCrust", () => ({ color: "#a8652e" })), [-0.07, -0.012, -0.075], [0.07, 0.012, 0.075]);
+  box(toastB, lam("libLabToast", () => ({ color: "#e8b868" })), [-0.06, -0.0125, -0.065], [0.06, 0.0125, 0.065]);
+  box(toastB, lam("libLabButter", () => ({ color: "#ffe36a" })), [-0.045, 0.012, -0.05], [0.04, 0.02, 0.045]);
+  toastB.build(toast);
+  toast.visible = false;
+  toast.scale.setScalar(1.6);
+  root.add(toast);
+  w.parts.toast = toast;
+};
+
 const build = (w: PlaceWorld) => {
+  if (w.neu) { baueLabor(w, { plan: drawPlan, schild: drawSign, monitor: drawMonitor }); brot(w); return; }
   const root = w.root;
   const wall = new Batch(), fixtures = new Batch(), glow = new Batch();
   const M = {
@@ -271,16 +288,7 @@ const build = (w: PlaceWorld) => {
   D.bottle(-2.90, 1.02, -0.78, 3);
   D.books(-2.95, 0.33, -0.66, 2, 0.2, 51);
 
-  // a slice of buttered toast at the console's front edge; effect "toast" tips it off (tick below)
-  const toastB = new Batch(), toast = new THREE.Group();
-  box(toastB, lam("libLabToastCrust", () => ({ color: "#a8652e" })), [-0.07, -0.012, -0.075], [0.07, 0.012, 0.075]);
-  box(toastB, lam("libLabToast", () => ({ color: "#e8b868" })), [-0.06, -0.0125, -0.065], [0.06, 0.0125, 0.065]);
-  box(toastB, lam("libLabButter", () => ({ color: "#ffe36a" })), [-0.045, 0.012, -0.05], [0.04, 0.02, 0.045]);
-  toastB.build(toast);
-  toast.visible = false;
-  toast.scale.setScalar(1.6);
-  root.add(toast);
-  w.parts.toast = toast;
+  brot(w);
 
   wall.build(root, false);
   fixtures.build(root);
@@ -291,7 +299,7 @@ export const labor: PlaceDef = {
   key: "labor",
   about: "Versuchslabor: hohe Stahlfenster, Messpult mit Monitor, Prüfstand auf Schienen, Werkbank mit Maschine, Regale. Für Forscher, Erfinder, Experimente, Messungen.",
   build,
-  sun: [84, 37],
+  sun: [84, 37], sonne: LABOR_SONNE,
   angles: {
     weit: { pos: [1.50, 1.82, 2.45], look: [0.03, 1.13, -0.95], fov: 53, blur: 0, note: "ganzer Raum schräg von rechts vorn, Prüfstand in der Mitte" },
     pult_total: { pos: [-3.1, 1.55, 1.75], look: [-1.3, 0.85, -1.45], fov: 55, blur: 4, note: "ganze Figur am Pult mitten im Bild, Raum drumherum (Rick-Totale)" },
@@ -301,6 +309,10 @@ export const labor: PlaceDef = {
     pruefstand: { pos: [0.83, 0.95, 0.74], look: [0.02, 0.35, -0.60], fov: 44, focus: [0.12, 0.38, -0.55], blur: 10, note: "tief auf den Prüfstand, Insert" },
     werkbank: { pos: [3.45, 1.7, 0.75], look: [2.0, 1.2, -1.45], fov: 56, focus: [2.05, 1.3, -1.05], blur: 6, note: "von oben auf die hintere Werkbank, Plan an der Wand" },
     maschine: { pos: [2.49, 1.53, 1.40], look: [2.00, 1.18, 0.22], fov: 62, focus: [2.0, 1.15, 0.20], blur: 9, note: "nah auf die Maschine mit Kolben, Insert" },
+    ueberblick: { neu: true, pos: [-0.45, 1.3, 2.88], look: [0, 1.22, -0.9], fov: 58, focus: [0.05, 1.4, 0.55], blur: 5, note: "Totale: Rollwagen angeschnitten links vorn, Figur auf Marke mitte, Prüfstand und Wand mit Lichtfleck dahinter (nur mit Look)" },
+    gesicht: { neu: true, pos: [-0.3, 1.48, 1.95], look: [0.03, 1.32, 0.55], fov: 50, focus: [0.05, 1.5, 0.55], blur: 11, note: "Nahaufnahme Kopf und Schultern auf Marke mitte (nur mit Look)" },
+    schnittbild: { neu: true, pos: [2.35, 1.42, 1.68], look: [1.8, 1.32, 0.22], fov: 46, focus: [1.85, 1.25, 0.24], blur: 11, note: "Objektaufnahme Schauzylinder, hochkant, mit Schild hinweis (nur mit Look)" },
+    vergleich: { neu: true, pos: [1.8, 1.34, -0.3], look: [1.8, 1.2, -1.98], fov: 48, focus: [1.8, 1.2, -1.9], blur: 9, note: "Objektaufnahme: zwei gleiche Gläser nebeneinander (nur mit Look)" },
   },
   marks: {
     pult: { x: -1.19, z: -1.39, facing: -1, note: "vor dem Messpult (Winkel pult, pult_nah)" },
@@ -315,9 +327,12 @@ export const labor: PlaceDef = {
   effects: {
     toast: "Butterbrot rutscht vom Messpult, halbe Drehung, landet auf der Butterseite (Winkel pult, kante)",
     toast_zeitlupe: "dasselbe in Zeitlupe, über gut 2 Sekunden (Winkel kante)",
+    schnitt: "Abdeckung des Schauzylinders gleitet weg, Schnittkanten und Kolben sichtbar (Winkel schnittbild, nur mit Look)",
+    druck: "Gas dehnt sich aus und hebt den Kolben samt Gewicht (Winkel schnittbild, nur mit Look)",
+    vergleich: "rechtes Glas füllt sich, linkes bleibt (Winkel vergleich, nur mit Look)",
   },
   tick: (w, id, f) => {
-    w.parts.piston.position.x = 0.03 * Math.sin(f * 0.21);
+    if (w.neu) tickLabor(w, id, f); else w.parts.piston.position.x = 0.03 * Math.sin(f * 0.21);
     const toast = w.parts.toast, at = w.effectAt(id, "toast"), slow = w.effectAt(id, "toast_zeitlupe");
     toast.visible = at !== null || slow !== null;
     if (at !== null) tumble(toast, f - at, 22);

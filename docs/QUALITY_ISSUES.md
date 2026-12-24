@@ -32,7 +32,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-20 | 6 alte TypeScript-Fehler in `bridge` | P3 | S | niedrig | 18 | Messung | VERIFIED (18a) |
 | Q-21 | Render-Kern liegt im Clip-Ordner `pigeon` | P3 | M | mittel | 19 | Code | OPEN |
 | Q-22 | Keine automatischen Tests | P2 | M | niedrig | 18 | Messung | VERIFIED (18a) |
-| Q-23 | Bibliothek: Look auf Blender abgestimmt, wenige Orte | P2 | L | mittel | 09 | Code | OPEN |
+| Q-23 | Bibliothek: Look auf Blender abgestimmt, wenige Orte | P2 | L | mittel | 09 | Code | IN_PROGRESS (Labor umgebaut, kein Bild) |
 | Q-24 | Zeilen werden einzeln gesprochen, Satzmelodie beginnt immer neu | P2 | M | mittel | 14 | Code, Wirkung vermutet | REVIEW_REQUIRED (14a), Klang ungeprüft |
 | Q-25 | Falsche Aussage in `TUTORIAL_ANALYSE_2.md` | P3 | S | niedrig | 01 | Code | VERIFIED |
 | Q-26 | Widersprüchliche aktive Regeln | P1 | S | niedrig | 01 | Code | VERIFIED |
@@ -56,6 +56,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-44 | Ladeprüfung rechnete Stationen mit einer anderen Uhr als das Bild | P2 | S | niedrig | 12 | Code + Test | REVIEW_REQUIRED |
 | Q-45 | Pokal-Render mit 16 zerstörten Bildern (wiederholte Browserkachel) | P1 | S | mittel | 12 | Messung + Sichtung | REVIEW_REQUIRED, Ursache unbewiesen |
 | Q-46 | Renderprüfung bestand auch, wenn die Prüfung gar nicht lief | P1 | S | niedrig | 12 | Code + Test | REVIEW_REQUIRED |
+| Q-47 | Renderprüfung nahm `BESTANDEN 2700` für 270 Bilder an | P2 | S | niedrig | 12 | Code + Test | REVIEW_REQUIRED |
 
 ## Details
 
@@ -219,6 +220,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 ### Q-23 Set-Bibliothek
 - **Ort:** `src/sets/`, `scripts/blender/sets/`
 - **Ursache:** 5 Orte, alle Innenräume oder technisch. `make_clip.py look` und die Belichtung wurden an Blender-Bildern abgestimmt, der Standard ist aber three.js. Die Wal-Orte sind nicht aufgenommen.
+- **Stand 09 + 10b:** Labor mit Look neu gebaut, Baukasten in `src/lib/raumbild.ts`. Aussehen ungeprüft, siehe [Plan](PHASE_09_10B_PLAN.md).
 - **Lösung:** Wal-Orte (Strand, Büro, Tafel, Straße) nach und nach als `PlaceDef` übernehmen, Look-Prüfung auf three.js-Standbilder umstellen.
 
 ### Q-24 Satzmelodie
@@ -358,3 +360,8 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** `if (p.status)` ist falsch, wenn der Prozess nicht startet oder abgebrochen wird (`status: null`).
 - **Lösung:** `scripts/renderpruefung.mjs`: nur ein sauberer Lauf mit richtiger Bildzahl und ausdrücklichem Ergebnis besteht. Tests in `tests/renderpruefung.test.mjs`.
 - **Grenze:** findet nur den bekannten Kachelfehler, keine allgemeine Bildprüfung.
+
+### Q-47 Renderprüfung verglich nur einen Textteil
+- **Ort:** `scripts/renderpruefung.mjs`, gefunden von ChatGPT
+- **Ursache:** `includes("BESTANDEN 270")` trifft auch `BESTANDEN 2700` und `NICHT BESTANDEN 270`.
+- **Lösung:** die ganze Zeile muss stimmen. Regressionstest in `tests/renderpruefung.test.mjs`.
