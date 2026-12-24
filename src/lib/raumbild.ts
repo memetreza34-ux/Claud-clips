@@ -101,21 +101,24 @@ export const zeichneHinweis = (punkt: [number, number], karte = 1) => (g: Canvas
 /** Beschriftung steht scharf im Bild: Sie schreibt ihre eigene Tiefe, sonst nimmt die Unschärfe den Hintergrund dahinter */
 export const scharf = (m: THREE.MeshBasicMaterial) => { m.depthWrite = true; m.alphaTest = 0.5; m.needsUpdate = true; };
 
+/** Flache Platte aus einer Form, Vorder- und Rückseite bei z = 0 und z = dick. three.js 0.175 lässt beide weg, wenn `bevelEnabled` aus ist
+ *  (im Bild bleibt nur der Umriss), deshalb eine Kante ohne Breite */
+export const platte = (s: THREE.Shape, dick: number, rund = 12) => new THREE.ExtrudeGeometry(s, { depth: dick - 2e-4, bevelEnabled: true, bevelSegments: 1, bevelSize: 0, bevelThickness: 1e-4, curveSegments: rund }).translate(0, 0, 1e-4);
 /** Pfeil nach oben, flach und dick, Fuß bei (0,0,0) */
-export const pfeil = (hoch: number, breit: number, dick = 0.02) => { const s = new THREE.Shape(), k = breit * 0.95, b = breit * 0.24; ([[-b, 0], [b, 0], [b, hoch - k], [breit / 2, hoch - k], [0, hoch], [-breit / 2, hoch - k], [-b, hoch - k]] as const).forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: dick, bevelEnabled: false }).translate(0, 0, -dick / 2); };
+export const pfeil = (hoch: number, breit: number, dick = 0.02) => { const s = new THREE.Shape(), k = breit * 0.95, b = breit * 0.24; ([[-b, 0], [b, 0], [b, hoch - k], [breit / 2, hoch - k], [0, hoch], [-breit / 2, hoch - k], [-b, hoch - k]] as const).forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); s.closePath(); return platte(s, dick).translate(0, 0, -dick / 2); };
 
 // ---------- Gas als Schaubild ----------
 /** Zustand über die Zeit: `hoch` Höhe des Gasraums, `tempo` Geschwindigkeit in Metern je Bild. Beides Funktionen des Bilds */
-export type GasLauf = { hoch: (f: number) => number; tempo: (f: number) => number; /** halbe Breite */ halb: number; r: number; /** andere Startverteilung, 0 bis 1 */ saat?: number };
+export type GasLauf = { hoch: (f: number) => number; tempo: (f: number) => number; /** halbe Breite und halbe Tiefe */ halb: number; tief: number; r: number; /** andere Startverteilung, 0 bis 1 */ saat?: number };
 const zacke = (u: number) => { const x = (((u + 1) % 4) + 4) % 4; return x < 2 ? x - 1 : 3 - x; }, richtung = (u: number) => ((((u + 1) % 4) + 4) % 4 < 2 ? 1 : -1);
 /** Teilchen fliegen gerade und prallen ab. Keine Simulation: Ort folgt aus dem aufsummierten Weg, jedes Bild einzeln berechenbar.
  *  Rückgabe je Teilchen: Ort relativ zur Mitte des Bodens und Geschwindigkeit */
 export const teilchen = (n: number, L: GasLauf, f: number) => {
-  let quer = 0, hoch = 0; for (let k = 1; k <= f; k++) { const v = L.tempo(k); quer += v / L.halb; hoch += v / ((L.hoch(k) - 2 * L.r) / 2); }
+  let quer = 0, hoch = 0, tief = 0; for (let k = 1; k <= f; k++) { const v = L.tempo(k); quer += v / L.halb; tief += v / L.tief; hoch += v / ((L.hoch(k) - 2 * L.r) / 2); }
   const v = L.tempo(f), h = (L.hoch(f) - 2 * L.r) / 2;
   return Array.from({ length: n }, (_, i) => {
     const c = 1 - (2 * (((i * 5) % n) + 0.5)) / n, a = i * 2.39996 + 0.6, d = [Math.sqrt(1 - c * c) * Math.cos(a), c, Math.sqrt(1 - c * c) * Math.sin(a)];
-    const start = [0.7549, 0.5698, 0.3247].map((q, k) => 2 * ((0.5 + (L.saat ?? 0) * (k + 1) + (i + 1) * q + k * 0.17) % 1) - 1), u = [start[0] + d[0] * quer, start[1] + d[1] * hoch, start[2] + d[2] * quer];
-    return { ort: [zacke(u[0]) * L.halb, L.r + h * (1 + zacke(u[1])), zacke(u[2]) * L.halb] as V3, v: d.map((x, k) => x * richtung(u[k]) * v) as V3 };
+    const start = [0.7549, 0.5698, 0.3247].map((q, k) => 2 * ((0.5 + (L.saat ?? 0) * (k + 1) + (i + 1) * q + k * 0.17) % 1) - 1), u = [start[0] + d[0] * quer, start[1] + d[1] * hoch, start[2] + d[2] * tief];
+    return { ort: [zacke(u[0]) * L.halb, L.r + h * (1 + zacke(u[1])), zacke(u[2]) * L.tief] as V3, v: d.map((x, k) => x * richtung(u[k]) * v) as V3 };
   });
 };

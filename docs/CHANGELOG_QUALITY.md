@@ -1,5 +1,13 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 09 + 10b: Laborbilder V2 (2026-12-24, REVIEW_REQUIRED)
+
+- Q-48: Schild scharf, verdeckt kein Bauteil, Punkt im Gas
+- Q-49: durchscheinendes Gas, Teilchentempo folgt der Temperatur, Effekt `waerme` statt `druck`. **Pfeil in V2 nur als Umriss**, danach im Code behoben, nicht erneut gerendert
+- Q-50: Figur zeigt am Zylinder, neue Marke und neuer Winkel `versuch`
+- Bild 60 und 260 je einmal gerendert, V1 erhalten
+- `npm test`: 317 bestanden, 0 fehlgeschlagen, 1 übersprungen
+
 ## Phase 09 + 10b: zwei Laborbilder (2026-12-24, REVIEW_REQUIRED)
 
 - Normalen der Zylinderinnenwand und Loch im Deckel korrigiert, zwei Regressionstests

@@ -20,7 +20,7 @@ Grundlage: vorhandene Bögen und Einzelbilder aus fertigen Videos. Eindrücke, k
 - **`src/lib/raumbild.ts`:** Baukasten für jeden Ort: `metall`, `rundmetall`, `holz`, `platten`, `schnittflaeche`, `glas`, `kontakt`, `dachlicht`, `zeichneHinweis`. Farben und Öffnungen wählt der Ort, deshalb sehen nicht alle gleich aus.
 - **`src/sets/labor_neu.ts`:** Labor für Clips mit `look`. Marken wie bisher.
 - **Neue Winkel:** `ueberblick`, `gesicht`, `schnittbild`, `vergleich`.
-- **Neue Effekte:** `schnitt` (Abdeckung gleitet weg), `druck` (Gas hebt Kolben), `vergleich` (rechtes Glas füllt sich).
+- **Neue Effekte:** `schnitt` (Abdeckung gleitet weg), `waerme` (Gas hebt Kolben, bis V2 `druck`), `vergleich` (rechtes Glas füllt sich).
 - **`sonne` am Ort:** feste Richtung im Raum. Vorher drehte sich die Sonne mit der ersten Kamera, ein Fenster hätte je Clip woanders hingeleuchtet. `licht.sonne` im Plan geht weiter vor.
 - **`scripts/raumprobe.mjs`:** rechnet ohne Bild, was wo im Ausschnitt liegt und was Sonne bekommt.
 
@@ -108,3 +108,29 @@ Plan: `mikrotest/labor/shots.json`, 1080 × 1920, eigener Mac, kein Ton, kein Vi
 4. Kleiner: zerrissene Lichtreste am Boden, Zacken im Schatten an der Kolbenstange, Prüfstand ohne erkennbaren Zweck.
 
 **Urteil:** Raum, Licht und Material sind eine brauchbare Grundlage. Als Erklärbild ist Bild 260 noch **nicht bestanden**.
+
+## 9. V2 der zwei Standbilder (2026-12-24, REVIEW_REQUIRED)
+
+Je einmal gerendert. V1 links, V2 rechts: [Bild 60](../mikrotest/labor/vergleich_60.jpg), [Bild 260](../mikrotest/labor/vergleich_260.jpg). Einzeln: [60 V2](../mikrotest/labor/bild_60_v2.jpg), [260 V2](../mikrotest/labor/bild_260_v2.jpg). Commit `bdc23cd` ist der gerenderte Stand. Eigene Eindrücke, keine Messung.
+
+| | V1 | V2 |
+|---|---|---|
+| Schild (Q-48) | unscharf, über dem Gewicht | **gut:** Schrift, Linie und Punkt scharf, kein Bauteil von der Karte verdeckt, Punkt im Gas, Hintergrund weich. Der Punkt ähnelt den Teilchen etwas |
+| Gas (Q-49) | fester oranger Block | **besser:** durchscheinend, 16 Teilchen mit Spur. Ein Sonnenfleck auf der Innenwand sieht aus wie Flüssigkeit, manche Spuren liegen über der Kugel, Teilchen drängen sich in der Mitte |
+| Pfeil (Q-49) | keiner | **Fehler:** nur Umriss, in Bild 260 kaum zu sehen. Die Aufwärtsbewegung ist damit in V2 nicht erklärt |
+| Handlung (Q-50) | steht steif, schaut müde | **gut:** Dreiviertelansicht, Blick und Finger am Zylinder, wache Miene |
+| Ausschnitt (Q-50) | viel leere Decke | **besser:** Figur, Versuch und Raum zusammen, Tafel füllt die Wand. Das untere Drittel gehört jetzt Werkbank und Kiste, die Fingerspitze verschwindet hinter der Zylinderwand |
+
+**Ursache des Pfeilfehlers:** three.js 0.175 erzeugt bei `ExtrudeGeometry` mit `bevelEnabled: false` keine Vorder- und Rückseite (nachgerechnet: 0 Punkte). Meine Tests prüften nur Lage und Sichtbarkeit, nicht die Fläche. Derselbe Fehler ließ auch die Ober- und Unterseite des Zylinderdeckels weg.
+
+**Nach dem Render im Code korrigiert, in keinem Bild gesehen:**
+
+- Pfeil und Deckel über `platte()` mit gefüllten Flächen, Regressionstest dazu
+- Spuren liegen flach hinter den Kugeln, Teilchen nutzen mehr Breite
+- Innenwand ohne Schattenmuster, Gas etwas kräftiger
+
+**Physik:** Das Gewicht hält den Druck gleich. Volumen wächst wie die absolute Temperatur, das Teilchentempo wie ihre Wurzel. Der Effekt heißt deshalb `waerme` statt `druck`. Zeitraffer, keine Simulation.
+
+**Nicht geändert:** Alte Clips nutzen `ExtrudeGeometry` ebenfalls ohne Kante. Sie sind fertig und bleiben, wie sie sind.
+
+**Urteil:** Q-48 und Q-50 sind im Bild gelöst. Q-49 ist es **nicht**, weil der Pfeil fehlt. Ob die Korrektur trägt, zeigt erst ein neues Bild 260. Dafür liegt keine Freigabe vor.

@@ -14,7 +14,7 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 06 | Storyboard und visuelle Regie | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-11, Q-34, Q-38, [REGIE.md](REGIE.md) |
 | 07 | Charakterdesign | REVIEW_REQUIRED, visuelle Arbeitsgrundlage angenommen (ChatGPT, `252a637`); eine Figur, weitere offen | Q-17, [FIGUREN.md](FIGUREN.md) |
 | 08 | Mimik, Gestik und Körperanimation | REVIEW_REQUIRED, visuelle Arbeitsgrundlage angenommen (ChatGPT, `252a637`); Klang, Gehen und mehrere Figuren offen | Q-12, Q-13, [FIGUREN.md](FIGUREN.md) |
-| 09 | 3D-Welten und Objektdetails | REVIEW_REQUIRED für das Labor (Richtung von ChatGPT angenommen, zwei Bilder), andere Orte OPEN | Q-23, Q-48 bis Q-50, [Plan](PHASE_09_10B_PLAN.md) |
+| 09 | 3D-Welten und Objektdetails | REVIEW_REQUIRED für das Labor (Bildwelt von ChatGPT als Arbeitsgrundlage angenommen, V2 der zwei Bilder offen), andere Orte OPEN | Q-23, Q-48 bis Q-50, [Plan](PHASE_09_10B_PLAN.md) |
 | 10 | Beleuchtung, Materialien und Farben | 10a REVIEW_REQUIRED (Sichtprobe nachgebessert, Urteil offen), 10b REVIEW_REQUIRED für das Labor (zwei Bilder) | Q-05, Q-06, Q-08, Q-17, Q-27, [LICHT.md](LICHT.md) |
 | 11 | Kameraführung und Perspektiven | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-07, Q-09, Q-33, [REGIE.md](REGIE.md) 5 |
 | 12 | Bewegung, Physik und Animation | REVIEW_REQUIRED, technische Arbeitsgrundlage angenommen (ChatGPT, `5137040`); Bewegtbild und Ton nur teilweise beurteilt | Q-40 bis Q-47, [Plan](PHASE_12_PLAN.md) |

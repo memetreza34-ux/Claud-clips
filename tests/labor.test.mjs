@@ -110,6 +110,14 @@ test("Kontaktschatten liegen auf, keiner schwebt oder steckt im Boden", () => {
   for (const o of F) { const p = o.position.clone(), t = R.treffer(p, new THREE.Vector3(0, -1, 0), N.filter((x) => R.sichtbar(x) && !x.material.transparent))[0]; assert.ok(t && t.distance < 0.02, `bei ${p.toArray().map((v) => v.toFixed(2))}: ${t?.distance}`); }
 });
 test("Glas ist durchsichtig, wirft keinen Schatten und bekommt keine Tusche", () => { const g = N.filter((o) => o.material.type === "ShaderMaterial" && o.material.uniforms.rand); assert.equal(g.length, 3); for (const o of g) { assert.ok(o.material.transparent && !o.material.depthWrite && !o.castShadow); assert.equal(o.layers.mask, 1 << 3); } });
+test("Pfeil und Deckel sind gefüllte Flächen, nicht nur Ränder (three.js lässt sie ohne Kante weg)", () => {
+  R.stelle("schnittbild", 80); const n = R.netze(), P = R.w.parts.pfeil, p = P.position, k = R.kamera("schnittbild"); for (const y of [0.05, 0.18]) { const [x, q] = R.pixel(k, [p.x, p.y + y, p.z]); assert.equal(R.durch(k, x, q, n).object, P, `Pfeil bei ${y}`); }
+  const t = R.treffer(new THREE.Vector3(K.ZYL.x + 0.1, 1.6, K.ZYL.z - 0.1), new THREE.Vector3(0, -1, 0), n.filter((o) => R.sichtbar(o) && o !== P))[0]; assert.ok(Math.abs(t.point.y - K.ZYL.y1 - 0.04) < 1e-3, `Deckel von oben: ${t.point.y}`);
+});
+test("Q-49: Spuren verdecken keine Kugel, Teilchen nutzen die ganze Breite", () => {
+  R.stelle("schnittbild", 80); R.w.root.updateMatrixWorld(true); const x = ALLE.map((i) => teil(i).position.x - K.ZYL.x); for (const i of ALLE) assert.ok(kasten(R.w.parts[`spur${i}`]).max.z < teil(i).position.z, `Spur ${i}`);
+  assert.ok(x.filter((v) => v < -0.05).length >= 3 && x.filter((v) => v > 0.05).length >= 3, x.map((v) => v.toFixed(2)).join(" "));
+});
 test("Q-50: Figur zeigt auf den Versuch und schaut hin, beides und der Raum sind im Bild, wenig Luft oben", async () => {
   const X = await buehneVon("mikrotest/labor/shots.json"); assert.equal(X.ende, 360); const s = X.stand(60), { K: F, h } = s.figuren[0], j = X.M.gelenke(h), P = (p) => X.pix(p, 1, 1), B = (p) => P(X.M.imRaum(F.pos, F.k, s.auge, p, 0).toArray()), Z = K.ZYL;
   const kopf = B(j.kopf), rand = Math.abs(B([j.kopf[0] + 118, j.kopf[1]])[0] - kopf[0]), hand = B(j.rechts.h), links = P([Z.x - Z.r - Z.wand, 1.2, Z.z]), rechts = P([Z.x + 0.25, 1.7, Z.z]), oben = P([Z.x, 1.82, Z.z]);

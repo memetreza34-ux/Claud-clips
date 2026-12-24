@@ -57,9 +57,9 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-45 | Pokal-Render mit 16 zerstörten Bildern (wiederholte Browserkachel) | P1 | S | mittel | 12 | Messung + Sichtung | REVIEW_REQUIRED, Ursache unbewiesen |
 | Q-46 | Renderprüfung bestand auch, wenn die Prüfung gar nicht lief | P1 | S | niedrig | 12 | Code + Test | REVIEW_REQUIRED |
 | Q-47 | Renderprüfung nahm `BESTANDEN 2700` für 270 Bilder an | P2 | S | niedrig | 12 | Code + Test | VERIFIED (ChatGPT, Technik) |
-| Q-48 | Hinweisschild unscharf und über dem Gewicht | P1 | S | niedrig | 09 | Bild 260 | OPEN |
-| Q-49 | Gas im Querschnitt wirkt wie ein fester Block, Richtung fehlt | P1 | S | mittel | 09 | Bild 260 | OPEN |
-| Q-50 | Labor-Totale ohne Handlung, Figur steif | P2 | S | niedrig | 09 | Bild 60 | OPEN |
+| Q-48 | Hinweisschild unscharf und über dem Gewicht | P1 | S | niedrig | 09 | Bild 260 V2 + Test | REVIEW_REQUIRED |
+| Q-49 | Gas im Querschnitt wirkt wie ein fester Block, Richtung fehlt | P1 | S | mittel | 09 | Bild 260 V2 + Test | IN_PROGRESS (Pfeil in V2 nur Umriss, im Code behoben, nicht gesehen) |
+| Q-50 | Labor-Totale ohne Handlung, Figur steif | P2 | S | niedrig | 09 | Bild 60 V2 + Test | REVIEW_REQUIRED |
 
 ## Details
 
@@ -223,7 +223,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 ### Q-23 Set-Bibliothek
 - **Ort:** `src/sets/`, `scripts/blender/sets/`
 - **Ursache:** 5 Orte, alle Innenräume oder technisch. `make_clip.py look` und die Belichtung wurden an Blender-Bildern abgestimmt, der Standard ist aber three.js. Die Wal-Orte sind nicht aufgenommen.
-- **Stand 09 + 10b:** Labor mit Look neu gebaut, Baukasten in `src/lib/raumbild.ts`. Zwei Bilder bewertet, siehe [Plan](PHASE_09_10B_PLAN.md) Abschnitt 8.
+- **Stand 09 + 10b:** Labor mit Look neu gebaut, Baukasten in `src/lib/raumbild.ts`. Zwei Bilder bewertet, siehe [Plan](PHASE_09_10B_PLAN.md) Abschnitt 8, V2 in Abschnitt 9.
 - **Lösung:** Wal-Orte (Strand, Büro, Tafel, Straße) nach und nach als `PlaceDef` übernehmen, Look-Prüfung auf three.js-Standbilder umstellen.
 
 ### Q-24 Satzmelodie
@@ -371,4 +371,4 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 
 ### Q-48 bis Q-50 Befunde aus den Laborbildern
 - **Ort:** `src/sets/labor_neu.ts`, `src/lib/raumbild.ts`, `mikrotest/labor/shots.json`
-- **Ursache und Vorschlag:** [Plan](PHASE_09_10B_PLAN.md) Abschnitt 8. Noch nicht geändert, wartet auf die Gegenprüfung.
+- **Ursache und Vorschlag:** [Plan](PHASE_09_10B_PLAN.md) Abschnitt 8, Umsetzung und V2-Bilder in Abschnitt 9. Wartet auf die Gegenprüfung.
