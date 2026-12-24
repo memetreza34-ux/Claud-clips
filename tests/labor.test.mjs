@@ -9,7 +9,7 @@ import { buehneVon } from "../scripts/bewegungsbogen.mjs";
 const NEU = ["ueberblick", "gesicht", "schnittbild", "vergleich"], VOR = "5137040"; // Stand vor dem Umbau
 const effekte = { schnittbild: { schnitt: "", druck: "" }, vergleich: { vergleich: "" } };
 const R = await raum("labor", NEU, { effekte }), { THREE } = R, N = R.netze();
-const K = await laden(`export { ZYL, GLAESER, LABOR_SONNE, LABOR_DACH, LABOR_FENSTER } from "./src/sets/labor_neu.ts"; export * as B from "./src/lib/raumbild.ts";`);
+const K = await laden(`export { ZYL, STANGE, GLAESER, LABOR_SONNE, LABOR_DACH, LABOR_FENSTER } from "./src/sets/labor_neu.ts"; export * as B from "./src/lib/raumbild.ts";`);
 const dir = new THREE.Vector3(...K.LABOR_SONNE).normalize(), sonnig = (p) => R.besonnt(new THREE.Vector3(...p), dir, N);
 const im = (n, p, rand = 0.04) => { const [x, y, z] = R.pixel(R.kamera(n), p); return z < 1 && x > rand && x < 1 - rand && y > rand && y < 1 - rand; };
 /** Kisten aller Netze, für Abstände und Überschneidungen */
@@ -57,6 +57,22 @@ test("Schnittbild: Kolben und Gas erst nach dem Aufschneiden sichtbar, Punkt des
   for (const f of [0, 90]) { R.stelle("schnittbild", f); const P = kasten(R.w.parts.piston); assert.ok(P.min.y >= Z.y0); assert.ok(im("schnittbild", [Z.x, P.max.y, Z.z], 0.02), `Gewicht bei ${f}`); assert.ok(Math.abs(kasten(R.w.parts.gas).max.y - P.min.y) < 1e-6, "Gas endet am Kolben"); }
   const m = R.w.boards.hinweis.canvas.mesh, { width: b, height: h } = m.geometry.parameters, k = R.kamera("schnittbild"), punkt = m.localToWorld(new THREE.Vector3((0.72 - 0.5) * b, (0.5 - 0.965) * h, 0)), [x, y] = R.pixel(k, punkt.toArray());
   assert.equal(R.durch(k, x, y, R.netze()).object, R.w.parts.gas); for (const [u, v] of [[-0.5, 0.5], [0.5, 0.5], [-0.5, -0.5]]) assert.ok(im("schnittbild", m.localToWorld(new THREE.Vector3(u * b, v * h, 0)).toArray(), 0.02), "Schild im Bild");
+});
+/** alle Ecken fester Netze im Zylinder: Ort und Normale relativ zur Achse */
+const ecken = (liste, ok) => { const l = [], p = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3(); for (const o of liste) { const P = o.geometry.attributes.position, Q = o.geometry.attributes.normal; nm.getNormalMatrix(o.matrixWorld); for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld); const e = { x: p.x - K.ZYL.x, y: p.y, z: p.z - K.ZYL.z }; e.r = Math.hypot(e.x, e.z); if (ok(e)) { n.fromBufferAttribute(Q, i).applyMatrix3(nm).normalize(); l.push({ ...e, n: n.clone() }); } } } return l; };
+test("Zylinderinnenwand: jede Normale zeigt zur Achse, die Außenwand nach außen, Dreiecke passend gedreht", () => {
+  const Z = K.ZYL, fest = N.filter((o) => R.sichtbar(o) && !o.material.transparent && o.parent === R.w.root), wand = (r) => ecken(fest, (e) => Math.abs(e.r - r) < 1e-4 && e.z < 1e-4 && (Math.abs(e.y - Z.y0) < 1e-4 || Math.abs(e.y - Z.y1) < 1e-4)).filter((e) => Math.abs(e.n.y) < 0.01 && Math.abs(Math.hypot(e.x * e.n.x, e.z * e.n.z)) > 0 && Math.abs(Math.abs(e.x * e.n.z - e.z * e.n.x)) < 1e-3);
+  const innen = wand(Z.r), aussen = wand(Z.r + Z.wand); assert.ok(innen.length >= 48 && aussen.length >= 48, `${innen.length}/${aussen.length}`);
+  for (const e of innen) assert.ok((e.x * e.n.x + e.z * e.n.z) / e.r < -0.999, JSON.stringify(e)); for (const e of aussen) assert.ok((e.x * e.n.x + e.z * e.n.z) / e.r > 0.999);
+  // von der Achse aus: einseitige Dreiecke sind nur sichtbar, wenn sie nach innen gedreht sind
+  for (const w of [100, 140, 180, 220, 260]) { const d = new THREE.Vector3(Math.sin((w * Math.PI) / 180), 0, Math.cos((w * Math.PI) / 180)), t = R.treffer(new THREE.Vector3(Z.x, 1.47, Z.z), d, fest)[0]; assert.ok(t && Math.abs(t.distance - Z.r) < 0.003, `${w}°: ${t?.distance}`); }
+});
+test("Deckel: Stange geht durch ein Loch mit Führung, im ganzen Hub ohne Berührung", () => {
+  const Z = K.ZYL, S = K.STANGE; assert.ok(S.r < S.r + S.spiel && S.r + S.spiel < S.loch);
+  for (const f of [0, 20, 90]) { R.stelle("schnittbild", f); const n = R.netze(), kolben = (o) => { for (let p = o; p; p = p.parent) if (p === R.w.parts.piston) return true; return false; }, hub = kasten(R.w.parts.piston), andere = n.filter((o) => R.sichtbar(o) && !o.material.transparent && !kolben(o));
+    assert.equal(ecken(andere, (e) => e.y > Z.y1 - 1e-4 && e.y < Z.y1 + 0.2 && e.r < S.r + S.spiel - 1e-4).length, 0, "etwas steckt in der Stange");
+    assert.ok(hub.min.y + 0.07 < Z.y1 && hub.max.y - 0.07 > Z.y1 + 0.05, `Kolben oder Gewicht stößt am Deckel an, Bild ${f}`);
+    for (let w = 95; w < 270; w += 25) { const t = R.treffer(new THREE.Vector3(Z.x, Z.y1 + 0.02, Z.z), new THREE.Vector3(Math.sin((w * Math.PI) / 180), 0, Math.cos((w * Math.PI) / 180)), andere)[0]; assert.ok(t && Math.abs(t.distance - S.r - S.spiel) < 0.002, `Führung bei ${w}°: ${t?.distance}`); } }
 });
 test("Vergleich: gleiche Gläser, gleicher Anfang, am Ende nur andere Füllhöhe, beide ganz im Bild", () => {
   const h = (f) => { R.stelle("vergleich", f); return [0, 1].map((i) => kasten(R.w.parts[`fluessig${i}`]).getSize(new THREE.Vector3())); }, G = K.GLAESER;

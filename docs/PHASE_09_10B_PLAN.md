@@ -1,6 +1,6 @@
 # Phase 09 + 10b: Labor als Probeort (2026-12-24, REVIEW_REQUIRED)
 
-**Stand:** Code und Rechnung fertig. **Kein Bild gerendert, das Aussehen ist nicht geprüft.** Ob es besser aussieht, zeigen erst die Bilder aus Abschnitt 5.
+**Stand:** Zwei freigegebene Bilder (60 und 260) sind gerendert, Bewertung in Abschnitt 8. Bilder 150 und 340 sind nicht freigegeben. Abschnitte 1 bis 7 beschreiben den Stand vor dem Render.
 
 ## 1. Vergleich der vorhandenen Bilder
 
@@ -83,3 +83,28 @@ Plan: `mikrotest/labor/shots.json`, 1080 × 1920, eigener Mac, kein Ton, kein Vi
 3. Startfehler, Abbruch und Rückgabewert sind Fehler, wie in `renderpruefung.mjs`.
 4. Erst bestandene Dateien bekommen den endgültigen Namen.
 5. Speicher: Bilder nacheinander lesen, nie das ganze Video laden. Vorher an einem langen vorhandenen Video messen.
+
+## 8. Ergebnis der zwei Standbilder (2026-12-24, REVIEW_REQUIRED)
+
+[Bild 60](../mikrotest/labor/bild_60.jpg) und [Bild 260](../mikrotest/labor/bild_260.jpg), je 1080 × 1920, je einmal gerendert. Verglichen mit einem Bild aus dem Kaffeevideo, den Wal-Bögen und den Rick-Bögen. Eigene Eindrücke, keine Messung.
+
+**Vorher korrigiert (Hinweise von ChatGPT, beide berechtigt):** Die Normalen der Innenwand zeigten seitlich nach außen. Der Deckel hatte kein Loch. Jetzt zeigt jede Normale zur Achse, die Stange läuft durch eine Messingführung. Zwei Regressionstests; der Normalentest schlägt mit dem alten Fehler an.
+
+| | Bild 60, Totale | Bild 260, Querschnitt |
+|---|---|---|
+| Raumtiefe | **gut:** Kolben vorn, Figur, Prüfstand, Wand sind klar getrennt | **gut:** Zylinder scharf, Raum weich dahinter |
+| Licht | **gut:** Dachfenster und Lichtfleck gehören sichtbar zusammen. Bodenflecken links wirken zerrissen | **gut:** Fensterschatten auf Wand und Tisch |
+| Material | Glas und Fliesen gut, Prüfstand ist ein unklarer Stapel Platten | Schraffur, Messing und Holz gut. Gas sieht aus wie ein fester oranger Block |
+| Figur | passt zur Welt, steht aber steif und schaut müde. Kein erkennbarer eigener Schatten im Raum | keine Figur, keine Hand |
+| Verständlichkeit | „Labor“ sofort klar, aber es passiert nichts | Schnitt sofort klar. **„Heißes Gas hebt den Kolben“ nicht:** Schild unscharf, keine Richtung sichtbar |
+
+**Gegen Kaffeevideo und Wal:** Licht und Tiefe sind auf dem Niveau der Küche, die Glanzkanten besser. Die Küche ist wärmer, und dort erzählt die Figur etwas. **Gegen Rick:** Der Raum trägt, die Erzählung noch nicht. Bei Rick hat fast jedes Bild eine Handlung und kräftigere Farbe.
+
+**Fehler, noch nicht behoben:**
+
+1. Q-48: Schild `hinweis` ist unscharf und liegt über dem Gewicht. Es schreibt keine Tiefe, die Unschärfe nimmt deshalb die Wand dahinter. Mein Test prüfte nur, ob es im Bild liegt.
+2. Q-49: Gas ist nicht als heißes Gas lesbar. Vorschlag: durchscheinend mit wenigen Teilchen, die mit dem Druck schneller werden, dazu ein Pfeil nach oben. Der Punkt des Schilds muss in die Mitte des Gases.
+3. Q-50: Totale ohne Handlung. Vorschlag: Figur am Schauzylinder, Blick und Hand dorthin, wache Miene. Vorhandene Haltungen reichen.
+4. Kleiner: zerrissene Lichtreste am Boden, Zacken im Schatten an der Kolbenstange, Prüfstand ohne erkennbaren Zweck.
+
+**Urteil:** Raum, Licht und Material sind eine brauchbare Grundlage. Als Erklärbild ist Bild 260 noch **nicht bestanden**.

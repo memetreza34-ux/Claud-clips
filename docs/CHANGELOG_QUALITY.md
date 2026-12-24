@@ -1,5 +1,12 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 09 + 10b: zwei Laborbilder (2026-12-24, REVIEW_REQUIRED)
+
+- Normalen der Zylinderinnenwand und Loch im Deckel korrigiert, zwei Regressionstests
+- Bild 60 und 260 gerendert: Raum, Licht und Material tragen, das Erklärbild noch nicht (Q-48 bis Q-50)
+- Q-47 VERIFIED durch ChatGPT
+- `npm test`: 312 bestanden, 0 fehlgeschlagen, 1 übersprungen
+
 ## Phase 09 + 10b: Labor (2026-12-24, REVIEW_REQUIRED, kein Bild gerendert)
 
 - Labor mit Look neu: drei Raumebenen, Licht durch Dachfenster, Kontaktschatten, unterscheidbare Materialien, vier Winkel, Querschnitt und Vergleich

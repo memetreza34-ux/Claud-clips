@@ -20,6 +20,8 @@ export const LABOR_FENSTER: Dachfenster[] = [
 ];
 /** Schauzylinder auf der vorderen Werkbank: Mitte, Innenradius, Wand, Boden und Deckel innen, Hub des Kolbens */
 export const ZYL = { x: 1.85, z: 0.22, r: 0.15, wand: 0.035, y0: 1.0, y1: 1.5, tief: 1.17, hoch: 1.36 };
+/** Kolbenstange, Loch im Deckel, Messingführung dazwischen */
+export const STANGE = { r: 0.028, loch: 0.05, spiel: 0.003 };
 /** Vergleich auf der hinteren Werkbank: zwei gleiche Gläser, Füllhöhe vorher und nachher */
 export const GLAESER = { x: [1.6, 2.0] as [number, number], z: -1.98, r: 0.12, hoch: 0.52, y: 0.95, start: 0.18, ziel: 0.44 };
 
@@ -103,16 +105,19 @@ export const baueLabor = (w: PlaceWorld, T: Tafeln) => {
   });
 
   // Schauzylinder: Rückhälfte steht, Vorderhälfte ist die Abdeckung (Effekt "schnitt" nimmt sie weg), Schnittkanten in Warnfarbe
-  const Z = ZYL, a = Z.r + Z.wand, h = Z.y1 - Z.y0, halb = (vorn: boolean, r: number, innen: boolean) => { const g = new THREE.CylinderGeometry(r, r, h, 24, 1, true, vorn ? -Math.PI / 2 : Math.PI / 2, Math.PI); if (innen) { g.scale(-1, 1, 1); const n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, n.getX(i), n.getY(i), -n.getZ(i)); } return g.translate(Z.x, Z.y0 + h / 2, Z.z); };
+  const Z = ZYL, a = Z.r + Z.wand, h = Z.y1 - Z.y0, halb = (vorn: boolean, r: number, innen: boolean) => { const g = new THREE.CylinderGeometry(r, r, h, 24, 1, true, vorn ? -Math.PI / 2 : Math.PI / 2, Math.PI); if (innen) { g.scale(-1, 1, 1); const n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i)); } /* scale spiegelt die Normalen mit, danach zeigen sie noch nach außen */ return g.translate(Z.x, Z.y0 + h / 2, Z.z); };
   kiste(M.gummi, [Z.x - 0.24, 0.91, Z.z - 0.22], [Z.x + 0.24, 0.94, Z.z + 0.22]); rund(M.petrol, a + 0.025, 0.06, Z.x, 0.94, Z.z);
   fx.add(halb(false, a, false), M.petrol); fx.add(halb(false, Z.r, true), M.weiss);
   for (const s of [-1, 1]) fx.add(boxGeo(V(Z.x + (s < 0 ? -a : Z.r), Z.y0, Z.z - 0.004), V(Z.x + (s < 0 ? -Z.r : a), Z.y1, Z.z + 0.002), 0.06, true), schnittflaeche()); // Muster in echter Größe, sonst verzerrt
-  // Deckel nur hinten, sonst verdeckte er den Kolben von oben
-  fx.add(new THREE.CylinderGeometry(a + 0.02, a + 0.02, 0.04, 24, 1, false, Math.PI / 2, Math.PI).translate(Z.x, Z.y1 + 0.02, Z.z), M.petrol);
-  const huelle = new THREE.Group(), hb = new Batch(); hb.add(halb(true, a, false), M.petrol); hb.add(new THREE.CylinderGeometry(a + 0.02, a + 0.02, 0.04, 24, 1, false, -Math.PI / 2, Math.PI).translate(Z.x, Z.y1 + 0.02, Z.z), M.petrol);
+  // Deckel und Führung als halbe Ringe, damit die Stange wirklich hindurchgeht
+  const halbring = (vorn: boolean, innen: number, aussen: number, dick: number) => { const s = new THREE.Shape(); s.absarc(0, 0, aussen, 0, Math.PI, false); s.absarc(0, 0, innen, Math.PI, 0, true); s.closePath();
+    const g = new THREE.ExtrudeGeometry(s, { depth: dick, bevelEnabled: false, curveSegments: 24 }).rotateX(-Math.PI / 2); if (vorn) g.rotateY(Math.PI); return g.translate(Z.x, Z.y1, Z.z); };
+  const deckel = (b: Batch, vorn: boolean) => { b.add(halbring(vorn, STANGE.loch, a + 0.02, 0.04), M.petrol); b.add(halbring(vorn, STANGE.r + STANGE.spiel, STANGE.loch, 0.05), M.messing); };
+  deckel(fx, false);
+  const huelle = new THREE.Group(), hb = new Batch(); hb.add(halb(true, a, false), M.petrol); deckel(hb, true);
   hb.add(new THREE.TorusGeometry(a + 0.004, 0.012, 8, 24, Math.PI).rotateX(Math.PI / 2).translate(Z.x, Z.y0 + h * 0.5, Z.z), M.messing); hb.build(huelle); root.add(huelle); w.parts.huelle = huelle;
   const gas = new THREE.Mesh(new THREE.CylinderGeometry(Z.r - 0.004, Z.r - 0.004, 1, 28).translate(0, 0.5, 0), lam("lnGas", () => ({ color: "#f0803c" }))); gas.position.set(Z.x, Z.y0, Z.z); gas.receiveShadow = true; root.add(gas); w.parts.gas = gas;
-  const kolben = new THREE.Group(), kb = new Batch(); rund(M.chrom, Z.r - 0.003, 0.07, 0, 0, 0, kb); rund(M.gummi, Z.r, 0.014, 0, 0.028, 0, kb); rund(M.chrom, 0.028, 0.3, 0, 0.07, 0, kb); rund(M.orange, 0.09, 0.07, 0, 0.37, 0, kb); kb.build(kolben); kolben.position.set(Z.x, Z.tief, Z.z); root.add(kolben); w.parts.piston = kolben;
+  const kolben = new THREE.Group(), kb = new Batch(); rund(M.chrom, Z.r - 0.003, 0.07, 0, 0, 0, kb); rund(M.gummi, Z.r, 0.014, 0, 0.028, 0, kb); rund(M.chrom, STANGE.r, 0.32, 0, 0.07, 0, kb); rund(M.orange, 0.09, 0.07, 0, 0.39, 0, kb); kb.build(kolben); kolben.position.set(Z.x, Z.tief, Z.z); root.add(kolben); w.parts.piston = kolben;
   // Schild links am Zylinder, der Punkt sitzt im Gas
   w.board("hinweis", new LiveCanvas(root, 340, 780, 0.34, 0.78, [Z.x - 0.12, 1.45, Z.z + 0.24]), "", zeichneHinweis([0.72, 0.965]), true); w.boards.hinweis.canvas.mesh.renderOrder = 6;
 
