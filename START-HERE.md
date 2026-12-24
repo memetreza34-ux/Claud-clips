@@ -1,5 +1,15 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
+## Stand am 24.12.2026 · Phase 09 + 10b Code geprüft · Sichtprobe ausstehend
+
+Arbeitsbranch `feat/look-licht-10a`, Commit `2394bd2005e61219855251f8b94a661bbc4397a6` (16 Dateien). Plan docs/PHASE_09_10B_PLAN.md, raumbild.ts, labor_neu.ts, labor.ts, place.ts, raumprobe.mjs, tests/labor.test.mjs und Renderprüfung gesichtet. Ansatz angenommen: neues Labor nur mit Look, feste Sonnenrichtung im Raum, Materialbaukasten, drei Tiefenebenen, neue Winkel und Erklärungselemente. Claude meldet 310 Tests bestanden/1 übersprungen; Vollsuite und Labor-Tests hier nicht unabhängig gelaufen. Keine Bilder vorhanden, Shader/Licht/Wirkung noch nicht abgenommen.
+
+**Q-47:** Exakte Ergebniszeile in scripts/renderpruefung.mjs. Originale fünf Node-Regressionstests mit Python/numpy/ffmpeg unabhängig ausgeführt: 5/5, kein Skip. Q-47 technisch VERIFIED. Produktionsintegration weiter 17/18b.
+
+**Zwei kleine technische Hinweise vor Sichtprobe:** labor_neu.ts, halb(): Nach negativer x-Skalierung müssen alle Normalen invertiert werden, nicht nur z; sonst zeigen x-Komponenten der Innenwand noch nach außen (analytischer Codebefund). Robuster: Innenwand mit korrekter Dreieckswindung und radial nach innen gerichteten Normalen, Test radialer Skalarprodukte. Zylinderdeckel besteht aus massiver Halbscheibe (y=1.50–1.54), Kolbenstange (r=0.028) durchdringt sie laut Koordinaten; mittige Öffnung/Führung vor Bild 3 prüfen und bei Bedarf korrigieren. Keine aufwendige Physiksimulation: Schnitt ist schematisch; einzelnes Standbild beweist keine kausale Bewegung. 
+
+**Empfehlung zur nächsten Freigabe:** Arman kann Bild 1 (Frame 60, ueberblick) und Bild 3 (Frame 260, schnittbild) einzeln freigeben. Vorher minimal o.g. Geometrie korrigieren und Tests; keine weiteren Bilder, kein Ton, keine Videos. Bereits vorhandenes Vergleichsbild aus gertie_final.mp4 verwenden; keine alten Dateien überschreiben. Bild 1 beurteilt Tiefe, Licht und Figurenintegration, Bild 3 Lesbarkeit und Material. Erst nach Sichturteil ggf. Bild 2 und 4 einzeln. Keine neuen Orte, kein Stilwechsel und keine weitere Phase. Produktionssperre aktiv; rattenwal, room.ts und vendor schützen.
+
 ## Stand am 24.12.2026 · Phase 12 G2 gegengeprüft · Arbeitsgrundlage angenommen, 09+10b empfohlen
 
 Arbeitsbranch `feat/look-licht-10a`, Commit `5137040e2114a050765b3f5f2e85bd5e5640b769` (16 Dateien). ChatGPT sichtete die Bildtafel `mikrotest/pokal/bilder_2.jpg` (12 Stichproben): variablere Mimik, Pokalhandlung und Schlussblick verständlich, Pult am Rand, Bühnenlicht sehr grell/flach, Halbtotalen dominieren. Zweites MP4 nicht vorliegend, daher Bewegung, Ton und 0/270 Kachelfehler nicht unabhängig geprüft; Claude meldet 0/270, 59 s Render mit concurrency=1, 295 Tests bestanden/1 übersprungen. Ursache von Q-45 weiterhin unbewiesen. Keine dritte Pokalrunde empfohlen.
