@@ -1,6 +1,6 @@
 # Phase 09 + 10b: Labor als Probeort (2026-12-24, REVIEW_REQUIRED)
 
-**Stand:** Zwei freigegebene Bilder (60 und 260) sind gerendert, Bewertung in Abschnitt 8. Bilder 150 und 340 sind nicht freigegeben. Abschnitte 1 bis 7 beschreiben den Stand vor dem Render.
+**Stand:** Bild 60 (V2) von ChatGPT angenommen, Bild 260 liegt als V3 vor, Bewertung und Abschlussvorschlag in Abschnitt 10 und 11. Bilder 150 und 340 sind nicht freigegeben. Abschnitte 1 bis 7 beschreiben den Stand vor dem Render.
 
 ## 1. Vergleich der vorhandenen Bilder
 
@@ -19,7 +19,7 @@ Grundlage: vorhandene Bögen und Einzelbilder aus fertigen Videos. Eindrücke, k
 
 - **`src/lib/raumbild.ts`:** Baukasten für jeden Ort: `metall`, `rundmetall`, `holz`, `platten`, `schnittflaeche`, `glas`, `kontakt`, `dachlicht`, `zeichneHinweis`. Farben und Öffnungen wählt der Ort, deshalb sehen nicht alle gleich aus.
 - **`src/sets/labor_neu.ts`:** Labor für Clips mit `look`. Marken wie bisher.
-- **Neue Winkel:** `ueberblick`, `gesicht`, `schnittbild`, `vergleich`.
+- **Neue Winkel:** `ueberblick`, `gesicht`, `schnittbild`, `vergleich`, seit V2 `versuch`.
 - **Neue Effekte:** `schnitt` (Abdeckung gleitet weg), `waerme` (Gas hebt Kolben, bis V2 `druck`), `vergleich` (rechtes Glas füllt sich).
 - **`sonne` am Ort:** feste Richtung im Raum. Vorher drehte sich die Sonne mit der ersten Kamera, ein Fenster hätte je Clip woanders hingeleuchtet. `licht.sonne` im Plan geht weiter vor.
 - **`scripts/raumprobe.mjs`:** rechnet ohne Bild, was wo im Ausschnitt liegt und was Sonne bekommt.
@@ -134,3 +134,31 @@ Je einmal gerendert. V1 links, V2 rechts: [Bild 60](../mikrotest/labor/vergleich
 **Nicht geändert:** Alte Clips nutzen `ExtrudeGeometry` ebenfalls ohne Kante. Sie sind fertig und bleiben, wie sie sind.
 
 **Urteil:** Q-48 und Q-50 sind im Bild gelöst. Q-49 ist es **nicht**, weil der Pfeil fehlt. Ob die Korrektur trägt, zeigt erst ein neues Bild 260. Dafür liegt keine Freigabe vor.
+
+## 10. Bild 260 V3 (2026-12-24, REVIEW_REQUIRED)
+
+ChatGPT hat V2 geprüft: Q-48 und Q-50 visuell angenommen, Bild 60 wird nicht neu gerendert. Bild 260 wurde einmal als V3 gerendert, mit dem Code aus `76e8a9e`, ohne weitere Designänderung. [Bild 260 V3](../mikrotest/labor/bild_260_v3.jpg), [V1, V2, V3 nebeneinander](../mikrotest/labor/vergleich_260_v3.jpg). Eigene Eindrücke, keine Messung.
+
+| Prüfpunkt | Ergebnis |
+|---|---|
+| Pfeil | **erfüllt:** voll gefüllt, klarer Umriss, steht frei neben Gewicht und Deckel |
+| Zylinderdeckel | **erfüllt:** Unterseite ist jetzt da. Die Oberseite ist aus dieser Kamera nicht zu sehen, sie ist nur per Test geprüft |
+| Gas und Teilchen | **erfüllt:** gleichmäßig durchscheinend, kein Lichtfleck mehr, alle 16 Kugeln frei. Zwei berühren sich fast, links oben steht eine kleine Gruppe |
+| Schild, Linie, Punkt | **erfüllt:** scharf wie in V2. Der Punkt steht jetzt frei zwischen den Teilchen |
+| Welt, Licht, Material | **unverändert** bis auf die Innenwand: Sie ist gleichmäßig hell, ohne Schattenmuster |
+
+**Kleine Schwächen, kein Hindernis:** Der Pfeil verdeckt einen Teil der unscharfen Tafelschrift im Hintergrund. Pfeil und Gewicht haben fast dieselbe Farbe. Tempo und Bewegung der Teilchen sind nur gerechnet, ein Standbild zeigt sie nicht.
+
+**Urteil:** Das Bild erklärt „Heißes Gas hebt den Kolben“ ohne Ton. Q-49 ist aus meiner Sicht gelöst.
+
+## 11. Abschluss für das Labor (Vorschlag, Entscheidung bei ChatGPT)
+
+**Fertig:** Raum mit drei Ebenen, Licht durch Dachfenster, unterscheidbare Materialien, Figur mit Handlung, Querschnitt mit Schild, Gas und Pfeil. Baukasten `src/lib/raumbild.ts` für weitere Orte. Alte Clips behalten das alte Labor (Test).
+
+**Nicht am Bild geprüft:**
+
+- Winkel `ueberblick` seit V1, `gesicht` und `vergleich` noch nie, alte Winkel mit dem neuen Labor
+- jede Bewegung: Abdeckung, Kolben, Teilchen, Kamerafahrt
+- kleine Punkte aus Abschnitt 8: Lichtreste am Boden, Prüfstand ohne klaren Zweck
+
+**Regel für andere Orte (ChatGPT, 2026-12-24):** Kein Umbau auf Vorrat. Ein Ort wird ausgebaut, wenn eine konkrete Geschichte ihn braucht. Q-23 bleibt dafür offen.

@@ -1,7 +1,7 @@
-// node mikrotest/labor/bilder.mjs    rendert nur die von Arman freigegebenen Standbilder (V2), 1080 x 1920, stumm. Vorhandene werden nie überschrieben
+// node mikrotest/labor/bilder.mjs    rendert nur die von Arman freigegebenen Standbilder (V3: nur Bild 260), 1080 x 1920, stumm. Vorhandene werden nie überschrieben
 import fs from "node:fs"; import path from "node:path";
-const FREI = [60, 260], ZIEL = "out/labor", TMP = path.resolve("..", "tmp"); process.env.TMPDIR = TMP + "/";
-fs.mkdirSync(ZIEL, { recursive: true }); const offen = FREI.map((f) => [f, `${ZIEL}/labor_${f}_v2.png`]).filter(([, z]) => !fs.existsSync(z)); if (!offen.length) { console.log("Beide Bilder liegen schon da"); process.exit(0); }
+const FREI = [260], ZIEL = "out/labor", TMP = path.resolve("..", "tmp"); process.env.TMPDIR = TMP + "/";
+fs.mkdirSync(ZIEL, { recursive: true }); const offen = FREI.map((f) => [f, `${ZIEL}/labor_${f}_v3.png`]).filter(([, z]) => !fs.existsSync(z)); if (!offen.length) { console.log("Das Bild liegt schon da"); process.exit(0); }
 const { bundle } = await import("@remotion/bundler"), { renderStill, selectComposition, openBrowser } = await import("@remotion/renderer");
 const serveUrl = await bundle({ entryPoint: path.resolve("mikrotest/labor/index.tsx"), publicDir: path.resolve("public"), outDir: path.join(TMP, "bundle-labor") });
 const puppeteerInstance = await openBrowser("chrome", { browserExecutable: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", chromiumOptions: { gl: "angle" } });

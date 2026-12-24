@@ -1,5 +1,12 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 09 + 10b: Bild 260 V3, Abschluss vorbereitet (2026-12-24, REVIEW_REQUIRED)
+
+- Bild 260 einmal als V3 gerendert: Pfeil gefüllt, Deckel geschlossen, Gas ohne Lichtfleck. V1 und V2 erhalten
+- Q-48 und Q-50 VERIFIED durch ChatGPT, Q-49 wartet auf die Gegenprüfung
+- Andere Orte werden nur ausgebaut, wenn eine Geschichte sie braucht
+- `npm test`: 317 bestanden, 0 fehlgeschlagen, 1 übersprungen
+
 ## Phase 09 + 10b: Laborbilder V2 (2026-12-24, REVIEW_REQUIRED)
 
 - Q-48: Schild scharf, verdeckt kein Bauteil, Punkt im Gas

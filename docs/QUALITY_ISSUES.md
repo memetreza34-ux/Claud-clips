@@ -32,7 +32,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-20 | 6 alte TypeScript-Fehler in `bridge` | P3 | S | niedrig | 18 | Messung | VERIFIED (18a) |
 | Q-21 | Render-Kern liegt im Clip-Ordner `pigeon` | P3 | M | mittel | 19 | Code | OPEN |
 | Q-22 | Keine automatischen Tests | P2 | M | niedrig | 18 | Messung | VERIFIED (18a) |
-| Q-23 | Bibliothek: Look auf Blender abgestimmt, wenige Orte | P2 | L | mittel | 09 | Code | IN_PROGRESS (Labor umgebaut, zwei Bilder) |
+| Q-23 | Bibliothek: Look auf Blender abgestimmt, wenige Orte | P2 | L | mittel | 09 | Code | IN_PROGRESS (Labor umgebaut, andere Orte nach Bedarf je Geschichte) |
 | Q-24 | Zeilen werden einzeln gesprochen, Satzmelodie beginnt immer neu | P2 | M | mittel | 14 | Code, Wirkung vermutet | REVIEW_REQUIRED (14a), Klang ungeprüft |
 | Q-25 | Falsche Aussage in `TUTORIAL_ANALYSE_2.md` | P3 | S | niedrig | 01 | Code | VERIFIED |
 | Q-26 | Widersprüchliche aktive Regeln | P1 | S | niedrig | 01 | Code | VERIFIED |
@@ -57,9 +57,9 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-45 | Pokal-Render mit 16 zerstörten Bildern (wiederholte Browserkachel) | P1 | S | mittel | 12 | Messung + Sichtung | REVIEW_REQUIRED, Ursache unbewiesen |
 | Q-46 | Renderprüfung bestand auch, wenn die Prüfung gar nicht lief | P1 | S | niedrig | 12 | Code + Test | REVIEW_REQUIRED |
 | Q-47 | Renderprüfung nahm `BESTANDEN 2700` für 270 Bilder an | P2 | S | niedrig | 12 | Code + Test | VERIFIED (ChatGPT, Technik) |
-| Q-48 | Hinweisschild unscharf und über dem Gewicht | P1 | S | niedrig | 09 | Bild 260 V2 + Test | REVIEW_REQUIRED |
-| Q-49 | Gas im Querschnitt wirkt wie ein fester Block, Richtung fehlt | P1 | S | mittel | 09 | Bild 260 V2 + Test | IN_PROGRESS (Pfeil in V2 nur Umriss, im Code behoben, nicht gesehen) |
-| Q-50 | Labor-Totale ohne Handlung, Figur steif | P2 | S | niedrig | 09 | Bild 60 V2 + Test | REVIEW_REQUIRED |
+| Q-48 | Hinweisschild unscharf und über dem Gewicht | P1 | S | niedrig | 09 | Bild 260 V2 + Test | VERIFIED (ChatGPT, Bild) |
+| Q-49 | Gas im Querschnitt wirkt wie ein fester Block, Richtung fehlt | P1 | S | mittel | 09 | Bild 260 V3 + Test | REVIEW_REQUIRED |
+| Q-50 | Labor-Totale ohne Handlung, Figur steif | P2 | S | niedrig | 09 | Bild 60 V2 + Test | VERIFIED (ChatGPT, Bild) |
 
 ## Details
 
@@ -223,7 +223,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 ### Q-23 Set-Bibliothek
 - **Ort:** `src/sets/`, `scripts/blender/sets/`
 - **Ursache:** 5 Orte, alle Innenräume oder technisch. `make_clip.py look` und die Belichtung wurden an Blender-Bildern abgestimmt, der Standard ist aber three.js. Die Wal-Orte sind nicht aufgenommen.
-- **Stand 09 + 10b:** Labor mit Look neu gebaut, Baukasten in `src/lib/raumbild.ts`. Zwei Bilder bewertet, siehe [Plan](PHASE_09_10B_PLAN.md) Abschnitt 8, V2 in Abschnitt 9.
+- **Stand 09 + 10b:** Labor mit Look neu gebaut, Baukasten in `src/lib/raumbild.ts`. Zwei Bilder bewertet, siehe [Plan](PHASE_09_10B_PLAN.md) Abschnitt 8, V2 und V3 in Abschnitt 9 und 10. Andere Orte nur, wenn eine Geschichte sie braucht.
 - **Lösung:** Wal-Orte (Strand, Büro, Tafel, Straße) nach und nach als `PlaceDef` übernehmen, Look-Prüfung auf three.js-Standbilder umstellen.
 
 ### Q-24 Satzmelodie
@@ -371,4 +371,4 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 
 ### Q-48 bis Q-50 Befunde aus den Laborbildern
 - **Ort:** `src/sets/labor_neu.ts`, `src/lib/raumbild.ts`, `mikrotest/labor/shots.json`
-- **Ursache und Vorschlag:** [Plan](PHASE_09_10B_PLAN.md) Abschnitt 8, Umsetzung und V2-Bilder in Abschnitt 9. Wartet auf die Gegenprüfung.
+- **Ursache und Vorschlag:** [Plan](PHASE_09_10B_PLAN.md) Abschnitt 8, Umsetzung und V2 in Abschnitt 9, V3 in Abschnitt 10. Q-48 und Q-50 angenommen, Q-49 wartet auf die Gegenprüfung.
