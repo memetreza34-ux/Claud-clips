@@ -90,10 +90,12 @@ const ausbau = (w: PlaceWorld) => {
   }
   // Publikum von hinten, tiefer als die Bühne
   const haar = ["#4a3346", "#7a4a34", "#5a4a6a", "#b08a5a", "#3f3a55"].map((c, i) => F(`Haar${i}`, c)), jacke = ["#4d6f8a", "#8a5068", "#5f7f6a", "#6a5a8a", "#a8784e"].map((c, i) => F(`Jacke${i}`, c)), haut = F("Haut", "#eac3a2");
+  const leute = new THREE.Group(); root.add(leute); w.parts.publikum = leute;
   for (const [z, x0] of [[0.18, -2.3], [0.78, -2.02]]) for (let i = 0; i < 9; i++) {
     const x = x0 + i * 0.56 + 0.04 * Math.sin(i * 2.3), k = (i * 3 + (z > 0.5 ? 2 : 0)) % 5, h = (z > 0.5 ? 0.4 : 0.32) + 0.05 * Math.sin(i * 1.9 + z * 5);
-    for (const q of [-1, 1]) fx.add(new THREE.SphereGeometry(0.042, 10, 8).scale(0.7, 1, 0.6).translate(x + q * 0.185, h, z), haut);
-    fx.add(new THREE.SphereGeometry(0.19, 22, 16).scale(1, 0.98, 0.95).translate(x, h + 0.01, z), haar[k]); fx.add(new THREE.SphereGeometry(0.24, 18, 10).scale(1.05, 0.7, 0.7).translate(x, h - 0.26, z), jacke[(k + i) % 5]);
+    const kopf = new Batch(), K = new THREE.Group(); K.position.set(x, h, z); leute.add(K);
+    for (const q of [-1, 1]) kopf.add(new THREE.SphereGeometry(0.042, 10, 8).scale(0.7, 1, 0.6).translate(q * 0.185, 0, 0), haut);
+    kopf.add(new THREE.SphereGeometry(0.19, 22, 16).scale(1, 0.98, 0.95).translate(0, 0.01, 0), haar[k]); kopf.build(K); fx.add(new THREE.SphereGeometry(0.24, 18, 10).scale(1.05, 0.7, 0.7).translate(x, h - 0.26, z), jacke[(k + i) % 5]);
   }
   const schild = new LiveCanvas(root, 768, 160, 1.86, 0.3875, [0.1, 2.86, -2.86]); schild.mesh.renderOrder = 3; w.board("banner", schild, "PREISVERLEIHUNG", drawSchild);
   addLamp(root, [0.1, 2.7, -1.2], { power: 1.6, reach: 4.5, bulb: 0, halo: 0, color: "#fff0c8" });
@@ -178,8 +180,13 @@ export const buehne: PlaceDef = {
     saal_links: { x: -1.4, z: 0.75, scale: 0.95, note: "in der ersten Reihe links, sitzend (mode sit, Winkel saal)" },
     saal_rechts: { x: 1.3, z: 0.75, scale: 0.95, note: "in der ersten Reihe rechts, sitzend (mode sit, Winkel saal)" },
   },
-  effects: { flieger: "Papierflieger segeln auf die Bühne (Winkel saal, pult)" },
+  effects: { flieger: "Papierflieger segeln auf die Bühne (Winkel saal, pult)", publikum: "das Publikum zuckt einmal zusammen und steckt dann kurz die Köpfe zusammen (nur Clips mit Look)" },
   tick: (w, id, f) => {
+    const ab = w.effectAt(id, "publikum");
+    w.parts.publikum?.children.forEach((k, i) => { // jeder etwas später als der Nachbar, zu zweit zueinander
+      const t = ab === null ? -1 : f - ab - ((i * 5) % 4), y0 = (k.userData.y ??= k.position.y) as number, sprung = t > 0 && t < 9 ? Math.sin((t / 9) * Math.PI) : 0, u = Math.min(1, Math.max(0, (t - 12) / 10)) * Math.min(1, Math.max(0, (52 - t) / 14)), neig = u * u * (3 - 2 * u);
+      k.position.y = y0 + 0.045 * sprung; k.rotation.set(0, 0, (i % 2 ? 1 : -1) * 0.2 * neig);
+    });
     const g = w.parts.planes, at = w.effectAt(id, "flieger");
     g.visible = at !== null && f >= at;
     if (!g.visible || at === null) return;

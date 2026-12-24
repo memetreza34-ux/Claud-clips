@@ -17,9 +17,9 @@
     "steht": {"ab": {"nach": "senkt", "plus": 24}, "treffer": true},
     "auf": {"ab": {"nach": "steht", "plus": 6}},
     "zeigt": {"ab": {"bild": 200}},
-    "sieht_pokal": {"ab": {"bild": 216}},
-    "sieht_pult": {"ab": {"bild": 228}},
-    "zu_uns": {"ab": {"bild": 246}}
+    "sieht_pult": {"ab": {"bild": 208}},
+    "sieht_ihn": {"ab": {"bild": 234}},
+    "merkt": {"ab": {"bild": 245}}
   },
   "shots": [
     {
@@ -39,7 +39,7 @@
           "haltung": {
             "dreh": -40,
             "kopf": {"dreh": -42, "nick": 2, "neig": 0, "vor": -4, "hoch": 0},
-            "miene": "ruhig",
+            "miene": "angestrengt",
             "blick": {"an": "gewinner.kopf"},
             "trage": {"zu": [-108, 128], "vor": 0.14, "kipp": 0},
             "fuesse": [{"x": 254, "zeh": -1}, {"x": 338, "zeh": -1}],
@@ -49,13 +49,15 @@
           },
           "on": [
             {"word": "@kommt", "walk": "vor_pult"},
-            {"word": "@reicht", "haltung": {"trage": {"zu": [-168, 112], "vor": 0.14, "kipp": 0}, "beuge": -9, "miene": "vorfreude"}, "dauer": 16},
+            {"word": "@reicht", "haltung": {"trage": {"zu": [-168, 112], "vor": 0.14, "kipp": 0}, "beuge": -9, "miene": "strahlt"}, "dauer": 16},
             {"word": "@schwer", "haltung": {"beuge": 6, "rechts": {"zu": [408, 700], "griff": "offen", "finger": 100, "bogen": [14, -30]}, "links": {"zu": [206, 650], "griff": "offen", "finger": 130, "hinten": true}}, "dauer": 12},
+            {"word": "@wankt", "haltung": {"miene": "erstaunt", "kopf": {"dreh": -42, "nick": 4, "neig": -4, "vor": -2, "hoch": 3}}, "dauer": 7},
             {"word": "@senkt", "haltung": {"beuge": 7, "rechts": {"zu": [386, 742], "griff": "locker", "finger": 90}, "links": {"zu": [214, 742], "griff": "locker", "finger": 90, "hinten": true}, "becken": [6, -18]}, "dauer": 16},
-            {"word": "@senkt", "haltung": {"blick": {"an": "pokal.mitte"}, "kopf": {"dreh": -44, "nick": 14, "neig": 0, "vor": 4, "hoch": 0}}, "dauer": 10},
+            {"word": "@senkt", "haltung": {"blick": {"an": "pokal.mitte"}, "kopf": {"dreh": -44, "nick": 14, "neig": 0, "vor": 4, "hoch": 0}, "miene": "ruhig"}, "dauer": 10},
             {"word": "@zeigt", "haltung": {"beuge": 3, "rechts": {"an": [0.95, 1.74, -1.6], "griff": "zeig", "bogen": [10, -30]}, "dreh": -6, "becken": [4, -18]}, "dauer": 13},
-            {"word": "@zeigt", "haltung": {"blick": {"an": [0.95, 1.74, -1.6]}, "kopf": {"dreh": 34, "nick": 2, "neig": 3, "vor": 4, "hoch": 0}, "miene": "vorfreude"}, "dauer": 7},
-            {"word": "@zu_uns", "haltung": {"blick": {"an": "gewinner.kopf"}, "kopf": {"dreh": -36, "nick": 0, "neig": -5, "vor": -6, "hoch": 0}}, "dauer": 10}
+            {"word": "@zeigt", "haltung": {"blick": {"an": [0.95, 1.74, -1.6]}, "kopf": {"dreh": 34, "nick": 2, "neig": 3, "vor": 4, "hoch": 0}, "miene": "strahlt"}, "dauer": 7},
+            {"word": "@merkt", "haltung": {"blick": {"an": "gewinner.kopf"}}, "dauer": 4},
+            {"word": "@merkt", "haltung": {"miene": "ertappt", "kopf": {"dreh": -34, "nick": 3, "neig": 7, "vor": 0, "hoch": -5}, "schulter": 8}, "dauer": 11}
           ]
         },
         {
@@ -99,21 +101,22 @@
                 "schulter": -6,
                 "miene": "ruhig",
                 "kopf": {"dreh": 34, "nick": 8, "neig": 0, "vor": 4, "hoch": 0},
-                "rechts": {"zu": [338, 622], "griff": "locker", "finger": 170, "hinten": true},
+                "rechts": {"zu": [338, 622], "griff": "locker", "finger": 170, "hinten": true, "bogen": [74, -34]},
                 "links": {"zu": [208, 742], "griff": "locker", "finger": 92}
               },
               "dauer": 22
             },
             {"word": "@zeigt", "haltung": {"blick": {"an": "moderator.kopf"}}, "dauer": 4},
-            {"word": "@sieht_pokal", "haltung": {"blick": {"an": "pokal.rand"}, "kopf": {"dreh": 30, "nick": 20, "neig": 3, "vor": 6, "hoch": 0}}, "dauer": 8},
-            {"word": "@sieht_pult", "haltung": {"blick": {"an": [0.95, 1.74, -1.6]}, "kopf": {"dreh": 46, "nick": -2, "neig": -3, "vor": 5, "hoch": 2}}, "dauer": 11},
-            {"word": "@zu_uns", "haltung": {"blick": [0, 0.02], "miene": "ertappt"}, "dauer": 4},
-            {"word": "@zu_uns", "haltung": {"kopf": {"dreh": -2, "nick": 4, "neig": -7, "vor": 0, "hoch": -3}, "dreh": 16, "schulter": -14, "rund": 14}, "dauer": 16}
+            {"word": "@sieht_pult", "haltung": {"blick": {"an": [0.95, 1.74, -1.6]}, "miene": "erstaunt"}, "dauer": 5},
+            {"word": "@sieht_pult", "haltung": {"kopf": {"dreh": 44, "nick": 7, "neig": 7, "vor": 16, "hoch": 3}, "beuge": 11, "dreh": 40}, "dauer": 13},
+            {"word": "@sieht_ihn", "haltung": {"blick": {"an": "moderator.kopf"}, "miene": "genervt"}, "dauer": 5},
+            {"word": "@sieht_ihn", "haltung": {"kopf": {"dreh": 26, "nick": -3, "neig": -8, "vor": -4, "hoch": 0}, "beuge": -4, "rund": 12, "schulter": -14, "dreh": 24}, "dauer": 12}
           ]
         }
       ],
       "text": {"banner": "DER GROSSE PREIS"},
-      "licht": {"sonne": [118, 40]}
+      "licht": {"sonne": [118, 40]},
+      "fx": {"publikum": "@steht"}
     },
     {
       "place": "buehne",

@@ -141,3 +141,4 @@ Festliche Bühne einer Preisverleihung: rote Vorhänge, Rednerpult mit Mikrofon,
 
 **Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
 - `flieger`: Papierflieger segeln auf die Bühne (Winkel saal, pult)
+- `publikum`: das Publikum zuckt einmal zusammen und steckt dann kurz die Köpfe zusammen (nur Clips mit Look)

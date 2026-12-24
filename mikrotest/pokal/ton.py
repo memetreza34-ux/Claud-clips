@@ -35,8 +35,8 @@ leg(S0, M.kenney("impactSoft_heavy", None, 1), -13, -.2); leg(S0 + 1, "impactMet
 leg(Z["wankt"], "cloth2", -22, -.25); leg(Z["wankt"] + 5, "footstep_wood_002", -21, -.3, 2500, .9); leg(Z["kippt"] + 4, "cloth4", -21, -.3); leg(Z["senkt"], "cloth3", -22, -.2, None, .85)
 leg(B0, "impactMetal_heavy_001", -5, -.15, 5200, .78, .9); leg(B0, "impactWood_heavy_001", -3, -.15, 900, .7); leg(B0, M.kenney("impactSoft_heavy", None, 2), -8, -.15)  # Pokal steht
 leg(Z["auf"] + 3, "cloth1", -23, -.2, None, .9); leg(Z["zeigt"], "cloth2", -21, .25); leg(Z["zeigt"] + 12, "impactWood_light_002", -17, .35, 4000, 1.1, .12)  # Finger tippt aufs Pult
-leg(Z["zu_uns"] + 2, "cloth4", -25, -.2, None, .8)
-for k in range(2): leg(Z["zu_uns"] + 9 + k * 6, M.norm(M.mono(M.G.applause(.3, r, people=1)))[: int(.13 * SR)], -24 - 2 * k, .5, 4200)  # einer klatscht noch nach
+leg(Z["sieht_ihn"] + 2, "cloth4", -25, -.2, None, .8)
+for k in range(2): leg(Z["sieht_ihn"] + 9 + k * 6, M.norm(M.mono(M.G.applause(.3, r, people=1)))[: int(.13 * SR)], -24 - 2 * k, .5, 4200)  # einer klatscht noch nach
 x = B[:, :N]; e = int(.15 * SR); x[:, -e:] *= np.linspace(1, 0, e); x = np.tanh(x / np.abs(x).max() * 10 ** (17 / 20)); x = x / np.abs(x).max() * 10 ** (-1.5 / 20)  # leise Teile hörbar, der Pokal bleibt vorn
 sf.write(ROOT / "public/pokaltest.wav", x.T, SR)
 s = SR // 2; print("Pegel je 0,5 s (dB):", [round(20 * np.log10(np.sqrt((x[:, i:i + s] ** 2).mean()) + 1e-6)) for i in range(0, N, s)])

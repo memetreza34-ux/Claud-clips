@@ -1,5 +1,13 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 12, Schritt G2: erneuter Pokal-Test (2026-12-24, REVIEW_REQUIRED)
+
+- ein freigegebener Render, 9 s, ein Tab: **0 von 270 Bildern mit Kachelfehler**. Ursache des ersten Fehlers weiter unbewiesen
+- Q-46 behoben: Renderprüfung konnte ohne laufende Prüfung bestehen. Jetzt `scripts/renderpruefung.mjs`, vier Regressionstests
+- Mienen des Moderators, Handweg beim Abstellen, Schlussblick, dezente Publikumsreaktion
+- `npm test`: 295 bestanden, 0 fehlgeschlagen, 1 übersprungen
+- Antworten auf die sechs Prüffragen: [PHASE_12_PLAN.md](PHASE_12_PLAN.md) Abschnitt 11
+
 ## Phase 12, Schritt G: Pokal-Test (2026-12-24, REVIEW_REQUIRED, Render fehlerhaft)
 
 - ein freigegebener Render, 9 s. **16 von 270 Bildern zerstört** (Q-45), nicht erneut gerendert

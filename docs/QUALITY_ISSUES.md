@@ -54,7 +54,8 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-42 | Füße spielender Figuren hängen am Körper und rutschen | P1 | M | mittel | 12 | Code + Messung | REVIEW_REQUIRED |
 | Q-43 | Dinge können den Besitzer nicht wechseln, Figuren kennen einander nicht | P1 | M | mittel | 12 | Code | REVIEW_REQUIRED |
 | Q-44 | Ladeprüfung rechnete Stationen mit einer anderen Uhr als das Bild | P2 | S | niedrig | 12 | Code + Test | REVIEW_REQUIRED |
-| Q-45 | Pokal-Render mit 16 zerstörten Bildern (wiederholte Browserkachel) | P1 | S | mittel | 12 | Messung + Sichtung | OPEN |
+| Q-45 | Pokal-Render mit 16 zerstörten Bildern (wiederholte Browserkachel) | P1 | S | mittel | 12 | Messung + Sichtung | REVIEW_REQUIRED, Ursache unbewiesen |
+| Q-46 | Renderprüfung bestand auch, wenn die Prüfung gar nicht lief | P1 | S | niedrig | 12 | Code + Test | REVIEW_REQUIRED |
 
 ## Details
 
@@ -350,4 +351,10 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 ### Q-45 Zerstörte Bilder im Render
 - **Ort:** `out/mikrotest/pokal_bewegung.mp4`, 16 von 270 Bildern
 - **Ursache:** nicht bewiesen, siehe [Phase 12](PHASE_12_PLAN.md) Abschnitt 10
-- **Stand:** Erkennung eingebaut (`scripts/bildfehler.py`). Der Renderweg der fertigen Clips (`render_short.py`) nutzt sie noch nicht. Beweis der Abhilfe braucht einen freigegebenen Render.
+- **Stand:** zweiter Render mit einem Tab ohne Fehler (0 von 270). Das ist kein Beweis für die Ursache. `render_short.py` für fertige Clips nutzt die Prüfung noch nicht.
+
+### Q-46 Renderprüfung konnte fälschlich bestehen
+- **Ort:** `mikrotest/film.mjs`, gefunden von ChatGPT
+- **Ursache:** `if (p.status)` ist falsch, wenn der Prozess nicht startet oder abgebrochen wird (`status: null`).
+- **Lösung:** `scripts/renderpruefung.mjs`: nur ein sauberer Lauf mit richtiger Bildzahl und ausdrücklichem Ergebnis besteht. Tests in `tests/renderpruefung.test.mjs`.
+- **Grenze:** findet nur den bekannten Kachelfehler, keine allgemeine Bildprüfung.

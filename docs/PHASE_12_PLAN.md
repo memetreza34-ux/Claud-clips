@@ -219,3 +219,22 @@ Acht unversehrte Bilder und vier zerstörte (rechts).
 - Das Publikum sitzt starr und reagiert nicht.
 - Die Kamera steht von Bild 128 bis 188 still.
 - Ton nur gemessen (-20,6 LUFS, Spitze -1,5 dB), nicht gehört.
+
+## 11. Ergebnis G2: erneuter Pokal-Test (2026-12-24, REVIEW_REQUIRED)
+
+![Bilder aus dem zweiten Render](../mikrotest/pokal/bilder_2.jpg)
+
+Ein Render, ein Tab, kein weiterer Render parallel, 59 s: `out/mikrotest/pokal_bewegung_2.mp4`, nur lokal. 270 Bilder, 1080×1920, 30 Bilder/s, 9,0 s. Das erste Video ist unverändert erhalten.
+
+**Renderabnahme (Q-46):** `scripts/renderpruefung.mjs` wertet Startfehler, Abbruch durch Signal, jeden Code ungleich 0, falsche Bildzahl und eine Prüfung ohne Ergebnis als Fehler. Vor dem Render wird geprüft, ob die Prüfung laufen kann. Der Export heißt bis zur Abnahme `.ungeprueft`, bei Fehlern `.FEHLER`. Vorhandene Dateien werden nie überschrieben.
+
+**Im Bild geändert:** vier neue Mienen (`angestrengt`, `strahlt`, `erstaunt`, `genervt`), der Schnurrbart folgt dem Mund. Hand geht beim Aufrichten außen um den Pokal. Gewinner schaut erst zum Pult, dann zum Moderator, der es merkt. Publikum zuckt beim Aufsetzen und steckt die Köpfe zusammen (Effekt `publikum`). Der abgewandte Arm verschwindet hinter den Schößen statt davor. Kamera unverändert.
+
+1. **Kachelfehler:** keiner in 270 Bildern, zusätzlich alle Bilder als Übersicht gesichtet. Die Ursache des ersten Fehlers bleibt unbewiesen: Ein sauberer Lauf mit einem Tab ist kein Beweis.
+2. **Übergabe, Gewicht, Abstellen:** nachvollziehbar, Hände bleiben am Pokal, kein Durchgriff mehr. Schwächer: Der Pokal verdeckt bei der Übergabe kurz den Mund des Moderators. Das Gewicht steckt in Haltung und Gesicht, die Schritte davor sind dafür recht leicht.
+3. **Pointe:** Schwerer Pokal und genervter Blick sind ohne Erklärung lesbar. Dass das Pult die ganze Zeit frei daneben stand, ist nur halb klar: Es ist angeschnitten, und der Pokal steht am Ende klein am Rand.
+4. **Gegenüber dem Kaffeevideo schwächer:** flacheres, grelleres Licht ohne klare Lichtquelle, weniger Tiefe und Materialwirkung, durchgehend Halbtotale statt Nähe zum Gesicht. Der Schnitt bei Bild 128 wechselt den Ausschnitt kaum und wirkt wie ein Sprung. Publikum nur als Kuppen am Rand sichtbar. Zwei ruhige Stellen (Bild 16 bis 24 und die letzten 0,5 s).
+5. **Was für Erklärvideos wirklich fehlt:** Sprechen der neuen Figuren am Bild mit echter Stimme geprüft, Nahaufnahmen und Gegenschnitte mit ihnen, Licht mit Tiefe je Ort, Erklärbilder (Schnitt, Pfeil, Vergleich) im selben Look. Mehr Bewegungstechnik fehlt dafür nicht.
+6. **Vorschlag nächste Phase:** 09 und 10b zusammen, begrenzt auf einen Ort: Licht, Tiefe, Material und Bildausschnitt. Begründung: Bewegung trägt inzwischen, der sichtbare Abstand liegt in Punkt 4. Entscheidung bei Arman und ChatGPT.
+
+Ton: gemessen (-20,6 LUFS, Spitze -1,5 dB), nicht gehört.

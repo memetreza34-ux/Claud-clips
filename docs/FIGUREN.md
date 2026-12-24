@@ -27,7 +27,7 @@ Die Körpermaße passten schon. Der Abstand kam von Haltung und Handlung, nicht 
 | Arme | 12 feste Posen | jede Hand frei, Ellbogen wird gerechnet |
 | Greifen | Ding auf die Hand gemalt | Handfläche dahinter, Finger davor |
 | Blick | drei Stufen, nur waagrecht | zu einem Punkt im Raum |
-| Gesicht | 14 feste | Lider, Brauen, Mund einzeln, vier fertige `miene` |
+| Gesicht | 14 feste | Lider, Brauen, Mund einzeln, acht fertige `miene` |
 | Dinge | fest im Ort verbaut | stehen, gehalten, zerbrochen |
 
 3D-Arme (`limbs.ts`) bleiben unbenutzt: Gezeichnete Arme passen zur gezeichneten Figur. Blender ist nicht nötig.

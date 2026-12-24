@@ -41,6 +41,10 @@ export const MIENEN = {
   vorfreude: m(0.3, 0.2, [5, 7], [8, 6], [1.25, 0, 1, 4]),
   schreck: m(0, 0, [16, 19], [16, 16], [0.8, 1.15, -0.4, 0], 0.62),
   ertappt: m(0.42, 0, [3, 12], [16, 24], [0.95, 0, -0.75, -7], 0.95),
+  angestrengt: { ...m(0.46, 0.34, [-7, -9], [-15, -13], [0.7, 0, -0.55, 6]) },
+  strahlt: m(0.16, 0.24, [12, 13], [6, 6], [1.3, 0.55, 1, 0]),
+  erstaunt: m(0.04, 0, [20, 15], [8, 5], [0.5, 0.42, 0, 0], 0.85),
+  genervt: m(0.5, 0.1, [-5, 3], [-9, 2], [0.95, 0, -0.35, -5]),
 } satisfies Record<string, Miene>;
 
 export const STAND: Haltung = {
@@ -175,6 +179,16 @@ const bein = (p: Pen, o: Anzug, j: ReturnType<typeof gelenke>["beine"][number], 
   p.stroke([at(2.5, 2), at(3.6, -3.4), at(6, -6.2)], 4.2 * U, mix(o.aufschlag ?? "#ffffff", "#ffffff", 0.2));
 };
 
+/** Schöße des Jacketts als Fläche: zum Zeichnen und zum Verdecken des abgewandten Arms */
+const schoesse = (h: Haltung, j: ReturnType<typeof gelenke>) => {
+  const s0 = Math.sin(h.dreh * G) * 0.78, T = (s: number, t: number): P2 => { const c = j.ruecken(t), n = j.normal(t), b = j.breite(t) * s; return [c[0] + n[0] * b, c[1] + n[1] * b]; };
+  const R = T(1, 0.3), L = T(-1, 0.3), yu = j.becken[1] + 0.2 * j.HH, xm = (R[0] + L[0]) / 2, b0 = (R[0] - L[0]) / 2, b1 = b0 * 1.1, xu = j.becken[0] + h.schwung * 0.5, xo = xm + s0 * b0, xs = xu + s0 * b1 * 0.85, K: P2[] = [];
+  for (let i = 0; i <= 6; i++) { const t = i / 6; K.push([R[0] + (xu + b1 - R[0]) * t ** 0.8, R[1] + (yu - 5 * U - R[1]) * t]); }
+  K.push([xu + b1 - 4 * U, yu], [xs + 13 * U, yu + 1.5 * U], [xs + 5 * U, yu - 3 * U], [xs + 1.5 * U, yu - 13 * U], [xs - 3 * U, yu - 2 * U], [xs - 10 * U, yu + 1.5 * U], [xu - b1 + 4 * U, yu]);
+  for (let i = 6; i >= 0; i--) { const t = i / 6; K.push([L[0] + (xu - b1 - L[0]) * t ** 0.8, L[1] + (yu - 5 * U - L[1]) * t]); }
+  return { R, L, yu, b1, xu, xo, xs, K };
+};
+
 const rumpf = (p: Pen, o: Anzug, h: Haltung, j: ReturnType<typeof gelenke>, licht: number, ow: number, dick: number) => {
   const stoff = o.mantel ?? o.jacket, dunkel = mix(stoff, INK, 0.62), s0 = Math.sin(h.dreh * G) * 0.78;
   const T = (s: number, t: number): P2 => { const c = j.ruecken(t), n = j.normal(t), b = j.breite(t) * s; return [c[0] + n[0] * b, c[1] + n[1] * b]; };
@@ -209,10 +223,7 @@ const rumpf = (p: Pen, o: Anzug, h: Haltung, j: ReturnType<typeof gelenke>, lich
     p.poly(K, null, ow * 0.8);
   }
   if (o.hemd && !o.mantel) { // Schöße des Jacketts: hängen von der Taille über die Hüfte, vorn offen
-    const R = T(1, 0.3), L = T(-1, 0.3), yu = j.becken[1] + 0.2 * j.HH, xm = (R[0] + L[0]) / 2, b0 = (R[0] - L[0]) / 2, b1 = b0 * 1.1, xu = j.becken[0] + h.schwung * 0.5, xo = xm + s0 * b0, xs = xu + s0 * b1 * 0.85, K: P2[] = [];
-    for (let i = 0; i <= 6; i++) { const t = i / 6; K.push([R[0] + (xu + b1 - R[0]) * t ** 0.8, R[1] + (yu - 5 * U - R[1]) * t]); }
-    K.push([xu + b1 - 4 * U, yu], [xs + 13 * U, yu + 1.5 * U], [xs + 5 * U, yu - 3 * U], [xs + 1.5 * U, yu - 13 * U], [xs - 3 * U, yu - 2 * U], [xs - 10 * U, yu + 1.5 * U], [xu - b1 + 4 * U, yu]);
-    for (let i = 6; i >= 0; i--) { const t = i / 6; K.push([L[0] + (xu - b1 - L[0]) * t ** 0.8, L[1] + (yu - 5 * U - L[1]) * t]); }
+    const { R, L, yu, b1, xu, xo, xs, K } = schoesse(h, j);
     tuch(p, K, stoff, licht, j.ruecken(0.55)); p.stroke(K.slice(0, -1).concat([K[K.length - 1]]), ow * 0.8);
     p.stroke([[xo, (R[1] + L[1]) / 2 - 3 * U], mitte([xo, R[1]], [xs, yu], 0.55), [xs + 1.5 * U, yu - 13 * U]], 1.8 * U, dunkel); for (const t of [0.1, 0.45]) { const c = mitte([xo, (R[1] + L[1]) / 2], [xs, yu - 13 * U], t); p.dot(c[0] + 5 * U, c[1], 2.1 * U, dunkel); }
     for (const s of [-1, 1]) { const x = xu + (s0 * 0.35 + s * 0.6) * b1, y = yu - 19 * U; if (Math.abs(x - xs) > 13 * U) p.poly([[x - 7.5 * U, y], [x + 7.5 * U, y], [x + 7 * U, y + 5 * U], [x - 7 * U, y + 5 * U]], mix(stoff, INK, 0.16), 1.4 * U); }
@@ -278,7 +289,7 @@ const kopf = (p: Pen, o: Anzug, h: Haltung, j: ReturnType<typeof gelenke>, licht
     const O: P2[] = []; for (let i = 0; i < 36; i++) { const w = i * 10 * G; O.push([mx + b * Math.cos(w) * (Math.sin(w) > 0 ? 0.92 : 1), my + 2 * U + mo.offen * 11 * U * Math.sin(w) - mo.bogen * 2 * U * Math.cos(w) ** 2]); }
     p.poly(O, MUND, 0); p.clip(O, () => p.ell(mx, my + 2 * U + mo.offen * 11 * U, b * 0.7, mo.offen * 5.5 * U, ZUNGE, 0)); p.poly(O, null, 2.8 * U);
   } else { p.stroke(L1, 3.3 * U); if (mo.bogen > 0.5) for (const t of [-1, 1]) { const [x, y] = lip(t); p.stroke([[x - 1.2 * U * t, y - 2.6 * U], [x + 1.8 * U * t, y + 1.4 * U]], 1.9 * U, falte); } }
-  if (o.moustache) { const q = Math.max(0.55, Math.cos(dreh * G)), B: P2[] = [[0, -5], [7, -6], [14, -2], [18, 3], [12, 3.4], [5, 1.4], [0, 0.4], [-5, 1.4], [-12, 3.4], [-18, 3], [-14, -2], [-7, -6]].map(([x, y]) => [mx + x * U * q, my + (y - 6.5) * U] as P2); p.poly(B, o.moustache, 2.4 * U); }
+  if (o.moustache) { const q = Math.max(0.55, Math.cos(dreh * G)), B: P2[] = [[0, -5], [7, -6], [14, -2], [18, 3], [12, 3.4], [5, 1.4], [0, 0.4], [-5, 1.4], [-12, 3.4], [-18, 3], [-14, -2], [-7, -6]].map(([x, y]) => [mx + x * U * q, my + (y - 6.5 - 2.5 * mo.offen - (mo.bogen - 0.1) * 5.5 * (x / 18) ** 2) * U] as P2); p.poly(B, o.moustache, 2.4 * U); }
   p.rot = null;
 };
 
@@ -290,7 +301,7 @@ export const zeichneFigur = (p: Pen, o: Anzug, h: Haltung, lage: Lage = "alles",
     arm(p, o, j[seite], h[seite], S[seite], licht, j.ruecken(0.55), teil === "finger" ? "finger" : "flaeche");
     if (h[seite].hinten && teil === "arm") { // abgewandter Arm auf eigener Karte: Was hinter Rumpf und Kopf liegt, fehlt
       const R: P2[] = []; for (const s of [1, -1]) for (let i = 0; i <= 26; i++) { const t = s > 0 ? 1 - i / 26 : i / 26, c = j.ruecken(t), n = j.normal(t), b = j.breite(t) * s; R.push([c[0] + n[0] * b, c[1] + n[1] * b]); }
-      p.g.save(); p.g.globalCompositeOperation = "destination-out"; p.poly(R, "#000", 0); p.poly(blobPts(...j.kopf, { ...j.H, rot: 0 }), "#000", 0); p.g.restore();
+      p.g.save(); p.g.globalCompositeOperation = "destination-out"; p.poly(R, "#000", 0); if (o.hemd && !o.mantel) p.poly(schoesse(h, j).K, "#000", 0); p.poly(blobPts(...j.kopf, { ...j.H, rot: 0 }), "#000", 0); p.g.restore();
     }
     return;
   }
