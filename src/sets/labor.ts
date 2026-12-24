@@ -310,6 +310,7 @@ export const labor: PlaceDef = {
     werkbank: { pos: [3.45, 1.7, 0.75], look: [2.0, 1.2, -1.45], fov: 56, focus: [2.05, 1.3, -1.05], blur: 6, note: "von oben auf die hintere Werkbank, Plan an der Wand" },
     maschine: { pos: [2.49, 1.53, 1.40], look: [2.00, 1.18, 0.22], fov: 62, focus: [2.0, 1.15, 0.20], blur: 9, note: "nah auf die Maschine mit Kolben, Insert" },
     ueberblick: { neu: true, pos: [-0.45, 1.3, 2.88], look: [0, 1.22, -0.9], fov: 58, focus: [0.05, 1.4, 0.55], blur: 5, note: "Totale: Rollwagen angeschnitten links vorn, Figur auf Marke mitte, Prüfstand und Wand mit Lichtfleck dahinter (nur mit Look)" },
+    versuch: { neu: true, pos: [1.66, 1.4, 2.3], look: [1.58, 1.2, 0], fov: 55, focus: [1.7, 1.3, 0.1], blur: 6, note: "Totale mit Handlung: Figur auf Marke versuch hinter der Werkbank, Schauzylinder rechts davor (nur mit Look)" },
     gesicht: { neu: true, pos: [-0.3, 1.48, 1.95], look: [0.03, 1.32, 0.55], fov: 50, focus: [0.05, 1.5, 0.55], blur: 11, note: "Nahaufnahme Kopf und Schultern auf Marke mitte (nur mit Look)" },
     schnittbild: { neu: true, pos: [2.35, 1.42, 1.68], look: [1.8, 1.32, 0.22], fov: 46, focus: [1.85, 1.25, 0.24], blur: 11, note: "Objektaufnahme Schauzylinder, hochkant, mit Schild hinweis (nur mit Look)" },
     vergleich: { neu: true, pos: [1.8, 1.34, -0.3], look: [1.8, 1.2, -1.98], fov: 48, focus: [1.8, 1.2, -1.9], blur: 9, note: "Objektaufnahme: zwei gleiche Gläser nebeneinander (nur mit Look)" },
@@ -322,13 +323,14 @@ export const labor: PlaceDef = {
     pruefstand_l: { x: -0.39, z: -0.86, y: 0.327, scale: 0.85, note: "auf dem Prüfstand links" },
     pruefstand_r: { x: 0.34, z: -1.11, y: 0.327, scale: 0.85, note: "auf dem Prüfstand rechts" },
     werkbank: { x: 1.85, z: -1.0, facing: 1, note: "an der hinteren Werkbank (Winkel weit, werkbank)" },
+    versuch: { x: 1.17, z: -0.42, note: "hinter der vorderen Werkbank, links vom Schauzylinder (Winkel versuch)" },
     fenster: { x: -2.45, z: -2.25, scale: 0.95, note: "hinten links am Fenster" },
   },
   effects: {
     toast: "Butterbrot rutscht vom Messpult, halbe Drehung, landet auf der Butterseite (Winkel pult, kante)",
     toast_zeitlupe: "dasselbe in Zeitlupe, über gut 2 Sekunden (Winkel kante)",
     schnitt: "Abdeckung des Schauzylinders gleitet weg, Schnittkanten und Kolben sichtbar (Winkel schnittbild, nur mit Look)",
-    druck: "Gas dehnt sich aus und hebt den Kolben samt Gewicht (Winkel schnittbild, nur mit Look)",
+    waerme: "Gas wird heiß, Teilchen werden schneller, Kolben samt Gewicht steigt, Pfeil erscheint (Winkel schnittbild, versuch, nur mit Look)",
     vergleich: "rechtes Glas füllt sich, linkes bleibt (Winkel vergleich, nur mit Look)",
   },
   tick: (w, id, f) => {

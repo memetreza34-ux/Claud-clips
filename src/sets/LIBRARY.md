@@ -32,6 +32,7 @@ Versuchslabor: hohe Stahlfenster, Messpult mit Monitor, Prüfstand auf Schienen,
 - `werkbank`: von oben auf die hintere Werkbank, Plan an der Wand
 - `maschine`: nah auf die Maschine mit Kolben, Insert
 - `ueberblick`: Totale: Rollwagen angeschnitten links vorn, Figur auf Marke mitte, Prüfstand und Wand mit Lichtfleck dahinter (nur mit Look)
+- `versuch`: Totale mit Handlung: Figur auf Marke versuch hinter der Werkbank, Schauzylinder rechts davor (nur mit Look)
 - `gesicht`: Nahaufnahme Kopf und Schultern auf Marke mitte (nur mit Look)
 - `schnittbild`: Objektaufnahme Schauzylinder, hochkant, mit Schild hinweis (nur mit Look)
 - `vergleich`: Objektaufnahme: zwei gleiche Gläser nebeneinander (nur mit Look)
@@ -44,6 +45,7 @@ Versuchslabor: hohe Stahlfenster, Messpult mit Monitor, Prüfstand auf Schienen,
 - `pruefstand_l`: auf dem Prüfstand links
 - `pruefstand_r`: auf dem Prüfstand rechts
 - `werkbank`: an der hinteren Werkbank (Winkel weit, werkbank)
+- `versuch`: hinter der vorderen Werkbank, links vom Schauzylinder (Winkel versuch)
 - `fenster`: hinten links am Fenster
 
 **Schrift-Flächen**: monitor (sonst "MESSUNG  /  ZEIT"), schild (sonst "VERSUCHSRAUM"), plan (sonst "VERSUCH 1")
@@ -52,7 +54,7 @@ Versuchslabor: hohe Stahlfenster, Messpult mit Monitor, Prüfstand auf Schienen,
 - `toast`: Butterbrot rutscht vom Messpult, halbe Drehung, landet auf der Butterseite (Winkel pult, kante)
 - `toast_zeitlupe`: dasselbe in Zeitlupe, über gut 2 Sekunden (Winkel kante)
 - `schnitt`: Abdeckung des Schauzylinders gleitet weg, Schnittkanten und Kolben sichtbar (Winkel schnittbild, nur mit Look)
-- `druck`: Gas dehnt sich aus und hebt den Kolben samt Gewicht (Winkel schnittbild, nur mit Look)
+- `waerme`: Gas wird heiß, Teilchen werden schneller, Kolben samt Gewicht steigt, Pfeil erscheint (Winkel schnittbild, versuch, nur mit Look)
 - `vergleich`: rechtes Glas füllt sich, linkes bleibt (Winkel vergleich, nur mit Look)
 
 ## bruecke

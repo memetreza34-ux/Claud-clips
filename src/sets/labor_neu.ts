@@ -6,7 +6,7 @@ import { NOINK } from "../videos/pigeon/ink";
 import { dress } from "../lib/dress";
 import { addLamp, leuchtet } from "../lib/lamps";
 import { twoTone } from "../videos/pigeon/shade";
-import { type Dachfenster, dachlicht, glas, holz, kontakt, matt, metall, platten, rundmetall, schnittflaeche, zeichneHinweis } from "../lib/raumbild";
+import { type Dachfenster, dachlicht, glas, holz, kontakt, matt, metall, platten, rundmetall, pfeil, scharf, schnittflaeche, teilchen, zeichneHinweis } from "../lib/raumbild";
 import { LiveCanvas, V3, roomShell } from "../lib/room";
 import type { Board, PlaceWorld } from "./place";
 
@@ -20,6 +20,10 @@ export const LABOR_FENSTER: Dachfenster[] = [
 ];
 /** Schauzylinder auf der vorderen Werkbank: Mitte, Innenradius, Wand, Boden und Deckel innen, Hub des Kolbens */
 export const ZYL = { x: 1.85, z: 0.22, r: 0.15, wand: 0.035, y0: 1.0, y1: 1.5, tief: 1.17, hoch: 1.36 };
+/** Teilchen im Gas. `tempo` in Metern je Bild bei Anfangstemperatur */
+export const GAS = { n: 16, r: 0.0115, halb: 0.094, tempo: 0.0042, saat: 0.43 };
+/** Hinweisschild: Drehung zur Kamera, Abstand vor der Zylinderachse, linker und oberer Rand, Punkt in Anteilen */
+export const SCHILD = { dreh: 0.36, vor: 0.165, links: -0.345, breit: 0.38, oben: 1.85, hoch: 0.69, karte: 0.6, punkt: [0.86, 0.94] as [number, number] };
 /** Kolbenstange, Loch im Deckel, Messingführung dazwischen */
 export const STANGE = { r: 0.028, loch: 0.05, spiel: 0.003 };
 /** Vergleich auf der hinteren Werkbank: zwei gleiche Gläser, Füllhöhe vorher und nachher */
@@ -116,10 +120,16 @@ export const baueLabor = (w: PlaceWorld, T: Tafeln) => {
   deckel(fx, false);
   const huelle = new THREE.Group(), hb = new Batch(); hb.add(halb(true, a, false), M.petrol); deckel(hb, true);
   hb.add(new THREE.TorusGeometry(a + 0.004, 0.012, 8, 24, Math.PI).rotateX(Math.PI / 2).translate(Z.x, Z.y0 + h * 0.5, Z.z), M.messing); hb.build(huelle); root.add(huelle); w.parts.huelle = huelle;
-  const gas = new THREE.Mesh(new THREE.CylinderGeometry(Z.r - 0.004, Z.r - 0.004, 1, 28).translate(0, 0.5, 0), lam("lnGas", () => ({ color: "#f0803c" }))); gas.position.set(Z.x, Z.y0, Z.z); gas.receiveShadow = true; root.add(gas); w.parts.gas = gas;
-  const kolben = new THREE.Group(), kb = new Batch(); rund(M.chrom, Z.r - 0.003, 0.07, 0, 0, 0, kb); rund(M.gummi, Z.r, 0.014, 0, 0.028, 0, kb); rund(M.chrom, STANGE.r, 0.32, 0, 0.07, 0, kb); rund(M.orange, 0.09, 0.07, 0, 0.39, 0, kb); kb.build(kolben); kolben.position.set(Z.x, Z.tief, Z.z); root.add(kolben); w.parts.piston = kolben;
-  // Schild links am Zylinder, der Punkt sitzt im Gas
-  w.board("hinweis", new LiveCanvas(root, 340, 780, 0.34, 0.78, [Z.x - 0.12, 1.45, Z.z + 0.24]), "", zeichneHinweis([0.72, 0.965]), true); w.boards.hinweis.canvas.mesh.renderOrder = 6;
+  // Gas: durchscheinend, dazu wenige Teilchen mit Spur. Die Farbe folgt der Temperatur
+  const gas = new THREE.Mesh(new THREE.CylinderGeometry(Z.r - 0.004, Z.r - 0.004, 1, 36, 1, true).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.42, depthWrite: false })); gas.position.set(Z.x, Z.y0, Z.z); gas.layers.set(NOINK); gas.renderOrder = 3; root.add(gas); w.parts.gas = gas;
+  const spurMat = new THREE.MeshBasicMaterial({ color: "#fff6dc", transparent: true, opacity: 0.8, depthWrite: false }), kugel = new THREE.SphereGeometry(GAS.r, 16, 12), spur = new THREE.ConeGeometry(GAS.r * 0.8, 1, 12, 1, true).translate(0, 0.5, 0);
+  for (let i = 0; i < GAS.n; i++) { const t = new THREE.Mesh(kugel, matt("#d23a1c")), s = new THREE.Mesh(spur, spurMat); s.layers.set(NOINK); s.renderOrder = 4; root.add(t, s); w.parts[`teilchen${i}`] = t; w.parts[`spur${i}`] = s; }
+  const auf = new THREE.Mesh(pfeil(0.25, 0.13), matt("#e0502f")); auf.position.set(Z.x + 0.18, Z.y1 + 0.075, Z.z); auf.rotation.y = 0.2; root.add(auf); w.parts.pfeil = auf;
+  const kolben = new THREE.Group(), kb = new Batch(); rund(M.chrom, Z.r - 0.003, 0.07, 0, 0, 0, kb); rund(M.gummi, Z.r, 0.014, 0, 0.028, 0, kb); rund(M.chrom, STANGE.r, 0.32, 0, 0.07, 0, kb); rund(M.orange, 0.09, 0.07, 0, 0.39, 0, kb); kb.build(kolben); kolben.children.forEach((m) => { m.receiveShadow = false; }); /* sonst Zacken vom Schatten des Gewichts */ kolben.position.set(Z.x, Z.tief, Z.z); root.add(kolben); w.parts.piston = kolben;
+  // Schild links über dem Deckel, der Punkt sitzt mitten im Gas. Die Fläche steht quer zur Kamera von `schnittbild`
+  const S = SCHILD, q = Math.sin(S.dreh), c = Math.cos(S.dreh), m = S.links + S.breit / 2;
+  w.board("hinweis", new LiveCanvas(root, S.breit * 2500, S.hoch * 2500, S.breit, S.hoch, [Z.x + q * S.vor + c * m, S.oben - S.hoch / 2, Z.z + c * S.vor - q * m]), "", zeichneHinweis(S.punkt, S.karte), true);
+  const H = w.boards.hinweis.canvas; H.mesh.rotation.y = S.dreh; H.mesh.renderOrder = 6; scharf(H.mat);
 
   // ---------- Vorn: Rollwagen mit Kolben am linken Bildrand der Totalen ----------
   const wx = -0.87, wz = 1.45; for (const y of [0.3, 0.92]) kiste(M.stahl, [wx - 0.3, y, wz - 0.22], [wx + 0.3, y + 0.04, wz + 0.22]);
@@ -139,10 +149,21 @@ export const baueLabor = (w: PlaceWorld, T: Tafeln) => {
   for (const n of ["hinweis", "glas_links", "glas_rechts"]) w.boards[n].canvas.mesh.layers.set(NOINK);
 };
 
-/** Bewegtes: Abdeckung geht nach rechts weg, Gas drückt den Kolben hoch, rechtes Glas füllt sich. Ohne Effekt steht alles still. */
+/** Erwärmen bei gleichem Gewicht auf dem Kolben: Der Druck bleibt gleich, das Volumen wächst wie die absolute Temperatur (T/T0 = V/V0).
+ *  Die Teilchen werden schneller wie die Wurzel aus der Temperatur, nicht wie der Druck. Zeitraffer, Zahlen nur fürs Schaubild. */
+export const gasLauf = (ab: number | null) => {
+  const h0 = ZYL.tief - ZYL.y0, h1 = ZYL.hoch - ZYL.y0, hoch = (f: number) => h0 + (h1 - h0) * (ab === null ? 0 : weich((f - ab) / 36)), temperatur = (f: number) => hoch(f) / h0;
+  return { hoch, temperatur, tempo: (f: number) => GAS.tempo * Math.sqrt(temperatur(f)), halb: GAS.halb, r: GAS.r, saat: GAS.saat };
+};
+/** Bewegtes: Abdeckung geht nach rechts weg, das erwärmte Gas hebt den Kolben, rechtes Glas füllt sich. Ohne Effekt steht alles still. */
 export const tickLabor = (w: PlaceWorld, id: number, f: number) => {
-  const P = w.parts, seit = (n: string) => { const ab = w.effectAt(id, n); return ab === null ? -1 : f - ab; }, s = seit("schnitt"), d = seit("druck"), v = seit("vergleich");
+  const P = w.parts, seit = (n: string) => { const ab = w.effectAt(id, n); return ab === null ? -1 : f - ab; }, s = seit("schnitt"), v = seit("vergleich");
   const weg = s < 0 ? 0 : weich(s / 16); P.huelle.position.set(1.1 * weg, 0.12 * Math.sin(Math.PI * weg), 0.25 * weg); P.huelle.visible = weg < 1;
-  const y = ZYL.tief + (ZYL.hoch - ZYL.tief) * (d < 0 ? 0 : weich(d / 36)); P.piston.position.y = y; P.gas.scale.y = y - ZYL.y0;
+  const L = gasLauf(w.effectAt(id, "waerme")), h = L.hoch(f), warm = (L.temperatur(f) - 1) / (L.hoch(1e9) / L.hoch(-1e9) - 1);
+  P.piston.position.y = ZYL.y0 + h; P.gas.scale.y = h; ((P.gas as THREE.Mesh).material as THREE.MeshBasicMaterial).color.set("#ffe08a").lerp(new THREE.Color("#ff7a1c"), warm); P.pfeil.visible = warm > 0;
+  teilchen(GAS.n, L, f).forEach(({ ort, v: t }, i) => {
+    const o = P[`teilchen${i}`].position.set(ZYL.x + ort[0], ZYL.y0 + ort[1], ZYL.z + ort[2]), r = V(...t), l = r.length(), k = P[`spur${i}`]; // Spur zeigt nach hinten, Länge = Weg in acht Bildern
+    k.position.copy(o); k.quaternion.setFromUnitVectors(V(0, 1, 0), r.multiplyScalar(-1 / l)); k.scale.set(1, 8 * l, 1);
+  });
   P.fluessig0.scale.y = GLAESER.start; P.fluessig1.scale.y = GLAESER.start + (GLAESER.ziel - GLAESER.start) * (v < 0 ? 0 : weich(v / 30));
 };

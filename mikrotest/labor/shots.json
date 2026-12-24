@@ -5,16 +5,23 @@
   "ereignisse": {
     "nah": {"ab": {"bild": 90}},
     "schneidet": {"ab": {"bild": 180}},
-    "drueckt": {"ab": {"bild": 206}},
+    "heizt": {"ab": {"bild": 206}},
+    "zeigt": {"ab": {"bild": 10}},
     "gegen": {"ab": {"bild": 270}},
     "fuellt": {"ab": {"bild": 280}}
   },
   "shots": [
-    {"place": "labor", "light": "day", "zweck": "Raum zeigen", "kamera": [{"von": "ueberblick"}], "text": {"plan": "VERSUCH 1"},
-      "cast": [{"who": "gewinner", "at": "mitte", "haltung": {"dreh": 25, "miene": "strahlt", "kopf": {"dreh": 18, "nick": 0, "neig": 3}}}]},
+    {"place": "labor", "light": "day", "zweck": "Er führt den Versuch vor", "motive": ["gewinner.kopf"], "kamera": [{"von": "versuch"}], "text": {"plan": "VERSUCH 1"}, "fx": {"schnitt": "", "waerme": "@zeigt"},
+      "cast": [{"who": "gewinner", "at": "versuch", "haltung": {
+        "dreh": 42, "beuge": 6, "becken": [0, -18],
+        "kopf": {"dreh": 40, "nick": 6, "neig": 4, "vor": 8, "hoch": 0},
+        "blick": {"an": [1.85, 1.2, 0.22]},
+        "miene": {"lid": [0.05, 0.05], "unterlid": [0.04, 0.04], "braue": [17, 13], "brauenwinkel": [8, 5], "mund": {"breit": 1.15, "offen": 0.42, "bogen": 0.9, "schief": 0}, "pupille": 1},
+        "rechts": {"an": [1.64, 1.27, 0.1], "griff": "zeig"},
+        "links": {"zu": [214, 742], "griff": "locker", "finger": 95, "hinten": true}}}]},
     {"place": "labor", "light": "day", "ab": {"bild": 90}, "zweck": "Gesicht zeigen", "kamera": [{"von": "gesicht"}],
       "cast": [{"who": "gewinner", "at": "mitte", "haltung": {"dreh": 25, "miene": "erstaunt", "kopf": {"dreh": 18, "nick": 0, "neig": 3}}}]},
-    {"place": "labor", "light": "day", "ab": {"bild": 180}, "zweck": "Erklären: Gas hebt den Kolben", "kamera": [{"von": "schnittbild"}], "fx": {"schnitt": "", "druck": "@drueckt"}, "text": {"hinweis": "HEISSES\nGAS"}},
+    {"place": "labor", "light": "day", "ab": {"bild": 180}, "zweck": "Erklären: Heißes Gas hebt den Kolben", "kamera": [{"von": "schnittbild"}], "fx": {"schnitt": "", "waerme": "@heizt"}, "text": {"hinweis": "HEISSES\nGAS"}},
     {"place": "labor", "light": "day", "ab": {"bild": 270}, "zweck": "Erklären: vorher und nachher", "kamera": [{"von": "vergleich"}], "fx": {"vergleich": "@fuellt"}}
   ]
 }

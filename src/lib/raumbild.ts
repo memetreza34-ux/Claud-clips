@@ -87,13 +87,35 @@ export const dachlicht = (root: THREE.Object3D, hoehe: number, fenster: Dachfens
 };
 
 // ---------- Hinweisschild: ein Begriff, eine Linie, ein Punkt ----------
-/** Karte oben, Linie nach unten zum Punkt (Anteile 0..1 der Fläche). Leerer Text zeichnet nichts. `t` = Bilder seit Beginn */
-export const zeichneHinweis = (punkt: [number, number]) => (g: CanvasRenderingContext2D, text: string, t: number) => {
+/** Karte oben links, Linie nach unten und hinüber zum Punkt. `punkt` in Anteilen der Fläche, `karte` = Anteil der Breite.
+ *  Leerer Text zeichnet nichts. `t` = Bilder seit Beginn */
+export const zeichneHinweis = (punkt: [number, number], karte = 1) => (g: CanvasRenderingContext2D, text: string, t: number) => {
   if (!text || t < 0) return;
-  const W = g.canvas.width, H = g.canvas.height, zeilen = text.split("\n"), kh = 34 + zeilen.length * 58, u = Math.min(1, t / 8), px = punkt[0] * W, py = punkt[1] * H, x = W * 0.12, ey = kh + (py - kh) * Math.min(1, u * 1.6);
+  const W = g.canvas.width, H = g.canvas.height, B = W * karte, e = B / 340, zeilen = text.split("\n"), kh = (34 + zeilen.length * 66) * e, u = Math.min(1, t / 8), px = punkt[0] * W, py = punkt[1] * H, x = B * 0.2, ey = kh + (py - kh) * Math.min(1, u * 1.6);
   g.lineCap = "round"; g.lineJoin = "round";
-  for (const [farbe, b] of [["#fffaf0", 15], ["#241726", 7]] as const) { g.strokeStyle = farbe; g.lineWidth = b; g.beginPath(); g.moveTo(x, kh); g.lineTo(x, ey); if (u > 0.62) g.lineTo(x + (px - x) * ((u - 0.62) / 0.38), py); g.stroke(); }
-  if (u === 1) { g.fillStyle = "#e0502f"; g.strokeStyle = "#241726"; g.lineWidth = 6; g.beginPath(); g.arc(px, py, 14, 0, 7); g.fill(); g.stroke(); }
-  g.fillStyle = "#fffaf0"; g.strokeStyle = "#241726"; g.lineWidth = 8; g.beginPath(); g.roundRect(5, 5, W - 10, kh - 10, 18); g.fill(); g.stroke();
-  g.fillStyle = "#241726"; g.textAlign = "center"; zeilen.forEach((z, i) => { let s = 50; do g.font = `800 ${s--}px sans-serif`; while (g.measureText(z).width > W - 44 && s > 20); g.fillText(z, W / 2, 66 + i * 58); });
+  for (const [farbe, b] of [["#fffaf0", 16], ["#241726", 7]] as const) { g.strokeStyle = farbe; g.lineWidth = b * e; g.beginPath(); g.moveTo(x, kh); g.lineTo(x, ey); if (u > 0.62) g.lineTo(x + (px - x) * ((u - 0.62) / 0.38), py); g.stroke(); }
+  if (u === 1) for (const [farbe, r] of [["#fffaf0", 21], ["#241726", 16], ["#fffaf0", 9]] as const) { g.fillStyle = farbe; g.beginPath(); g.arc(px, py, r * e, 0, 7); g.fill(); }
+  g.fillStyle = "#fffaf0"; g.strokeStyle = "#241726"; g.lineWidth = 9 * e; g.beginPath(); g.roundRect(5 * e, 5 * e, B - 10 * e, kh - 10 * e, 18 * e); g.fill(); g.stroke();
+  g.fillStyle = "#241726"; g.textAlign = "center"; zeilen.forEach((z, k) => { let s = 60; do g.font = `800 ${s-- * e}px sans-serif`; while (g.measureText(z).width > B - 40 * e && s > 20); g.fillText(z, B / 2, (72 + k * 64) * e); });
+};
+/** Beschriftung steht scharf im Bild: Sie schreibt ihre eigene Tiefe, sonst nimmt die Unschärfe den Hintergrund dahinter */
+export const scharf = (m: THREE.MeshBasicMaterial) => { m.depthWrite = true; m.alphaTest = 0.5; m.needsUpdate = true; };
+
+/** Pfeil nach oben, flach und dick, Fuß bei (0,0,0) */
+export const pfeil = (hoch: number, breit: number, dick = 0.02) => { const s = new THREE.Shape(), k = breit * 0.95, b = breit * 0.24; ([[-b, 0], [b, 0], [b, hoch - k], [breit / 2, hoch - k], [0, hoch], [-breit / 2, hoch - k], [-b, hoch - k]] as const).forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: dick, bevelEnabled: false }).translate(0, 0, -dick / 2); };
+
+// ---------- Gas als Schaubild ----------
+/** Zustand über die Zeit: `hoch` Höhe des Gasraums, `tempo` Geschwindigkeit in Metern je Bild. Beides Funktionen des Bilds */
+export type GasLauf = { hoch: (f: number) => number; tempo: (f: number) => number; /** halbe Breite */ halb: number; r: number; /** andere Startverteilung, 0 bis 1 */ saat?: number };
+const zacke = (u: number) => { const x = (((u + 1) % 4) + 4) % 4; return x < 2 ? x - 1 : 3 - x; }, richtung = (u: number) => ((((u + 1) % 4) + 4) % 4 < 2 ? 1 : -1);
+/** Teilchen fliegen gerade und prallen ab. Keine Simulation: Ort folgt aus dem aufsummierten Weg, jedes Bild einzeln berechenbar.
+ *  Rückgabe je Teilchen: Ort relativ zur Mitte des Bodens und Geschwindigkeit */
+export const teilchen = (n: number, L: GasLauf, f: number) => {
+  let quer = 0, hoch = 0; for (let k = 1; k <= f; k++) { const v = L.tempo(k); quer += v / L.halb; hoch += v / ((L.hoch(k) - 2 * L.r) / 2); }
+  const v = L.tempo(f), h = (L.hoch(f) - 2 * L.r) / 2;
+  return Array.from({ length: n }, (_, i) => {
+    const c = 1 - (2 * (((i * 5) % n) + 0.5)) / n, a = i * 2.39996 + 0.6, d = [Math.sqrt(1 - c * c) * Math.cos(a), c, Math.sqrt(1 - c * c) * Math.sin(a)];
+    const start = [0.7549, 0.5698, 0.3247].map((q, k) => 2 * ((0.5 + (L.saat ?? 0) * (k + 1) + (i + 1) * q + k * 0.17) % 1) - 1), u = [start[0] + d[0] * quer, start[1] + d[1] * hoch, start[2] + d[2] * quer];
+    return { ort: [zacke(u[0]) * L.halb, L.r + h * (1 + zacke(u[1])), zacke(u[2]) * L.halb] as V3, v: d.map((x, k) => x * richtung(u[k]) * v) as V3 };
+  });
 };

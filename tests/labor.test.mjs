@@ -7,9 +7,9 @@ import { laden } from "../scripts/ts_bundle.mjs";
 import { buehneVon } from "../scripts/bewegungsbogen.mjs";
 
 const NEU = ["ueberblick", "gesicht", "schnittbild", "vergleich"], VOR = "5137040"; // Stand vor dem Umbau
-const effekte = { schnittbild: { schnitt: "", druck: "" }, vergleich: { vergleich: "" } };
+const effekte = { schnittbild: { schnitt: "", waerme: "" }, vergleich: { vergleich: "" } };
 const R = await raum("labor", NEU, { effekte }), { THREE } = R, N = R.netze();
-const K = await laden(`export { ZYL, STANGE, GLAESER, LABOR_SONNE, LABOR_DACH, LABOR_FENSTER } from "./src/sets/labor_neu.ts"; export * as B from "./src/lib/raumbild.ts";`);
+const K = await laden(`export { ZYL, STANGE, SCHILD, GAS, gasLauf, GLAESER, LABOR_SONNE, LABOR_DACH, LABOR_FENSTER } from "./src/sets/labor_neu.ts"; export * as B from "./src/lib/raumbild.ts";`);
 const dir = new THREE.Vector3(...K.LABOR_SONNE).normalize(), sonnig = (p) => R.besonnt(new THREE.Vector3(...p), dir, N);
 const im = (n, p, rand = 0.04) => { const [x, y, z] = R.pixel(R.kamera(n), p); return z < 1 && x > rand && x < 1 - rand && y > rand && y < 1 - rand; };
 /** Kisten aller Netze, für Abstände und Überschneidungen */
@@ -22,7 +22,7 @@ test("ohne Look ist das Labor Punkt für Punkt das alte, auch im Verlauf", async
   const W = ["weit", "pult", "maschine"], fx = { effekte: { pult: { toast: "" } }, look: false }, a = await raum("labor", W, fx), b = await raum("labor", W, { ...fx, ref: VOR });
   for (const [n, f] of [["weit", 0], ["pult", 0], ["pult", 20], ["maschine", 33]]) { a.stelle(n, f); b.stelle(n, f); const x = abdruck(a); assert.ok(x.n > 20); assert.deepEqual(x, abdruck(b), `${n}, Bild ${f}`); }
   for (const n of Object.keys(b.def.angles)) assert.deepEqual(a.def.angles[n], b.def.angles[n]);
-  assert.deepEqual(a.def.marks, b.def.marks);
+  for (const n of Object.keys(b.def.marks)) assert.deepEqual(a.def.marks[n], b.def.marks[n]);
 });
 test("Gegenprobe: mit Look ist es ein anderer Ort", async () => { const a = await raum("labor", ["weit"]), b = await raum("labor", ["weit"], { look: false }); assert.notEqual(abdruck(a).hash, abdruck(b).hash); });
 
@@ -51,12 +51,30 @@ test("Nahaufnahme: Kopf ganz im Bild, dahinter überwiegend ruhige Wand", () => 
   for (const p of [[-0.25, 1.75, 0.55], [0.35, 1.75, 0.55], [0.05, 1.2, 0.55]]) assert.ok(im("gesicht", p));
   const k = R.kamera("gesicht"); let wand = 0; for (let i = 0; i < 100; i++) { const t = R.durch(k, 0.2 + 0.6 * ((i % 10) / 9), 0.1 + 0.4 * (Math.floor(i / 10) / 9), N); if (Math.abs(t.point.z + 3) < 0.01) wand++; } assert.ok(wand >= 60, `${wand} %`);
 });
-test("Schnittbild: Kolben und Gas erst nach dem Aufschneiden sichtbar, Punkt des Schilds sitzt im Gas", () => {
-  const Z = K.ZYL, gas = (f) => { R.stelle("schnittbild", f); const k = R.kamera("schnittbild"), [x, y] = R.pixel(k, [Z.x, 1.1, Z.z + 0.1]); return R.durch(k, x, y, R.netze()).object === R.w.parts.gas; };
-  assert.ok(!gas(0)); assert.ok(gas(40));
-  for (const f of [0, 90]) { R.stelle("schnittbild", f); const P = kasten(R.w.parts.piston); assert.ok(P.min.y >= Z.y0); assert.ok(im("schnittbild", [Z.x, P.max.y, Z.z], 0.02), `Gewicht bei ${f}`); assert.ok(Math.abs(kasten(R.w.parts.gas).max.y - P.min.y) < 1e-6, "Gas endet am Kolben"); }
-  const m = R.w.boards.hinweis.canvas.mesh, { width: b, height: h } = m.geometry.parameters, k = R.kamera("schnittbild"), punkt = m.localToWorld(new THREE.Vector3((0.72 - 0.5) * b, (0.5 - 0.965) * h, 0)), [x, y] = R.pixel(k, punkt.toArray());
-  assert.equal(R.durch(k, x, y, R.netze()).object, R.w.parts.gas); for (const [u, v] of [[-0.5, 0.5], [0.5, 0.5], [-0.5, -0.5]]) assert.ok(im("schnittbild", m.localToWorld(new THREE.Vector3(u * b, v * h, 0)).toArray(), 0.02), "Schild im Bild");
+const teil = (i) => R.w.parts[`teilchen${i}`], ALLE = Array.from({ length: K.GAS.n }, (_, i) => i);
+test("Schnittbild: Teilchen erst nach dem Aufschneiden sichtbar, Gas durchscheinend und bis zum Kolben", () => {
+  const frei = (f) => { R.stelle("schnittbild", f); const k = R.kamera("schnittbild"), n = R.netze(); return ALLE.filter((i) => { const [x, y] = R.pixel(k, teil(i).position.toArray()); return R.durch(k, x, y, n).object.geometry === teil(0).geometry; }).length; };
+  assert.equal(frei(0), 0); assert.ok(frei(80) >= K.GAS.n - 1, `${frei(80)} sichtbar`);
+  const m = R.w.parts.gas.material; assert.ok(m.transparent && !m.depthWrite && m.opacity < 0.6);
+  for (const f of [0, 20, 90]) { R.stelle("schnittbild", f); const P = kasten(R.w.parts.piston); assert.ok(P.min.y >= K.ZYL.y0); assert.ok(im("schnittbild", [K.ZYL.x, P.max.y, K.ZYL.z], 0.02)); assert.ok(Math.abs(kasten(R.w.parts.gas).max.y - P.min.y) < 1e-6); }
+});
+test("Q-48: Karte verdeckt kein Bauteil, Punkt sitzt mitten im Gas, Schrift schreibt eigene Tiefe nahe der Schärfe", () => {
+  R.stelle("schnittbild", 80); const S = K.SCHILD, H = R.w.boards.hinweis.canvas, m = H.mesh, k = R.kamera("schnittbild"), L = (u, v) => m.localToWorld(new THREE.Vector3((u - 0.5) * S.breit, (0.5 - v) * S.hoch, 0)), px = (p) => R.pixel(k, p.toArray ? p.toArray() : p), n = R.netze();
+  assert.ok(H.mat.depthWrite && H.mat.alphaTest >= 0.5);
+  const karteUnten = ((34 + 2 * 66) * ((S.breit * 2500 * S.karte) / 340)) / (S.hoch * 2500);
+  for (let u = 0; u <= 1; u += 0.05) for (let v = 0; v <= 1; v += 0.1) { const [x, y] = px(L(u * S.karte, v * karteUnten)); assert.ok(x > 0.005 && y > 0.01, `Karte bei ${x.toFixed(3)}/${y.toFixed(3)}`); const t = R.durch(k, x, y, n); assert.ok(!t || t.distance > 2.2, `Karte liegt vor ${t?.point.toArray().map((q) => q.toFixed(2))}`); }
+  const [x, y] = px(L(...S.punkt)), g0 = px([K.ZYL.x - K.ZYL.r, K.ZYL.y0, K.ZYL.z]), g1 = px([K.ZYL.x + K.ZYL.r, K.ZYL.hoch, K.ZYL.z]), a = (x - g0[0]) / (g1[0] - g0[0]), b = (g0[1] - y) / (g0[1] - g1[1]); assert.ok(a > 0.3 && a < 0.7 && b > 0.3 && b < 0.75, `Punkt bei ${a.toFixed(2)}/${b.toFixed(2)}`);
+  const A = R.def.angles.schnittbild, tief = (p) => -new THREE.Vector3(...p).applyMatrix4(k.matrixWorldInverse).z, scharf = tief(A.focus); for (const p of [L(0, 0), L(...S.punkt)]) { const d = tief(p.toArray()), c = A.blur * Math.abs(1 - scharf / d) * 1.2; assert.ok(c < 2, `Unschärfe ${c.toFixed(1)} Pixel`); }
+  assert.ok(A.blur * (1 - scharf / tief([0, 1.5, -3])) > 5, "Hintergrund bleibt weich");
+});
+test("Q-49: Tempo folgt der Wurzel der Temperatur, Druck bleibt gleich, Teilchen bleiben im Gas und springen nicht", () => {
+  const G = K.gasLauf(30), T = (f) => K.B.teilchen(K.GAS.n, G, f), tempo = (t) => Math.hypot(...t.v);
+  assert.equal(G.temperatur(0), 1); assert.ok(G.temperatur(100) > 1.5); for (const f of [0, 40, 48, 100]) { assert.ok(Math.abs(G.temperatur(f) / G.hoch(f) - 1 / G.hoch(0)) < 1e-9, "T/V fest, also gleicher Druck"); for (const t of T(f)) assert.ok(Math.abs(tempo(t) / K.GAS.tempo - Math.sqrt(G.temperatur(f))) < 1e-9); }
+  let vor = T(0); for (let f = 0; f <= 140; f++) { const j = T(f); j.forEach((t, i) => { assert.ok(t.ort[1] >= G.r - 1e-9 && t.ort[1] <= G.hoch(f) - G.r + 1e-9); assert.ok(Math.hypot(t.ort[0], t.ort[2]) + G.r < K.ZYL.r); const d = Math.hypot(...t.ort.map((x, k) => x - vor[i].ort[k])); assert.ok(d <= tempo(t) + Math.abs(G.hoch(f) - G.hoch(f - 1)) + 1e-9, `Sprung ${d} bei ${f}`); }); vor = j; }
+  assert.deepEqual(T(77), T(77)); assert.equal(K.gasLauf(null).temperatur(500), 1);
+});
+test("Q-49: Pfeil erst beim Erwärmen, neben Gewicht und Deckel, im Bild", () => {
+  R.stelle("schnittbild", 0); assert.ok(!R.w.parts.pfeil.visible); R.stelle("schnittbild", 80); const p = kasten(R.w.parts.pfeil), g = kasten(R.w.parts.piston); assert.ok(R.w.parts.pfeil.visible); assert.ok(p.min.x > K.ZYL.x + 0.09 && p.min.y > K.ZYL.y1 + 0.05); assert.ok(g.max.y > p.min.y); for (const q of [p.min, p.max]) assert.ok(im("schnittbild", q.toArray(), 0.02));
 });
 /** alle Ecken fester Netze im Zylinder: Ort und Normale relativ zur Achse */
 const ecken = (liste, ok) => { const l = [], p = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3(); for (const o of liste) { const P = o.geometry.attributes.position, Q = o.geometry.attributes.normal; nm.getNormalMatrix(o.matrixWorld); for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld); const e = { x: p.x - K.ZYL.x, y: p.y, z: p.z - K.ZYL.z }; e.r = Math.hypot(e.x, e.z); if (ok(e)) { n.fromBufferAttribute(Q, i).applyMatrix3(nm).normalize(); l.push({ ...e, n: n.clone() }); } } } return l; };
@@ -92,9 +110,12 @@ test("Kontaktschatten liegen auf, keiner schwebt oder steckt im Boden", () => {
   for (const o of F) { const p = o.position.clone(), t = R.treffer(p, new THREE.Vector3(0, -1, 0), N.filter((x) => R.sichtbar(x) && !x.material.transparent))[0]; assert.ok(t && t.distance < 0.02, `bei ${p.toArray().map((v) => v.toFixed(2))}: ${t?.distance}`); }
 });
 test("Glas ist durchsichtig, wirft keinen Schatten und bekommt keine Tusche", () => { const g = N.filter((o) => o.material.type === "ShaderMaterial" && o.material.uniforms.rand); assert.equal(g.length, 3); for (const o of g) { assert.ok(o.material.transparent && !o.material.depthWrite && !o.castShadow); assert.equal(o.layers.mask, 1 << 3); } });
-test("Bilderplan lädt, Figur steht in beiden Einstellungen frei im Bild", async () => {
-  const X = await buehneVon("mikrotest/labor/shots.json"); assert.equal(X.ende, 360);
-  const kopf = (f) => { const s = X.stand(f), { K, h } = s.figuren[0], j = X.M.gelenke(h), P = (dx) => X.pix(X.M.imRaum(K.pos, K.k, s.auge, [j.kopf[0] + dx, j.kopf[1]], 0).toArray(), 1, 1); return { x: P(0)[0], y: P(0)[1], breit: Math.abs(P(118)[0] - P(-118)[0]), fuss: K.fuesse.map((b) => X.pix(b.bei, 1, 1)[1]) }; };
-  const t = kopf(60), n = kopf(150); assert.ok(t.x + t.breit / 2 < 0.92 && t.x - t.breit / 2 > 0.3, `Totale ${JSON.stringify(t)}`); assert.ok(Math.max(...t.fuss) < 0.99); assert.ok(n.breit > 0.55 && n.breit < 0.75 && n.y > 0.38 && n.y < 0.55, `Nah ${JSON.stringify(n)}`);
+test("Q-50: Figur zeigt auf den Versuch und schaut hin, beides und der Raum sind im Bild, wenig Luft oben", async () => {
+  const X = await buehneVon("mikrotest/labor/shots.json"); assert.equal(X.ende, 360); const s = X.stand(60), { K: F, h } = s.figuren[0], j = X.M.gelenke(h), P = (p) => X.pix(p, 1, 1), B = (p) => P(X.M.imRaum(F.pos, F.k, s.auge, p, 0).toArray()), Z = K.ZYL;
+  const kopf = B(j.kopf), rand = Math.abs(B([j.kopf[0] + 118, j.kopf[1]])[0] - kopf[0]), hand = B(j.rechts.h), links = P([Z.x - Z.r - Z.wand, 1.2, Z.z]), rechts = P([Z.x + 0.25, 1.7, Z.z]), oben = P([Z.x, 1.82, Z.z]);
+  assert.ok(h.dreh >= 30 && h.dreh <= 60, "Dreiviertelansicht"); assert.ok(h.blick[0] > 0.6 && h.blick[1] > 0.1, `Blick ${h.blick}`);
+  assert.ok(kopf[0] - rand > 0.08 && kopf[0] + rand < links[0] + 0.03, `Kopf ${kopf[0]}±${rand}, Zylinder ab ${links[0]}`); assert.ok(rechts[0] < 0.98, `rechts ${rechts[0]}`);
+  assert.ok(hand[0] > kopf[0] + 0.1 && hand[0] < links[0] && links[0] - hand[0] < 0.12, `Hand ${hand[0]}, Zylinder ab ${links[0]}`); assert.ok(hand[1] > oben[1] && hand[1] < P([Z.x, Z.y0, Z.z])[1]); assert.ok(j.rechts.zug < 1.0001);
+  assert.ok(Math.min(oben[1], kopf[1] - rand * 9 / 16 * 1.25) < 0.24, `Luft oben ${oben[1]}`);
 });
 test("Dachlicht: überlappende Fenster sind ein Fehler", () => assert.throws(() => K.B.dachlicht(new THREE.Group(), 3, [{ x: [0, 1], z: [0, 1], felder: [1, 1] }, { x: [0, 1], z: [0.5, 2], felder: [1, 1] }]), /überlappen/));
