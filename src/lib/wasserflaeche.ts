@@ -81,7 +81,8 @@ const FARBE = /* glsl */ `
     wLinie = max( wLinie, an * max( l1, l2 ) );
     wBand += an * ( 0.62 * cos( 6.2831853 * ( 3.0 * a + 0.35 * ( n1 - 0.5 ) ) ) + 0.9 * ( n1 - 0.5 ) );
     // Schaumteppich in der Mitte, ausgefranst und von der Drehung gezogen
-    wMitteF = max( wMitteF, s * kante( 0.62, k * 1.15 + 0.75 * ( n2 - 0.5 ) + 0.55 * ( n1 - 0.5 ) ) );
+    // Der Rand schwankt nur wenig, und mitgezogene Wasserlücken brechen ihn auf: sonst wird er zeitweise ein weißer Klecks
+    wMitteF = max( wMitteF, s * kante( 0.5, k * 1.15 + 0.45 * ( n2 - 0.5 ) + 0.3 * ( n1 - 0.5 ) ) * ( 1.0 - 0.75 * smoothstep( 0.5, 0.58, n3 ) * smoothstep( 0.1, 0.25, k ) ) );
   }
   // ---- Kräusel
   vec2 wq = vec2( dot( wp, wWind ), dot( wp, vec2( - wWind.y, wWind.x ) ) ) * vec2( 1.25, 0.5 );
@@ -108,7 +109,8 @@ const FARBE = /* glsl */ `
   wc = mix( wc, sp, clamp( fres * wK1.x, 0.0, 0.88 ) );
   // ---- Glanzstriche
   float gl = dot( normalize( N + vec3( - kg.x, 0.0, - kg.y ) * 0.13 ), normalize( wGlanzR - wv ) ), gm = wr( vec3( wq * vec2( 0.9, 0.55 ) + 31.0, t * 0.7 ), 0 ), gn = wr( vec3( wq * vec2( 0.7, 1.1 ) + 57.0, t * 0.5 ), 0 );
-  wc = mix( wc, wGlanz, clamp( wK1.z, 0.0, 1.0 ) * max( smoothstep( 0.989, 0.9965, gl + 0.004 * ( wK1.z - 1.0 ) ) * strich( 3.4, gm - 0.5 ) * smoothstep( 0.45, 0.56, gn ), smoothstep( 0.9992, 0.9997, gl ) * smoothstep( 0.55, 0.62, gn ) ) );
+  // im Wirbel fast kein Glanz, er läuft sonst als greller Strich quer zur Strömung
+  wc = mix( wc, wGlanz, clamp( wK1.z, 0.0, 1.0 ) * ( 1.0 - 0.9 * wAnteil ) * max( smoothstep( 0.989, 0.9965, gl + 0.004 * ( wK1.z - 1.0 ) ) * strich( 3.4, gm - 0.5 ) * smoothstep( 0.45, 0.56, gn ), smoothstep( 0.9992, 0.9997, gl ) * smoothstep( 0.55, 0.62, gn ) ) );
   // ---- Schaum
   float s0 = wr( vec3( wp * 1.15, t * 0.45 ), 0 ), s1 = wr( vec3( wp * 0.42 + 13.0, t * 0.12 ), 0 ), sch = 0.0;
   if ( wK1.w > 0.0 ) {
@@ -144,7 +146,7 @@ export class Wasserflaeche extends THREE.Mesh<THREE.BufferGeometry, THREE.MeshLa
       sh.fragmentShader = sh.fragmentShader.replace("#include <common>", DECL).replace("#include <map_fragment>", FARBE).replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
         .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n  reflectedLight.directDiffuse = diffuseColor.rgb * mix( wSchatten, vec3( 1.0 ), sunVis ); reflectedLight.indirectDiffuse = vec3( 0.0 );");
     };
-    m.customProgramCacheKey = () => "wasser2";
+    m.customProgramCacheKey = () => "wasser3";
     super(g, m);
     const px = new THREE.Vector2(); this.onBeforeRender = (R) => { const T = R.getRenderTarget(); U.wPx.value = (T ? T.height : R.getDrawingBufferSize(px).y) / 1920; };
     this.U = U; this.z = { ...NORMAL, ...o.zeichnung }; this.ohneSonne = !this.z.glanzRichtung; this.grund = new Float32Array(n);

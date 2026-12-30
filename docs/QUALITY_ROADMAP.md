@@ -35,7 +35,7 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 **Nächste Schritte (Arman, 2026-12-30):**
 
 1. **Stimmtest: erledigt.** Arman hat Stimme F am ganzen Short abgenommen ([Messung](PHASE_14C_STIMMEN.md), Abschnitt 12).
-2. **Werkzeugrecherche: als Grundlage abgenommen** ([WERKZEUG_RECHERCHE.md](WERKZEUG_RECHERCHE.md)). Stimme F ist die feste Stimme. Erster Baustein: **Wassersystem**, REVIEW_REQUIRED ([WASSER.md](WASSER.md)), drei Standbilder liegen vor (A, B, B V2). Offen: Bewegung ansehen.
+2. **Werkzeugrecherche: als Grundlage abgenommen** ([WERKZEUG_RECHERCHE.md](WERKZEUG_RECHERCHE.md)). Stimme F ist die feste Stimme. Erster Baustein: **Wassersystem**, REVIEW_REQUIRED ([WASSER.md](WASSER.md)), drei Standbilder liegen vor (A, B, B V2). Bewegungstest gerendert, Armans Urteil steht aus.
 3. **Vor einer Veröffentlichung von Lake Peigneur:** offene Aussagen im Original des Behördenberichts prüfen.
 
 **Ziel: keine endlose Testphase.** Sobald die Bausteine ausreichend gut sind, werden sie zusammengesetzt und der erste vollständige Short entsteht.

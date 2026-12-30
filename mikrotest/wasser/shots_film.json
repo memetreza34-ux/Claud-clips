@@ -1,0 +1,10 @@
+{
+  "fassung": 2,
+  "look": "wal",
+  "ende": {"bild": 195},
+  "ereignisse": {"dreht": {"ab": {"bild": 45}}},
+  "shots": [
+    {"place": "see", "light": "day", "zweck": "A: ruhiger See", "kamera": [{"von": "weit"}]},
+    {"place": "see", "light": "day", "ab": {"bild": 45}, "zweck": "B: derselbe See mit breitem, flachem Wirbel", "kamera": [{"von": "weit"}], "fx": {"wirbel": "@dreht"}}
+  ]
+}

@@ -3,7 +3,7 @@
 ## Wassersystem (2026-12-30, REVIEW_REQUIRED)
 
 - Neu: `src/lib/wasser.ts`, `src/lib/wasserflaeche.ts`, Ort `see`, 12 Tests. Keine neue Abhängigkeit. Alles dazu: [WASSER.md](WASSER.md)
-- Zwei freigegebene Standbilder gerendert, Ausnahme verbraucht. Sechs Fehler behoben und in Bild B V2 geprüft, Bewegung noch nicht gesehen
+- Zwei freigegebene Standbilder gerendert, Ausnahme verbraucht. Sechs Fehler behoben und in Bild B V2 geprüft. Bewegungstest gerendert, danach Schaummitte und Glanz im Wirbel geändert, noch nicht im Bild geprüft
 - Werkzeugrecherche als Grundlage abgenommen, sechs Bausteine für spätere Phasen vorgemerkt. Sperre aktiv
 
 ## Werkzeugrecherche und Abnahme der Stimme (2026-12-30, REVIEW_REQUIRED)

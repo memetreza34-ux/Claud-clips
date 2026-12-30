@@ -68,11 +68,15 @@ Ausnahme verbraucht. `mikrotest/wasser/A_ruhiger_see.jpg` (Bild 60) und `B_flach
 | Tuschestriche unter Bug und Heck | Rumpf zu tief unter Wasser | Rumpf unten gekürzt | Rumpf sauber geschlossen |
 | Schilf fast schwarz | Tuschestrich so breit wie der Halm | Schilf ohne Tusche | grün und klar |
 
+**Bewegungstest** (`out/wasser/wasser_bewegung.mp4`, 195 Bilder, stumm, ein Render in 212 s, Ausnahme verbraucht, liegt nur lokal): 1,5 s ruhiger See, dann wächst der Wirbel. Beurteilt an Einzelbildern und der Änderung von Bild zu Bild, nicht am laufenden Film.
+- Kein Sprung, auch nicht beim Start des Wirbels. Keine kaputten Bilder. Glanz wandert, statt von Bild zu Bild zu würfeln. Der Kahn treibt an.
+- Danach im Code geändert, **noch nicht im Bild gesehen**: Schaummitte wurde bei Sekunde 5 bis 6 zum weißen Klecks (Rand ruhiger, Wasserlücken). Glanz lief als greller Strich quer durch den Wirbel (dort fast aus).
+
 **Offen:**
 - Die Mulde selbst sieht man kaum, der Wirbel lebt von den Linien. Das ist die Folge von „flach“. Ein tieferer Kamerawinkel zeigt sie besser.
 - Schaumlinien im Wirbel sind sehr weiß und grafisch. Geschmacksfrage für Arman.
 - Bäume gegenüber spiegeln sich nur schwach.
 - Wolken sind oben angeschnitten und eckig.
-- **Bewegung hat niemand gesehen.** Geprüft ist nur, dass sie stetig und wiederholbar gerechnet wird.
+- Der Kahn treibt in den ersten fünf Sekunden nur langsam los. Im Clip früher starten oder stärker ziehen lassen.
 - Meer, Fluss, Flut, Abend, Nacht, Pegelwechsel und Spritzer sind gerechnet oder getestet, aber nie gerendert.
 - Für die Szene mit leerem See fehlt der Schlammboden.

@@ -43,6 +43,10 @@ Einmalige Ausnahme für Bild B V2, Armans Freigabe vom 2026-12-30: genau ein Sta
 
 Bild B V2 verbraucht: Bild 390, Arman, 2026-12-30 (ein Render)
 
+Einmalige Ausnahme für den Wassertest als Video, Armans Freigabe vom 2026-12-30 („Ja, Video rendern“): ein stummes Video, 195 Bilder (6,5 s), nur `mikrotest/wasser/film.tsx`, nur `out/wasser/wasser_bewegung.mp4`, ein Render.
+
+Wassertest verbraucht: 195 Bilder, Arman, 2026-12-30 (ein Render)
+
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
 ## 1. Rangfolge der Dokumente
