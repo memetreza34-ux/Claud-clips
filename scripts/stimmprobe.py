@@ -142,12 +142,12 @@ def bauen() -> None:
     print(gewaehlt, f"Lautheit {ziel:.1f} LUFS")
 
 
-def tempo(ein: Path, aus: Path, ziel: float = 230, pause: float = 0.14) -> float:
+def tempo(ein: Path, aus: Path, ziel: float = 230, pause: float = 0.14, worte: int = 0) -> float:
     """kürzt Pausen, dann schneller ohne höhere Stimme, höchstens 1,25-fach. Gibt die Beschleunigung zurück."""
     from tts import squeeze
     x, r = sf.read(ein)
     x = squeeze(x, r, pause)
-    f = min(1.25, max(1.0, ziel / (len(woerter(passage())) / (len(x) / r) * 60)))
+    f = min(1.25, max(1.0, ziel / ((worte or len(woerter(passage()))) / (len(x) / r) * 60)))
     with tempfile.TemporaryDirectory() as t:
         sf.write(f"{t}/a.wav", x, r, subtype="PCM_16")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{t}/a.wav", "-af", f"atempo={f:.4f}", "-ar", str(r), f"{t}/b.wav"], check=True)

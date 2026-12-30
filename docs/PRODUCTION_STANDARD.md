@@ -27,6 +27,10 @@ Einmalige Ausnahme für eine siebte Stimme, Armans Auftrag vom 2026-12-30: nur d
 
 Stimmprobe G verbraucht: ac78f08b110f, Arman, 2026-12-30
 
+Einmalige Ausnahme für den Klontest, Armans Freigabe vom 2026-12-30 („Ja, sprechen“): nur die drei Sätze in `mikrotest/klontest`, nur `klontest.py`, nur `out/klontest`, ein Lauf.
+
+Klontest F verbraucht: d514ecb38aa7, Arman, 2026-12-30
+
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
 ## 1. Rangfolge der Dokumente

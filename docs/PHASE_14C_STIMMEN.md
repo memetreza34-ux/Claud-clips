@@ -1,6 +1,6 @@
 # Phase 14c: Neue Sprecherstimme (2026-12-30, REVIEW_REQUIRED, Arman wählt F)
 
-**Entscheidung (Arman, 2026-12-30): Stimme F**, gewählt aus den schnellen Fassungen G, A und F (230 Wörter/min). Vorlage: `voice-ref/stimme-f.wav` mit `.txt`, unbeschleunigt, bitgleich mit Aufnahme F_1. Der Produktionsweg ist noch nicht umgestellt. Offen: Klontest (Abschnitt 6), braucht Armans Freigabe.
+**Entscheidung (Arman, 2026-12-30): Stimme F**, gewählt aus den schnellen Fassungen G, A und F (230 Wörter/min). Vorlage: `voice-ref/stimme-f.wav` mit `.txt`, unbeschleunigt, bitgleich mit Aufnahme F_1. Der Produktionsweg ist noch nicht umgestellt. Klontest: Abschnitt 10, Armans Urteil offen.
 
 Armans Urteil zu 14b: „Alle klingen schwach“. Die alte Stimme und seine eigene Stimme sind verworfen. Gesucht ist eine erfundene deutsche KI-Stimme.
 
@@ -114,6 +114,22 @@ Arman wünschte die Stimme dieses Kanals „1 zu 1“. **Nicht kopiert:** Wem si
 Der größte messbare Unterschied ist das **Tempo**, nicht die Tonhöhe: A liegt in Höhe und Melodie schon gleichauf.
 
 **Stimme G** (`mikrotest/stimme/stimmen_g.json`): neu entworfen, ein Versuch, Text fehlerfrei. Keine Aufnahme des Kanals ging ins Modell. `stimmprobe.py tempo` kürzt Pausen auf 0,14 s und beschleunigt ohne höhere Stimme auf 230 Wörter/min, höchstens 1,25-fach. Dieselbe Behandlung für A und F. Ergebnis: `out/stimmen_g/schnell_G_A_F.mp3` und drei WAV-Dateien. Ausnahme verbraucht.
+
+## 10. Klontest mit Stimme F (2026-12-30)
+
+Armans Freigabe: „Ja, sprechen“. Drei neue Sätze (`mikrotest/klontest/SCRIPT.md`), Base-Modell mit `voice-ref/stimme-f.wav`, ein Modellstart, je Satz ein Versuch, Seed 1. Danach Pausen gekürzt und beschleunigt wie in Abschnitt 9.
+
+| Satz | Hz (Vorlage 154) | Melodie (Vorlage 4,9) | Ähnlichkeit zur Vorlage | Text |
+|---|---|---|---|---|
+| 1 erklären | 182 | 3,7 | 0,993 | fehlerfrei |
+| 2 Spannung | 148 | 4,0 | 0,996 | fehlerfrei |
+| 3 Witz | 187 | 4,5 | 0,992 | fehlerfrei |
+
+Zum Vergleich, ebenfalls zur Vorlage: andere F-Aufnahmen 0,980 und 0,981, A 0,985, D 0,984, C 0,966. Alle drei Sätze liegen näher an der Vorlage als jede andere Aufnahme. Der Abstand ist klein, und der Vergleich stammt aus demselben Modell, das spricht. Er ist ein Hinweis, kein Beweis.
+
+**Auffällig:** Satz 1 und 3 sind etwa drei Halbtöne höher als die Vorlage, Satz 1 ist weniger lebhaft. Bei getrennt gesprochenen Sätzen kann die Tonhöhe also springen. Vor der Integration prüfen: längere Sprechgruppen statt einzelner Sätze, und eine Grenze für Tonhöhensprünge.
+
+Dateien: `out/klontest/klontest_F.mp3`, `1.wav` bis `3.wav`, `messung.json`. Ausnahme verbraucht.
 
 ## Quellen
 
