@@ -49,27 +49,30 @@ Gelesen wurden Beschreibungen, übernommen nur allgemein bekannte Prinzipien, se
 - Muster mit der Strömung bewegen: [Catlike Coding, Flow](https://catlikecoding.com/unity/tutorials/flow/texture-distortion/). Unser Weg ist anders: Koordinaten entlang der Spirale statt überblendeter Verzerrung
 - Eigene Messungen an Wasser im Referenzstil: heller zum Horizont, wenige liegende Striche
 
-## 5. Die zwei Bilder
+## 5. Die Bilder
 
 Ausnahme verbraucht. `mikrotest/wasser/A_ruhiger_see.jpg` (Bild 60) und `B_flacher_wirbel.jpg` (Bild 390, zehn Sekunden Wirbel), 1080 × 1920. Rechenzeit 4,8 und 2,6 s.
 
 **Gut:** Verlauf von Türkis nach Blau, Lichter auf den Wellen, Uferschaum, Schatten vom Steg. Der Wirbel ist sofort lesbar, breit und ohne Loch. Der Kahn liegt sichtbar im Wasser und ist mitgetrieben.
 
-**Nach den Bildern im Code behoben, im Bild noch nicht gesehen:**
+**Bild B V2** (`B_flacher_wirbel_v2.jpg`, einmal neu gerendert, Ausnahme verbraucht): Arman hat die Bilder am 2026-12-30 freigegeben und V2 beauftragt.
 
-| Fehler im Bild | Ursache | Änderung |
-|---|---|---|
-| gepunktete Fehllinien im Wirbel (B) | Liniendicke an einer Sprungstelle falsch gemessen | Steigung vor dem Falten messen |
-| zu viele grelle Glanzflecken (A, B) | Schwelle zu niedrig | gerechnet etwa 1 bis 3 % der Fläche statt 1 bis 5 % |
-| Sand und Wiese gegenüber eckig | Bodennetz dort zu grob | feineres Netz |
-| senkrechte Farbkante links im Wasser | harter Farbwechsel in der Uferspiegelung | Farben gemittelt |
-| Tuschestriche unter Bug und Heck | Rumpf zu tief unter Wasser | Rumpf unten gekürzt |
+**Nach der ersten Runde behoben, Ergebnis in V2:**
+
+| Fehler im Bild | Ursache | Änderung | in B V2 |
+|---|---|---|---|
+| gepunktete Fehllinien im Wirbel (B) | Liniendicke an einer Sprungstelle falsch gemessen | Steigung vor dem Falten messen | weg |
+| zu viele grelle Glanzflecken (A, B) | Schwelle zu niedrig | gerechnet etwa 1 bis 3 % der Fläche statt 1 bis 5 % | ruhiger, neben dem Wirbel noch ein heller Fleck |
+| Sand und Wiese gegenüber eckig | Bodennetz dort zu grob | feineres Netz | besser, Stufen noch leicht sichtbar |
+| senkrechte Farbkante links im Wasser | harter Farbwechsel in der Uferspiegelung | Farben gemittelt | weg |
+| Tuschestriche unter Bug und Heck | Rumpf zu tief unter Wasser | Rumpf unten gekürzt | Rumpf sauber geschlossen |
+| Schilf fast schwarz | Tuschestrich so breit wie der Halm | Schilf ohne Tusche | grün und klar |
 
 **Offen:**
 - Die Mulde selbst sieht man kaum, der Wirbel lebt von den Linien. Das ist die Folge von „flach“. Ein tieferer Kamerawinkel zeigt sie besser.
 - Schaumlinien im Wirbel sind sehr weiß und grafisch. Geschmacksfrage für Arman.
 - Bäume gegenüber spiegeln sich nur schwach.
-- Schilf wirkt durch die Tusche zu dunkel. Wolken sind oben angeschnitten und eckig.
+- Wolken sind oben angeschnitten und eckig.
 - **Bewegung hat niemand gesehen.** Geprüft ist nur, dass sie stetig und wiederholbar gerechnet wird.
 - Meer, Fluss, Flut, Abend, Nacht, Pegelwechsel und Spritzer sind gerechnet oder getestet, aber nie gerendert.
 - Für die Szene mit leerem See fehlt der Schlammboden.

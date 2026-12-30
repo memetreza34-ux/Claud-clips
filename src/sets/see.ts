@@ -3,6 +3,7 @@
 // kein Trichter festgestellt wurde. Der See ist eine Bühne im Kleinen: Größen hier sind keine historischen Maße.
 import * as THREE from "three";
 import { Batch, boxGeo, house, lam, prop, V } from "../videos/pigeon/build";
+import { NOINK } from "../videos/pigeon/ink";
 import { rng } from "../videos/pigeon/paint";
 import { twoTone } from "../videos/pigeon/shade";
 import { V3 } from "../lib/room";
@@ -59,18 +60,20 @@ const build = (w: PlaceWorld) => {
   house(wald, 9.5, -60.5, 0, 7, 6, 3.1, 0, seeBoden(9.5, -60.5)); spiegle(9.5, -60.5, 4, 6.4, "#cf8a70");
   fern.build(R, false); wald.build(R);
   // ---- Steg, Schilf und Steine am nahen Ufer
-  const nah = new Batch(), kiste = (a: V3, b: V3, m: THREE.Material) => nah.add(boxGeo(V(...a), V(...b)), m), holz = ["#dba25e", "#cf9450", "#e2ae6c"].map((f, i) => lam("seeHolz" + i, () => ({ color: f }))), pfahl = lam("seePfahl", () => ({ color: "#8a5b3c" }));
+  const nah = new Batch(), schilf = new Batch(), kiste = (a: V3, b: V3, m: THREE.Material) => nah.add(boxGeo(V(...a), V(...b)), m), holz = ["#dba25e", "#cf9450", "#e2ae6c"].map((f, i) => lam("seeHolz" + i, () => ({ color: f }))), pfahl = lam("seePfahl", () => ({ color: "#8a5b3c" }));
   for (let z = STEG.z0, i = 0; z < STEG.z1; z += 0.44, i++) kiste([STEG.x0 - 0.05 - 0.05 * r(), STEG.y - 0.09, z], [STEG.x1 + 0.05 + 0.05 * r(), STEG.y, z + 0.4], holz[(i * 2) % 3]);
   for (const x of [STEG.x0 + 0.12, STEG.x1 - 0.12]) kiste([x - 0.08, STEG.y - 0.3, STEG.z0 + 0.05], [x + 0.08, STEG.y - 0.09, STEG.z1], pfahl);
   for (const [x, z] of PFAEHLE) nah.add(new THREE.CylinderGeometry(0.15, 0.17, 3.6, 12).translate(x, -0.75, z), pfahl);
   const halm = [lam("seeHalm0", () => ({ color: "#6fae3c", side: THREE.DoubleSide })), lam("seeHalm1", () => ({ color: "#93c24a", side: THREE.DoubleSide }))], kolben = lam("seeKolben", () => ({ color: "#8a4f2c" }));
   for (const [mx, mz, n, br] of [[6.6, 14.2, 34, 1.5], [3.6, 16.2, 14, 0.8], [-8.6, 13.6, 20, 1.1], [15, 9.5, 30, 2], [-15, 8, 30, 2]]) for (let i = 0; i < n; i++) {
     const x = mx + (r() - 0.5) * 2 * br, z = mz + (r() - 0.5) * 1.6 * br, h = 1.3 + r() * 1.1, y = Math.min(0.3, seeBoden(x, z)), m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler((r() - 0.5) * 0.3, r() * 6, (r() - 0.5) * 0.4)).setPosition(x, y, z);
-    nah.add(new THREE.ConeGeometry(0.1, h - y, 5).scale(1, 1, 0.4).translate(0, (h - y) / 2, 0), halm[i % 2], m); if (i % 5 === 0) nah.add(new THREE.CapsuleGeometry(0.08, 0.3, 4, 10).translate(0, h - y - 0.1, 0), kolben, m);
+    schilf.add(new THREE.ConeGeometry(0.1, h - y, 5).scale(1, 1, 0.4).translate(0, (h - y) / 2, 0), halm[i % 2], m); if (i % 5 === 0) schilf.add(new THREE.CapsuleGeometry(0.08, 0.3, 4, 10).translate(0, h - y - 0.1, 0), kolben, m);
   }
   const stein = [lam("seeStein0", () => ({ color: "#b3a9b0" })), lam("seeStein1", () => ({ color: "#978f9c" }))];
   for (const [x, z, s] of [[1.6, 15.6, 0.55], [2.5, 16.3, 0.35], [-2.6, 16.1, 0.45], [8.6, 12.6, 0.7], [-9.8, 12.2, 0.6], [0.6, 17.4, 0.25]]) nah.add(new THREE.SphereGeometry(1, 18, 12), stein[s > 0.5 ? 0 : 1], new THREE.Matrix4().compose(V(x, seeBoden(x, z) + s * 0.25, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.2, x * 3, 0.15)), V(s * 1.3, s * 0.75, s)));
   nah.build(R);
+  // ohne Tusche: Die Halme sind kaum breiter als ein Strich und würden schwarz
+  const halme = new THREE.Group(); schilf.build(halme); halme.traverse((o) => o.layers.set(NOINK)); R.add(halme);
   // ---- Wasser und was darauf liegt
   const ufer: Uferbild = { ...UFER, linie };
   R.add((w.parts.wasser = new Wasserflaeche({ X: linien(-56, 56, 0, 0.3, 0.05), Z: linien(-60, 20, 4, 0.28, 0.035), boden: seeBoden, ufer, zeichnung: { glanzRichtung: [0.1, 0.36, -0.93] } })));

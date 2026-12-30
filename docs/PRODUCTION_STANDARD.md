@@ -39,6 +39,10 @@ Einmalige Ausnahme für das Wasser, Armans Auftrag vom 2026-12-30: genau zwei St
 
 Wasserbilder verbraucht: A Bild 60, B Bild 390, Arman, 2026-12-30 (je ein Render, nichts wiederholt)
 
+Einmalige Ausnahme für Bild B V2, Armans Freigabe vom 2026-12-30: genau ein Standbild, Bild 390, nur `mikrotest/wasser/bilder.mjs`, nur `out/wasser`.
+
+Bild B V2 verbraucht: Bild 390, Arman, 2026-12-30 (ein Render)
+
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
 ## 1. Rangfolge der Dokumente
