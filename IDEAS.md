@@ -29,7 +29,7 @@ Geführt nach [docs/THEMEN.md](docs/THEMEN.md). Keine Punkte. Arman wählt.
 Gegenprobe mit bekannten Fällen: Nach diesen Fragen wäre **Toast** „umbauen“ gewesen (Bild und Quelle gut, aber kaum Interesse und nichts verändert sich für jemanden).
 **Wal** und **Rattenschwanz** wären „weiter“. Das ist im Nachhinein leicht gesagt und beweist die Methode nicht.
 
-## Auswahl für den Stimmtest, 2026-12-30 (Arman wählt)
+## Auswahl für den Stimmtest, 2026-12-30 (Arman wählt Nr. 2)
 
 Fünf wahre Geschichten. Kern bei allen in mindestens einer Quelle nachgelesen, Originalakten noch nicht. Vor dem Skript wird das gewählte Thema Zeile für Zeile geprüft.
 Das Potenzial ist eine redaktionelle Einschätzung, keine Vorhersage von Aufrufen.
@@ -45,16 +45,10 @@ Das Potenzial ist eine redaktionelle Einschätzung, keine Vorhersage von Aufrufe
 - **Quellen:** [British Historical Society of Portugal](https://www.bhsportugal.org/library/articles/alves-reis-and-the-portuguese-bank-note-scandal-of-1925) (nur Auszug gelesen), [Wikipedia](https://en.wikipedia.org/wiki/Alves_dos_Reis). Verlorener Brief an den Bankchef und genaue Aktienzahl: nur Wikipedia, vor Gebrauch prüfen.
 - **Formen:** Rätsel oder Figurengeschichte. **Urteil: weiter**
 
-### 2. Der See mit dem Stöpsel (Louisiana, 1980)
+### 2. Der See mit dem Stöpsel (Louisiana, 1980) · gewählt am 2026-12-30
 
-- **Bild und Frage:** Ein Bohrturm kippt und verschwindet in einem See, der nur rund drei Meter tief ist. Wohin?
-- **Verlauf:** Unter dem See liegt ein Salzbergwerk. Durch das Bohrloch läuft Wasser ein, löst das Salz und macht das Loch selbst größer. Der Strudel zieht Lastkähne und Land hinein, unten fliehen die Bergleute zum Aufzug. Der Kanal fließt rückwärts.
-- **Auflösung:** Alle Menschen überleben. Tage später ploppen neun der elf Kähne wieder hoch, und der flache Süßwassersee ist tief und salzig.
-- **Bildwelten:** See im Querschnitt mit Bergwerk darunter, Stollen mit Aufzug, Ufer. Held ist das Loch.
-- **Potenzial: sehr hoch**, stärkste Bilder der Liste.
-- **Dagegen:** Wasser und Strudel sind für uns neu und teuer. Schon oft erzählt.
-- **Quellen:** [Damn Interesting](https://www.damninteresting.com/lake-peigneur-the-swirling-vortex-of-doom/), [Wikipedia](https://en.wikipedia.org/wiki/Lake_Peigneur). Bericht der Bergbaubehörde von 1981 noch nicht gelesen. Strittig: 50 oder 55 Bergleute; eine Suchzusammenfassung bestritt das Auftauchen der Kähne. Schuldfrage offiziell offen. Drei Hunde sollen gestorben sein.
-- **Formen:** Eskalation. **Urteil: weiter**
+Skript, Quellen und Widersprüche: [projects/peigneur/SCRIPT.md](projects/peigneur/SCRIPT.md).
+**Korrektur an der ersten Karte:** Dass der Bohrer das Bergwerk anstach, ist nicht bewiesen. Die Behörde ließ die Ursache offen und stellte auch keinen Strudeltrichter fest. Unter Tage waren nach dem Bericht 51 Menschen. „Neun von elf Kähnen“ ist nur nacherzählt, dass Kähne wieder auftauchten, steht laut Auswertung im Bericht.
 
 ### 3. Der Olympiasieger im Auto (St. Louis, 1904)
 

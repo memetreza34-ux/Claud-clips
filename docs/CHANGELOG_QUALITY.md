@@ -1,5 +1,11 @@
 # Änderungen im Qualitätsprojekt
 
+## Skript „Der See mit dem Stöpsel“ v1 (2026-12-30, wartet auf Armans Freigabe)
+
+- [projects/peigneur/SCRIPT.md](../projects/peigneur/SCRIPT.md): Text, Sprachregie, Szenen, Quellen
+- Der Behördenbericht wurde nur über eine Auswertung mit Seitenzahlen geprüft, nicht im Original
+- Keine Stimme, kein Bild, keine Komposition angelegt. Sperre aktiv
+
 ## Themenauswahl für den Stimmtest (2026-12-30, Arman wählt)
 
 - Fünf wahre Geschichten mit Quellen, Streitpunkten und Gegenargument in [IDEAS.md](../IDEAS.md)

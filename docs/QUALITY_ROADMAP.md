@@ -34,7 +34,7 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 
 **Nächste Schritte (Arman, 2026-12-30):**
 
-1. **Stimmtest mit einem ganzen Short.** Arman wählt ein Thema aus [IDEAS.md](../IDEAS.md), dann Skript, dann seine Freigabe, erst danach die Aufnahme (etwa 50–70 s, nur Ton, eigene Ausnahme von der Sperre nötig). Geprüft wird Stimme F auf Natürlichkeit, Tempo, Betonung, Aussprache und Konsistenz. 230 Wörter pro Minute sind der Ausgangspunkt, Natürlichkeit geht vor.
+1. **Stimmtest mit einem ganzen Short.** Thema gewählt: Lake Peigneur, [Skript v1](../projects/peigneur/SCRIPT.md) wartet auf seine Freigabe, erst danach die Aufnahme (etwa 50–70 s, nur Ton, eigene Ausnahme von der Sperre nötig). Geprüft wird Stimme F auf Natürlichkeit, Tempo, Betonung, Aussprache und Konsistenz. 230 Wörter pro Minute sind der Ausgangspunkt, Natürlichkeit geht vor.
 2. **Danach Werkzeugrecherche:** umfassende Suche nach Skills, MCP-Servern, Bibliotheken und professionellen Animationstechniken. Erst danach geht es mit 15 weiter.
 
 **Korrektur am Vorschlag aus Phase 01:** Dort stand das Licht (10) ganz vorn. Rattenwal v1 bekam mehr Farbe und mehr Schnitte und gefiel trotzdem nicht. Das ist ein Hinweis, kein Beweis.
