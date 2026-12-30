@@ -77,7 +77,7 @@ Unsere Kamera braucht kein Werkzeug, sondern bessere Regie pro Geschichte.
 | [three-good-godrays](https://github.com/Ameobea/three-good-godrays) | frei, auch gewerblich | Lichtstrahlen aus dem Schattenbild, unterstützt unsere three-Version | später; `atmos.ts` hat schon Lichtkegel und Staub |
 | [LYGIA](https://github.com/patriciogonzalezvivo/lygia) | Prosperity | gewerblich nur 30 Tage zum Ausprobieren | **nicht benutzen** |
 | [Poly Haven](https://polyhaven.com/license), [ambientCG](https://docs.ambientcg.com/license) | CC0 | Poly Haven nutzen wir schon | weiter, nach Bedarf je Ort |
-| Remotion-Pakete `noise`, `motion-blur` | MIT | Rauschen haben wir selbst; Bewegungsunschärfe rechnet jedes Bild mehrfach | lassen |
+| Remotion-Pakete `noise`, `motion-blur` | MIT | Weiches Rauschen für Bewegung fehlt uns, `noise` gibt es passend als 4.0.290; Bewegungsunschärfe rechnet jedes Bild mehrfach | `noise` nur, falls das Wasser es braucht; `motion-blur` lassen |
 
 **Risiko bei N8AO:** Unsere Figuren sind Karten. Der Effekt kann dunkle Ränder um sie ziehen, und Ruß in allen Ecken würde den ruhigen, knalligen Look zerstören. Die Weiterentwicklung aus 2 berichtet, dass er dort lange unbemerkt gar nichts tat, weil die Reihenfolge der Effekte falsch war. Deshalb: ein Bild mit und eines ohne, dazu Differenz.
 
