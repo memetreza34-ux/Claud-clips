@@ -1,0 +1,22 @@
+{ "fassung": 2, "look": "wal", "bewegung": "natuerlich", "ende": { "bild": 236 },
+  "ereignisse": { "sieht": { "ab": { "bild": 14 } }, "greift": { "ab": { "bild": 24 } }, "hebt": { "ab": { "bild": 42 } }, "hoert": { "ab": { "bild": 82 } }, "dreht": { "ab": { "bild": 90 } }, "schreck": { "ab": { "bild": 116 } }, "fasst": { "ab": { "bild": 156 } }, "stellt": { "ab": { "bild": 176 } }, "los": { "ab": { "bild": 198 } } },
+  "shots": [{ "place": "kueche", "light": "warm", "zweck": "Dieselbe Handlung vor und nach der Verbesserung", "motive": ["hausherr.kopf"],
+    "kamera": [{ "von": { "pos": [0.3, 1.2, 2.35], "look": [0.0, 0.93, -0.95], "fov": 36, "blur": 2 } }],
+    "requisiten": [{ "was": "tasse", "bei": [-0.5, 0.79, -0.62], "weg": [{ "ab": "@hebt", "traegt": "hausherr", "dauer": 16 }, { "ab": "@stellt", "bei": [-0.5, 0.79, -0.62], "dauer": 18 }] }],
+    "cast": [{ "who": "hausherr", "at": "tisch_rechts",
+      "haltung": { "dreh": -12, "becken": [0, -19], "kopf": { "dreh": 12, "nick": 0, "neig": 0, "vor": 0, "hoch": 0 }, "blick": [0.35, 0], "miene": "ruhig", "trage": { "zu": [-178, 44], "vor": 0.16, "kipp": 0 },
+        "fuesse": [{ "x": 256, "zeh": -1 }, { "x": 352, "zeh": 1 }], "links": { "zu": [212, 738], "griff": "locker", "finger": 95, "hinten": true }, "rechts": { "zu": [392, 740], "griff": "locker", "finger": 86 } },
+      "on": [
+        { "word": "@sieht", "haltung": { "blick": { "an": "tasse.rand" }, "kopf": { "dreh": -40, "nick": 13, "neig": 0, "vor": -4, "hoch": 0 }, "miene": "vorfreude" }, "dauer": 11 },
+        { "word": "@greift", "haltung": { "dreh": -38, "beuge": -13, "becken": [14, -4], "links": { "an": "tasse.henkel", "griff": "henkel", "finger": 180, "hinten": true } }, "dauer": 16 },
+        { "word": "@hebt", "haltung": { "dreh": -26, "beuge": 1, "becken": [2, -19], "kopf": { "dreh": -34, "nick": 9, "neig": -2, "vor": -2, "hoch": 0 } }, "dauer": 18 },
+        { "word": "@hoert", "haltung": { "blick": [1, -0.1], "miene": "erstaunt" }, "dauer": 5 },
+        { "word": "@hoert", "haltung": { "kopf": { "dreh": 38, "nick": -2, "neig": 4, "vor": 6, "hoch": 2 } }, "dauer": 12 },
+        { "word": "@dreht", "haltung": { "dreh": 14, "beuge": 3 }, "dauer": 14, "fuehrt": "blick", "still": true },
+        { "word": "@schreck", "haltung": { "miene": "schreck", "beuge": -10, "rund": -5, "becken": [-22, 2], "schulter": 9, "kopf": { "dreh": 40, "nick": -5, "neig": -4, "vor": -8, "hoch": 0 }, "rechts": { "zu": [468, 446], "griff": "offen", "finger": -66 }, "fuesse": [{ "x": 222, "zeh": -1 }, { "x": 340, "zeh": 1 }] }, "dauer": 7, "still": true },
+        { "word": "@fasst", "haltung": { "miene": "genervt", "beuge": 2, "rund": 4, "becken": [-16, -17], "schulter": -7, "kopf": { "dreh": 30, "nick": 6, "neig": 6, "vor": 0, "hoch": -2 }, "rechts": { "zu": [384, 738], "griff": "locker", "finger": 88 } }, "dauer": 18 },
+        { "word": "@stellt", "haltung": { "blick": { "an": "tasse.mitte" }, "kopf": { "dreh": -38, "nick": 14, "neig": 0, "vor": -2, "hoch": 0 }, "miene": "ruhig" }, "dauer": 11 },
+        { "word": "@stellt", "haltung": { "dreh": -34, "beuge": -13, "rund": 0, "becken": [-6, -4], "schulter": 0 }, "dauer": 18 },
+        { "word": "@los", "haltung": { "dreh": -8, "beuge": 0, "becken": [-18, -19], "links": { "zu": [196, 738], "griff": "locker", "finger": 95, "hinten": true } }, "dauer": 15 },
+        { "word": "@los", "haltung": { "blick": [0.5, 0], "kopf": { "dreh": 22, "nick": 1, "neig": 3, "vor": 0, "hoch": 0 }, "miene": "genervt" }, "dauer": 13 }
+      ] }] }] }

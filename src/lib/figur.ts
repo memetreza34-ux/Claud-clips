@@ -32,6 +32,7 @@ export type Haltung = {
   /** getragenes Ding vor der Brust: Versatz in Zeichenmaßen (rechts, unten), Meter vor dem Körper, Kippung in Grad */ trage: { zu: P2; vor: number; kipp: number };
   /** Augen zusätzlich geschlossen, 0 bis 1: Blinzeln und Zusammenzucken */ zu: number;
   /** Saum und Gürtelenden hängen nach, Zeichenmaße. Rechnet place.ts aus der Hüftbewegung */ schwung: number;
+  /** setzt nur die natürliche Bewegung (spiel.ts): Der Ellbogen wechselt die Seite durch die Tiefe statt umzuspringen */ weich?: boolean;
 };
 
 const m = (lid: number, unterlid: number, braue: P2, brauenwinkel: P2, mund: [number, number, number, number], pupille = 1): Miene =>
@@ -102,7 +103,7 @@ export const gelenke = (h: Haltung, seed = 1) => {
   const breite = (t: number) => { const s = Math.abs(2 * grenze(t, 0, 1) - 1); return 0.385 * W * (1 - 0.2 * Math.abs(Math.sin(h.dreh * G))) * (1 - s ** 3.4) ** (1 / 2.5) * (1.1 - 0.24 * t); };
   const schulter = (s: number): P2 => { const c = ruecken(0.8), n = normal(0.8), q = s * breite(0.8) * 0.72 + Math.sin(h.dreh * G) * 8; return [c[0] + n[0] * q, c[1] + n[1] * q - h.schulter]; };
   // von zwei möglichen Ellbogen der tiefere, bei hängendem Arm der äußere
-  const ellbogen = (a: P2, b: P2, s: number, knick: number) => { const [p, q] = [1, -1].map((k) => knochen(a, b, ARM, ARM, k)), wert = (e: P2) => e[1] + 0.6 * s * e[0]; return (wert(p) > wert(q)) === knick > 0 ? p : q; };
+  const ellbogen = (a: P2, b: P2, s: number, knick: number) => { const [p, q] = [1, -1].map((k) => knochen(a, b, ARM, ARM, k)), wert = (e: P2) => e[1] + 0.6 * s * e[0]; if (h.weich) { const u = grenze(((wert(p) - wert(q)) * Math.sign(knick)) / 190 + 0.5, 0, 1); return mitte(q, p, u * u * (3 - 2 * u)); } return (wert(p) > wert(q)) === knick > 0 ? p : q; };
   const arm = (s: number, z: Hand) => { const a = schulter(s), zug = abstand(a, z.zu) / (2 * ARM); return { a, e: ellbogen(a, z.zu, s, z.knick ?? 1), h: z.zu, zug }; };
   const bein = (i: 0 | 1) => { const f = h.fuesse[i], s = i ? 1 : -1, a: P2 = [becken[0] + s * 27 * Math.cos(h.dreh * G * 0.8), becken[1]], kn = knoechel(f), q = grenze(Math.sin(h.dreh * G) / 0.34, -1, 1), v = grenze(q + (1 - Math.abs(q)) * f.zeh, -1, 1), g = knochen(a, kn, BEIN / 2, BEIN / 2, v > 0 ? -1 : 1);
     // von vorn zeigt das Knie zur Kamera und weicht im Bild kaum zur Seite aus: So klappt es beim Umdrehen nicht um

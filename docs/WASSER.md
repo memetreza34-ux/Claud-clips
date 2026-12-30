@@ -1,6 +1,6 @@
 # Wassersystem
 
-Stand 2026-12-30, REVIEW_REQUIRED. Für Seen, Meere, Flüsse und Überschwemmungen. Keine neue Abhängigkeit, kein fremder Code.
+Stand 2026-12-30, von Arman als vorläufige Arbeitsgrundlage angenommen, keine weiteren Einzeltests. Für Seen, Meere, Flüsse und Überschwemmungen. Keine neue Abhängigkeit, kein fremder Code.
 
 | Datei | Aufgabe |
 |---|---|

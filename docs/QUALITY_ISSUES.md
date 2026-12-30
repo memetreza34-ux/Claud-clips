@@ -162,6 +162,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** 14 feste Gesichter mit hartem Wechsel, verdeckt durch 4 Bilder Lidschlag. Keine Zwischenstufen, keine Mundbewegung. 12 Armposen, ebenfalls ohne Übergang.
 - **Auswirkung:** Figuren wirken wie ausgetauschte Bilder. Spott und Schreck tragen nicht.
 - **Lösung:** Augen, Brauen und Mund einzeln steuern und über 3–6 Bilder überblenden, Armgelenke interpolieren, einfacher Sprechmund bei wörtlicher Rede. `FACE` ist schon in Augen, Brauen und Mund getrennt.
+- **Umgesetzt für spielende Figuren (2026-12-30):** Gesicht in Stufen, Blinzeln, versetzte Teile ([FIGUREN.md](FIGUREN.md) 6). Offen: Sprechmund.
 
 ### Q-13 Leerlauf fast abgeschaltet
 - **Ort:** `src/lib/room.ts` `update()`, `personAt()`
@@ -169,6 +170,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Auswirkung:** Stehende Figuren wirken eingefroren.
 - **Einordnung (Phase 02):** Laut `motion.md` friert auch die Referenz ein. Der Unterschied liegt in fehlenden Handlungen (Q-12), nicht im fehlenden Wackeln.
 - **Lösung:** Werte ins Look-Profil. Kosten: Kopfneigung zeichnet die Figur öfter neu.
+- **Umgesetzt für spielende Figuren (2026-12-30):** Atem, Standbein, bewusster Stillstand.
 
 ### Q-14 `code_check` prüft wenig
 - **Ort:** `scripts/code_check.py`

@@ -10,7 +10,7 @@ import { lichtplan } from "../lib/look";
 import { REQUISITEN, requisitFehler } from "./requisiten";
 import { gangFehler } from "./auftritt";
 import { haltungFehler } from "../lib/spiel";
-import { CAST, KOERPER, Plan, PlaceDef, PlaceWorld, Timing, dauerFehler, koerperpunkt, shotCam, einsatz } from "./place";
+import { BEWEGUNGEN, CAST, KOERPER, Plan, PlaceDef, PlaceWorld, Timing, dauerFehler, koerperpunkt, shotCam, einsatz } from "./place";
 import { LIBRARY } from "./index";
 
 export type ClipOpts = {
@@ -34,6 +34,7 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
       if (w) word(id, w);
     }
     for (const w of [...(s.punch ?? []), ...(s.kick ?? [])]) word(id, w);
+    for (const b of [plan.bewegung, ...(s.cast ?? []).map((c) => c.bewegung)]) if (b !== undefined && !BEWEGUNGEN.includes(b)) errs.push(`Shot ${id}: bewegung „${b}“ gibt es nicht (${BEWEGUNGEN.join(", ")})`);
     const spielt = (s.cast ?? []).filter((c) => c.haltung).map((c) => c.who), vorher = errs.length;
     for (const c of s.cast ?? []) {
       if (!Object.hasOwn(plan.people ?? {}, c.who) && !Object.hasOwn(CAST, c.who)) errs.push(`Shot ${id}: Person "${c.who}" fehlt (Stock: ${Object.keys(CAST).join(", ")}, oder unter "people" anlegen)`);
@@ -43,6 +44,9 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
         if (ch.walk && !Object.hasOwn(p.marks, ch.walk)) errs.push(`Shot ${id}: Marke "${ch.walk}" gibt es in ${p.key} nicht`);
         const d = dauerFehler(ch.dauer); if (d) errs.push(`Shot ${id}: "${c.who}" ${d}`);
         if (ch.haltung && ch.kurve !== undefined && !Object.hasOwn(KURVEN, ch.kurve)) errs.push(`Shot ${id}: "${c.who}" Kurve "${ch.kurve}" gibt es nicht (${Object.keys(KURVEN).join(", ")})`);
+        if (ch.fuehrt !== undefined && !["blick", "kraft"].includes(ch.fuehrt)) errs.push(`Shot ${id}: "${c.who}" fuehrt „${ch.fuehrt}“ gibt es nicht (blick, kraft)`);
+        if (ch.hol !== undefined && !(ch.hol >= 0 && ch.hol <= 1)) errs.push(`Shot ${id}: "${c.who}" hol ${JSON.stringify(ch.hol)} liegt nicht zwischen 0 und 1`);
+        if ((ch.fuehrt ?? ch.hol ?? ch.still) !== undefined && (c.bewegung ?? plan.bewegung) !== "natuerlich") errs.push(`Shot ${id}: "${c.who}" fuehrt, hol und still brauchen "bewegung": "natuerlich"`);
         if (ch.haltung && !c.haltung) errs.push(`Shot ${id}: "${c.who}" wechselt die haltung, beginnt aber ohne`);
       }
       for (const h of [c.haltung, ...(c.on ?? []).map((x) => x.haltung)]) if (h) {
@@ -107,6 +111,7 @@ export const librarySets = (plan: Plan, T: Timing, PSHOTS: ShotRow[], opts: Clip
   const errs = checkPlan(plan, T, places, own);
   if (errs.length) throw new Error("shots.json passt nicht zur Set-Bibliothek:\n" + errs.join("\n"));
 
+  if (plan.bewegung) for (const s of plan.shots) for (const c of s.cast ?? []) if (c.haltung) c.bewegung ??= plan.bewegung;
   const people = plan.people ?? {};
   const make: Record<string, OwnSet> = { ...own };
   for (const key of new Set(plan.shots.map((s) => s.place))) {

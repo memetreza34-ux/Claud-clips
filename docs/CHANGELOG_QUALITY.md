@@ -1,5 +1,11 @@
 # Änderungen im Qualitätsprojekt
 
+## Natürliche Figurenbewegung (2026-12-30, REVIEW_REQUIRED)
+
+- Neu: `"bewegung": "natuerlich"` im Plan ([FIGUREN.md](FIGUREN.md) 6), `src/lib/schauspiel.ts`, 12 Tests. Keine neue Abhängigkeit, alte Clips unverändert
+- Ein stummer A/B-Vergleich gerendert (7,9 s), Ausnahme verbraucht. Die Kachelprüfung meldete einen Fehlalarm, weil derselbe Raum zweimal im Bild steht. Beide Hälften einzeln: bestanden
+- Wassersystem von Arman als vorläufige Arbeitsgrundlage angenommen. Sperre aktiv
+
 ## Wassersystem (2026-12-30, REVIEW_REQUIRED)
 
 - Neu: `src/lib/wasser.ts`, `src/lib/wasserflaeche.ts`, Ort `see`, 12 Tests. Keine neue Abhängigkeit. Alles dazu: [WASSER.md](WASSER.md)

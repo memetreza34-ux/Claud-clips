@@ -47,6 +47,10 @@ Einmalige Ausnahme für den Wassertest als Video, Armans Freigabe vom 2026-12-30
 
 Wassertest verbraucht: 195 Bilder, Arman, 2026-12-30 (ein Render)
 
+Einmalige Ausnahme für den Figurenvergleich, Armans Auftrag vom 2026-12-30: ein stummes A/B-Video mit derselben Handlung vor und nach der Verbesserung, 236 Bilder (7,9 s), nur `mikrotest/figur/film.mjs`, nur `out/figur/bewegung_ab.mp4`. Danach keine isolierten Figurenproben ohne Freigabe.
+
+Figurenvergleich verbraucht: 236 Bilder, Arman, 2026-12-30 (ein Render)
+
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
 ## 1. Rangfolge der Dokumente

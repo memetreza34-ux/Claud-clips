@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { Outfit, Expr, ArmPose, Hold, FrontOpts, Pen, bodyFront, lastHands } from "../videos/pigeon/toon";
 import { SU } from "../videos/pigeon/cast";
+import type { Fuehrung } from "../lib/schauspiel";
 import { type HaltungPlan, type Stufe, feldMischen, haltungAus, imRaum, spielHaltung } from "../lib/spiel";
 import { KURVEN, type Kurve } from "../lib/kamera";
 import { gelenke, type Anzug } from "../lib/figur";
@@ -48,6 +49,8 @@ export type PlaceDef = {
 };
 
 // ---------- shot plan (projects/<name>/shots.json) ----------
+export const BEWEGUNGEN = ["einfach", "natuerlich"] as const;
+export type Bewegung = (typeof BEWEGUNGEN)[number];
 export type CastChange = {
   word: string; nth?: number;
   expr?: Expr; arms?: [ArmPose, ArmPose]; look?: number; facing?: -1 | 0 | 1;
@@ -57,6 +60,7 @@ export type CastChange = {
   /** take something in the right hand ("" = put it away) */
   hold?: Hold | "";
   /** spielende Figur: neue Haltung, `dauer` Bilder Übergang (Standard 7). Nur was sich ändert */ haltung?: HaltungPlan; dauer?: number; /** Verlauf wie bei der Kamera, sonst weich */ kurve?: Kurve;
+  /** nur bei "bewegung": "natuerlich". Wer beginnt (sonst: Blick, wenn sich am selben Ereignis der Blick ändert), Ausholen 0 bis 1, danach bewusst stillstehen */ fuehrt?: Fuehrung; hol?: number; still?: boolean;
 };
 export type CastPlan = {
   who: string; at: string;
@@ -65,6 +69,7 @@ export type CastPlan = {
   /** something in the right hand: clipboard, mug, paper, phone, book, wrench */
   hold?: Hold;
   /** spielende Figur mit Gelenken statt fertiger Posen (docs/FIGUREN.md). expr, arms, look, facing, mode und hold gelten dann nicht */ haltung?: HaltungPlan;
+  /** versetzte Teile, Ausholen, Nachschwingen, Atem, Standbein (docs/FIGUREN.md 6). Fehlt es, gilt der Plan */ bewegung?: Bewegung; still?: boolean;
   on?: CastChange[];
 };
 export type ShotPlan = {
@@ -85,7 +90,7 @@ export type ShotPlan = {
   /** text on the place's boards, e.g. {"tafel": "WARUM?"} */
   text?: Record<string, string>;
 };
-export type Plan = { fassung?: number; /** Look-Profil, docs/LICHT.md */ look?: string; people?: Record<string, Outfit>; shots: ShotPlan[] };
+export type Plan = { fassung?: number; /** Look-Profil, docs/LICHT.md */ look?: string; /** für alle spielenden Figuren */ bewegung?: Bewegung; people?: Record<string, Outfit>; shots: ShotPlan[] };
 export type Timing = {
   beat: (id: number, w: string, nth?: number) => number; A: (id: number) => number; B: (id: number) => number;
   /** phrase / word start frames in a shot (camera beat moves land on them) */
@@ -243,9 +248,14 @@ const IN_DER_HAND = 0.05;
 export const dauerFehler = (d: unknown) => (d === undefined || (Number.isInteger(d) && (d as number) >= 1) ? null : `dauer ${typeof d === "number" ? d : JSON.stringify(d)} ist keine ganze Zahl ab 1 (sofort wechseln: 1)`);
 /** Schritte einer spielenden Figur in zeitlicher Folge. Ein Wechsel, der in einen laufenden fällt, setzt auf dessen Zwischenstand
  *  auf, je Feld für sich (spielHaltung). `impuls` geht hin und zurück und hinterlässt nichts */
-export const spielstand = (w: Pick<PlaceWorld, "T">, id: number, f: number, c: CastPlan): Stufe[] => [{ neu: c.haltung!, u: 1, t: 1 }, ...(c.on ?? []).filter((ch) => ch.haltung)
-  .map((ch) => { const e = dauerFehler(ch.dauer); if (e) throw new Error(`"${c.who}": ${e}`); return { ch, at: einsatz(w.T, id, ch.word, ch.nth) }; }).sort((a, b) => a.at - b.at)
-  .filter(({ at }) => f >= at).map(({ ch, at }) => { const t = clamp01((f - at) / (ch.dauer ?? 7)); return { neu: ch.haltung!, t, u: ch.kurve ? KURVEN[ch.kurve](t) : t * t * (3 - 2 * t) }; })];
+export const spielstand = (w: Pick<PlaceWorld, "T">, id: number, f: number, c: CastPlan): Stufe[] => {
+  const on = (c.on ?? []).filter((ch) => ch.haltung).map((ch) => { const e = dauerFehler(ch.dauer); if (e) throw new Error(`"${c.who}": ${e}`); return { ch, at: einsatz(w.T, id, ch.word, ch.nth) }; }).sort((a, b) => a.at - b.at);
+  const lebt = c.bewegung === "natuerlich", seed = [...c.who].reduce((s, x) => (s * 31 + x.charCodeAt(0)) % 997, 7), blick = new Set(on.filter(({ ch }) => ch.haltung!.blick !== undefined).map(({ at }) => at));
+  return [{ neu: c.haltung!, u: 1, t: 1, ...(lebt && { natur: { seit: 0, dauer: 1, fuehrt: "kraft" as const, still: !!c.still, fest: false, f, seed } }) }, ...on.filter(({ at }) => f >= at).map(({ ch, at }): Stufe => {
+    const dauer = ch.dauer ?? 7, t = clamp01((f - at) / dauer);
+    return { neu: ch.haltung!, t, u: ch.kurve ? KURVEN[ch.kurve](t) : t * t * (3 - 2 * t), ...(lebt && { natur: { seit: f - at, dauer, fuehrt: ch.fuehrt ?? (blick.has(at) ? "blick" : "kraft"), hol: ch.hol, still: !!ch.still, fest: ch.kurve !== undefined, f, seed } }) };
+  })];
+};
 export { spielHaltung };
 /** position, face and arms of one cast member at frame f (changes apply at their word minus LEAD, or exactly on an "@ereignis") */
 export const castState = (w: Buehne, id: number, f: number, c: CastPlan) => {

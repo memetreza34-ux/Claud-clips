@@ -6,6 +6,7 @@ import { Actor, SU, type Req } from "../videos/pigeon/cast";
 import { figurShade } from "../videos/pigeon/cardshade";
 import type { Pen } from "../videos/pigeon/toon";
 import { ARMLAENGE, GRIFFE, MIENEN, STAND, gelenke, zeichneFigur, zwischen, type Anzug, type Hand, type Haltung, type Lage, type Miene, type P2 } from "./figur";
+import { REFLEX, antwort, atem, blinzeln, feder, holMass, lidschlag, standbein, type Fuehrung, type Teil } from "./schauspiel";
 import type { V3 } from "./room";
 import { requisitPunkt, type RequisitPlan } from "../sets/requisiten";
 
@@ -45,10 +46,59 @@ export const haltungAus = (h: HaltungPlan, karte?: Karte): Haltung => {
 };
 export { zwischen };
 /** Schritte einer Haltung in zeitlicher Folge: was sich ändert und wie weit (u). Der erste ist der Anfang. */
-export type Stufe = { neu: HaltungPlan; u: number; t: number };
+export type Stufe = { neu: HaltungPlan; u: number; t: number; /** natürliche Bewegung (schauspiel.ts); fehlt sie, gilt der alte weiche Übergang */ natur?: Natur };
+export type Natur = { /** Bilder seit dem Ereignis, Dauer im Plan */ seit: number; dauer: number; fuehrt: Fuehrung; hol?: number; /** bewusster Stillstand danach */ still: boolean; /** Verlauf im Plan vorgegeben: nicht anfassen */ fest: boolean; /** Bildnummer und Eigenart der Figur, für Atem, Standbein, Blinzeln */ f: number; seed: number };
+const TEIL: Partial<Record<keyof HaltungPlan, Teil>> = { dreh: "rumpf", beuge: "rumpf", rund: "rumpf", schulter: "schulter", becken: "becken", kopf: "kopf", blick: "augen", links: "hand", rechts: "hand", trage: "trage" };
+/** ab wann ein Weg groß ist und Ausholen braucht, in Grad oder Zeichenmaßen */
+const GROSS: Partial<Record<keyof HaltungPlan, number>> = { dreh: 30, beuge: 11, rund: 14, schulter: 14, becken: 34, kopf: 40, links: 130, rechts: 130 };
+const haelt = (h: HaltungPlan, k: "links" | "rechts") => h[k]?.an !== undefined && h[k]?.griff !== "zeig";
+const weite = (a: unknown, b: unknown, k: keyof HaltungPlan): number => { const x = a as { zu?: P2; dreh?: number }, y = b as { zu?: P2; dreh?: number }; return k === "kopf" ? Math.abs(y.dreh! - x.dreh!) : typeof a === "number" ? Math.abs((b as number) - a) : Array.isArray(a) ? Math.hypot(...a.map((v, i) => v - (b as number[])[i])) : x?.zu && y?.zu ? Math.hypot(x.zu[0] - y.zu[0], x.zu[1] - y.zu[1]) : 0; };
+const eng = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x)), sanft = (x: number) => { const u = eng(x, 0, 1); return u * u * (3 - 2 * u); };
+/** Gesicht: Brauen zuerst, Lider und Pupillen mit ihnen, Mund zuletzt. Die Seiten sind ein Bild versetzt. Nie ein harter Tausch */
+const mieneMischen = (x: Miene, y: Miene, t: number, D: number): Miene => {
+  const F = eng(D, 4, 9), br = (d: number) => feder(t - d, F * 0.7, 0.62, 0.7), li = sanft(t / (F * 0.7)), mu = sanft((t - F * 0.18) / F), r = D < REFLEX ? 0 : 1;
+  return { lid: zwischen(x.lid, y.lid, li), unterlid: zwischen(x.unterlid, y.unterlid, li), pupille: zwischen(x.pupille, y.pupille, li), mund: zwischen(x.mund, y.mund, mu), braue: [zwischen(x.braue[0], y.braue[0], br(0)), zwischen(x.braue[1], y.braue[1], br(r))], brauenwinkel: [zwischen(x.brauenwinkel[0], y.brauenwinkel[0], br(0)), zwischen(x.brauenwinkel[1], y.brauenwinkel[1], br(r))] };
+};
+/** Füße versetzen sich mit echten Schritten, einer nach dem anderen, statt über den Boden zu gleiten */
+const fuesseMischen = (x: Haltung["fuesse"], y: Haltung["fuesse"], n: Natur, u: number): Haltung["fuesse"] => {
+  const geht = [0, 1].filter((i) => Math.abs(x[i].x - y[i].x) > 5 || x[i].zeh * y[i].zeh < 0); if (!geht.length || y.some((q) => q.hoch) || x.some((q) => q.hoch && n.seit <= 0)) return zwischen(x, y, u);
+  if (y[geht[0]].x > x[geht[0]].x) geht.reverse(); const D = Math.max(n.dauer, 7 * geht.length) / geht.length;
+  return x.map((a, i) => { const j = geht.indexOf(i); if (j < 0) return zwischen(a, y[i], u); const q = eng((n.seit - j * D) / D, 0, 1), s = sanft(q), auf = Math.sin(Math.PI * q) ** 2; return { x: zwischen(a.x, y[i].x, s), zeh: q < 0.5 ? a.zeh : y[i].zeh, hoch: zwischen(a.hoch ?? 0, 0, s) + auf * eng(Math.abs(a.x - y[i].x) * 0.45, 12, 26), ferse: zwischen(a.ferse ?? 0, y[i].ferse ?? 0, s) + 16 * auf * (1 - q) }; }) as Haltung["fuesse"];
+};
+/** eine Stufe der natürlichen Bewegung für ein Feld */
+const naturMischen = (k: keyof HaltungPlan, x: unknown, y: unknown, s: Stufe, stufen: Stufe[], i: number): unknown => {
+  const n = s.natur!, D = n.dauer, teil = TEIL[k];
+  if (k === "miene") return mieneMischen(x as Miene, y as Miene, n.seit, D);
+  if (k === "fuesse") return fuesseMischen(x as Haltung["fuesse"], y as Haltung["fuesse"], n, s.u);
+  if (!teil) return zwischen(x, y, s.u);
+  const arm = k === "links" || k === "rechts", vorher = arm ? stufen.slice(0, i).filter((q) => q.neu[k] !== undefined).pop() : undefined, los = arm && !!vorher && haelt(vorher.neu, k);
+  if (arm && haelt(s.neu, k)) return zwischen(x, y, s.u); // greift pünktlich und ohne Federn
+  const g = GROSS[k], hol = !g || los ? 0 : (n.hol ?? (n.fuehrt === "kraft" ? 1 : 0)) * holMass(weite(x, y, k), g), u = antwort(teil, n.seit, D, { fuehrt: n.fuehrt, hol });
+  if (typeof x === "number" && arm) return zwischen(x, y as number, eng(u, 0, 1));
+  const z = zwischen(x, y, u);
+  if (k === "kopf") { const a = x as Haltung["kopf"], b = y as Haltung["kopf"], c = z as Haltung["kopf"]; return { ...c, nick: c.nick + 5 * Math.min(1, Math.abs(a.dreh - b.dreh) / 60) * Math.sin(Math.PI * eng(u, 0, 1)) ** 2 }; } // Kopf dreht über einen kleinen Bogen
+  if (arm && (x as Hand).zu) { // Hände fliegen Bögen, auch wenn der Plan keinen nennt
+    const a = x as Hand, b = y as Hand, c = z as Hand, dx = b.zu[0] - a.zu[0], dy = b.zu[1] - a.zu[1], l = Math.hypot(dx, dy), w = Math.sin(Math.PI * eng(u, 0, 1)) ** 2, aussen = k === "links" ? -1 : 1, seite = Math.sign(-dy * aussen) || 1, m = sanft((l - 60) / 90) * l * 0.1, q = s.neu[k]!.bogen ?? (l > 1 ? [(-dy / l) * seite * m, (dx / l) * seite * m] : [0, 0]);
+    return { ...c, vor: zwischen(a.vor ?? 0, b.vor ?? 0, eng(u, 0, 1)), zu: [c.zu[0] + q[0] * w, c.zu[1] + q[1] * w] };
+  }
+  return z;
+};
+/** Leben im Stand: Atem, Standbein, Gleichgewicht, Blinzeln. Im bewussten Stillstand ruht alles */
+const lebe = (H: Haltung, stufen: Stufe[]) => {
+  const { f, seed } = stufen[0].natur!, ruhe = stufen.slice(1).reduce((x, s) => { const n = s.natur!; return n.still ? x * (1 - sanft(n.seit / 6)) : x + (1 - x) * sanft(n.seit / 20); }, stufen[0].natur!.still ? 0 : 1), a = atem(f, seed) * ruhe, b = standbein(f, seed) * ruhe;
+  H.schulter += 1.7 * a; H.rund -= 0.7 * a; H.beuge -= 0.9 * b; H.becken = [H.becken[0] + 8 * b, H.becken[1]]; H.kopf = { ...H.kopf, neig: H.kopf.neig + 0.9 * b, hoch: H.kopf.hoch + 0.8 * a };
+  // Schwerpunkt aus Becken, Rumpf und Kopf bleibt über den Füßen; beim Schritt trägt der stehende Fuß
+  const j = gelenke(H), xs = H.fuesse.map((q) => q.x), hoch = H.fuesse.map((q) => eng((q.hoch ?? 0) / 20, 0, 1)), sp = 0.4 * j.becken[0] + 0.38 * j.ruecken(0.6)[0] + 0.22 * j.kopf[0], l = Math.min(...xs) - 8, r = Math.max(...xs) + 8, raus = Math.max(0, sp - r) - Math.max(0, l - sp);
+  H.becken = [H.becken[0] - raus + 0.3 * (hoch[0] * (xs[1] - sp) + hoch[1] * (xs[0] - sp)), H.becken[1]];
+  let zu = ruhe > 0.6 && stufen.slice(1).every((s) => s.natur!.seit > 12 || s.natur!.seit < 0) ? blinzeln(f, seed) : 0, dreh = stufen[0].neu.kopf?.dreh ?? 0;
+  // beim großen Umwenden schließen sich die Lider kurz, bei Schreck nicht
+  for (const s of stufen.slice(1)) { const neu = s.neu.kopf?.dreh; if (neu !== undefined) { if (Math.abs(neu - dreh) > 24 && s.natur!.dauer >= REFLEX) zu = Math.max(zu, lidschlag(Math.floor(s.natur!.seit) - 2)); dreh = neu; } }
+  H.zu = Math.max(H.zu, zu); H.weich = true;
+};
+const haeltHand = (h: HaltungPlan, k: keyof HaltungPlan) => (k === "links" || k === "rechts") && haelt(h, k);
 /** Jedes Feld läuft für sich: Augen dürfen fertig sein, während der Rumpf noch unterwegs ist. Nur so entsteht Überlappung statt Pose auf Pose */
 export const feldMischen = <T,>(stufen: Stufe[], k: keyof HaltungPlan, wert: (h: HaltungPlan) => T, unterwegs?: (x: T, s: Stufe) => T): T =>
-  stufen.slice(1).reduce((x, s) => { if (s.neu[k] === undefined) return x; const y = zwischen(x, wert(s.neu), s.u); return unterwegs ? unterwegs(y, s) : y; }, wert(stufen[0].neu));
+  stufen.slice(1).reduce((x, s, i) => { if (s.neu[k] === undefined) return x; if (s.natur && !s.natur.fest) { const y = naturMischen(k, x, wert(s.neu), s, stufen, i + 1) as T; return unterwegs && haeltHand(s.neu, k) ? unterwegs(y, s) : y; } const y = zwischen(x, wert(s.neu), s.u); return unterwegs ? unterwegs(y, s) : y; }, wert(stufen[0].neu));
 /** Hand, die auf etwas zeigt: Arm geht zum Ziel, soweit er reicht, der Finger zeigt weiter */
 const zeigeHand = (h: Hand, s: P2, ziel: readonly number[]): Hand => { const d: P2 = [ziel[0] - s[0], ziel[1] - s[1]], l = Math.hypot(...d) || 1, r = Math.min(Math.max(l * 0.6, l - 30), ARMLAENGE * 0.94), w = (Math.atan2(d[1], d[0]) * 180) / Math.PI; return { ...h, zu: [s[0] + (d[0] / l) * r, s[1] + (d[1] / l) * r], finger: h.finger ?? (w < -90 ? w + 360 : w), vor: 0 }; };
 /** Eingriffe von außen, in fester Reihenfolge: erst der Körper (Gehen, Last), dann freie Hände (`frei` = 1: ohne Ziel im Raum), zuletzt der Blick */
@@ -57,11 +107,16 @@ export const spielHaltung = (stufen: Stufe[], karte?: Karte, zusatz?: Zusatz): H
   const H = { ...STAND } as Record<string, unknown>;
   const hand = (q: "links" | "rechts") => (x: unknown, s: Stufe) => { const b = s.neu[q]?.bogen, w = Math.sin(Math.PI * Math.min(1, s.t)), h = x as Hand; return b ? { ...h, zu: [h.zu[0] + b[0] * w, h.zu[1] + b[1] * w] as P2 } : h; };
   for (const k of Object.keys(STAND) as (keyof Haltung)[]) if (k !== "blick" && k !== "links" && k !== "rechts") H[k] = feldMischen<unknown>(stufen, k, (h) => haltungAus({ [k]: h[k] } as HaltungPlan, karte)[k]);
-  const fertig = H as unknown as Haltung; zusatz?.koerper?.(fertig);
+  const fertig = H as unknown as Haltung, natur = stufen[0].natur, s0 = natur && gelenke(fertig); if (natur) lebe(fertig, stufen); const s1 = natur && gelenke(fertig);
+  zusatz?.koerper?.(fertig);
   const g0 = gelenke(fertig), kopf = g0.kopf;
   for (const q of ["links", "rechts"] as const) {
     const wert = (h: HaltungPlan) => { const p = h[q], z = haltungAus({ [q]: p } as HaltungPlan, karte)[q]; return p?.griff === "zeig" && p.an !== undefined && karte ? zeigeHand({ ...z, finger: p.finger }, g0[q].a, karte(p.an)) : z; };
     fertig[q] = feldMischen<Hand>(stufen, q, wert, hand(q) as (x: Hand, s: Stufe) => Hand);
+    if (natur) { // freie Hand hängt an der Schulter: Sie geht mit Atem und Standbein mit und bleibt in Reichweite
+      const frei = eng(feldMischen(stufen, q, (h) => (h[q]?.an === undefined ? 1 : 0)), 0, 1), d: P2 = [s1![q].a[0] - s0![q].a[0], s1![q].a[1] - s0![q].a[1]], a = g0[q].a, z = fertig[q].zu, zu: P2 = [z[0] + d[0] * frei * 0.9, z[1] + d[1] * frei * 0.9], l = Math.hypot(zu[0] - a[0], zu[1] - a[1]), k = 1 + frei * (Math.min(1, (ARMLAENGE * 0.985) / l) - 1);
+      fertig[q] = { ...fertig[q], zu: [a[0] + (zu[0] - a[0]) * k, a[1] + (zu[1] - a[1]) * k] };
+    }
     if (zusatz?.hand) fertig[q] = zusatz.hand(fertig[q], q, feldMischen(stufen, q, (h) => (h[q]?.an === undefined ? 1 : 0)));
   }
   fertig.blick = feldMischen(stufen, "blick", (h) => (Array.isArray(h.blick) ? (h.blick as P2) : h.blick && karte ? blickZu(karte(h.blick.an), kopf) : ([0, 0] as P2)));

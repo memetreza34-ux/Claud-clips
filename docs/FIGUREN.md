@@ -87,3 +87,37 @@ Vor jedem Render: `node scripts/bewegungsbogen.mjs <shots.json> out/bogen.svg` a
 - Reicht ein Arm nicht bis zum Ding, wird er gestreckt gezeichnet. `gelenke().zug` über 1 zeigt es, gemeldet wird es noch nicht.
 - Kaffee und Scherben sind gerechnete Bahnen, keine Simulation. Strahl und Spritzer werfen keinen Schatten.
 - `bahn`, `tu` und `straenge` sind Funktionen und gehen nur in Plänen aus Code, nicht in `shots.json`.
+
+## 6. Natürliche Bewegung (2026-12-30, REVIEW_REQUIRED)
+
+Einschalten oben im Plan: `"bewegung": "natuerlich"`. Für neue Clips empfohlen. Ohne das Feld bleibt alles wie bisher, alte Clips ändern sich nicht. Code: `src/lib/schauspiel.ts` (Formeln), `src/lib/spiel.ts` (Anwendung), `tests/schauspiel.test.mjs` (12 Tests).
+
+| Was | Verhalten |
+|---|---|
+| Reihenfolge | Reaktion: Augen, Kopf, Rumpf, Becken, Hand. Kraft: Becken, Rumpf, Hand, Kopf. Ändert sich am selben Ereignis der `blick`, gilt Reaktion |
+| Ausholen | nur bei großen, gewollten Bewegungen ab 9 Bildern. Ein Reflex holt nie aus |
+| Nachschwingen | gedämpft, höchstens 9 % über das Ziel, nach etwa einer Sekunde still |
+| Kontakte | Hand am Ding und Fuß am Boden federn nie. Zugreifen bleibt auf das Bild genau |
+| Füße | wechseln mit echten Schritten, einer nach dem anderen |
+| Gewicht | Standbein wechselt alle 3 bis 5 Sekunden, Schwerpunkt bleibt über den Füßen |
+| Gesicht | Brauen und Lider zuerst, Mund danach. Blinzeln, auch beim großen Umwenden, nie im Schreck |
+| Stillstand | `"still": true` am Wechsel: Danach ruht alles, auch der Atem |
+
+Je Wechsel möglich: `"fuehrt": "blick"` oder `"kraft"`, `"hol": 0` bis `1`, `"still": true`. Eine `kurve` im Plan schaltet die Schicht für diesen Wechsel ab.
+
+**A/B-Vergleich** (`out/figur/bewegung_ab.mp4`, nur lokal, 7,9 s, stumm; Bogen: `mikrotest/figur/vergleich.jpg`). Derselbe Plan, nur die Schicht an oder aus:
+
+| Gerechnet | vorher | nachher |
+|---|---|---|
+| Fuß rutscht im Stand | bis 15,6 mm je Bild | 0 |
+| Ellbogen springt | bis 219 Zeichenmaße je Bild | bis 90, bei der schnellen Schreckhand |
+| Hand am Henkel | 0 mm daneben | 0 mm daneben |
+| Blinzeln | nie | ja |
+
+**Offen:**
+- Beurteilt an Einzelbildern und Zahlen, nicht am laufenden Film. Ob es natürlich wirkt, entscheidet Arman.
+- Beim Greifen läuft der Unterarm kurz hinter der Tischkante, in beiden Fassungen. Im Plan die Hand mit `bogen` über die Kante führen.
+- Die weiche Ellbogenbewegung verkürzt den Arm für wenige Bilder. Das liest sich wie eine Drehung zur Kamera.
+- Gehen bekam nur nachziehende Arme und ein kurzes Ausschwingen am Ende. Das ist gerechnet, nicht gerendert.
+- Kein Sprechmund. Lake Peigneur braucht keinen, dort spricht nur der Erzähler.
+- Vorbild war der Gedanke von Federn je Körperteil aus `shorts-studio-skills` (MIT). Es wurde kein Code übernommen.

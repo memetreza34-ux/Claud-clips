@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { SU } from "../videos/pigeon/cast";
 import { BEINLAENGE, HUEFTE, gelenke, knoechel, type Fuss, type Haltung } from "../lib/figur";
+import { auslauf } from "../lib/schauspiel";
 import { gangStand, nachgeben, planeGang, type Gang } from "../lib/gang";
 import { aufKarte, spielHaltung, vorKarte, type Karte, type Zusatz, type Ziel } from "../lib/spiel";
 import type { V3 } from "../lib/room";
@@ -79,7 +80,9 @@ export const koerperVon = (w: Buehne, id: number, f: number, c: CastPlan, boden:
       });
     }
   }
-  const g = G && lauf && f < lauf.gang.ende ? G : null, geht = g?.geht ?? 0;
+  const g = G && lauf && f < lauf.gang.ende ? G : null, geht = g?.geht ?? 0, lebt = c.bewegung === "natuerlich";
+  // Arme pendeln den Beinen zwei Bilder nach; nach dem letzten Tritt schwingt der Körper einmal aus
+  const weit = g && lauf && lebt ? gangStand(lauf.gang, f - 2).weit : g?.weit, aus = lebt && lauf ? auslauf(f - lauf.gang.tritte[lauf.gang.tritte.length - 1].auf) : 0;
   const imKoerperMass = (x: Koerper["fuesse"][number]): Fuss => ({ x: 300 + ((x.bei[0] - pos[0]) * A.r[0] + (x.bei[2] - pos[2]) * A.r[2]) / (SU * k), hoch: x.hoch / (SU * k), ferse: x.ferse, zeh: x.zeh });
   const zusatz = (karte?: Fuss[]): Zusatz => ({
     koerper: (h) => {
@@ -91,6 +94,7 @@ export const koerperVon = (w: Buehne, id: number, f: number, c: CastPlan, boden:
         h.dreh = misch(h.dreh, kurs + 7 * arm, geht); h.kopf = { ...h.kopf, dreh: misch(h.kopf.dreh, kurs * 0.95, geht * 0.7), nick: h.kopf.nick + geht * 2.5 * g.tritt };
         h.beuge += geht * r * Math.abs(seit) * (2 + 3.5 * g.tritt) * (1 - 0.6 * s); h.rund += geht * r * 2 * (1 - s);
       }
+      if (aus) { h.beuge += 3.2 * aus * seit; h.kopf = { ...h.kopf, nick: h.kopf.nick + 2 * aus }; }
       if (last) { // gegen das Ding lehnen, in die Knie, Schultern nach unten gezogen
         h.beuge -= seite * 14 * last; h.becken = [h.becken[0] - seite * 11 * last, h.becken[1] + 17 * last]; h.schulter -= 6 * last;
         h.trage = { ...h.trage, zu: [h.trage.zu[0], h.trage.zu[1] + 16 * last] };
@@ -102,7 +106,7 @@ export const koerperVon = (w: Buehne, id: number, f: number, c: CastPlan, boden:
       }
     },
     // freie Arme pendeln gegen die Beine, im Profil beide dicht am Körper vorbei, und gehen mit der Hüfte auf und ab
-    hand: (h, q, frei) => { if (!g || !frei) return h; const i = q === "links" ? 1 : 0, a = g.weit[i] * seit * geht * frei; const mitte = 0.92 * geht * frei * Math.abs(seit); return { ...h, zu: [misch(h.zu[0], 300, mitte) + 74 * a, h.zu[1] - 26 * Math.abs(a) - 14 * mitte + geht * frei * 6 * g.tritt] }; },
+    hand: (h, q, frei) => { if (!g || !frei) return h; const i = q === "links" ? 1 : 0, a = weit![i] * seit * geht * frei; const mitte = 0.92 * geht * frei * Math.abs(seit); return { ...h, zu: [misch(h.zu[0], 300, mitte) + 74 * a, h.zu[1] - 26 * Math.abs(a) - 14 * mitte + geht * frei * 6 * g.tritt] }; },
   });
   pos = [pos[0], pos[1] + boden(pos[0], pos[2]), pos[2]]; fuesse = fuesse.map((x) => ({ ...x, bei: [x.bei[0], x.bei[1] + boden(x.bei[0], x.bei[2]), x.bei[2]] as V3 }));
   const roh = spielHaltung(spielstand(w, id, f, c), undefined, zusatz());

@@ -35,17 +35,19 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 **Nächste Schritte (Arman, 2026-12-30):**
 
 1. **Stimmtest: erledigt.** Arman hat Stimme F am ganzen Short abgenommen ([Messung](PHASE_14C_STIMMEN.md), Abschnitt 12).
-2. **Werkzeugrecherche: als Grundlage abgenommen** ([WERKZEUG_RECHERCHE.md](WERKZEUG_RECHERCHE.md)). Stimme F ist die feste Stimme. Erster Baustein: **Wassersystem**, REVIEW_REQUIRED ([WASSER.md](WASSER.md)), drei Standbilder liegen vor (A, B, B V2). Bewegungstest gerendert, Armans Urteil steht aus.
+2. **Werkzeugrecherche: als Grundlage abgenommen** ([WERKZEUG_RECHERCHE.md](WERKZEUG_RECHERCHE.md)). Stimme F ist die feste Stimme. Erster Baustein: **Wassersystem**, REVIEW_REQUIRED ([WASSER.md](WASSER.md)), drei Standbilder liegen vor (A, B, B V2). Von Arman als vorläufige Arbeitsgrundlage angenommen, keine weiteren Einzeltests; die letzten zwei Korrekturen werden in Lake Peigneur geprüft. Zweiter Baustein: **natürliche Figurenbewegung**, REVIEW_REQUIRED ([FIGUREN.md](FIGUREN.md) 6), A/B-Vergleich liegt vor.
 3. **Vor einer Veröffentlichung von Lake Peigneur:** offene Aussagen im Original des Behördenberichts prüfen.
+
+**Danach, in dieser Reihenfolge (Arman, 2026-12-30), ohne neue Entwicklungsphasen:** Licht und Kontaktschatten → Sounddesign und Musik → Untertitel und Typografie → Render- und Qualitätsprüfungen → **vollständige Produktion von Lake Peigneur**.
 
 **Ziel: keine endlose Testphase.** Sobald die Bausteine ausreichend gut sind, werden sie zusammengesetzt und der erste vollständige Short entsteht.
 
-**Vorgemerkt aus `shorts-studio-skills` (MIT), noch nichts davon gebaut:**
+**Vorgemerkt aus `shorts-studio-skills` (MIT):**
 
 | Baustein | Inhalt | Phase |
 |---|---|---|
-| Nachschwingen und Ausholen | gedämpfte Federn je Körperteil, versetzter Start vom Becken zum Kopf, kurzes Ausholen. Feste Kontakte federn nicht (Q-42) | 07 + 08 |
-| Gewicht und natürliche Bewegung | Standbein wechselt etwa alle drei Sekunden, Atem, Füße bleiben stehen | 07 + 08 |
+| Nachschwingen und Ausholen | gedämpfte Federn je Körperteil, versetzter Start vom Becken zum Kopf, kurzes Ausholen. Feste Kontakte federn nicht (Q-42) | **gebaut** |
+| Gewicht und natürliche Bewegung | Standbein wechselt etwa alle drei Sekunden, Atem, Füße bleiben stehen | **gebaut** |
 | Storyboard ohne Ton | ein Bild je Satzteil: Versteht man die Geschichte stumm? | vor dem Bau jedes Clips |
 | Ton trifft Bild | die lauteste Stelle des Geräuschs liegt auf dem Bild des Kontakts, nicht der Dateianfang | 15 |
 | Effektprüfung | Effekt an und aus muss Bildpunkte ändern | 18b |
