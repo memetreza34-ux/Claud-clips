@@ -185,7 +185,7 @@ def main() -> None:
     ap.add_argument("--redo", type=int, nargs="*")
     ap.add_argument("--variante", choices=["A", "B", "C"])
     args = ap.parse_args()
-    funde, text = script_check.datei_pruefen(args.script, streng=True)
+    funde, text = script_check.hoerprobe_pruefen(args.script, args.out, args.variante, args.redo is None) if args.variante else script_check.datei_pruefen(args.script, streng=True)
     offen = [f"FAIL  {b}: {m}" for s, b, m in funde if s == script_check.FAIL]
     if offen:
         sys.exit("\n".join(offen) + f"\n{KEINE}")
@@ -211,6 +211,10 @@ def main() -> None:
     roh = [None if set(g["zeilen"]) & set(args.redo or []) else x for g, x in zip(plan, wiederverwenden(texte, da))]
 
     if None in roh:
+        if args.variante:
+            if args.redo is not None:
+                sys.exit(f"--variante mit --redo darf nichts neu sprechen, hier fehlt aber eine passende Aufnahme. {KEINE}")
+            args.out.mkdir(parents=True)  # vor dem Modell: Auch ein misslungener Lauf zählt, ein zweiter hält an
         speak = sprecher(args, jetzt)
         for i, x in enumerate(texte):
             if roh[i] is None:

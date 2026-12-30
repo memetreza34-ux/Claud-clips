@@ -51,7 +51,7 @@ class Weg(unittest.TestCase):
         m = {n: mock.MagicMock() for n in ("mlx", "mlx.core", "mlx_audio", "mlx_audio.tts", "mlx_audio.tts.utils", "mlx_audio.utils", "kokoro_onnx", "piper")}
         m["mlx_audio.tts.utils"].load_model = laden
         m["kokoro_onnx"].Kokoro = lambda *_: mock.Mock(create=lambda t, **_: (self.ton(t)[0].audio, 24000))
-        with mock.patch.dict(sys.modules, m), mock.patch.dict(os.environ), mock.patch.object(S, "datei_pruefen", geprueft), mock.patch("builtins.print"), \
+        with mock.patch.dict(sys.modules, m), mock.patch.dict(os.environ), mock.patch.object(S, "datei_pruefen", geprueft), mock.patch.object(S, "hoerprobe_pruefen", geprueft), mock.patch("builtins.print"), \
                 mock.patch.object(sys, "argv", ["tts.py", str(datei), str(ziel or self.v), "--ref", str(self.p / "ref.wav"), *arg]): tts.main()
 
     def erkenne(self, wav, start, dauer, *_, fehlt=()):

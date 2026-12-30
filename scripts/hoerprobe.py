@@ -26,7 +26,7 @@ import words
 VARIANTEN = ("A", "B", "C")
 VERSATZ = (0.0, 0.13, 0.27, 0.41)  # Stille davor in Sekunden. Eine verlässliche Zeit verschiebt sich genau mit
 TOLERANZ = 2 / 30  # zwei Bilder: so viel darf ein Treffer im Bild danebenliegen
-DTW_SPAET = 0.17  # so viel später als der hörbare Einsatz meldet die zweite Messart Wörter nach einer Pause: Mitte aus 31 Stellen in drei alten Aufnahmen, 0,08 bis 0,45 s
+DTW_SPAET = 0.11  # so viel später als der hörbare Einsatz meldet die zweite Messart Wörter nach einer Pause: Mitte aus 52 Stellen in sieben Aufnahmen, 0,05 bis 0,39 s. Der feste Abzug allein reicht nicht
 
 
 def satz(d: Path) -> tuple[Path, dict]:
@@ -65,11 +65,15 @@ def mischen(ordner: Path, zufall: random.Random | None = None) -> None:
     folge = [*VARIANTEN, zufall.choice(VARIANTEN)]
     zufall.shuffle(folge)
     ziel.mkdir()
+    alle, r = [], ton["A"][1]
+    piep, ruhe = 0.08 * np.sin(2 * np.pi * 880 * np.arange(int(0.12 * r)) / r), np.zeros(int(0.12 * r))
     for i, v in enumerate(folge, 1):
-        x, r = ton[v]
-        sf.write(ziel / f"probe_{i}.wav", x * soll / pegel(x, r), r, subtype="PCM_16")
+        x = ton[v][0] * soll / pegel(*ton[v])
+        sf.write(ziel / f"probe_{i}.wav", x, r, subtype="PCM_16")
+        alle += [piep, ruhe] * i + [np.zeros(int(0.6 * r)), x, np.zeros(int(1.5 * r))]
+    sf.write(ziel / "alle.wav", np.concatenate(alle), r, subtype="PCM_16")
     (ziel / "schluessel.json").write_text(json.dumps(folge))
-    print(f"4 Proben in {ziel}. Eine Variante ist doppelt. schluessel.json erst nach dem Urteil öffnen.")
+    print(f"4 Proben in {ziel}, alle.wav spielt sie hintereinander (davor so viele Töne wie die Nummer). Eine Variante ist doppelt. schluessel.json erst nach dem Urteil öffnen.")
 
 
 def urteil(ordner: Path, reihe: str, notiz: str = "") -> dict:
@@ -124,6 +128,24 @@ def streuung(ton: np.ndarray, rate: int, zeilen: list[tuple[int, str]], say: dic
              "unsicher": any("unsicher" in w for w in ws)} for ws in zip(*laeufe)]
 
 
+def pausen(ton: np.ndarray, rate: int, lang: float = 0.12) -> list[tuple[float, float]]:
+    """hörbare Pausen (Beginn, Ende) mitten in der Aufnahme: mindestens lang s, 32 dB unter den lauten Stellen"""
+    h = int(0.01 * rate)
+    e = 20 * np.log10(np.sqrt(np.mean((ton[: len(ton) // h * h].reshape(-1, h) / 32768) ** 2, axis=1)) + 1e-9)
+    grenzen = np.flatnonzero(np.diff(np.concatenate([[0], e < np.percentile(e, 90) - 32, [0]])))
+    return [(a / 100, b / 100) for a, b in zip(grenzen[::2], grenzen[1::2]) if a > 0 and b < len(e) and (b - a) / 100 >= lang]
+
+
+def einrasten(woerter: list[dict], stellen: list[tuple[float, float]]) -> list[dict]:
+    """nach einer hörbaren Pause zählt der gemessene Toneinsatz, sonst bleibt die Zeit. Das Wort muss höchstens 0,5 s dahinter gemeldet sein"""
+    out = [dict(w) for w in woerter]
+    for a, b in stellen:
+        k = next((k for k, w in enumerate(out) if w["s"] + DTW_SPAET > (a + b) / 2), None)
+        if k is not None and out[k]["s"] + DTW_SPAET - b < 0.5:
+            out[k] = {**out[k], "s": b, "pause": True}
+    return out
+
+
 def zeiten(d: Path, model: Path) -> dict[str, list[dict]]:
     d, t = satz(d)
     ton, rate = sf.read(d / "voice.wav", dtype="int16")
@@ -133,8 +155,11 @@ def zeiten(d: Path, model: Path) -> dict[str, list[dict]]:
         for g in t["gruppen"]:
             stueck = ton[int(g["start"] * rate):int(g["ende"] * rate)]
             out += [{**w, "s": w["s"] + g["start"]} for w in streuung(stueck, rate, list(zip(g["zeilen"], g["geschrieben"])), t["aussprache"], t["einstellungen"]["sprache"], model, messen)]
+        print(f"{name}: {bericht(out)}", flush=True)
+    alle["kombiniert"] = einrasten(alle["dtw"], pausen(ton, rate))
+    print(f"kombiniert: wie dtw, {sum('pause' in w for w in alle['kombiniert'])} Wörter am gemessenen Toneinsatz")
+    for name, out in alle.items():
         sf.write(d / f"klick_{name}.wav", klicks(ton, rate, [w["s"] for w in out]), rate, subtype="PCM_16")
-        print(f"{name}: {bericht(out)}")
     (d / "zeiten.json").write_text(json.dumps(alle, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"zum Mithören in {d}: " + ", ".join(f"klick_{n}.wav" for n in alle))
     return alle

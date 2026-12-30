@@ -1,5 +1,13 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 14b: Hörproben gesprochen, fremdes System analysiert (2026-12-30, REVIEW_REQUIRED)
+
+- Einmalige, eng begrenzte Ausnahme von der Sperre, benutzt und geschlossen. Zwei Modellstarts, acht Stücke
+- Blindproben mit gemeinsamer Hördatei, Urteil offen
+- Q-51: fester Abzug reicht nicht, kombinierter Weg als Klickspur im Prüfwerkzeug. `words.py` unverändert
+- [EXTERN_STICKMAN_ANALYSE.md](EXTERN_STICKMAN_ANALYSE.md): kein Wechsel, fünf Ideen, nichts übernommen
+- `npm test`: 326 bestanden, 0 fehlgeschlagen, 1 übersprungen
+
 ## Phase 14b: Hörvergleich vorbereitet (2026-12-24, wartet auf Freigabe, nichts gesprochen)
 
 - Passage, drei Varianten, Blindtest und Freigabevorschlag: [PHASE_14B_PLAN.md](PHASE_14B_PLAN.md)

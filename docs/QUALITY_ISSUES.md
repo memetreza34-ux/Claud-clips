@@ -378,4 +378,4 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ort:** `scripts/words.py` `transcribe()`, alle Treffer im Bild, die auf einem Wort mitten im Satz liegen
 - **Beleg:** Dieselbe alte Aufnahme mit etwas Stille davor ergibt andere Zeiten: 51 von 56 Wörtern weichen um mehr als 2 Bilder ab, Mitte 0,17 s. [Plan](PHASE_14B_PLAN.md) Abschnitt 4.
 - **Auswirkung:** Kleine Versätze zwischen Wort und Bild. Hörbarkeit und Sichtbarkeit in fertigen Clips nicht geprüft.
-- **Lösung:** Die zweite Messart von `whisper-cli` ist wiederholbar, meldet Wörter nach Pausen aber zu spät. Erst per Klickspur anhören, dann entscheiden. Alte Clips nicht ändern.
+- **Lösung:** Die zweite Messart von `whisper-cli` ist wiederholbar, meldet Wörter nach Pausen aber 0,05 bis 0,39 s zu spät. Ein fester Abzug heilt das nicht (36 von 52 auf 2 Bilder). Vorschlag: nach Pausen der gemessene Toneinsatz, sonst die zweite Messart ([Plan](PHASE_14B_PLAN.md) 8). Erst per Klickspur anhören, dann entscheiden. Alte Clips nicht ändern.

@@ -15,6 +15,10 @@ Solange hier AKTIV steht:
 - nur die freigegebene Phase bearbeiten
 
 Erlaubt: lesen, Code und Doku der laufenden Phase ändern, Typprüfung, Syntaxprüfung, Unit-Tests, statische Prüfungen.
+Einmalige Ausnahme für den Hörvergleich ([PHASE_14B_PLAN.md](PHASE_14B_PLAN.md) 5): nur dieser Text, nur `tts.py --variante`, nur `out/stimme`, je Variante ein Lauf. Eintragen darf sie nur Arman oder jemand auf seine ausdrückliche Ansage.
+
+Hörprobe verbraucht: ac78f08b110f, Arman, 2026-12-30 (zwei Modellstarts, acht Stücke)
+
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
 ## 1. Rangfolge der Dokumente

@@ -1,7 +1,7 @@
-# Phase 14b: Hörvergleich der Stimme (2026-12-24, wartet auf Armans Freigabe)
+# Phase 14b: Hörvergleich der Stimme (Plan 2026-12-24, gesprochen 2026-12-30, Urteil offen)
 
-**Stand:** Plan, Passage und Werkzeug sind fertig. Es wurde **nichts gesprochen** und kein Sprachmodell geladen. Die Produktionssperre ist aktiv und unverändert.
-Gemessen wurde nur an vorhandenen alten Aufnahmen. Aufbau der Stimme: [STIMME.md](STIMME.md).
+**Stand:** Arman hat die Hörprobe am 2026-12-30 freigegeben. Sie ist gesprochen, die Ausnahme verbraucht, die Produktionssperre aktiv. **Das Hörurteil fehlt noch.** Ergebnisse: Abschnitt 8. Abschnitt 1 bis 7 ist der Plan von vorher.
+Aufbau der Stimme: [STIMME.md](STIMME.md).
 
 ## 1. Passage
 
@@ -79,7 +79,7 @@ Alte Clips bleiben unverändert.
 
 ## 5. Freigabe, die gebraucht wird
 
-`tts.py` hält heute auch bei `--variante` an: Sperre aktiv, Freigabe offen, und eine Passage erfüllt die Regeln für ganze Skripte nicht (Länge, Posting, Vorlage). **Daran wurde nichts geändert.**
+`tts.py` hält heute auch bei `--variante` an: Sperre aktiv, Freigabe offen, und eine Passage erfüllt die Regeln für ganze Skripte nicht (Länge, Posting, Vorlage). Die Ausnahme unten ist seit 2026-12-30 eingebaut und verbraucht.
 
 Vorschlag nach Armans Ja, die Sperre selbst bleibt AKTIV:
 
@@ -104,3 +104,41 @@ Vorschlag nach Armans Ja, die Sperre selbst bleibt AKTIV:
 ## 7. Danach offen
 
 Entscheidung über Sprechgruppen und Pausen als Standard, über die Messart der Wortzeiten und über eine neue Stimmvorlage. Aussprache schwieriger Wörter und längere Texte prüft diese Passage nicht.
+
+## 8. Ergebnis 2026-12-30
+
+**Gesprochen:** 2 Modellstarts, 8 Stücke, Seed 2, lokal, kein Nachsprechen. B ohne Modell aus C.
+**Wiederholbar:** Die letzten zwei Zeilen sind in A und C bis auf den letzten Wert gleich. Gleicher Text und Seed ergeben also denselben Ton.
+**Lautheit:** alle vier Proben zwischen −20,1 und −20,2 LUFS, nichts übersteuert.
+**Dateien** (nur lokal, nicht im Repository): `out/stimme/blind/alle.wav` spielt alle vier hintereinander, davor ein bis vier Töne als Nummer. Einzeln: `probe_1.wav` bis `probe_4.wav`.
+Welche Probe welche Variante ist, steht absichtlich nicht hier. Ob es natürlich klingt, kann ich nicht beurteilen.
+
+**Ausnahme von der Sperre:** `script_check.hoerprobe_pruefen`, nur für `tts.py --variante`. Sie verlangt genau eine gültige Zeile in Abschnitt 0, diesen Text, dieses Ziel und einen leeren Ordner. Auch ein misslungener Lauf zählt. Heute steht dort „verbraucht“, jeder weitere Lauf hält an.
+
+### Wortzeiten (Q-51)
+
+**Wiederholbarkeit**, je 56 Wörter, vier Versätze:
+
+| Aufnahme | wie heute: auf 2 Bilder | größte Spanne | zweite Messart: auf 2 Bilder | größte Spanne |
+|---|---|---|---|---|
+| A | 5 von 56 | 0,33 s | 56 von 56 | 0,04 s |
+| B | 22 von 56 | 0,30 s | 56 von 56 | 0,03 s |
+| C | 16 von 56 | 0,62 s | 56 von 56 | 0,03 s |
+
+**Richtigkeit nach Pausen:** 52 Stellen in sieben Aufnahmen (fünf alte Clips, zwei neue). Einige Stellen sind doppelt, weil A und C zwei gleiche Stücke enthalten. 15 weitere Pausen ließen sich keinem Wort eindeutig zuordnen und fehlen.
+
+| | wie heute | zweite Messart |
+|---|---|---|
+| Mitte des Fehlers | −0,01 s | +0,11 s (immer zu spät) |
+| Bereich | −0,37 bis +0,28 s | +0,05 bis +0,39 s |
+| auf 2 Bilder genau | 36 von 52 | 4 von 52 |
+| nach festem Abzug, je Aufnahme an den anderen gelernt | 37 von 52 | 36 von 52 |
+
+Der Wert „rund 0,17 s“ aus Abschnitt 4 stammte aus weniger Stellen und ist überholt.
+
+**Lässt sich die Verzögerung zuverlässig korrigieren? Mit einem festen Abzug: nein.** Es bleiben Fehler bis 0,28 s. Auch die Länge der Pause erklärt sie nicht. Laute mit weichem Anfang liegen eher später, die Streuung bleibt aber groß.
+
+**Vorschlag „kombiniert“:** Die zweite Messart sagt, welches Wort nach der Pause kommt. Den Zeitpunkt liefert der gemessene Toneinsatz. Mitten im Satz gilt die zweite Messart minus 0,11 s. Ob das dort stimmt, ist unbewiesen, weil es keinen messbaren Einsatz gibt. Atem kann den Toneinsatz verfälschen.
+
+**Klickspuren** in `out/stimme/klick`, alle an derselben Aufnahme: `1_heute.wav`, `2_zweite_messart.wav`, `3_kombiniert.wav`. Erst nach dem Blindurteil anhören.
+`words.py` ist unverändert, kein neuer Standard.
