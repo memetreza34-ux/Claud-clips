@@ -151,3 +151,22 @@ Festliche Bühne einer Preisverleihung: rote Vorhänge, Rednerpult mit Mikrofon,
 **Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
 - `flieger`: Papierflieger segeln auf die Bühne (Winkel saal, pult)
 - `publikum`: das Publikum zuckt einmal zusammen und steckt dann kurz die Köpfe zusammen (nur Clips mit Look)
+
+## see
+See mit Wald, Steg, Schilf und einem flachen Lastkahn mit rotem Streifen. Wasser mit Wellen, Schaum und Spiegelung, auf Wunsch breiter, flacher Wirbel oder wechselnder Pegel. Für Geschichten an Seen und ruhigen Ufern.
+
+**Winkel**
+- `weit`: von oben über den ganzen See, Steg links vorn, Wald gegenüber
+- `kahn`: tief über dem Wasser auf den Kahn
+- `steg`: vom Ufer auf den Steg
+
+**Marken**
+- `steg`: auf dem Steg
+- `stegende`: vorn am Ende des Stegs
+- `ufer`: am nahen Ufer im Gras
+
+**Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
+- `wirbel`: breiter, flacher Wirbel wächst in vier Sekunden, der Kahn treibt mit
+- `sinkt`: Pegel fällt in acht Sekunden um 2,6 m
+- `steigt`: Pegel steigt von -2,6 m zurück
+- `platsch`: Spritzer am Kahn

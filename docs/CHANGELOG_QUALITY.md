@@ -1,5 +1,11 @@
 # Änderungen im Qualitätsprojekt
 
+## Wassersystem (2026-12-30, REVIEW_REQUIRED)
+
+- Neu: `src/lib/wasser.ts`, `src/lib/wasserflaeche.ts`, Ort `see`, 12 Tests. Keine neue Abhängigkeit. Alles dazu: [WASSER.md](WASSER.md)
+- Zwei freigegebene Standbilder gerendert, Ausnahme verbraucht. Fünf danach behobene Fehler sind noch nicht im Bild geprüft
+- Werkzeugrecherche als Grundlage abgenommen, sechs Bausteine für spätere Phasen vorgemerkt. Sperre aktiv
+
 ## Werkzeugrecherche und Abnahme der Stimme (2026-12-30, REVIEW_REQUIRED)
 
 - Arman nimmt Stimme F am ganzen Short ab („Stimme passt“)

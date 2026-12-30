@@ -5,5 +5,6 @@ import { bruecke } from "./bruecke";
 import { kueche } from "./kueche";
 import { schwimmbad } from "./schwimmbad";
 import { buehne } from "./buehne";
+import { see } from "./see";
 
-export const LIBRARY: Record<string, PlaceDef> = { labor, bruecke, kueche, schwimmbad, buehne };
+export const LIBRARY: Record<string, PlaceDef> = { labor, bruecke, kueche, schwimmbad, buehne, see };

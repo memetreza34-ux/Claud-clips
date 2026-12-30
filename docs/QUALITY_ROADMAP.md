@@ -35,8 +35,21 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 **Nächste Schritte (Arman, 2026-12-30):**
 
 1. **Stimmtest: erledigt.** Arman hat Stimme F am ganzen Short abgenommen ([Messung](PHASE_14C_STIMMEN.md), Abschnitt 12).
-2. **Werkzeugrecherche: Bericht liegt vor** ([WERKZEUG_RECHERCHE.md](WERKZEUG_RECHERCHE.md), REVIEW_REQUIRED). Vorschlag: Wasser, Nachschwingen der Figuren, Geräusche, Kontaktschatten. Arman wählt, vorher wird nichts eingebaut.
+2. **Werkzeugrecherche: als Grundlage abgenommen** ([WERKZEUG_RECHERCHE.md](WERKZEUG_RECHERCHE.md)). Stimme F ist die feste Stimme. Erster Baustein: **Wassersystem**, REVIEW_REQUIRED ([WASSER.md](WASSER.md)), zwei Standbilder liegen vor.
 3. **Vor einer Veröffentlichung von Lake Peigneur:** offene Aussagen im Original des Behördenberichts prüfen.
+
+**Ziel: keine endlose Testphase.** Sobald die Bausteine ausreichend gut sind, werden sie zusammengesetzt und der erste vollständige Short entsteht.
+
+**Vorgemerkt aus `shorts-studio-skills` (MIT), noch nichts davon gebaut:**
+
+| Baustein | Inhalt | Phase |
+|---|---|---|
+| Nachschwingen und Ausholen | gedämpfte Federn je Körperteil, versetzter Start vom Becken zum Kopf, kurzes Ausholen. Feste Kontakte federn nicht (Q-42) | 07 + 08 |
+| Gewicht und natürliche Bewegung | Standbein wechselt etwa alle drei Sekunden, Atem, Füße bleiben stehen | 07 + 08 |
+| Storyboard ohne Ton | ein Bild je Satzteil: Versteht man die Geschichte stumm? | vor dem Bau jedes Clips |
+| Ton trifft Bild | die lauteste Stelle des Geräuschs liegt auf dem Bild des Kontakts, nicht der Dateianfang | 15 |
+| Effektprüfung | Effekt an und aus muss Bildpunkte ändern | 18b |
+| N8AO-Vergleich | ein Bild mit, eines ohne. Risiko: dunkle Ränder um Figurenkarten | 10b, braucht Bildfreigabe |
 
 **Korrektur am Vorschlag aus Phase 01:** Dort stand das Licht (10) ganz vorn. Rattenwal v1 bekam mehr Farbe und mehr Schnitte und gefiel trotzdem nicht. Das ist ein Hinweis, kein Beweis.
 Text und Regie kommen deshalb früher. Damit liegt die ursprüngliche Reihenfolge 03 → 06 näher am Befund als mein alter Vorschlag.

@@ -35,6 +35,10 @@ Einmalige Ausnahme für den Sprachtest mit einem ganzen Short, Armans Freigabe v
 
 Sprachtest peigneur verbraucht: 0f92e94be9a9, Arman, 2026-12-30 (ein Modellstart, 13 Gruppen, nichts wiederholt)
 
+Einmalige Ausnahme für das Wasser, Armans Auftrag vom 2026-12-30: genau zwei Standbilder in 1080 × 1920 (A ruhiger See, B derselbe See mit flachem Wirbel), nur `mikrotest/wasser/bilder.mjs`, nur `out/wasser`. Liegen beide da, ist die Ausnahme verbraucht.
+
+Wasserbilder verbraucht: A Bild 60, B Bild 390, Arman, 2026-12-30 (je ein Render, nichts wiederholt)
+
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
 ## 1. Rangfolge der Dokumente
