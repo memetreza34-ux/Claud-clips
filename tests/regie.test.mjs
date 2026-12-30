@@ -218,3 +218,9 @@ test("Projektion in 9:16 und 16:9: im Bild, angeschnitten, unter Text, hinter de
     const t = (R.text[0] + R.text[1]) / 2; assert.equal(b([0, 1 + 5 * Math.tan(Math.PI / 9) * (1 - 2 * t), 0]), "unter dem Untertitel");
   }
 });
+
+test("klang im Plan und raum, trifft, dauer am Ton gehen durch, Tippfehler nicht", () => {
+  const S = stimme([0, "Es knallt laut."]), los = (ton) => regie(...S, plan({ klang: { tempo: 100 }, ereignisse: { x: { ab: { zeile: 0, wort: "knallt" }, ton } }, shots: [{}] }));
+  assert.deepEqual(los({ sfx: "platsch", raum: "aussen", trifft: "anfang", dauer: 2 }).TOENE.map(({ bild, ...t }) => t), [{ ereignis: "x", sfx: "platsch", raum: "aussen", trifft: "anfang", dauer: 2 }]);
+  assert.throws(() => los({ sfx: "platsch", hall: 1 }), /hall/);
+});

@@ -51,11 +51,11 @@ def _vlq(n: int) -> bytes:
     return bytes(reversed(out))
 
 
-def write_midi(events: list[tuple[float, int, bytes]], path: Path) -> None:
+def write_midi(events: list[tuple[float, int, bytes]], path: Path, bpm: float = BPM, programs: dict[int, int] = PROGRAMS) -> None:
     """events: (time in beats, order, raw midi bytes) -> format-0 file"""
-    tempo = int(60_000_000 / BPM)
+    tempo = int(60_000_000 / bpm)
     data = b"\x00\xff\x51\x03" + tempo.to_bytes(3, "big")
-    for ch, prog in PROGRAMS.items():
+    for ch, prog in programs.items():
         data += b"\x00" + bytes([0xC0 | ch, prog]) + b"\x00" + bytes([0xB0 | ch, 91, 40])  # program, reverb
     last = 0
     for t, _o, ev in sorted(events, key=lambda e: (e[0], e[1])):

@@ -10,12 +10,13 @@ shots.json, per shot (optional keys):
 Clips with a Regieplan ("fassung": 2, docs/REGIE.md): shot times, lead, silent ending, total length and sounds
 ("ton" of an event) all come from scripts/export_shots.mjs, the same numbers the picture uses. cues.json may then only name
 {"ereignis": "treffer", ...} or {"frame": n, ...}; the offset is 0 unless given.
+A plan with "klang" uses scripts/klang.py instead (docs/KLANG.md: other sound names, music, ducking).
 cues.json for older plans (optional): {"cues": [{"shot": 10, "word": "knallt", "offset": -2, "sfx": "boom", "gain": 0}, ...]}
   word = first exact match in that shot, else the first word starting with it (or "frame": absolute frame instead), offset in frames (sound lands
   2 frames before the picture by default rule), gain in dB.
   sfx: boom | boom_small | splat | whoosh | whoosh_low | swish | crowd_cheer | crowd_panic | applause | hurrah | oof |
        gasp | timpani | cymbal | pop | tick | click | scratch | thud | wood | metal | glass | bell | paper | step
-       or "kenney:<sample name>" for any file in the Kenney audio packs on the T7.
+       or "kenney:<sample name>" for any file in the Kenney audio packs (~/claud-clips-work/assets/kenney-audio, else the T7).
 Stems against the voice: music -7 LU, effects -12 LU; master -15 LUFS, -1.2 dBTP limiter (template mix.py).
 """
 from __future__ import annotations
@@ -29,18 +30,18 @@ import soundfile as sf
 from scipy.signal import resample_poly, lfilter
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "vendor/claude-animated-shorts/templates/audio"))
+sys.path.insert(0, str(ROOT / "scripts"))
+import klang as K  # noqa: E402  (findet auch die Klangbausteine)
 import dsp  # noqa: E402
 import instruments as I  # noqa: E402
 import sfx_gen as G  # noqa: E402
 from mix import limiter  # noqa: E402
-sys.path.insert(0, str(ROOT / "scripts"))
 import music_gm  # noqa: E402
 import aufnahme  # noqa: E402
 import shot_timing  # noqa: E402
 
 SR, FPS = dsp.SR, 30
-SAMPLES = Path("/Volumes/T7/Claud-clips/assets/kenney-audio")
+SAMPLES = next((o for o in K.ORTE if o.exists()), K.ORTE[-1])
 NOTE = {n: i for i, n in enumerate(["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"])}
 
 
@@ -62,6 +63,8 @@ def smp(name: str):
         hits = [p for p in SAMPLES.rglob(f"{name}.ogg") if not p.name.startswith("._")] if SAMPLES.exists() else []
         if not hits:
             _cache[name] = None
+            if name.rsplit("_", 1)[-1].isdigit() or not SAMPLES.exists():
+                print(f"WARNUNG: Aufnahme {name} fehlt in {SAMPLES}, es kommt ein künstlicher Ersatzton", file=sys.stderr)
         else:
             x, sr = sf.read(str(hits[0]), always_2d=True)
             _cache[name] = resample_poly(x.mean(axis=1), SR, sr) if sr != SR else x.mean(axis=1)
@@ -213,6 +216,17 @@ def duck(buf, words):
     return buf / (np.abs(buf).max() + 1e-9) * 0.8
 
 
+def schreiben(proj, Mu, S, mixed, words) -> None:
+    out, _ = limiter(mixed); aud = proj / "audio"; aud.mkdir(parents=True, exist_ok=True)
+    for n, x in (("music", Mu), ("sfx", S), ("mix", out)):
+        dsp.write_wav(str(aud / f"{n}.wav"), x)
+    aufnahme.mix_merken(proj)
+    eng = [x for x in K.abstand(mixed - Mu - S, Mu + S, words) if x[2] < 3]
+    print(f"Mischung {dsp.integrated(out):.1f} LUFS, Spitze {dsp.true_peak(out):.1f} dBTP, {out.shape[1] / SR:.2f} s")
+    for w, t, d in eng:
+        print(f"Hinweis: „{w}“ bei {t:.2f} s liegt nur {d:.1f} dB über Musik und Geräuschen, bitte anhören")
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -231,6 +245,17 @@ def main() -> None:
     n, v0 = round(total * SR) if toene is not None else int(total * SR), round(Z["vorlauf"] * SR)
     voice = voice[:n - v0]
     V = np.zeros((2, n)); V[:, v0:v0 + len(voice)] = voice
+    if "klang" in regieplan:  # neuer Weg, docs/KLANG.md
+        if toene is None:
+            sys.exit("„klang“ braucht einen Regieplan (\"fassung\": 2)")
+        ev = {e["name"]: e["a"] / FPS for e in Z["ereignisse"]}
+        Mu, S, mixed, bericht = K.mische(V, regieplan["klang"], plan, Z, ev)
+        schreiben(proj, Mu, S, mixed, words)
+        for b in bericht:
+            if b["abgeschnitten"]:
+                print(f"Hinweis: {b['klang']} auf Bild {b['bild']} beginnt vor dem Film und wird vorn abgeschnitten")
+        print(f"{len(bericht)} Geräusche, Musik {regieplan['klang'].get('stil', 'puls')}")
+        return
     r = dsp.rng(7)
     Mu = np.zeros((2, n)); mu = music(plan, np.array(starts), total, words, r, Z["ende"]); Mu[:, :mu.shape[1]] = mu[:, :n]
     S = np.zeros((2, n))

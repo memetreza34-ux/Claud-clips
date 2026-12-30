@@ -59,4 +59,4 @@ def zeitplan(plan: dict, lines: list, words: list, cues: list, voice_s: float, e
         toene.append({**c, "t": max(0, (c["frame"] if "frame" in c else ev[c["ereignis"]]["a"]) + c.get("offset", 0)) / FPS})
     total = e["total"] / FPS
     return {"starts": [s["a"] / FPS for s in e["shots"]], "ends": [s["b"] / FPS for s in e["shots"]], "total": total, "vorlauf": vor,
-            "words": [{**w, "s": w["s"] + vor, "e": w["e"] + vor} for w in words], "ende": total, "toene": toene}
+            "words": [{**w, "s": w["s"] + vor, "e": w["e"] + vor} for w in words], "ende": total, "toene": toene, "ereignisse": e["regie"]["ereignisse"]}

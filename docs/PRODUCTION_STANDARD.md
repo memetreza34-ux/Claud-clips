@@ -118,7 +118,7 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
 | Untertitel (`src/lib/Captions.tsx`) | ein Wort, 75 % der Höhe | Zeile bis 7 Wörter, 86 % der Höhe |
 | Orte | Richtwert 2–4 dichte Orte, die Geschichte entscheidet | Orte über Kapitel wiederverwenden |
 
-Lautheit: −15 LUFS, Spitze höchstens −1,2 dBTP (`mix_audio.py`).
+Lautheit: −15 LUFS, Spitze höchstens −1,2 dBTP (`mix_audio.py`). Neue Clips bekommen das Feld `klang` ([KLANG.md](KLANG.md)).
 
 ## 7. Technische Mindestanforderungen
 

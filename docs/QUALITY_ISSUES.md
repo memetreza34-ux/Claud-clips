@@ -27,8 +27,8 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-15 | QA kennt die Einstellungen neuer Clips nicht | P2 | S | niedrig | 18 | Code + Messung | VERIFIED (18a) |
 | Q-16 | Jeder Ort wird pro Einstellung neu gebaut | P2 | L | hoch | 17 | Code | IN_PROGRESS (selber Ort in neuen Clips erledigt) |
 | Q-17 | Figuren reagieren nur schwach auf Szenenschatten | P1 | M | mittel | 07, 10 | Code | IN_PROGRESS (Regler und Lampen in 10a) |
-| Q-18 | Geräusche hängen still an der T7 | P2 | S | niedrig | 15 | Code | OPEN |
-| Q-19 | Musik mit festem Tempo und fester Tonart im Ersatzweg | P3 | M | niedrig | 15 | Code | OPEN |
+| Q-18 | Geräusche hängen still an der T7 | P2 | S | niedrig | 15 | Code | REVIEW_REQUIRED (15) |
+| Q-19 | Musik mit festem Tempo und fester Tonart im Ersatzweg | P3 | M | niedrig | 15 | Code | REVIEW_REQUIRED (15), Klang ungeprüft |
 | Q-20 | 6 alte TypeScript-Fehler in `bridge` | P3 | S | niedrig | 18 | Messung | VERIFIED (18a) |
 | Q-21 | Render-Kern liegt im Clip-Ordner `pigeon` | P3 | M | mittel | 19 | Code | OPEN |
 | Q-22 | Keine automatischen Tests | P2 | M | niedrig | 18 | Messung | VERIFIED (18a) |
@@ -41,7 +41,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-29 | Referenzbasis lückenhaft und einseitig | P2 | S | niedrig | 02 | Messung | OPEN |
 | Q-30 | Untertitel hinkt bei schnellen Wörtern nach | P3 | S | niedrig | 16 | Code + Messung | OPEN |
 | Q-31 | Wortsuche greift ins erste Wort der nächsten Einstellung | P2 | S | mittel | 18a | Code + Messung | VERIFIED (18a) |
-| Q-32 | Ton und Bild rechnen Einstellungen getrennt | P3 | S | niedrig | 15 | Code + Messung | OPEN |
+| Q-32 | Ton und Bild rechnen Einstellungen getrennt | P3 | S | niedrig | 15 | Code + Messung | REVIEW_REQUIRED (15), alte Clips bewusst unverändert |
 | Q-33 | `flight` verliert geplante Schnitte ohne Meldung | P2 | S | mittel | 06, 11, 13 | Code + Test | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
 | Q-34 | Wort über den ganzen Clip gezählt, Einsatz landet am falschen Ort | P2 | S | niedrig | 06, 11, 13 | Code + Messung | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
 | Q-35 | Alte Zeitmarken konnten mit neuer Stimme weiterlaufen | P1 | M | mittel | 14 | Code + Test | REVIEW_REQUIRED (14a) |
@@ -207,11 +207,13 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** Fester Pfad `/Volumes/T7/…`. Fehlt die Platte, kommt ohne Hinweis ein künstlicher Ersatzton.
 - **Auswirkung:** Derselbe Clip klingt je nach Rechner anders.
 - **Lösung:** Paket nach `~/claud-clips-work/assets` kopieren, Pfad über Umgebungsvariable, bei Ersatz warnen.
+- **Umgesetzt in 15:** lokale Kopie, Variable `CLIPS_KLANG`, Warnung im alten Weg, Abbruch im neuen ([KLANG.md](KLANG.md)).
 
 ### Q-19 Musik
 - **Ort:** `scripts/mix_audio.py` `music()`, `duck()`
 - **Ursache:** Ersatzmusik immer 112 bpm in F mit derselben Folge. Absenkung unter der Stimme fest 3 dB. Das Rezept verlangt Stille vor dem Knall, das geht nur über die Stimmung `silent` einer ganzen Einstellung.
 - **Lösung:** Tempo, Tonart und Stille-Marken je Clip.
+- **Umgesetzt in 15:** Feld `klang` im Plan ([KLANG.md](KLANG.md)). Noch nicht angehört.
 
 ### Q-20 TypeScript-Fehler
 - **Ort:** `src/videos/bridge/Bridge.tsx`
@@ -285,6 +287,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Beleg:** `rattenschwanz` hat im Film 8 Einstellungen, im Tonplan 7. Bei `toastrick` und `toastprobe` weichen die Grenzen um 1–5 Bilder ab.
 - **Auswirkung:** Musikstimmung und Geräuschbett wechseln etwas neben dem Bild. Hörbarkeit nicht geprüft.
 - **Lösung:** `mix_audio.py` nimmt die Grenzen aus `export_shots.mjs`.
+- **Stand 15:** gilt für alle Clips mit Regieplan. Alte Clips bleiben, wie sie sind, damit sich ihre fertige Mischung nicht ändert.
 
 ### Q-33 `flight` verliert geplante Schnitte
 - **Ort:** `src/lib/flight.ts`, Schleife über `cuts`

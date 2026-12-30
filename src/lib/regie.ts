@@ -21,7 +21,7 @@ export type Ereignis = {
   ab: Anker; /** Länge in Bildern */ dauer?: number; /** oder: Ende als Zeitpunkt */ bis?: Anker;
   /** Bild und Ton müssen genau sitzen: unsichere Wortzeiten sind dann ein Fehler */ treffer?: boolean;
   was?: string; /** neuer Zustand von Gegenständen, gilt ab Ende des Ereignisses */ setzt?: Record<string, string>;
-  ton?: { sfx: string; gain?: number; pan?: number; plus?: number }; /** warum ein Zustand zurückgeht */ grund?: string;
+  ton?: TonPlan; /** warum ein Zustand zurückgeht */ grund?: string;
 };
 export type Szene = { zeilen?: [number, number] } & Partial<Record<Notiz, string>>;
 export type RegieShot = {
@@ -46,9 +46,9 @@ export const BEWUSST = ["achse", "anschnitt", "sprung", "zustand", "bewegung", "
 
 const BEZUG = ["zeile", "szene", "gruppe", "pause", "nach", "bild", "sekunde"] as const;
 const ERLAUBT = {
-  plan: ["fassung", "look", "vorlauf", "ende", "zustaende", "szenen", "ereignisse", "shots", "people", "bewegung", "punkte", "raender"],
+  plan: ["fassung", "look", "vorlauf", "ende", "zustaende", "szenen", "ereignisse", "shots", "people", "bewegung", "klang", "punkte", "raender"],
   anker: [...BEZUG, "wort", "nr", "ende", "plus", "ersatz"],
-  ereignis: ["ab", "dauer", "bis", "treffer", "was", "setzt", "ton", "grund"], ton: ["sfx", "gain", "pan", "plus"], szene: ["zeilen", ...NOTIZEN],
+  ereignis: ["ab", "dauer", "bis", "treffer", "was", "setzt", "ton", "grund"], ton: ["sfx", "gain", "pan", "plus", "raum", "trifft", "dauer"], szene: ["zeilen", ...NOTIZEN],
   shot: ["lines", "ab", "szene", "place", "light", "uebergang", "zustand", "blick", "richtung", "bewusst", ...NOTIZEN,
     "weiter", "mood", "ambience", "kamera", "cast", "requisiten", "crowd", "fx", "text", "motive", "look", "licht"],
 };
@@ -62,7 +62,9 @@ const ganz = (x: unknown): x is number => Number.isInteger(x);
 type Punkt = { f: number; unsicher?: string };
 /** unsicher gehört zu a, unsicherEnde zu b: Nur wer den jeweiligen Zeitpunkt benutzt, ist davon betroffen */
 export type Zeitpunkt = { name: string; a: number; b: number; unsicher?: string; unsicherEnde?: string; treffer: boolean };
-export type Ton = { ereignis: string; bild: number; sfx: string; gain?: number; pan?: number };
+/** raum, trifft, dauer: nur mit „klang“ im Plan (docs/KLANG.md) */
+export type TonPlan = { sfx: string; gain?: number; pan?: number; plus?: number; raum?: string; trifft?: "spitze" | "anfang"; dauer?: number };
+export type Ton = { ereignis: string; bild: number } & Omit<TonPlan, "plus">;
 
 export const regie = (lines: (Line & { gruppe?: number; unsicher?: { grund: string } })[], words: (Word & { unsicher?: { grund: string } })[], plan: RegiePlan) => {
   if (plan.fassung === undefined) throw new Error('regie: Plan ohne "fassung": 2. Alte Pläne laufen über makeTiming (src/lib/timing.ts)');
