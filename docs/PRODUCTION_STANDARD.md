@@ -51,6 +51,10 @@ Einmalige Ausnahme für den Figurenvergleich, Armans Auftrag vom 2026-12-30: ein
 
 Figurenvergleich verbraucht: 236 Bilder, Arman, 2026-12-30 (ein Render)
 
+Einmalige Ausnahme für das Licht, Armans Freigabe vom 2026-12-30 („Ja, zwei Bilder“): genau zwei Standbilder, Küche am Tag und Küche nachts mit Lampe, je Bild 225, nur `mikrotest/licht/bilder.mjs`, nur `out/licht`.
+
+Lichtbilder verbraucht: Küche Tag und Küche Nacht, je Bild 225, Arman, 2026-12-30 (je ein Render)
+
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
 ## 1. Rangfolge der Dokumente

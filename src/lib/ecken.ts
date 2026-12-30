@@ -11,26 +11,30 @@ const TIEFE = /* glsl */ `
 uniform sampler2D tTiefe; uniform sampler2D tRichtung; uniform vec2 texel; uniform float cNah; uniform float cFern;
 varying vec2 vUv;
 float weg( sampler2D t, vec2 uv ) { return - perspectiveDepthToViewZ( textureLod( t, uv, 0.0 ).x, cNah, cFern ); }`;
-/** 20 Messpunkte in einer Spirale, je Bildpunkt gedreht in einem 4 x 4 Muster, das der zweite Schritt genau wieder ausmittelt */
+/** Zwei Spiralen: weit (Ecken, Möbel) und eng (dünne Beine, Dosen). Je Bildpunkt gedreht in einem 4 x 4 Muster, das der zweite Schritt wieder ausmittelt */
 const RECHNE = TIEFE + /* glsl */ `
 uniform float p00; uniform float p11; uniform float radius;
-#define N 20
+#define N 24
 vec3 ort( vec2 uv, float d ) { vec2 n = uv * 2.0 - 1.0; return vec3( n.x * d / p00, n.y * d / p11, - d ); }
+float verdeckt( vec3 P, vec3 n, float z, float R, float muster ) {
+  float h = min( R * p11 * 0.5 / z, 0.14 ), summe = 0.0; // Anteil der Bildhöhe
+  for ( int i = 0; i < N; i ++ ) {
+    float u = ( float( i ) + muster ) / float( N ), w = 6.2831853 * ( u * 7.0 + muster );
+    vec2 q = vUv + vec2( cos( w ) * texel.x, sin( w ) * texel.y ) * ( h * mix( 0.06, 1.0, u ) / texel.y );
+    if ( q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0 ) continue;
+    vec3 v = ort( q, weg( tTiefe, q ) ) - P; float l2 = dot( v, v );
+    summe += max( 0.0, ( dot( v, n ) - 0.02 * R - 0.002 * z ) / sqrt( l2 + 1e-5 ) ) * max( 0.0, 1.0 - l2 / ( R * R ) );
+  }
+  return clamp( 4.5 * summe / float( N ), 0.0, 1.0 );
+}
 void main() {
   vec4 r = textureLod( tRichtung, vUv, 0.0 );
   float z = weg( tTiefe, vUv ), fern = 1.0 - smoothstep( 14.0, 28.0, z );
   if ( r.a < 0.5 || fern <= 0.0 ) { gl_FragColor = vec4( 0.0 ); return; }
   vec3 P = ort( vUv, z ), n = normalize( r.xyz );
   vec2 f = mod( floor( gl_FragCoord.xy ), 4.0 ); float muster = ( f.x * 4.0 + mod( f.y + 2.0 * mod( f.x, 2.0 ), 4.0 ) ) / 16.0;
-  float h = min( radius * p11 * 0.5 / z, 0.14 ), summe = 0.0; // Anteil der Bildhöhe
-  for ( int i = 0; i < N; i ++ ) {
-    float u = ( float( i ) + muster ) / float( N ), w = 6.2831853 * ( u * 7.0 + muster );
-    vec2 q = vUv + vec2( cos( w ) * texel.x, sin( w ) * texel.y ) * ( h * mix( 0.06, 1.0, u ) / texel.y );
-    if ( q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0 ) continue;
-    vec3 v = ort( q, weg( tTiefe, q ) ) - P; float l2 = dot( v, v );
-    summe += max( 0.0, ( dot( v, n ) - 0.008 - 0.002 * z ) / sqrt( l2 + 1e-5 ) ) * max( 0.0, 1.0 - l2 / ( radius * radius ) );
-  }
-  gl_FragColor = vec4( clamp( 4.5 * summe / float( N ), 0.0, 1.0 ) * fern, 0.0, 0.0, 1.0 );
+  float weit = verdeckt( P, n, z, radius, muster ), eng = verdeckt( P, n, z, radius * 0.25, muster );
+  gl_FragColor = vec4( ( 1.0 - ( 1.0 - weit ) * ( 1.0 - 0.8 * eng ) ) * fern, 0.0, 0.0, 1.0 );
 }`;
 const MISCHE = TIEFE + /* glsl */ `
 uniform sampler2D tBild; uniform sampler2D tEcken; uniform sampler2D tHaupt; uniform float mitHaupt; uniform float staerke; uniform vec3 farbe;
@@ -40,7 +44,7 @@ void main() {
   float z = weg( tTiefe, vUv );
   if ( mitHaupt > 0.5 && weg( tHaupt, vUv ) < z * 0.985 - 0.03 ) return; // Figur oder Karte davor: bleibt, wie sie ist
   float s = 0.0, g = 0.0;
-  for ( int y = -2; y < 2; y ++ ) for ( int x = -2; x < 2; x ++ ) { vec2 q = vUv + vec2( float( x ), float( y ) ) * texel; float k = max( 0.0, 1.0 - abs( weg( tTiefe, q ) - z ) / ( 0.03 * z ) ) + 1e-4; s += textureLod( tEcken, q, 0.0 ).r * k; g += k; }
+  for ( int y = -3; y < 4; y ++ ) for ( int x = -3; x < 4; x ++ ) { vec2 q = vUv + vec2( float( x ), float( y ) ) * texel; float k = ( 4.0 - abs( float( x ) ) ) * ( 4.0 - abs( float( y ) ) ) * max( 0.0, 1.0 - abs( weg( tTiefe, q ) - z ) / ( 0.03 * z ) ) + 1e-4; s += textureLod( tEcken, q, 0.0 ).r * k; g += k; }
   gl_FragColor = vec4( c.rgb * mix( vec3( 1.0 ), farbe, smoothstep( 0.03, 0.8, s / g ) * staerke ), c.a );
 }`;
 const KOPIE = /* glsl */ `uniform sampler2D tBild; varying vec2 vUv; void main() { gl_FragColor = texture2D( tBild, vUv ); }`;

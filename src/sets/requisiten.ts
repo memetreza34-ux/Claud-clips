@@ -167,3 +167,10 @@ export const requisitFehler = (r: RequisitPlan, figuren: string[], zeit: (w: str
   r.weg.forEach((s, i) => { if (i && z[i] < z[i - 1] + (r.weg![i - 1].dauer ?? STATION_DAUER)) e.push(`Station ${i + 1} beginnt, bevor Station ${i} angekommen ist`); });
   return e;
 };
+/** Standfläche eines aufrechten Dings: Umriss der untersten 15 %, ohne Henkel und Deckel */
+export const standflaeche = (g: THREE.Group) => {
+  const inv = g.matrixWorld.clone(); g.updateMatrixWorld(true); inv.copy(g.matrixWorld).invert(); const P: THREE.Vector3[] = [];
+  g.traverse((o) => { const a = (o as THREE.Mesh).geometry?.attributes?.position, m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld); if (a) for (let i = 0; i < a.count; i++) P.push(new THREE.Vector3().fromBufferAttribute(a as THREE.BufferAttribute, i).applyMatrix4(m).multiply(g.scale)); });
+  if (!P.length) return null; const min = Math.min(...P.map((p) => p.y)), hoch = Math.max(...P.map((p) => p.y)) - min, b = new THREE.Box3().setFromPoints(P.filter((p) => p.y <= min + 0.15 * hoch));
+  return { x: (b.min.x + b.max.x) / 2, z: (b.min.z + b.max.z) / 2, w: b.max.x - b.min.x, h: b.max.z - b.min.z, y: min };
+};

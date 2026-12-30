@@ -39,3 +39,11 @@ export const figurSchatten = (out: Stage, fuesse: Fuss[], scale: number, L: Ligh
   mal("hof", farbe(L, 0.5 * k * nah), fxBlob, m[0], boden + 0.006, m[2], (0.42 * scale + weit) * (2 - nah), 0.36 * scale * (2 - nah), weit > 0.02 ? Math.atan2(-(b[2] - a[2]), b[0] - a[0]) : 0);
   for (const q of fuesse) { const f = 1 - grenze(q.hoch / 0.1, 0, 1); mal("kern", farbe(L, k * f, 0.55), fxContact, q.bei[0], boden + 0.007, q.bei[2], 0.25 * scale * (1 - 0.3 * (1 - f)), 0.18 * scale); }
 };
+
+/** Schatten unter einem beweglichen Ding, das steht oder abgestellt wird. `unten` = Umriss seiner Standfläche. Dinge fehlen im Tuschepass, deshalb gemalt. Hochgehoben verblasst er */
+export const dingSchatten = (out: Stage, bei: V3, plaetze: V3[], unten: { x: number; z: number; w: number; h: number; y: number }, L: LightPreset, k: number) => {
+  const p = plaetze.filter((q) => Math.hypot(q[0] - bei[0], q[2] - bei[2]) < 0.15 && bei[1] > q[1] - 0.02).sort((a, b) => b[1] - a[1])[0]; if (!p) return; // weiter weg ist die Platte vielleicht schon zu Ende
+  const nah = (1 - grenze((bei[1] - p[1]) / 0.22, 0, 1)) * (1 - Math.hypot(p[0] - bei[0], p[2] - bei[2]) / 0.15), col = farbe(L, 0.9 * k * nah * nah, 0.7); if (!col) return;
+  // etwas über der Platte: Unter einer Tasse liegt oft noch ein Deckchen
+  out.fx.push({ key: `blob|ding|${col}`, cw: 128, ch: 128, draw: (q) => fxContact(q, col), x: bei[0] + unten.x, y: p[1] + unten.y + 0.009, z: bei[2] + unten.z, w: unten.w * (1.75 + 0.6 * (1 - nah)), h: unten.h * (1.75 + 0.6 * (1 - nah)), flat: true, rot: 0 });
+};

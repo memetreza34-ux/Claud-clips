@@ -94,7 +94,7 @@ Regel für neue Materialien: Lichtwerte nur über `satzVon(renderer)` binden, ni
 - Während eines Sonnenwechsels springt die gemalte Schattenseite runder Teile in Stufen von 45°.
 - `kueche`, `schwimmbad` und `buehne` geben eine Sonne über 105° an. Gerechnet wird wie bisher mit 105°, jetzt mit Hinweis.
 
-## 8. Kontaktschatten (2026-12-30, REVIEW_REQUIRED, noch nicht im Bild gesehen)
+## 8. Kontaktschatten (2026-12-30, REVIEW_REQUIRED)
 
 Gilt für jeden Clip mit `look`. Clips ohne Look bleiben unverändert. Ein schon fertiger Clip mit Look sähe bei neuem Rendern anders aus; `"licht": {"kontakt": 0}` schaltet diese Schatten ab.
 
@@ -102,12 +102,18 @@ Gilt für jeden Clip mit `look`. Clips ohne Look bleiben unverändert. Ein schon
 |---|---|---|
 | Kern und Hof | dunkler Kern je Fuß, weicher Hof unter dem Körper. Gehobener Fuß verliert den Kern, in der Luft wird der Hof blasser | `src/lib/kontakt.ts` |
 | Lampe | Figur wirft einen Schatten von der stärksten Lampe weg. Je heller die Sonne, desto schwächer. Fensterlicht zählt nicht als Lampe | `src/lib/kontakt.ts` |
-| Ecken | Möbel, Dinge und Wände dunkeln dort ab, wo sie sich nahe kommen, auch bewegte Dinge | `src/lib/ecken.ts` |
+| Dinge | gemalter Schatten unter einem beweglichen Ding an seinem Standplatz, verblasst beim Hochheben. Nicht für Dinge mit `bahn` | `src/lib/kontakt.ts` |
+| Ecken | Möbel, feste Dinge und Wände dunkeln dort ab, wo sie sich nahe kommen | `src/lib/ecken.ts` |
 
 Die Schattenfarbe wird aus dem Licht des Bildes gerechnet. Vorher war sie eine feste Zahl.
 
 **Warum nicht N8AO:** Es rechnet mit der Tiefe des ganzen Bildes, also auch mit unseren Figurenkarten, und kann dunkle Ränder um sie ziehen. Der Tuschepass zeichnet die Welt ohnehin schon ohne Figuren. Die Eckenschatten nutzen genau das. Keine neue Abhängigkeit.
 
-**Geprüft** (`tests/schatten.test.mjs`, 7 Tests): Der Shader läuft in echtem Chrome an einer Probeszene aus Kisten, ausgegeben werden nur Zahlen. Wandecke 17 % dunkler, Fuß der Kiste 43 % dunkler, freie Fläche, Himmel, Figur und die Fläche daneben unverändert, zweimal gerechnet gleich.
+**Geprüft** (`tests/schatten.test.mjs`, 7 Tests): Der Shader läuft in echtem Chrome an einer Probeszene aus Kisten, ausgegeben werden nur Zahlen. Wandecke 15 % dunkler, Fuß der Kiste 49 %, dünnes Bein 27 %, freie Fläche, Himmel, Figur und die Fläche daneben unverändert, zweimal gerechnet gleich.
 
-**Offen:** Wirkung und Stärke in einem echten Bild. Zusammen mit den gemalten Schatten im Labor (`kontakt()` in `raumbild.ts`) könnte es dort zu dunkel werden. Renderzeit nicht gemessen.
+**Zwei Standbilder** (Küche am Tag, Küche nachts mit Lampe, von Arman freigegeben; `mikrotest/licht/*.jpg`):
+
+- Gut: Die Figur steht in beiden Bildern fest am Boden. Nachts fällt ihr Schatten von der Lampe weg. Die Farbe passt zum Licht, kein Rand um die Figur.
+- Feines Webmuster an Wand und Regal, unter der Tasse kein Schatten, am Tischbein kaum einer. **Alle drei danach behoben**: weicher ausgemittelt (gemessen 0,0066 → 0,0013), eigener Schatten für bewegliche Dinge, zweiter enger Messradius. In diesen Bildern noch nicht zu sehen.
+
+**Offen:** die drei Korrekturen im Bild. Zusammen mit den gemalten Schatten im Labor (`kontakt()` in `raumbild.ts`) könnte es dort zu dunkel werden. Mehraufwand beim Rendern nicht gemessen.

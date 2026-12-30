@@ -9,10 +9,10 @@ import type { Fuehrung } from "../lib/schauspiel";
 import { type HaltungPlan, type Stufe, feldMischen, haltungAus, imRaum, spielHaltung } from "../lib/spiel";
 import { KURVEN, type Kurve } from "../lib/kamera";
 import { gelenke, type Anzug } from "../lib/figur";
-import { RequisitPlan, baueRequisit, besitzer, bewege } from "./requisiten";
+import { RequisitPlan, baueRequisit, besitzer, bewege, standflaeche } from "./requisiten";
 import { type Buehne as Spielort, achse, auftritt, fertig, koerperVon, standort } from "./auftritt";
 import type { Schritt } from "../lib/kamera";
-import { figurSchatten } from "../lib/kontakt";
+import { dingSchatten, figurSchatten } from "../lib/kontakt";
 import type { SzenenLicht } from "../lib/look";
 import {
   RoomWorld, ShotCam, ShotRow, Stage, V3, LEAD, LiveCanvas, blinkAt, contact, personAt, q, clamp01,
@@ -225,6 +225,10 @@ export class PlaceWorld extends RoomWorld {
     for (const r of plan.requisiten ?? []) if (r.bahn || r.straenge || r.tu) bewege(this.ding(id, r), r, f);
     for (const r of plan.requisiten ?? []) { const o = S?.lage(r); if (o) { const g = this.ding(id, r); g.position.set(...o.bei); g.quaternion.copy(o.q); } }
     for (const r of plan.requisiten ?? []) this.ding(id, r).visible = (!r.hand || gehalten.has(r)) && !(S?.lage(r) && weg.has(besitzer(r, f, zeit) ?? "")) && !(r.ab && f < einsatz(this.T, this.quelle(id), r.ab)) && !(r.bis && f >= einsatz(this.T, this.quelle(id), r.bis));
+    if (this.zustand) for (const r of plan.requisiten ?? []) {
+      const g = this.ding(id, r); if (!g.visible || r.hand || r.bahn || Math.abs(g.quaternion.x) + Math.abs(g.quaternion.z) > 0.12) continue; // liegend oder kippend: keine Standfläche
+      const plaetze = [r.bei, ...(r.weg ?? []).map((x) => x.bei)].filter((x): x is V3 => Array.isArray(x)), s = (g.userData.stand ??= standflaeche(g)); if (s) dingSchatten(out, g.position.toArray() as V3, plaetze, s, this.zustand.licht, this.zustand.kontakt);
+    }
     const crowd = this.def.crowd;
     if (crowd && plan.crowd) {
       const t = f - this.beginn(id), n = plan.crowd;
