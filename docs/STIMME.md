@@ -1,6 +1,6 @@
 # Stimme: Aufbau und Bedienung
 
-Stand 2026-12-30, Phase 14c: **Stimme F ist eingebaut.** Der Ablauf ist mit den drei vorhandenen Klontest-Aufnahmen durchgespielt, ein ganzer Clip wurde damit noch nicht gesprochen.
+Stand 2026-12-30, Phase 14c: **Stimme F ist eingebaut.** Der Ablauf ist mit den drei vorhandenen Klontest-Aufnahmen durchgespielt, am 2026-12-30 wurde der erste ganze Short gesprochen ([Messung](PHASE_14C_STIMMEN.md), Abschnitt 12), Armans Urteil steht aus.
 Warum es so ist: [PHASE_14A_ANALYSE.md](PHASE_14A_ANALYSE.md).
 
 ## 1. Ablauf

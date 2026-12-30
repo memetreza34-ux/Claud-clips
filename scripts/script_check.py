@@ -505,7 +505,7 @@ def gesprochen(projekt: Path, lines: list[str]) -> float | None:
         return None
 
 
-def datei_pruefen(skript: Path, streng: bool = False) -> tuple[list[Befund], str]:
+def datei_pruefen(skript: Path, streng: bool = False, ziel: Path | None = None) -> tuple[list[Befund], str]:
     """Der eine Weg für Kommandozeile und tts.py. Gibt den geprüften Text mit zurück, damit niemand die Datei danach neu liest."""
     p = skript.resolve().parent
     try:
@@ -513,7 +513,7 @@ def datei_pruefen(skript: Path, streng: bool = False) -> tuple[list[Befund], str
         zusatz = (p / "FREIGABE.txt").read_text(encoding="utf-8") if (p / "FREIGABE.txt").exists() else ""
     except (OSError, UnicodeDecodeError) as e:
         return [(FAIL, "Datei", f"{skript} nicht lesbar: {e}")], ""
-    return (sperre() if streng else []) + pruefen(text, fruehere(p, language(text)), gesprochen(p, voice_lines(text)), streng, p.name in ALTBESTAND, zusatz), text
+    return (sprachtest(text, p, ziel) if streng else []) + pruefen(text, fruehere(p, language(text)), gesprochen(p, voice_lines(text)), streng, p.name in ALTBESTAND, zusatz), text
 
 
 def ausnahme(name: str, text: str, standard: str) -> list[Befund]:
@@ -525,6 +525,14 @@ def ausnahme(name: str, text: str, standard: str) -> list[Befund]:
     if not m or not vergangen(m[2]) or re.search(r"widerruf|<!--|```|~~", abschnitt, re.I):
         return [(FAIL, "Produktionssperre", f"aktiv, keine gültige Ausnahme „{name}“ (docs/PRODUCTION_STANDARD.md Abschnitt 0)")]
     return [] if m[1] == soll else [(FAIL, name, f"erlaubt ist nur der Text {m[1]}, dieser ist {soll}")]
+
+
+def sprachtest(text: str, projekt: Path, ziel: Path | None) -> list[Befund]:
+    """Sperre, außer Arman hat genau diesen Text für einen Sprachtest erlaubt: nur nach <projekt>/voice und nur, solange dort nichts liegt"""
+    zu = sperre()
+    if not zu or ziel is None or ziel.resolve() != (projekt / "voice").resolve() or ziel.exists():
+        return zu
+    return ausnahme(f"Sprachtest {projekt.name}", text, (ROOT / "docs/PRODUCTION_STANDARD.md").read_text(encoding="utf-8")) and zu
 
 
 def stimmproben_pruefen(skript: Path, ziel: Path, name: str = "Stimmproben", ordner: str = "out/stimmen") -> list[Befund]:

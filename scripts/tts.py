@@ -233,7 +233,7 @@ def main() -> None:
     ap.add_argument("--redo", type=int, nargs="*")
     ap.add_argument("--variante", choices=["A", "B", "C"])
     args = ap.parse_args()
-    funde, text = script_check.hoerprobe_pruefen(args.script, args.out, args.variante, args.redo is None) if args.variante else script_check.datei_pruefen(args.script, streng=True)
+    funde, text = script_check.hoerprobe_pruefen(args.script, args.out, args.variante, args.redo is None) if args.variante else script_check.datei_pruefen(args.script, True, args.out)
     offen = [f"FAIL  {b}: {m}" for s, b, m in funde if s == script_check.FAIL]
     if offen:
         sys.exit("\n".join(offen) + f"\n{KEINE}")

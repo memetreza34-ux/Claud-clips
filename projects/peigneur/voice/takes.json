@@ -1,0 +1,332 @@
+{
+ "fassung": 2,
+ "dateien": {
+  "voice.wav": "0f42e78ff3216ba6",
+  "roh.wav": "d93dc47cfafd565a",
+  "lines.json": "a212ec26c7278c26",
+  "words.json": "c0398bb7403f53a1"
+ },
+ "einstellungen": {
+  "sprache": "de",
+  "modell": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+  "stand": "e7dd0585652209fa0d7783659aad4e8a324de11c",
+  "mlx_audio": "0.6.5",
+  "vorlage": "aaba2ea80d278276",
+  "vorlage_text": "cf2b89d92f2674c4"
+ },
+ "tempo": {
+  "ziel": 230,
+  "faktor": 1.2218
+ },
+ "aussprache": {
+  "Louisiana": "Luisiana"
+ },
+ "gruppen": [
+  {
+   "zeilen": [
+    0,
+    1
+   ],
+   "geschrieben": [
+    "In diesem See ist gerade ein Bohrturm verschwunden.",
+    "Dabei ist das Wasser hier keine vier Meter tief."
+   ],
+   "gesprochen": [
+    "In diesem See ist gerade ein Bohrturm verschwunden.",
+    "Dabei ist das Wasser hier keine vier Meter tief."
+   ],
+   "innen": 0.14,
+   "danach": 0.45,
+   "seed": 2,
+   "hz": 143,
+   "start": 0.0,
+   "ende": 4.411,
+   "roh": [
+    0,
+    149760
+   ]
+  },
+  {
+   "zeilen": [
+    2,
+    3
+   ],
+   "geschrieben": [
+    "Louisiana, neunzehnhundertachtzig: Die Arbeiter haben sich gerade noch gerettet.",
+    "Ihr Bohrer steckte fest, fast vierhundert Meter tief, und dann fing alles an zu kippen."
+   ],
+   "gesprochen": [
+    "Luisiana, neunzehnhundertachtzig: Die Arbeiter haben sich gerade noch gerettet.",
+    "Ihr Bohrer steckte fest, fast vierhundert Meter tief, und dann fing alles an zu kippen."
+   ],
+   "innen": 0.14,
+   "danach": 0.15,
+   "seed": 2,
+   "hz": 175,
+   "start": 4.821,
+   "ende": 12.301,
+   "roh": [
+    149760,
+    393600
+   ]
+  },
+  {
+   "zeilen": [
+    4,
+    5
+   ],
+   "geschrieben": [
+    "Was ihnen niemand gesagt hatte: Unter dem See liegt ein Salzbergwerk.",
+    "Und da unten sind rund fünfzig Menschen."
+   ],
+   "gesprochen": [
+    "Was ihnen niemand gesagt hatte: Unter dem See liegt ein Salzbergwerk.",
+    "Und da unten sind rund fünfzig Menschen."
+   ],
+   "innen": 0.14,
+   "danach": 0.35,
+   "seed": 2,
+   "hz": 155,
+   "start": 12.411,
+   "ende": 16.891,
+   "roh": [
+    393600,
+    549120
+   ]
+  },
+  {
+   "zeilen": [
+    6,
+    7
+   ],
+   "geschrieben": [
+    "Ein Elektriker hört dort plötzlich ein Scheppern.",
+    "Es sind Fässer, und sie treiben auf einem Schlammstrom direkt auf ihn zu."
+   ],
+   "gesprochen": [
+    "Ein Elektriker hört dort plötzlich ein Scheppern.",
+    "Es sind Fässer, und sie treiben auf einem Schlammstrom direkt auf ihn zu."
+   ],
+   "innen": 0.14,
+   "danach": 0.15,
+   "seed": 2,
+   "hz": 124,
+   "start": 17.201,
+   "ende": 22.061,
+   "roh": [
+    549120,
+    710400
+   ]
+  },
+  {
+   "zeilen": [
+    8
+   ],
+   "geschrieben": [
+    "Er schaltet dreimal den Strom aus und an. Das heißt: Alle raus!"
+   ],
+   "gesprochen": [
+    "Er schaltet dreimal den Strom aus und an. Das heißt: Alle raus!"
+   ],
+   "innen": 0.14,
+   "danach": 0.25,
+   "seed": 2,
+   "hz": 154,
+   "start": 22.171,
+   "ende": 25.231,
+   "roh": [
+    710400,
+    821760
+   ]
+  },
+  {
+   "zeilen": [
+    9
+   ],
+   "geschrieben": [
+    "Keine Stunde später sind alle oben, unverletzt."
+   ],
+   "gesprochen": [
+    "Keine Stunde später sind alle oben, unverletzt."
+   ],
+   "innen": 0.14,
+   "danach": 0.35,
+   "seed": 2,
+   "hz": 205,
+   "start": 25.441,
+   "ende": 27.398,
+   "roh": [
+    821760,
+    890880
+   ]
+  },
+  {
+   "zeilen": [
+    10,
+    11,
+    12
+   ],
+   "geschrieben": [
+    "Nur der See will nach unten.",
+    "Und er macht sich den Abfluss selbst immer größer, denn Süßwasser löst Salz.",
+    "Das Loch wird breiter, also kommt mehr Wasser, also wird das Loch noch breiter."
+   ],
+   "gesprochen": [
+    "Nur der See will nach unten.",
+    "Und er macht sich den Abfluss selbst immer größer, denn Süßwasser löst Salz.",
+    "Das Loch wird breiter, also kommt mehr Wasser, also wird das Loch noch breiter."
+   ],
+   "innen": 0.14,
+   "danach": 0.15,
+   "seed": 2,
+   "hz": 168,
+   "start": 27.708,
+   "ende": 35.838,
+   "roh": [
+    890880,
+    1165440
+   ]
+  },
+  {
+   "zeilen": [
+    13,
+    14
+   ],
+   "geschrieben": [
+    "Oben dreht sich ein Wirbel, rund vierhundert Meter breit.",
+    "Erst verschwindet die Plattform, dann Lastkähne, und ein ganzes Stück Ufer rutscht mit."
+   ],
+   "gesprochen": [
+    "Oben dreht sich ein Wirbel, rund vierhundert Meter breit.",
+    "Erst verschwindet die Plattform, dann Lastkähne, und ein ganzes Stück Ufer rutscht mit."
+   ],
+   "innen": 0.14,
+   "danach": 0.15,
+   "seed": 2,
+   "hz": 147,
+   "start": 35.948,
+   "ende": 41.978,
+   "roh": [
+    1165440,
+    1370881
+   ]
+  },
+  {
+   "zeilen": [
+    15
+   ],
+   "geschrieben": [
+    "Drei Stunden später ist der See leer."
+   ],
+   "gesprochen": [
+    "Drei Stunden später ist der See leer."
+   ],
+   "innen": 0.14,
+   "danach": 0.5,
+   "seed": 2,
+   "hz": 104,
+   "start": 42.088,
+   "ende": 43.748,
+   "roh": [
+    1370881,
+    1432321
+   ]
+  },
+  {
+   "zeilen": [
+    16,
+    17,
+    18
+   ],
+   "geschrieben": [
+    "Jetzt läuft sogar der Kanal rückwärts, der sonst Richtung Meer fließt.",
+    "Zwei Tage lang, bis der See wieder voll ist.",
+    "Und plötzlich tauchen versunkene Lastkähne wieder auf."
+   ],
+   "gesprochen": [
+    "Jetzt läuft sogar der Kanal rückwärts, der sonst Richtung Meer fließt.",
+    "Zwei Tage lang, bis der See wieder voll ist.",
+    "Und plötzlich tauchen versunkene Lastkähne wieder auf."
+   ],
+   "innen": 0.14,
+   "danach": 0.35,
+   "seed": 2,
+   "hz": 150,
+   "start": 44.208,
+   "ende": 51.815,
+   "roh": [
+    1432321,
+    1680001
+   ]
+  },
+  {
+   "zeilen": [
+    19,
+    20
+   ],
+   "geschrieben": [
+    "Bleibt die Frage: Wer hat den Stöpsel gezogen?",
+    "War es der Bohrer, oder hat das Bergwerk von selbst nachgegeben?"
+   ],
+   "gesprochen": [
+    "Bleibt die Frage: Wer hat den Stöpsel gezogen?",
+    "War es der Bohrer, oder hat das Bergwerk von selbst nachgegeben?"
+   ],
+   "innen": 0.14,
+   "danach": 0.15,
+   "seed": 2,
+   "hz": 140,
+   "start": 52.125,
+   "ende": 56.895,
+   "roh": [
+    1680001,
+    1847041
+   ]
+  },
+  {
+   "zeilen": [
+    21,
+    22
+   ],
+   "geschrieben": [
+    "Die Ermittler konnten es nie klären.",
+    "Das Bergwerk war geflutet, und Bohrprotokolle lagen im Krater."
+   ],
+   "gesprochen": [
+    "Die Ermittler konnten es nie klären.",
+    "Das Bergwerk war geflutet, und Bohrprotokolle lagen im Krater."
+   ],
+   "innen": 0.14,
+   "danach": 0.35,
+   "seed": 2,
+   "hz": 129,
+   "start": 57.005,
+   "ende": 61.055,
+   "roh": [
+    1847041,
+    1983361
+   ]
+  },
+  {
+   "zeilen": [
+    23
+   ],
+   "geschrieben": [
+    "Die Kähne hat der See zurückgegeben. Die Protokolle nicht."
+   ],
+   "gesprochen": [
+    "Die Kähne hat der See zurückgegeben. Die Protokolle nicht."
+   ],
+   "innen": 0.14,
+   "danach": null,
+   "seed": 2,
+   "hz": 103,
+   "start": 61.365,
+   "ende": 63.725,
+   "roh": [
+    1983361,
+    2083201
+   ]
+  }
+ ]
+}

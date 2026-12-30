@@ -31,6 +31,10 @@ Einmalige Ausnahme für den Klontest, Armans Freigabe vom 2026-12-30 („Ja, spr
 
 Klontest F verbraucht: d514ecb38aa7, Arman, 2026-12-30
 
+Einmalige Ausnahme für den Sprachtest mit einem ganzen Short, Armans Freigabe vom 2026-12-30: nur der Text von `projects/peigneur`, nur `tts.py` nach `projects/peigneur/voice`, ein Lauf, nur Ton. Ist der Ordner da, ist die Ausnahme verbraucht.
+
+Sprachtest peigneur verbraucht: 0f92e94be9a9, Arman, 2026-12-30 (ein Modellstart, 13 Gruppen, nichts wiederholt)
+
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
 ## 1. Rangfolge der Dokumente

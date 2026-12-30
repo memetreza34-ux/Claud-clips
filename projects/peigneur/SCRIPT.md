@@ -3,7 +3,10 @@
 Format: Short 9:16, Deutsch, 51-70 s, Stimme F (Qwen3-TTS), ein Erzähler.
 Vorlage: 2
 Wahrheit: wahr
-Freigabe: offen
+Freigabe: Arman, 2026-12-30
+Freigabe-Text: 0f92e94be9a9
+
+Gilt nur für den internen Sprachtest. Vor einer Veröffentlichung müssen die offenen Aussagen am Original geprüft werden (siehe Gegenlesen, Fakten).
 
 ## Thema
 - Frage: Wie verschwindet ein Bohrturm in einem See, der keine vier Meter tief ist?

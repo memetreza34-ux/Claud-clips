@@ -44,6 +44,18 @@ class Ausnahme(unittest.TestCase):
                 self.assertIn("abgeleitet", halt(v="B")); self.assertIn("nur für B", halt(neu=False)); (o / "C").mkdir(parents=True); self.assertIn("verbraucht", halt())
                 self.assertIn("Produktionssperre", [b for _, b, _ in S.datei_pruefen(p, streng=True)[0]])
 
+    def test_sprachtest_nur_dieser_text_ein_projekt_ein_lauf(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = Path(d).resolve(); (r / "docs").mkdir(); p = r / "projects/see"; p.mkdir(parents=True); text = "Format: Deutsch\n\n## Voice-over\nDer See ist leer."
+            kenn = S.fingerabdruck(["Der See ist leer."]); gut = f"Sprachtest see erlaubt: {kenn}, Arman, 2026-12-30"
+            def zu(zeile=gut, ziel=p / "voice", t=text, q=p):
+                (r / "docs/PRODUCTION_STANDARD.md").write_text(f"## 0. Sperre\n\n**Status: AKTIV**\n\n{zeile}\n\n## 1. Mehr\n"); return bool(S.sprachtest(t, q, ziel))
+            with mock.patch.object(S, "ROOT", r), mock.patch.object(S, "heute", lambda: date(2026, 12, 31)):
+                self.assertFalse(zu())
+                for z in ("", gut.replace("erlaubt", "verbraucht"), gut.replace("Arman", "Claude"), gut.replace("see", "wal"), gut + "\n" + gut): self.assertTrue(zu(z), z)
+                self.assertTrue(zu(ziel=None)); self.assertTrue(zu(ziel=r / "out/x")); self.assertTrue(zu(t=text + " Ganz leer.")); self.assertTrue(zu(q=r / "projects/wal", ziel=r / "projects/wal/voice"))
+                (p / "voice").mkdir(); self.assertTrue(zu())
+
 
 @unittest.skipIf(T.FEHLT, T.FEHLT)
 class Einrasten(unittest.TestCase):

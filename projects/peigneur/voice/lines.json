@@ -1,0 +1,151 @@
+[
+ {
+  "id": 0,
+  "text": "In diesem See ist gerade ein Bohrturm verschwunden.",
+  "start": 0.0,
+  "end": 1.95
+ },
+ {
+  "id": 1,
+  "text": "Dabei ist das Wasser hier keine vier Meter tief.",
+  "start": 2.09,
+  "end": 4.411
+ },
+ {
+  "id": 2,
+  "text": "Louisiana, neunzehnhundertachtzig: Die Arbeiter haben sich gerade noch gerettet.",
+  "start": 4.821,
+  "end": 8.561
+ },
+ {
+  "id": 3,
+  "text": "Ihr Bohrer steckte fest, fast vierhundert Meter tief, und dann fing alles an zu kippen.",
+  "start": 8.701,
+  "end": 12.301
+ },
+ {
+  "id": 4,
+  "text": "Was ihnen niemand gesagt hatte: Unter dem See liegt ein Salzbergwerk.",
+  "start": 12.411,
+  "end": 15.291
+ },
+ {
+  "id": 5,
+  "text": "Und da unten sind rund fünfzig Menschen.",
+  "start": 15.351,
+  "end": 16.891
+ },
+ {
+  "id": 6,
+  "text": "Ein Elektriker hört dort plötzlich ein Scheppern.",
+  "start": 17.201,
+  "end": 19.311
+ },
+ {
+  "id": 7,
+  "text": "Es sind Fässer, und sie treiben auf einem Schlammstrom direkt auf ihn zu.",
+  "start": 19.451,
+  "end": 22.061
+ },
+ {
+  "id": 8,
+  "text": "Er schaltet dreimal den Strom aus und an. Das heißt: Alle raus!",
+  "start": 22.171,
+  "end": 25.231
+ },
+ {
+  "id": 9,
+  "text": "Keine Stunde später sind alle oben, unverletzt.",
+  "start": 25.441,
+  "end": 27.398
+ },
+ {
+  "id": 10,
+  "text": "Nur der See will nach unten.",
+  "start": 27.708,
+  "end": 28.698
+ },
+ {
+  "id": 11,
+  "text": "Und er macht sich den Abfluss selbst immer größer, denn Süßwasser löst Salz.",
+  "start": 28.778,
+  "end": 32.498
+ },
+ {
+  "id": 12,
+  "text": "Das Loch wird breiter, also kommt mehr Wasser, also wird das Loch noch breiter.",
+  "start": 32.638,
+  "end": 35.838
+ },
+ {
+  "id": 13,
+  "text": "Oben dreht sich ein Wirbel, rund vierhundert Meter breit.",
+  "start": 35.948,
+  "end": 38.378
+ },
+ {
+  "id": 14,
+  "text": "Erst verschwindet die Plattform, dann Lastkähne, und ein ganzes Stück Ufer rutscht mit.",
+  "start": 38.518,
+  "end": 41.978
+ },
+ {
+  "id": 15,
+  "text": "Drei Stunden später ist der See leer.",
+  "start": 42.088,
+  "end": 43.748
+ },
+ {
+  "id": 16,
+  "text": "Jetzt läuft sogar der Kanal rückwärts, der sonst Richtung Meer fließt.",
+  "start": 44.208,
+  "end": 47.258
+ },
+ {
+  "id": 17,
+  "text": "Zwei Tage lang, bis der See wieder voll ist.",
+  "start": 47.398,
+  "end": 49.368
+ },
+ {
+  "id": 18,
+  "text": "Und plötzlich tauchen versunkene Lastkähne wieder auf.",
+  "start": 49.518,
+  "end": 51.815
+ },
+ {
+  "id": 19,
+  "text": "Bleibt die Frage: Wer hat den Stöpsel gezogen?",
+  "start": 52.125,
+  "end": 54.195
+ },
+ {
+  "id": 20,
+  "text": "War es der Bohrer, oder hat das Bergwerk von selbst nachgegeben?",
+  "start": 54.305,
+  "end": 56.895
+ },
+ {
+  "id": 21,
+  "text": "Die Ermittler konnten es nie klären.",
+  "start": 57.005,
+  "end": 58.145
+ },
+ {
+  "id": 22,
+  "text": "Das Bergwerk war geflutet, und Bohrprotokolle lagen im Krater.",
+  "start": 58.165,
+  "end": 61.055,
+  "unsicher": {
+   "grund": "ohne Pause",
+   "von": 58.02,
+   "bis": 58.24
+  }
+ },
+ {
+  "id": 23,
+  "text": "Die Kähne hat der See zurückgegeben. Die Protokolle nicht.",
+  "start": 61.365,
+  "end": 63.725
+ }
+]

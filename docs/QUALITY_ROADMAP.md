@@ -19,7 +19,7 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 11 | Kameraführung und Perspektiven | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-07, Q-09, Q-33, [REGIE.md](REGIE.md) 5 |
 | 12 | Bewegung, Physik und Animation | REVIEW_REQUIRED, technische Arbeitsgrundlage angenommen (ChatGPT, `5137040`); Bewegtbild und Ton nur teilweise beurteilt | Q-40 bis Q-47, [Plan](PHASE_12_PLAN.md) |
 | 13 | Schnitt, Übergänge und Timing | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-10, Q-16 teilweise, Q-37, [REGIE.md](REGIE.md) 6 |
-| 14 | Stimme und Sprachqualität | 14a VERIFIED (ChatGPT, Technik, Commit `ea89bd5`; Klang ungeprüft), 14b REVIEW_REQUIRED (Armans Urteil: alle klingen schwach, Stimme verworfen), 14c REVIEW_REQUIRED (Stimme F gewählt und eingebaut, als technische Arbeitsgrundlage angenommen, Stimmtest mit ganzem Short offen) | Q-01, Q-03, Q-04, Q-24, Q-35, Q-36, Q-51, [Plan 14b](PHASE_14B_PLAN.md), [Stimmen 14c](PHASE_14C_STIMMEN.md), [Aufbau](STIMME.md), [Ausgangsanalyse](PHASE_14A_ANALYSE.md) |
+| 14 | Stimme und Sprachqualität | 14a VERIFIED (ChatGPT, Technik, Commit `ea89bd5`; Klang ungeprüft), 14b REVIEW_REQUIRED (Armans Urteil: alle klingen schwach, Stimme verworfen), 14c REVIEW_REQUIRED (Stimme F gewählt und eingebaut, als technische Arbeitsgrundlage angenommen, Stimmtest mit ganzem Short gesprochen, Armans Urteil offen) | Q-01, Q-03, Q-04, Q-24, Q-35, Q-36, Q-51, [Plan 14b](PHASE_14B_PLAN.md), [Stimmen 14c](PHASE_14C_STIMMEN.md), [Aufbau](STIMME.md), [Ausgangsanalyse](PHASE_14A_ANALYSE.md) |
 | 15 | Sounddesign und Musik | OPEN | Q-18, Q-19, Q-32 |
 | 16 | Untertitel und Typografie | OPEN | |
 | 17 | Rendergeschwindigkeit und Creditverbrauch | OPEN; dabei Renderprüfung in `render_short.py` einbauen ([Plan](PHASE_09_10B_PLAN.md) 7) | Q-16, Q-45 |
@@ -34,8 +34,9 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 
 **Nächste Schritte (Arman, 2026-12-30):**
 
-1. **Stimmtest mit einem ganzen Short.** Thema gewählt: Lake Peigneur, [Skript v1](../projects/peigneur/SCRIPT.md) wartet auf seine Freigabe, erst danach die Aufnahme (etwa 50–70 s, nur Ton, eigene Ausnahme von der Sperre nötig). Geprüft wird Stimme F auf Natürlichkeit, Tempo, Betonung, Aussprache und Konsistenz. 230 Wörter pro Minute sind der Ausgangspunkt, Natürlichkeit geht vor.
-2. **Danach Werkzeugrecherche:** umfassende Suche nach Skills, MCP-Servern, Bibliotheken und professionellen Animationstechniken. Erst danach geht es mit 15 weiter.
+1. **Stimmtest mit einem ganzen Short.** Skript [Lake Peigneur v1](../projects/peigneur/SCRIPT.md) ist für den internen Test freigegeben, die Aufnahme liegt vor ([Messung](PHASE_14C_STIMMEN.md), Abschnitt 12). Arman beurteilt Natürlichkeit, Tempo, Betonung, Aussprache und Konsistenz. 230 Wörter pro Minute sind der Ausgangspunkt, Natürlichkeit geht vor.
+2. **Nach der Abnahme große Werkzeugrecherche:** Skills, MCP-Server, GitHub-Repositories, Bibliotheken, Figurenanimation, Kameraführung, Wasser- und Partikelsimulation, Licht, Materialien, Effekte, Sounddesign. Ziel ist ein besseres Gesamtsystem, nicht nur dieses Video. Erst danach geht es mit 15 weiter.
+3. **Vor einer Veröffentlichung von Lake Peigneur:** offene Aussagen im Original des Behördenberichts prüfen.
 
 **Korrektur am Vorschlag aus Phase 01:** Dort stand das Licht (10) ganz vorn. Rattenwal v1 bekam mehr Farbe und mehr Schnitte und gefiel trotzdem nicht. Das ist ein Hinweis, kein Beweis.
 Text und Regie kommen deshalb früher. Damit liegt die ursprüngliche Reihenfolge 03 → 06 näher am Befund als mein alter Vorschlag.

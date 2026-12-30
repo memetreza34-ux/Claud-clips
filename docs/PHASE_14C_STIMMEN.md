@@ -143,6 +143,35 @@ Dateien: `out/klontest/klontest_F.mp3`, `1.wav` bis `3.wav`, `messung.json`. Aus
 
 **Nicht geprüft:** ein ganzer Text am Stück. Ob F über 50 bis 70 s gleich bleibt, zeigt erst die nächste freigegebene Aufnahme.
 
+## 12. Erster ganzer Short: „Der See mit dem Stöpsel“ (2026-12-30, Armans Urteil offen)
+
+Ein Lauf, 13 Sprechgruppen, Seed 2, nichts nachgesprochen. Aufnahme: `projects/peigneur/voice/`, nur Stimme.
+
+| Messung | Wert |
+|---|---|
+| Dauer | 63,8 s |
+| Tempo mit geplanten Pausen | 216 Wörter/min |
+| Tempo ohne geplante Pausen | 227 Wörter/min, je Gruppe 193 bis 253 |
+| Tempo des Modells vor dem Anpassen | etwa 187 Wörter/min, das wären rund 77 s |
+| Beschleunigung nach dem Sprechen | 1,22-fach (Grenze 1,25) |
+| Wörter | 230 von 230 erkannt, nichts doppelt oder falsch |
+| Wortzeiten | 226 sicher, 4 geschätzt: neunzehnhundertachtzig, vierhundert (2×), fünfzig |
+| Übersteuerung | keine, Spitze -3,9 dB |
+
+**Auffällig, bitte anhören:**
+
+| Zeit | Gruppe | Befund |
+|---|---|---|
+| 0:25 | 6 „Keine Stunde später …“ | 5,8 Halbtöne höher als die Mitte |
+| 0:42 | 9 „Drei Stunden später …“ | 6,0 Halbtöne tiefer, schnellste Gruppe |
+| 1:01 | 13 „Die Kähne hat …“ | 6,2 Halbtöne tiefer und die leiseste Gruppe, 7 dB unter der lautesten |
+| 0:58 | Zeile 22 zu 23 | fast ohne Pause (0,02 s) |
+
+- Das Tempo entsteht zu einem großen Teil durch Beschleunigen. Im Klontest war der Faktor 1,04. Ob das künstlich klingt, kann nur Arman hören. Tempo und Pausen lassen sich ohne neues Sprechen ändern.
+- Lautstärke wird zwischen Gruppen bisher nicht angeglichen und in `tts.py` nicht geprüft.
+- Whisper über die ganze Datei ließ zwei Stellen aus (0:28 und 0:58), nahe seinen 30-Sekunden-Fenstern. In verschobenen Ausschnitten standen beide vollständig da. Der Abgleich je Gruppe in `words.py` ist davon nicht betroffen.
+- Whisper prüft Wörter, nicht Betonung. „Luisiana“ wurde als Louisiana erkannt.
+
 ## Quellen
 
 1. https://de.wikipedia.org/wiki/70_Sekunden_Wiki

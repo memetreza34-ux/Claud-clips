@@ -1,5 +1,11 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 14c: Erster ganzer Short mit Stimme F gesprochen (2026-12-30, Armans Urteil offen)
+
+- `projects/peigneur/voice`: 63,8 s, 230 von 230 Wörtern erkannt, Wortzeiten vorbereitet. Auffälligkeiten: [PHASE_14C_STIMMEN.md](PHASE_14C_STIMMEN.md) 12
+- `script_check.py`, `tts.py`: einmalige Ausnahme „Sprachtest“, gilt nur für einen Text, ein Ziel und einen Lauf. Verbraucht, Sperre aktiv
+- Nur Ton. Kein Bild, kein Video
+
 ## Skript „Der See mit dem Stöpsel“ v1 (2026-12-30, wartet auf Armans Freigabe)
 
 - [projects/peigneur/SCRIPT.md](../projects/peigneur/SCRIPT.md): Text, Sprachregie, Szenen, Quellen
