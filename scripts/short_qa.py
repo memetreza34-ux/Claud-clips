@@ -1,7 +1,8 @@
 # Frame-by-frame QA of a rendered vertical short (every frame at 30 fps): specs, loudness, per-frame luma / saturation /
 # motion, black-white-frozen-pop detection (ignoring planned flashes and crossfades), per-shot colour stats and 2 s
 # contact sheets (60 frames each, frame numbers burned in for the reviewer only).
-# Usage: python scripts/short_qa.py <video.mp4> <outdir> [shots.json]
+# Usage: python scripts/short_qa.py <video.mp4> <outdir> [shots.json] [--streng]
+#   --streng: wrong size or fps, missing sound, loudness, black or frozen frames also give exit code 1 (HART lines)
 #   shots.json: {"shots": [{"id":1,"a":0,"b":130}, ...]} plus optional {"flash":[130,134], "xfade":[[1131,1137], ...]}
 #   (scripts/export_shots.mjs writes it). A given but missing or empty list stops here; a list that does not end with the
 #   video is reported and the exit code is 1. Without the argument the shot checks are NOT_CHECKED.
@@ -9,7 +10,10 @@ import json, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw
 
+streng = "--streng" in sys.argv
+sys.argv = [x for x in sys.argv if x != "--streng"]
 vid, out = sys.argv[1], sys.argv[2]
+HART = []  # Ebene 1 aus docs/QUALITY_STANDARD.md, nur mit --streng ein Fehler
 meta = {}
 if len(sys.argv) > 3:
     try:
@@ -33,11 +37,17 @@ v = next(s for s in pr["streams"] if s["codec_type"] == "video")
 au = [s for s in pr["streams"] if s["codec_type"] == "audio"]
 R.append(f"SPECS {v['width']}x{v['height']} {v['r_frame_rate']} fps, {v.get('nb_frames')} frames, {float(pr['format']['duration']):.3f} s; audio: "
          + ", ".join(f"{s['codec_name']} {s['sample_rate']} Hz {s['channels']}ch" for s in au) if au else "NONE")
+if v["r_frame_rate"] != "30/1": HART.append(f"{v['r_frame_rate']} statt 30 Bilder je Sekunde")
+if (v["width"], v["height"]) not in ((1080, 1920), (1920, 1080), (540, 960), (960, 540)): HART.append(f"Bildgröße {v['width']}x{v['height']}")
+if not au: HART.append("kein Ton")
 if au:
     e = run("ffmpeg", "-i", vid, "-map", "0:a:0", "-af", "ebur128=peak=true", "-f", "null", "-").stderr
     tail = e[e.rfind("Summary:"):]
     I = [l.strip() for l in tail.splitlines() if l.strip().startswith(("I:", "LRA:", "Peak:"))]
     R.append("LOUDNESS " + " | ".join(I))
+    wert = {x.split(":")[0]: float(x.split()[1]) for x in I if x.split()[1] not in ("-inf", "nan")}
+    if abs(wert.get("I", -99) + 15) > 1: HART.append(f"Lautheit {wert.get('I', 'nicht messbar')} statt -15 LUFS")
+    if wert.get("Peak", 0) > -0.5: HART.append(f"Spitze {wert.get('Peak', 'nicht messbar')} dBTP")  # Mix -1,2; AAC darf etwas darüber
     e = run("ffmpeg", "-i", vid, "-map", "0:a:0", "-af", "silencedetect=n=-45dB:d=0.3", "-f", "null", "-").stderr
     R.append("SILENCES " + ("; ".join(l.split("] ")[-1] for l in e.splitlines() if "silence_" in l) or "none"))
 
@@ -45,16 +55,23 @@ W, H = 180, 320
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", vid, "-vf", f"scale={W}:{H}:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
 F = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
 n = len(F)
-f32 = F.astype(np.float32) / 255
-luma = (f32 @ np.array([0.2126, 0.7152, 0.0722], np.float32))
-mx, mn = f32.max(-1), f32.min(-1)
-sat = np.where(mx > 0.06, (mx - mn) / np.maximum(mx, 1e-6), 0)
-L = luma.reshape(n, -1)
-stats = {"mean": L.mean(1), "std": L.std(1), "p2": np.percentile(L, 2, 1), "p98": np.percentile(L, 98, 1), "sat": sat.reshape(n, -1).mean(1)}
-diff = np.abs(np.diff(F.astype(np.int16), axis=0)).mean(axis=(1, 2, 3))
+if not n:
+    sys.exit("HART kein lesbares Bild")
+stats, g_sub, diff = {k: [] for k in ("mean", "std", "p2", "p98", "sat")}, [], []
+for k in range(0, n, 90):  # in Portionen: ein ganzer Short als Kommazahlen bräuchte mehrere GB
+    f32 = F[k:k + 90].astype(np.float32) / 255
+    luma = f32 @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    mx, mn = f32.max(-1), f32.min(-1)
+    sat = np.where(mx > 0.06, (mx - mn) / np.maximum(mx, 1e-6), 0)
+    L = luma.reshape(len(luma), -1)
+    for key, x in (("mean", L.mean(1)), ("std", L.std(1)), ("p2", np.percentile(L, 2, 1)), ("p98", np.percentile(L, 98, 1)), ("sat", sat.reshape(len(sat), -1).mean(1))):
+        stats[key].append(x)
+    g_sub.append(luma[:, ::4, ::4])  # 80x45 grayscale for fast split-tiling & strobe detection
+    diff.append(np.abs(np.diff(F[k:k + 91].astype(np.int16), axis=0)).mean(axis=(1, 2, 3)))
+stats, g_sub, diff = {k: np.concatenate(x) for k, x in stats.items()}, np.concatenate(g_sub), np.concatenate(diff)
 med = np.array([np.median(diff[max(0, i - 8):i + 9]) for i in range(len(diff))])
 pops = [i + 1 for i in range(len(diff)) if diff[i] > 3 * med[i] + 1.0 and (i + 1) not in planned]
-black = [i for i in range(n) if stats["mean"][i] < 0.04]
+black = [i for i in range(n) if stats["mean"][i] < 0.04 and i not in planned]
 white = [i for i in range(n) if stats["mean"][i] > 0.93 and i not in planned]
 frozen, run_start = [], None
 for i in range(len(diff)):
@@ -63,6 +80,7 @@ for i in range(len(diff)):
     else:
         if run_start is not None and i - run_start >= 12: frozen.append((run_start, i))
         run_start = None
+if run_start is not None and len(diff) - run_start >= 12: frozen.append((run_start, len(diff)))
 stagnant, st_start = [], None
 for i in range(len(diff)):
     if diff[i] < 0.70 and (i + 1) not in planned:
@@ -70,7 +88,6 @@ for i in range(len(diff)):
     else:
         if st_start is not None and i - st_start >= 8: stagnant.append((st_start, i))
         st_start = None
-g_sub = luma[:, ::4, ::4]  # 80x45 grayscale for fast split-tiling & strobe detection
 gh = g_sub.shape[1]
 splits = []
 for m in range(n):
@@ -98,6 +115,11 @@ R.append(f"GLITCHES split_tiled {splits[:20]}; stagnant >=8f(diff<0.7) {stagnant
 R.append(f"POPS (unplanned frame-diff spikes > 3x local median): {pops[:40]}")
 R.append(f"MOTION mean diff {diff.mean():.2f}; frames with diff<0.3 (held): {int((diff < 0.3).sum())} ({(diff < 0.3).mean() * 100:.0f}%)")
 
+if black: HART.append(f"schwarze Bilder {black[:8]}")
+if echt := [x for x in frozen if not all(i in planned for i in range(x[0] + 1, x[1]))]: HART.append(f"stehendes Bild {echt[:5]}")
+if not plan_ok: HART.append("Einstellungen passen nicht zum Video")
+R[:0] = [f"HART {x}" for x in HART]
+
 R.append("\nPER SHOT  (luma mean / std / p2 / p98 / saturation mean, medians over the shot)")
 for s in shots or [{"id": 0, "a": 0, "b": n}]:
     a, b = s["a"], min(s["b"], n)
@@ -116,4 +138,4 @@ for k in range(0, n, 60):
     S.save(os.path.join(out, f"sheet_{k:04d}.jpg"), quality=85)
 open(os.path.join(out, "report.md"), "w", encoding="utf-8").write("\n".join(R) + "\n")
 print("\n".join(R))
-sys.exit(0 if plan_ok else 1)
+sys.exit(1 if not plan_ok or streng and HART else 0)

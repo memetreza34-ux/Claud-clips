@@ -217,7 +217,7 @@ class Weg(unittest.TestCase):
         (self.p / "shots.json").write_text('{"shots": [{"lines": [0, 1, 2]}]}')
         with mock.patch.object(new_short, "ROOT", self.p.parents[1]): self.halt("words.json", lambda: new_short.make_shots("mini", False))
         with mock.patch.object(render_short, "ROOT", self.p.parents[1]), mock.patch.object(render_short, "TMP", self.p / "tmp"), mock.patch.object(A, "ROOT", self.p.parents[1]), \
-                mock.patch.object(render_short, "run", side_effect=AssertionError("Render gestartet")), mock.patch.object(sys, "argv", ["render_short.py", "v1", "--short", "mini", "--draft"]):
+                mock.patch.object(render_short, "run", side_effect=AssertionError("Render gestartet")), mock.patch.object(render_short.renderweg, "freigabe"), mock.patch.object(sys, "argv", ["render_short.py", "v1", "--short", "mini", "--draft"]):
             self.halt("words.json", render_short.main); self.zeiten(); self.halt("mix.wav gehört nicht", render_short.main)
             (self.p / "audio").mkdir(); (self.p / "audio/mix.wav").write_bytes(b"mix"); A.mix_merken(self.p); self.assertIsNone(A.mix_verlangen(self.p))
             self.fertig(arg=("--redo", "1", "--seed", "8")); self.halt("mix.wav gehört nicht", render_short.main)

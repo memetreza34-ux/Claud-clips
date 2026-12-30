@@ -101,7 +101,7 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
    ohne sein Ja eingetragen. Alte Projekte: dieselben zwei Zeilen in `projects/<name>/FREIGABE.txt`. Ein freigegebenes Skript wird nicht für eine WARN umgeschrieben.
 5. Sprachregie ausfüllen ([STIMME.md](STIMME.md)). Hörproben, Arman gibt die Stimme frei, dann `tts.py` und immer direkt danach `words.py`.
 6. Handlung, Kamera und Schnitt planen (`shots.json`, [REGIE.md](REGIE.md)), Licht wählen ([LICHT.md](LICHT.md)), Code prüfen (`code_check.py`), ein Standbild pro Einstellung.
-7. Ton (`mix_audio.py`), Draft, Arman schaut, Final mit QA.
+7. Ton (`mix_audio.py`), Draft, Arman schaut, Final mit QA. Befehle und Grenzen: [RENDERN.md](RENDERN.md).
 8. Auf die T7 schieben. Lehre in `CHECKLIST.md`, neue **Regel** hierher.
 
 ## 5. Stimme

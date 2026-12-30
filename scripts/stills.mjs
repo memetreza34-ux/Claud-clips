@@ -2,7 +2,7 @@
 // Stills for any composition. WITH_PUBLIC=1 bundles public/ (needed by the 3D shorts: Kenney props); without it the
 // bundle gets an empty public dir. The bundle is cached in ../tmp/bundle-<kind> and reused until a file under src/ (or
 // public/ with WITH_PUBLIC) is newer than it: a second round of stills on unchanged code starts at once instead of
-// re-bundling (about a minute). Temp files go to ../tmp on the Mac (CLIPS_TMP overrides).
+// re-bundling (about a minute). ENTRY=src/videos/<name>/index.tsx bundles only that clip. Temp files go to ../tmp on the Mac (CLIPS_TMP overrides).
 import fs from "node:fs";
 import path from "node:path";
 const TMP = process.env.CLIPS_TMP || path.resolve("..", "tmp");
@@ -24,14 +24,14 @@ const newest = (dir) => {
   }
   return t;
 };
-const outDir = path.join(TMP, `bundle-${withPublic ? "public" : "bare"}`), stamp = path.join(outDir, ".stamp");
+const outDir = path.join(TMP, `bundle-${withPublic ? "public" : "bare"}${process.env.ENTRY ? "-" + id : ""}`), stamp = path.join(outDir, ".stamp");
 const srcT = Math.max(newest(path.resolve("src")), newest(path.resolve("projects")), withPublic ? newest(publicDir) : 0);
 let serveUrl;
 if (fs.existsSync(stamp) && fs.statSync(stamp).mtimeMs >= srcT) {
   serveUrl = outDir; console.log("bundle: reused");
 } else {
   const t0 = Date.now();
-  serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir, outDir });
+  serveUrl = await bundle({ entryPoint: path.resolve(process.env.ENTRY || "src/index.ts"), publicDir, outDir });
   fs.writeFileSync(stamp, String(Date.now()));
   console.log("bundle: built", ((Date.now() - t0) / 1000).toFixed(0) + "s");
 }

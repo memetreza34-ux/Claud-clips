@@ -10,6 +10,7 @@ usage:
                                                                  #   that already exist (resume after a crash), join them
   python3 scripts/render_short.py v2 --short <name> --frames 400-520 --into out/<name>/<name>_v1.mp4
                                                                  # re-render one range and splice it into a video
+Clips with a Regieplan take the checked path in scripts/renderweg.py (docs/RENDERN.md): always in parts, always resumable.
 A short is found in SHORTS below or in projects/<name>/short.json ({"comp", "out", "shots"}; scripts/new_short.py
 writes it). Writes <out>/<name>_<version>.mp4. The composition carries the final mix and the captions, so the render is
 the deliverable; repair_frames.py swaps clean stills in for glitch frames (keeping the audio).
@@ -18,6 +19,7 @@ Drafts skip the glitch repair (it took 15 of 40 minutes on the whale draft); --r
 """
 from __future__ import annotations
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -27,6 +29,7 @@ import time
 from pathlib import Path
 
 import aufnahme
+import renderweg
 
 ROOT = Path(__file__).resolve().parent.parent
 TMP = Path(os.environ.get("CLIPS_TMP", str(ROOT.parent / "tmp")))
@@ -180,6 +183,13 @@ def main() -> None:
     aufnahme.verlangen(stimme)
     if stimme:
         aufnahme.mix_verlangen(stimme.parent)
+    renderweg.freigabe(a.short)
+    venv = Path(os.environ.get("CLIPS_HOME", Path.home() / "claud-clips-work")) / "venv-qwen/bin/python"
+    if importlib.util.find_spec("numpy") is None and venv.exists():  # die Prüfungen brauchen numpy
+        os.execv(venv, [str(venv), *sys.argv])
+    if not a.frames and not a.props and renderweg.neu(a.short, ROOT):
+        renderweg.film(a.short, a.name, comp, OUT, TMP, SHOTS, a.draft, CHROME, run, not a.no_repair, a.chunk)
+        return
     if not a.frames and (ROOT / "src/videos" / a.short).exists():
         run("code_check", [sys.executable, "scripts/code_check.py", a.short, "--strict-tex"], times)
 

@@ -76,7 +76,7 @@ Plan: `mikrotest/labor/shots.json`, 1080 × 1920, eigener Mac, kein Ton, kein Vi
 
 `BESTANDEN 2700` galt als Erfolg für 270 Bilder. Jetzt muss die ganze Zeile stimmen, mit Regressionstest.
 
-**Einbau in `render_short.py`, Phase 17/18b, noch nicht gebaut:**
+**Einbau in `render_short.py`: gebaut am 2026-12-30, siehe [RENDERN.md](RENDERN.md). Der Plan war:**
 
 1. Nach jedem Render und jedem Teilstück (`--chunk`) prüfen, vor dem Zusammenfügen. Ein kaputtes Teil wird allein neu gerendert.
 2. Erwartete Bildzahl kommt aus Plan oder `--frames`, nie aus der Datei selbst.

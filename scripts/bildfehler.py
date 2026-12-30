@@ -19,9 +19,16 @@ def kaputt(bild: np.ndarray) -> bool:
 
 def pruefe(video: str) -> tuple[int, list[int]]:
     """Zahl der Bilder und die Nummern der zerstörten"""
-    roh = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", f"scale={B}:{H}:flags=area,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
-    bilder = np.frombuffer(roh, np.uint8).reshape(-1, H, B)
-    return len(bilder), [i for i, b in enumerate(bilder) if kaputt(b.astype(float))]
+    befehl = ["ffmpeg", "-v", "error", "-i", video, "-vf", f"scale={B}:{H}:flags=area,format=gray", "-f", "rawvideo", "-"]
+    n, schlecht = 0, []
+    with subprocess.Popen(befehl, stdout=subprocess.PIPE) as p:  # Bild für Bild, damit auch lange Videos in den Speicher passen
+        while len(roh := p.stdout.read(B * H)) == B * H:
+            if kaputt(np.frombuffer(roh, np.uint8).reshape(H, B).astype(np.float32)):
+                schlecht.append(n)
+            n += 1
+    if p.returncode:
+        raise subprocess.CalledProcessError(p.returncode, befehl)
+    return n, schlecht
 
 
 def main() -> int:

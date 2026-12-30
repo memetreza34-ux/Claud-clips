@@ -39,6 +39,7 @@ from mix import limiter  # noqa: E402
 import music_gm  # noqa: E402
 import aufnahme  # noqa: E402
 import shot_timing  # noqa: E402
+import renderweg  # noqa: E402
 
 SR, FPS = dsp.SR, 30
 SAMPLES = next((o for o in K.ORTE if o.exists()), K.ORTE[-1])
@@ -251,6 +252,7 @@ def main() -> None:
         ev = {e["name"]: e["a"] / FPS for e in Z["ereignisse"]}
         Mu, S, mixed, bericht = K.mische(V, regieplan["klang"], plan, Z, ev)
         schreiben(proj, Mu, S, mixed, words)
+        (proj / "audio/plan.txt").write_text(renderweg.tonplan(proj))  # render_short.py erkennt daran eine alte Mischung
         for b in bericht:
             if b["abgeschnitten"]:
                 print(f"Hinweis: {b['klang']} auf Bild {b['bild']} beginnt vor dem Film und wird vorn abgeschnitten")

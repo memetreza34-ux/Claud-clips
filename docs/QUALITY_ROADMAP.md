@@ -22,8 +22,8 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 14 | Stimme und Sprachqualität | 14a VERIFIED (ChatGPT, Technik, Commit `ea89bd5`; Klang ungeprüft), 14b REVIEW_REQUIRED (Armans Urteil: alle klingen schwach, Stimme verworfen), 14c REVIEW_REQUIRED (Stimme F gewählt und eingebaut, als technische Arbeitsgrundlage angenommen, ganzer Short gesprochen und von Arman abgenommen) | Q-01, Q-03, Q-04, Q-24, Q-35, Q-36, Q-51, [Plan 14b](PHASE_14B_PLAN.md), [Stimmen 14c](PHASE_14C_STIMMEN.md), [Aufbau](STIMME.md), [Ausgangsanalyse](PHASE_14A_ANALYSE.md) |
 | 15 | Sounddesign und Musik | REVIEW_REQUIRED, Hörprobe von Arman abgenommen | Q-18, Q-19, Q-32 |
 | 16 | Untertitel und Typografie | REVIEW_REQUIRED, am Bild offen | Q-30 |
-| 17 | Rendergeschwindigkeit und Creditverbrauch | OPEN; dabei Renderprüfung in `render_short.py` einbauen ([Plan](PHASE_09_10B_PLAN.md) 7) | Q-16, Q-45 |
-| 18 | Automatische Qualitätskontrolle | 18a VERIFIED (ChatGPT, Commit `860850a`), 18b OPEN | Q-14, Q-15, Q-20, Q-22, Q-31 |
+| 17 | Rendergeschwindigkeit und Creditverbrauch | REVIEW_REQUIRED, Renderweg gebaut ([RENDERN.md](RENDERN.md)); Zeit je Bild zeigt der erste echte Lauf | Q-16, Q-45 |
+| 18 | Automatische Qualitätskontrolle | 18a VERIFIED (ChatGPT, Commit `860850a`), 18b REVIEW_REQUIRED (strenge QA im Renderweg, [RENDERN.md](RENDERN.md)); Bildwirkung bleibt Menschensache | Q-14, Q-15, Q-20, Q-22, Q-31 |
 | 19 | Integration des Gesamtsystems | OPEN | Q-21 |
 | 20 | Erstes vollständiges Testvideo | OPEN | |
 | 21 | Videoanalyse und Nachbesserung | OPEN | |

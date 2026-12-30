@@ -209,6 +209,14 @@ export const {comp}: React.FC = () => (
 );
 ''')
 
+    write(src / "index.tsx", f'''// Nur dieser Clip: render_short.py und stills.mjs packen damit nicht alle alten Clips mit ein.
+import React from "react";
+import {{ Composition, registerRoot }} from "remotion";
+import {{ {comp}, {comp.upper()}_FRAMES }} from "./{comp}";
+
+registerRoot(() => <Composition id="{comp}" component={{{comp}}} durationInFrames={{{comp.upper()}_FRAMES}} fps={{30}} width={{{w}}} height={{{h}}} />);
+''')
+
     root = ROOT / "src/Root.tsx"
     t = root.read_text(encoding="utf-8")
     if comp not in t:

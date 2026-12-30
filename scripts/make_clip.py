@@ -8,6 +8,7 @@ usage:
   python3 scripts/make_clip.py <name> look                # Blender still per shot + look check vs. Ricks Clips
                                                           # -> out/<name>_look/look.jpg (reference frame left)
   python3 scripts/make_clip.py <name> final               # sound mix + full render + QA -> out/<name>/<name>_final.mp4
+                                                          # [--draft] half size, [--als v2] other version name
   python3 scripts/make_clip.py <name> final --blender     # same, but every shot whose place has a Blender twin
                                                           # (scripts/blender/sets/<place>.py) is rendered in Blender
                                                           # [--scale 50] [--samples 32] [--fast]; about 6-10 s per frame
@@ -156,6 +157,8 @@ def main() -> None:
             f.unlink()
         run("python3", "scripts/code_check.py", name, ok_fail=True)
         frames = shot_frames(name)
+        if (entry := ROOT / "src/videos" / name / "index.tsx").exists():
+            os.environ["ENTRY"] = str(entry)
         run("node", "scripts/stills.mjs", comp, str(out / "sheet_"), ",".join(map(str, frames)), "0.3")
         lst = out / "sheet.txt"
         lst.write_text("".join(f"file '{out}/sheet_{f}.jpg'\n" for f in frames))
@@ -169,7 +172,7 @@ def main() -> None:
         blender_final(name, proj, rest)
     elif step == "final":
         run(QPY, "scripts/mix_audio.py", name)
-        run("python3", "scripts/render_short.py", "final", "--short", name)
+        run(QPY if Path(QPY).exists() else "python3", "scripts/render_short.py", opt(rest, "--als", "final"), "--short", name, *(["--draft"] if "--draft" in rest else []))
     else:
         sys.exit(__doc__)
     print(f"\n{step}: {time.time() - t0:.0f} s")

@@ -71,12 +71,16 @@ def main() -> None:
     ap.add_argument("--scale", type=float, default=1.0, help="render scale of the video (drafts: 0.5)")
     ap.add_argument("--offset", type=int, default=0, help="composition frame of the video's first frame (partial renders)")
     ap.add_argument("--workers", type=int, default=2, help="parallel still renderers")
+    ap.add_argument("--serve", help="ready bundle instead of building one from src/index.ts")
+    ap.add_argument("--nur-wenn-noetig", action="store_true", help="write no output when nothing needs repair")
     a = ap.parse_args()
 
     small = frames_small(a.raw)
     xf = [n - a.offset for n in (xfade_frames(a.shots) if a.shots else []) if 0 <= n - a.offset < len(small)]
     bad = sorted(set(suspects(small, a.ratio)) | set(xf))
     print(f"suspect frames ({len(bad)}): {bad}")
+    if not bad and a.nur_wenn_noetig:
+        return
     if not bad:
         subprocess.run(["cp", str(a.raw), str(a.out)], check=True)
         return
@@ -87,7 +91,7 @@ import { bundle } from "@remotion/bundler";
 import path from "node:path";
 console.log(await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") }));
 """
-    serve = subprocess.run(["node", "--input-type=module", "-e", bundle_js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1]
+    serve = a.serve or subprocess.run(["node", "--input-type=module", "-e", bundle_js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1]
     js = """
 import { renderStill, selectComposition } from "@remotion/renderer";
 const [serveUrl, out, comp, list, chrome, scale, offset] = process.argv.slice(1);

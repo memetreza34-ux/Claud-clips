@@ -313,7 +313,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 ### Q-36 Alter Mix, alte Renderteile
 - **Ort:** `scripts/render_short.py`
 - **Ursache:** Ein direkter Aufruf nahm jedes vorhandene `mix.wav`. `--chunk` setzte mit alten Teilen fort, auch nach einer neuen Aufnahme.
-- **Erledigt in 14a:** Beides hält an, wenn die Aufnahme nicht passt. Offen: Änderungen am Clip-Code bemerkt `--chunk` weiterhin nicht.
+- **Erledigt in 14a:** Beides hält an, wenn die Aufnahme nicht passt. Offen war: Änderungen am Clip-Code bemerkte `--chunk` nicht. Für Clips mit Regieplan behoben ([RENDERN.md](RENDERN.md)).
 
 ### Q-37 Letzter Untertitel blieb stehen
 - **Ort:** `src/lib/Captions.tsx`
@@ -364,7 +364,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 ### Q-45 Zerstörte Bilder im Render
 - **Ort:** `out/mikrotest/pokal_bewegung.mp4`, 16 von 270 Bildern
 - **Ursache:** nicht bewiesen, siehe [Phase 12](PHASE_12_PLAN.md) Abschnitt 10
-- **Stand:** zweiter Render mit einem Tab ohne Fehler (0 von 270). Das ist kein Beweis für die Ursache. `render_short.py` für fertige Clips nutzt die Prüfung noch nicht.
+- **Stand:** zweiter Render mit einem Tab ohne Fehler (0 von 270). Das ist kein Beweis für die Ursache. `render_short.py` prüft bei Clips mit Regieplan jetzt jedes Teilstück und den fertigen Film ([RENDERN.md](RENDERN.md)).
 
 ### Q-46 Renderprüfung konnte fälschlich bestehen
 - **Ort:** `mikrotest/film.mjs`, gefunden von ChatGPT

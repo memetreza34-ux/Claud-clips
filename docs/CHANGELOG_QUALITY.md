@@ -1,5 +1,11 @@
 # Änderungen im Qualitätsprojekt
 
+## Render- und Qualitätsprüfungen (2026-12-30, REVIEW_REQUIRED)
+
+- Neuer Renderweg für Clips mit Regieplan ([RENDERN.md](RENDERN.md)): Produktionssperre auch vor dem Render, Vorprüfung, geprüfte Teilstücke, Weitermachen nach Abbruch, Ton am Stück, strenge QA vor dem richtigen Namen. 7 Tests
+- Eigener Einstieg je Clip (`index.tsx`), damit nicht alle alten Clips mit ins Paket kommen. Prüfungen lesen lange Videos in Portionen
+- Nichts gerendert, keine neue Abhängigkeit. Sperre aktiv
+
 ## Untertitel und Typografie (2026-12-30, REVIEW_REQUIRED)
 
 - Neu für Clips mit Regieplan ([UNTERTITEL.md](UNTERTITEL.md)): 1 bis 3 Wörter nach Lesezeit, Poppins ExtraBold aus dem Projekt, Breite passt immer in den freien Streifen, `schreibweise` für Zahlen, 8 Tests. Alte Clips unverändert
