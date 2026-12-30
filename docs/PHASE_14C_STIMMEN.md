@@ -143,7 +143,9 @@ Dateien: `out/klontest/klontest_F.mp3`, `1.wav` bis `3.wav`, `messung.json`. Aus
 
 **Nicht geprüft:** ein ganzer Text am Stück. Ob F über 50 bis 70 s gleich bleibt, zeigt erst die nächste freigegebene Aufnahme.
 
-## 12. Erster ganzer Short: „Der See mit dem Stöpsel“ (2026-12-30, Armans Urteil offen)
+## 12. Erster ganzer Short: „Der See mit dem Stöpsel“ (2026-12-30, von Arman abgenommen)
+
+**Armans Urteil: „Stimme passt“.** Die Auffälligkeiten unten bleiben als Messung stehen, neu gesprochen wird nichts.
 
 Ein Lauf, 13 Sprechgruppen, Seed 2, nichts nachgesprochen. Aufnahme: `projects/peigneur/voice/`, nur Stimme.
 

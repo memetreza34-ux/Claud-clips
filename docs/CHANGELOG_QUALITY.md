@@ -1,6 +1,12 @@
 # Änderungen im Qualitätsprojekt
 
-## Phase 14c: Erster ganzer Short mit Stimme F gesprochen (2026-12-30, Armans Urteil offen)
+## Werkzeugrecherche und Abnahme der Stimme (2026-12-30, REVIEW_REQUIRED)
+
+- Arman nimmt Stimme F am ganzen Short ab („Stimme passt“)
+- [WERKZEUG_RECHERCHE.md](WERKZEUG_RECHERCHE.md): Skills, MCP-Server, Bibliotheken, Figuren, Kamera, Wasser, Licht, Ton. Vier Vorschläge, keiner braucht eine neue Abhängigkeit
+- Nur gelesen: nichts installiert, nichts gerendert, kein Code übernommen. Sperre aktiv
+
+## Phase 14c: Erster ganzer Short mit Stimme F gesprochen (2026-12-30, von Arman abgenommen)
 
 - `projects/peigneur/voice`: 63,8 s, 230 von 230 Wörtern erkannt, Wortzeiten vorbereitet. Auffälligkeiten: [PHASE_14C_STIMMEN.md](PHASE_14C_STIMMEN.md) 12
 - `script_check.py`, `tts.py`: einmalige Ausnahme „Sprachtest“, gilt nur für einen Text, ein Ziel und einen Lauf. Verbraucht, Sperre aktiv
