@@ -1,6 +1,6 @@
 """Geräusche, Musik und Mischung neuer Clips (docs/KLANG.md). Gilt nur, wenn shots.json oben ein Feld "klang" hat; ohne bleibt mix_audio.py, wie es war.
 
-"klang": {"stil": "puls", "tempo": 100, "grund": "D", "moll": true, "musik": -10, "geraeusche": -2, "stille": [{"vor": "knall", "dauer": 0.5}], "schluss": "offen"}
+"klang": {"stil": "puls", "tempo": 100, "grund": "D", "moll": true, "musik": -12, "geraeusche": -2, "stille": [{"vor": "knall", "dauer": 0.5}], "schluss": "offen"}
 "ton" an einem Ereignis: {"sfx": "platsch", "gain": 0, "pan": 0.2, "raum": "aussen", "trifft": "spitze", "dauer": 1.5}
 Alles ist je Lauf gleich: Zufall kommt nur aus festen Startzahlen.
 """
@@ -240,7 +240,7 @@ def puls_noten(moods, starts, end, bpm=100, grund=2, moll=True, stille=(), schlu
             ev.append((t, 1, bytes([0x90 | ch, p, int(np.clip(v, 1, 127))]))); ev.append((min(t + d, ende + 3), 0, bytes([0x80 | ch, p, 0])))
     def stufe(t):
         return STUFE.get(moods[max(0, min(len(moods) - 1, int(np.searchsorted(starts, t * s + 1e-6, side="right")) - 1))], 2)
-    terz = 3 if moll else 4; letzte = ende - 1.0
+    terz = 3 if moll else 4; letzte = ende - max(1.0, 1.5 / s)  # der letzte Ton braucht Zeit zum Ausklingen
     for b in range(int(np.ceil(letzte))):
         L, takt, q = stufe(b), b // 4, b % 4
         if L < 0:
@@ -321,7 +321,7 @@ def mische(V, k, plan, Z, ereignisse):
     stille = [(max(0.0, ereignisse[s["vor"]] - s.get("dauer", 0.5)), ereignisse[s["vor"]]) for s in k.get("stille", [])]
     Mu = np.zeros((2, n)); x = musik(k, [s.get("mood", "hook" if i == 0 else "groove") for i, s in enumerate(plan)], Z["starts"], Z["ende"], stille)[:, :n]; Mu[:, :x.shape[1]] = x
     Mu = absenken(Mu, kurve, 4.0, 6.0)
-    if np.abs(Mu).max() > 0: Mu *= dsp.dbg(vl + k.get("musik", -10) - dsp.integrated(Mu))  # gemessen nach dem Absenken, also so, wie man es hört
+    if np.abs(Mu).max() > 0: Mu *= dsp.dbg(vl + k.get("musik", -12) - dsp.integrated(Mu))  # gemessen nach dem Absenken, also so, wie man es hört
     Mu *= stille_kurve(n, stille)
     # Klangbetten: Nachbarn mit demselben Bett laufen durch, sonst weicher Übergang
     B = np.zeros((2, n)); i = 0
@@ -348,6 +348,7 @@ def mische(V, k, plan, Z, ereignisse):
         if np.abs(hall[h]).max() > 0: S += dsp.convolve_st(hall[h], dsp.make_ir(rt, saat)) * anteil
     # lange Geräusche gehen unter der Stimme etwas zurück, Treffer behalten ihre Kraft in Pausen
     S = absenken(S, kurve, 3.0, 4.0) + B
+    aus = np.clip((n - 1 - np.arange(n)) / (0.4 * SR), 0, 1); Mu, S = Mu * aus, S * aus  # Schluss klingt aus, statt abzureißen
     mix = V + Mu + S; g = dsp.dbg(-15 - dsp.integrated(mix)); return Mu * g, S * g, mix * g, bericht
 
 

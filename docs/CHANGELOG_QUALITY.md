@@ -1,11 +1,16 @@
 # Änderungen im Qualitätsprojekt
 
+## Untertitel und Typografie (2026-12-30, REVIEW_REQUIRED)
+
+- Neu für Clips mit Regieplan ([UNTERTITEL.md](UNTERTITEL.md)): 1 bis 3 Wörter nach Lesezeit, Poppins ExtraBold aus dem Projekt, Breite passt immer in den freien Streifen, `schreibweise` für Zahlen, 8 Tests. Alte Clips unverändert
+- Kein Download, keine neue Abhängigkeit, kein Bild gerendert. Noch nicht im Bild gesehen. Sperre aktiv
+
 ## Geräusche und Musik (2026-12-30, REVIEW_REQUIRED)
 
 - Neu für Clips mit Regieplan und `klang` ([KLANG.md](KLANG.md)): `scripts/klang.py`, 29 Klänge, 5 Klangbetten, Musik „Puls“ mit Tempo, Tonart und Stille vor dem Knall, Absenken unter der Stimme, 17 Tests
 - Kenney-Aufnahmen auf den Mac kopiert, die T7 ist nicht mehr nötig. Fehlende Aufnahmen werden gemeldet
 - Alter Weg unverändert: zwei alte Clips vorher und nachher Byte für Byte gleich. Kein Download, keine neue Abhängigkeit
-- Eine freigegebene Hörprobe mit der vorhandenen Peigneur-Stimme erzeugt, Ausnahme verbraucht. Urteil steht aus. Sperre aktiv
+- Eine freigegebene Hörprobe mit der vorhandenen Peigneur-Stimme erzeugt, von Arman abgenommen („Passt, weiter“), Ausnahme verbraucht. Danach: Schluss klingt aus, Musik standardmäßig auf −12. Sperre aktiv
 
 ## Kontaktschatten (2026-12-30, REVIEW_REQUIRED)
 

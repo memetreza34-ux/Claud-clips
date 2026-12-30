@@ -22,6 +22,7 @@ import { LightPool, POOLS, PoolLook } from "./pool";
 import { Kit } from "../videos/pigeon/build";
 import { loadProps, loadModels } from "../videos/pigeon/props";
 import { Captions } from "./Captions";
+import { Untertitel } from "./Schrift";
 import { KAMERA_NAH, ShotRow } from "./room";
 import { eigenesLicht } from "../videos/pigeon/cardshade";
 import type { LichtSatz } from "../videos/pigeon/shade";
@@ -37,7 +38,7 @@ export type OwnSet = { key: string; make: (kit: Kit) => World; dof: Dof };
 type Word = { w: string; s: number; e: number };
 export type CodeShortProps = {
   shots: ShotRow[]; sets: Record<number, OwnSet>; /** alte Clips: diese Einstellungen blenden 8 Bilder ein */ xf?: Set<number>;
-  /** Clips mit Regieplan: Länge der Blende je Einstellung, alles andere ist harter Schnitt */ blenden?: Record<number, number>; audio: string; words: Word[];
+  /** Clips mit Regieplan: Länge der Blende je Einstellung, alles andere ist harter Schnitt */ blenden?: Record<number, number>; /** nur neue Clips: anders schreiben als sprechen, z. B. {"neunzehnhundertachtzig": "1980"} */ schreibweise?: Record<string, string>; audio: string; words: Word[];
   /** Look und Licht aus dem Plan (LOOK aus sets.ts, src/lib/look.ts). Ersetzt `wal` und alle Look-Werte der Orte. */ look?: LichtPlan;
   captions?: "short" | "long" | "none"; flashes?: number[]; glowAt?: number; background?: string;
   /** whale look (2026-12-21): ignore the worlds' own muted grade, thin ink, soft bloom, haze and grain; bright, saturated, thick lines */ wal?: boolean;
@@ -235,7 +236,7 @@ export const CodeShort: React.FC<CodeShortProps> = (p) => {
       ))}
       {glow > 0 && <AbsoluteFill style={{ background: "#ff9a3c", opacity: glow, mixBlendMode: "screen" }} />}
       {flash > 0 && <AbsoluteFill style={{ background: "#fff8e8", opacity: flash }} />}
-      {p.captions !== "none" && <Captions words={p.words} mode={p.captions ?? "short"} halten={p.blenden ? WORT_HALTEN : undefined} />}
+      {p.captions !== "none" && (p.blenden ? <Untertitel words={p.words} mode={p.captions} halten={WORT_HALTEN} schreibweise={p.schreibweise} /> : <Captions words={p.words} mode={p.captions} />)}
       <Audio src={p.audio} />
     </AbsoluteFill>
   );

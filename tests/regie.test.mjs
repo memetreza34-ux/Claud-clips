@@ -224,3 +224,8 @@ test("klang im Plan und raum, trifft, dauer am Ton gehen durch, Tippfehler nicht
   assert.deepEqual(los({ sfx: "platsch", raum: "aussen", trifft: "anfang", dauer: 2 }).TOENE.map(({ bild, ...t }) => t), [{ ereignis: "x", sfx: "platsch", raum: "aussen", trifft: "anfang", dauer: 2 }]);
   assert.throws(() => los({ sfx: "platsch", hall: 1 }), /hall/);
 });
+
+test("schreibweise: gesprochenes Wort geht durch, unbekanntes wird gemeldet", () => {
+  const S = stimme([0, "Es knallt laut."]), los = (k) => regie(...S, plan({ schreibweise: k, shots: [{}] }));
+  assert.deepEqual(los({ laut: "LAUT" }).SCHREIBWEISE, { laut: "LAUT" }); assert.throws(() => los({ leise: "x" }), /„leise“ wird nicht gesprochen/);
+});

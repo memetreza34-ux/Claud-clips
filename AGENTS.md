@@ -1,7 +1,7 @@
 # Claud-Clips: instructions for coding agents (Claude Code, Codex, Antigravity)
 
 Animated story clips for YouTube, TikTok and Instagram, built entirely in code: three.js sets inside Remotion with flat
-2D cartoon characters, Arman's cloned German voice, one-word captions, our own music and effects. Vertical shorts
+2D cartoon characters, Arman's cloned German voice, short captions (1-3 words), our own music and effects. Vertical shorts
 (~60 s, 1080x1920) and long videos (6-12 min, 1920x1080).
 
 ## Read first (binding)
@@ -26,7 +26,7 @@ Animated story clips for YouTube, TikTok and Instagram, built entirely in code: 
 - Ask before deleting files, pushing, posting or spending money.
 
 ## How to make a clip (only when the production lock is lifted)
-Topic: `docs/THEMEN.md` and `IDEAS.md`. Script: `docs/SKRIPT_HANDBUCH.md`. Directing, camera, cuts: `docs/REGIE.md`. Light and look: `docs/LICHT.md`. Sound and music: `docs/KLANG.md`. Picture: `docs/WAL_REZEPT.md`. Steps: follow the skill `.agents/skills/neuer-clip/SKILL.md` (Claude: `/neuer-clip`, Codex: `$neuer-clip`, Antigravity:
+Topic: `docs/THEMEN.md` and `IDEAS.md`. Script: `docs/SKRIPT_HANDBUCH.md`. Directing, camera, cuts: `docs/REGIE.md`. Light and look: `docs/LICHT.md`. Sound and music: `docs/KLANG.md`. Captions: `docs/UNTERTITEL.md`. Picture: `docs/WAL_REZEPT.md`. Steps: follow the skill `.agents/skills/neuer-clip/SKILL.md` (Claude: `/neuer-clip`, Codex: `$neuer-clip`, Antigravity:
 the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles/`. Reusable places:
 `.agents/skills/neuer-clip/SETS.md`. Lessons from every clip: `CHECKLIST.md` (archive, not binding).
 
@@ -49,7 +49,7 @@ the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles
 
 ## Code map
 - `src/lib/`: shared engine for new clips: `room.ts` (sets, cameras, light, cards), `CodeShort.tsx` (composition),
-  `timing.ts` (shots from the voice), `Captions.tsx` (short: one word; long: subtitle line).
+  `timing.ts` (shots from the voice), `Schrift.tsx` (captions of new clips; `Captions.tsx` only for old ones).
 - `src/videos/<name>/`: one clip: `shots.ts`, `sets.ts`, one file per place, the composition.
 - `src/videos/pigeon/`: render engine (ink lines, lens blur, grade, painted textures, Pen characters in `toon.ts`).
 - `src/sets/`: the set library (places: labor, bruecke, kueche, schwimmbad, buehne; catalogue `LIBRARY.md`), drawn directly by

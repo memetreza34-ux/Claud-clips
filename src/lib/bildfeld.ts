@@ -6,9 +6,9 @@ import type { V3 } from "./room";
 /** Ränder in Anteilen des Bildes, die frei bleiben sollen (Bedienflächen der Apps), und das Band der Untertitel */
 export type Raender = { links: number; rechts: number; oben: number; unten: number; text: [number, number] };
 export const RAENDER: Record<"short" | "long", Raender> = {
-  // short: Annahme aus scripts/safezone.py (x 90..960, y 250..1580 von 1080 x 1920); Untertitel aus Captions.tsx
+  // short: Annahme aus scripts/safezone.py (x 90..960, y 250..1580 von 1080 x 1920); Untertitel aus Schrift.tsx
   short: { links: 90 / 1080, rechts: 120 / 1080, oben: 250 / 1920, unten: 340 / 1920, text: [0.745, 0.805] },
-  long: { links: 0.05, rechts: 0.05, oben: 0.05, unten: 0.05, text: [0.855, 0.93] },
+  long: { links: 0.05, rechts: 0.05, oben: 0.05, unten: 0.05, text: [0.83, 0.95] },
 };
 export type Lage = { x: number; y: number; tiefe: number; hinten: boolean };
 /** x, y von links oben (0 bis 1 = im Bild), tiefe in Metern vor der Kamera */

@@ -180,7 +180,7 @@ import {{ regie, RegiePlan }} from "../../lib/regie";
 import {{ ShotRow }} from "../../lib/room";
 
 export const T = regie(lines, words, plan as unknown as RegiePlan);
-export const {{ TOTAL, SHOTS, beat, A, B, BLENDEN, words: spoken }} = T;
+export const {{ TOTAL, SHOTS, beat, A, B, BLENDEN, SCHREIBWEISE, words: spoken }} = T;
 export const PSHOTS: ShotRow[] = SHOTS.map((s, i) => ({{ ...s, light: T.LICHT[i] }}));
 export const PLACES = plan.shots.map((s) => s.place);
 ''')
@@ -198,14 +198,14 @@ export const {{ SETS, LOOK }} = librarySets(plan as unknown as Plan, T, PSHOTS);
 import React from "react";
 import mix from "../../../projects/{name}/audio/mix.wav";
 import {{ CodeShort }} from "../../lib/CodeShort";
-import {{ BLENDEN, PSHOTS, TOTAL, spoken }} from "./shots";
+import {{ BLENDEN, PSHOTS, SCHREIBWEISE, TOTAL, spoken }} from "./shots";
 import {{ LOOK, SETS }} from "./sets";
 
 export const {comp.upper()}_FRAMES = TOTAL;
 /** frames of white flashes (big hits) and of the orange afterglow; fill in from the shot plan */
 const FLASHES: number[] = [];
 export const {comp}: React.FC = () => (
-  <CodeShort shots={{PSHOTS}} sets={{SETS}} look={{LOOK}} blenden={{BLENDEN}} audio={{mix}} words={{spoken}} captions="{fmt}" flashes={{FLASHES}} />
+  <CodeShort shots={{PSHOTS}} sets={{SETS}} look={{LOOK}} blenden={{BLENDEN}} schreibweise={{SCHREIBWEISE}} audio={{mix}} words={{spoken}} captions="{fmt}" flashes={{FLASHES}} />
 );
 ''')
 

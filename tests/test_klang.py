@@ -115,6 +115,9 @@ class Mischung(unittest.TestCase):
         for n, t in self.ev.items():
             i = int((t - 0.3) * K.SR); self.assertAlmostEqual(t - 0.3 + K.spitze(self.S[:, i:i + int(0.9 * K.SR)]), t, delta=1 / 30, msg=n)
 
+    def test_schluss_klingt_aus(self):
+        x = np.abs(self.Mu + self.S).max(axis=0); self.assertEqual(x[-1], 0); self.assertLess(x[-int(0.04 * K.SR):].max(), 0.15 * x[-int(1.4 * K.SR):].max())
+
     def test_stimme_bleibt_vorn(self):
         st = self.mix - self.Mu - self.S
         self.assertGreater(np.median([x[2] for x in K.abstand(st, self.Mu + self.S, self.Z["words"])]), 9)

@@ -36,7 +36,7 @@ export type Seite = "links" | "rechts";
 /** Punkt im Raum für Kamera und Bildprüfung, in Metern. weg: von Stelle zu Stelle, davor und danach steht er. */
 export type PunktPlan = { pos?: [number, number, number]; weg?: { ab: Anker; pos: [number, number, number] }[]; /** Breite, Höhe, Tiefe um den Punkt */ groesse?: [number, number, number] };
 export type RegiePlan = {
-  fassung?: number; /** Look-Profil (docs/LICHT.md) */ look?: string; vorlauf?: number; ende?: Anker; zustaende?: Record<string, string>;
+  fassung?: number; /** Look-Profil (docs/LICHT.md) */ look?: string; /** Untertitel anders als gesprochen (docs/UNTERTITEL.md) */ schreibweise?: Record<string, string>; vorlauf?: number; ende?: Anker; zustaende?: Record<string, string>;
   szenen?: Record<string, Szene>; ereignisse?: Record<string, Ereignis>; punkte?: Record<string, PunktPlan>; shots: RegieShot[];
 };
 /** redaktionelle Notizen, alle freiwillig */
@@ -46,7 +46,7 @@ export const BEWUSST = ["achse", "anschnitt", "sprung", "zustand", "bewegung", "
 
 const BEZUG = ["zeile", "szene", "gruppe", "pause", "nach", "bild", "sekunde"] as const;
 const ERLAUBT = {
-  plan: ["fassung", "look", "vorlauf", "ende", "zustaende", "szenen", "ereignisse", "shots", "people", "bewegung", "klang", "punkte", "raender"],
+  plan: ["fassung", "look", "vorlauf", "ende", "zustaende", "szenen", "ereignisse", "shots", "people", "bewegung", "klang", "schreibweise", "punkte", "raender"],
   anker: [...BEZUG, "wort", "nr", "ende", "plus", "ersatz"],
   ereignis: ["ab", "dauer", "bis", "treffer", "was", "setzt", "ton", "grund"], ton: ["sfx", "gain", "pan", "plus", "raum", "trifft", "dauer"], szene: ["zeilen", ...NOTIZEN],
   shot: ["lines", "ab", "szene", "place", "light", "uebergang", "zustand", "blick", "richtung", "bewusst", ...NOTIZEN,
@@ -83,6 +83,7 @@ export const regie = (lines: (Line & { gruppe?: number; unsicher?: { grund: stri
   if (soll.length !== words.length || schief >= 0) f0(`words.json passt nicht zu lines.json (${schief >= 0 ? `„${words[schief]?.w}“ statt „${soll[schief].w}“` : `${words.length} statt ${soll.length} Wörter`}): scripts/words.py`);
   lines.forEach((l, i) => { if (!(l.start >= 0 && l.end >= l.start)) f0(`Zeile ${i} hat keine gültige Zeit`); });
   words.forEach((x, i) => { if (!Number.isFinite(x.s) || (i && x.s < words[i - 1].s)) f0(`Wort ${i} („${x.w}“) hat keine gültige Zeit`); });
+  for (const k of Object.keys(plan.schreibweise ?? {})) if (!words.some((w) => w.w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "") === k)) f0(`schreibweise: „${k}“ wird nicht gesprochen (Groß- und Kleinschreibung zählt)`);
   const VOR = plan.vorlauf ?? 0;
   if (!ganz(VOR) || VOR < 0) f0(`vorlauf muss eine ganze Zahl ab 0 sein (Bilder), ist ${VOR}`);
   halt();
@@ -306,7 +307,7 @@ export const regie = (lines: (Line & { gruppe?: number; unsicher?: { grund: stri
     return wf[i];
   };
   return {
-    FPS, TOTAL, SHOTS, fassung: 2 as const, VORLAUF: VOR, SPRACHENDE, QUELLE, LICHT: LICHTER, ortVon, groesse: (n: string) => plan.punkte?.[n]?.groesse, BLENDEN, EREIGNISSE, TOENE, hinweise, frame, wortZeit, zustand,
+    FPS, TOTAL, SHOTS, SCHREIBWEISE: plan.schreibweise, fassung: 2 as const, VORLAUF: VOR, SPRACHENDE, QUELLE, LICHT: LICHTER, ortVon, groesse: (n: string) => plan.punkte?.[n]?.groesse, BLENDEN, EREIGNISSE, TOENE, hinweise, frame, wortZeit, zustand,
     /** Wörter in Filmzeit (mit Vorlauf), für die Untertitel */ words: words.map((x) => ({ ...x, s: x.s + VOR / FPS, e: x.e + VOR / FPS })),
     beat: (id: number, w: string, nth?: number) => wortZeit(id, id, w, nth), A: (id: number) => einst(id).a, B: (id: number) => einst(id).b,
     wordStarts: (id: number) => wortIn(einst(id).a, einst(id).b).map((i) => wf[i]),

@@ -117,7 +117,7 @@ Ein Schnitt, der nicht auf sein Bild passt, bricht dann ab. Ohne `streng` steht 
 - Folgen Einstellungen im selben Ort hart aufeinander, wird der Ort nicht neu aufgebaut.
 - Blenden zwischen verschieden beleuchteten Orten sind erlaubt: Jede Bühne hat ihr eigenes Licht.
 - `look`, `light`, `licht` und geplante Lichtwechsel: [LICHT.md](LICHT.md).
-- `klang`, `ton`, `mood`, `ambience`: [KLANG.md](KLANG.md).
+- `klang`, `ton`, `mood`, `ambience`: [KLANG.md](KLANG.md). `schreibweise`: [UNTERTITEL.md](UNTERTITEL.md).
 - Match Cut, Reaktionsschnitt und Schnitt in der Bewegung sind Entscheidungen der Regie, kein Schalter.
 
 **Anschluss:** Mit `setzt`, `zustand`, `blick` und `richtung` (`links`, `rechts`) prüft das Programm, ob ein zerdrücktes Auto zerdrückt bleibt und ob Blick und Laufrichtung zusammenpassen.

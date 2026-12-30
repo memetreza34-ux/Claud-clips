@@ -119,7 +119,7 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
 |---|---|---|
 | Bild | 1080x1920, 30 fps | 1920x1080, 30 fps |
 | Länge | 51–70 s, andere nur mit Armans Ja (`Länge:` im Skript) | 6–12 min |
-| Untertitel (`src/lib/Captions.tsx`) | ein Wort, 75 % der Höhe | Zeile bis 7 Wörter, 86 % der Höhe |
+| Untertitel ([UNTERTITEL.md](UNTERTITEL.md)) | 1 bis 3 Wörter, Mitte bei 77,5 % der Höhe | Zeile bis 7 Wörter, Mitte bei 89 % der Höhe |
 | Orte | Richtwert 2–4 dichte Orte, die Geschichte entscheidet | Orte über Kapitel wiederverwenden |
 
 Lautheit: −15 LUFS, Spitze höchstens −1,2 dBTP (`mix_audio.py`). Neue Clips bekommen das Feld `klang` ([KLANG.md](KLANG.md)).

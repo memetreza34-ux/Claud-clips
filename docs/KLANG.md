@@ -1,6 +1,6 @@
 # Geräusche und Musik
 
-Stand 2026-12-30, REVIEW_REQUIRED. Gemessen, Hörprobe erzeugt, **Urteil steht aus**.
+Stand 2026-12-30. Hörprobe **von Arman abgenommen** („Passt, weiter“), Technik REVIEW_REQUIRED.
 Code: `scripts/klang.py`, aufgerufen von `scripts/mix_audio.py`. Gilt nur für Clips mit Regieplan und dem Feld `klang`. Alle anderen laufen über den alten Weg.
 
 ## 1. Im Plan
@@ -15,7 +15,7 @@ Code: `scripts/klang.py`, aufgerufen von `scripts/mix_audio.py`. Gilt nur für C
 | `stil` | `puls` (neu) oder `schelm` (bisherige Musik, 112 Schläge, F-Dur) | `puls` |
 | `tempo` | 60 bis 160 | 100 |
 | `grund`, `moll` | Grundton C bis B, Moll ja oder nein | D, ja |
-| `musik` | LU neben der Stimme, nach dem Absenken gemessen | −10 |
+| `musik` | LU neben der Stimme, nach dem Absenken gemessen | −12 |
 | `geraeusche` | LU neben der Stimme, je Geräusch | −2 |
 | `stille` | Musik setzt vor einem Ereignis aus und ist mit ihm wieder da | keine |
 | `schluss` | `offen` (Frage bleibt), `zu`, `keiner` | `offen` |
@@ -71,6 +71,6 @@ Probemischung nur im Speicher: Sprachaufnahme von Peigneur, sieben Abschnitte, e
 | Musik im Stillefenster | 0 |
 | Alter Weg vorher und nachher (`toast`, `rattenschwanz`) | alle sechs Tondateien gleich |
 
-**Hörprobe** (`mikrotest/hoerprobe.py`, 2026-12-30, eine Fassung, 65,4 s): vorhandene Stimme mit dem Plan aus Abschnitt 4, Musik auf −12. Mittlerer Abstand der Stimme 18 dB, enger als 3 dB nur „Was“, „Es sind“ und „zu“. Urteil von Arman steht aus.
+**Hörprobe** (`mikrotest/hoerprobe.py`, 2026-12-30, eine Fassung, 65,4 s): vorhandene Stimme mit dem Plan aus Abschnitt 4, Musik auf −12. Mittlerer Abstand der Stimme 18 dB, enger als 3 dB nur „Was“, „Es sind“ und „zu“. Arman: „Passt, weiter“. Deshalb ist −12 jetzt der Standard. Danach behoben: Der Schluss riss ab, jetzt klingt er aus.
 
-**Offen:** Zahlen sagen nichts darüber, ob es gut klingt. Alte Clips nehmen ihre Tongrenzen weiter aus `shots.json` (Q-32), damit ihre Mischung gleich bleibt.
+**Offen:** Alte Clips nehmen ihre Tongrenzen weiter aus `shots.json` (Q-32), damit ihre Mischung gleich bleibt.

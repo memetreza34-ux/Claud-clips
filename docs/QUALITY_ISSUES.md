@@ -28,7 +28,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-16 | Jeder Ort wird pro Einstellung neu gebaut | P2 | L | hoch | 17 | Code | IN_PROGRESS (selber Ort in neuen Clips erledigt) |
 | Q-17 | Figuren reagieren nur schwach auf Szenenschatten | P1 | M | mittel | 07, 10 | Code | IN_PROGRESS (Regler und Lampen in 10a) |
 | Q-18 | Geräusche hängen still an der T7 | P2 | S | niedrig | 15 | Code | REVIEW_REQUIRED (15) |
-| Q-19 | Musik mit festem Tempo und fester Tonart im Ersatzweg | P3 | M | niedrig | 15 | Code | REVIEW_REQUIRED (15), Klang ungeprüft |
+| Q-19 | Musik mit festem Tempo und fester Tonart im Ersatzweg | P3 | M | niedrig | 15 | Code | REVIEW_REQUIRED (15), Klang von Arman abgenommen |
 | Q-20 | 6 alte TypeScript-Fehler in `bridge` | P3 | S | niedrig | 18 | Messung | VERIFIED (18a) |
 | Q-21 | Render-Kern liegt im Clip-Ordner `pigeon` | P3 | M | mittel | 19 | Code | OPEN |
 | Q-22 | Keine automatischen Tests | P2 | M | niedrig | 18 | Messung | VERIFIED (18a) |
@@ -39,7 +39,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-27 | Licht wechselt über die Geschichte zu wenig | P3 | M | niedrig | 06, 10 | Messung | IN_PROGRESS (planbar seit 10a) |
 | Q-28 | Kein Lernkreislauf: keine Zuschauerdaten, zu viele Änderungen auf einmal | P1 | S | niedrig | 21 | Messung | OPEN |
 | Q-29 | Referenzbasis lückenhaft und einseitig | P2 | S | niedrig | 02 | Messung | OPEN |
-| Q-30 | Untertitel hinkt bei schnellen Wörtern nach | P3 | S | niedrig | 16 | Code + Messung | OPEN |
+| Q-30 | Untertitel hinkt bei schnellen Wörtern nach | P3 | S | niedrig | 16 | Code + Messung | REVIEW_REQUIRED (16) |
 | Q-31 | Wortsuche greift ins erste Wort der nächsten Einstellung | P2 | S | mittel | 18a | Code + Messung | VERIFIED (18a) |
 | Q-32 | Ton und Bild rechnen Einstellungen getrennt | P3 | S | niedrig | 15 | Code + Messung | REVIEW_REQUIRED (15), alte Clips bewusst unverändert |
 | Q-33 | `flight` verliert geplante Schnitte ohne Meldung | P2 | S | mittel | 06, 11, 13 | Code + Test | VERIFIED (ChatGPT, Technik, `cd62b98`), am Bild ungeprüft |
@@ -213,7 +213,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ort:** `scripts/mix_audio.py` `music()`, `duck()`
 - **Ursache:** Ersatzmusik immer 112 bpm in F mit derselben Folge. Absenkung unter der Stimme fest 3 dB. Das Rezept verlangt Stille vor dem Knall, das geht nur über die Stimmung `silent` einer ganzen Einstellung.
 - **Lösung:** Tempo, Tonart und Stille-Marken je Clip.
-- **Umgesetzt in 15:** Feld `klang` im Plan ([KLANG.md](KLANG.md)). Noch nicht angehört.
+- **Umgesetzt in 15:** Feld `klang` im Plan ([KLANG.md](KLANG.md)). Hörprobe abgenommen.
 
 ### Q-20 TypeScript-Fehler
 - **Ort:** `src/videos/bridge/Bridge.tsx`
@@ -273,6 +273,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ort:** `src/lib/Captions.tsx`, Modus `short`
 - **Ursache:** Immer ein Wort, mindestens 4 Bilder. 14–25 % der Wörter folgen in unter 0,15 s.
 - **Lösung:** kurze Wörter mit dem nächsten zusammen zeigen, wie die Referenz (1–3 Wörter).
+- **Umgesetzt in 16:** neue Clips, siehe [UNTERTITEL.md](UNTERTITEL.md). Alte unverändert.
 
 ### Q-31 Wortsuche greift in die nächste Einstellung
 - **Ort:** `src/lib/timing.ts`, `scripts/shot_timing.py` (dieselbe Regel für `mix_audio.py` und `code_check.py`), `scripts/script_check.py --at`
