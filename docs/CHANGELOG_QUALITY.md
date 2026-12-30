@@ -1,5 +1,11 @@
 # Änderungen im Qualitätsprojekt
 
+## Themenauswahl für den Stimmtest (2026-12-30, Arman wählt)
+
+- Fünf wahre Geschichten mit Quellen, Streitpunkten und Gegenargument in [IDEAS.md](../IDEAS.md)
+- Roadmap: erst Stimmtest mit ganzem Short, danach Werkzeugrecherche
+- Kein Skript, keine Aufnahme, kein Bild. Sperre aktiv
+
 ## Phase 14c: Stimme F eingebaut (2026-12-30, REVIEW_REQUIRED)
 
 - `tts.py`: Stimme F, Tempo 230 Wörter/min, kurze Pausen, Warnung bei Tonhöhensprung ([STIMME.md](STIMME.md) 5)

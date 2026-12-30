@@ -29,6 +29,68 @@ Geführt nach [docs/THEMEN.md](docs/THEMEN.md). Keine Punkte. Arman wählt.
 Gegenprobe mit bekannten Fällen: Nach diesen Fragen wäre **Toast** „umbauen“ gewesen (Bild und Quelle gut, aber kaum Interesse und nichts verändert sich für jemanden).
 **Wal** und **Rattenschwanz** wären „weiter“. Das ist im Nachhinein leicht gesagt und beweist die Methode nicht.
 
+## Auswahl für den Stimmtest, 2026-12-30 (Arman wählt)
+
+Fünf wahre Geschichten. Kern bei allen in mindestens einer Quelle nachgelesen, Originalakten noch nicht. Vor dem Skript wird das gewählte Thema Zeile für Zeile geprüft.
+Das Potenzial ist eine redaktionelle Einschätzung, keine Vorhersage von Aufrufen.
+
+### 1. Das echte Falschgeld (Portugal, 1925) · Empfehlung
+
+- **Bild und Frage:** Ein Kassierer hält einen verdächtigen Schein ins Licht. Er ist echt. Wie überführt man Falschgeld, das echt ist?
+- **Verlauf:** Alves Reis fälscht nicht das Geld, sondern den Auftrag. Mit einem erfundenen Vertrag der Zentralbank druckt die echte Londoner Druckerei 200.000 Scheine. Die Druckerei bemerkt doppelte Nummern und fragt nach, aber bei ihm. Er gründet eine eigene Bank und lässt Aktien der Zentralbank kaufen, um den Betrug nachträglich genehmigen zu können.
+- **Auflösung:** Kein Prüfer findet einen Fehler am Schein. Dann liegen zwei mit derselben Nummer nebeneinander.
+- **Bildwelten:** Druckerei, Büro mit Stempeln, Tresorraum. Held ist der Geldschein.
+- **Potenzial: sehr hoch.** Geld, Frechheit und ein Kniff, den man weitererzählt. Nah am Muster von „Mine Salting“, eigene Geschichte.
+- **Dagegen:** Vertrag und Zentralbank müssen in zwei Sätzen klar sein.
+- **Quellen:** [British Historical Society of Portugal](https://www.bhsportugal.org/library/articles/alves-reis-and-the-portuguese-bank-note-scandal-of-1925) (nur Auszug gelesen), [Wikipedia](https://en.wikipedia.org/wiki/Alves_dos_Reis). Verlorener Brief an den Bankchef und genaue Aktienzahl: nur Wikipedia, vor Gebrauch prüfen.
+- **Formen:** Rätsel oder Figurengeschichte. **Urteil: weiter**
+
+### 2. Der See mit dem Stöpsel (Louisiana, 1980)
+
+- **Bild und Frage:** Ein Bohrturm kippt und verschwindet in einem See, der nur rund drei Meter tief ist. Wohin?
+- **Verlauf:** Unter dem See liegt ein Salzbergwerk. Durch das Bohrloch läuft Wasser ein, löst das Salz und macht das Loch selbst größer. Der Strudel zieht Lastkähne und Land hinein, unten fliehen die Bergleute zum Aufzug. Der Kanal fließt rückwärts.
+- **Auflösung:** Alle Menschen überleben. Tage später ploppen neun der elf Kähne wieder hoch, und der flache Süßwassersee ist tief und salzig.
+- **Bildwelten:** See im Querschnitt mit Bergwerk darunter, Stollen mit Aufzug, Ufer. Held ist das Loch.
+- **Potenzial: sehr hoch**, stärkste Bilder der Liste.
+- **Dagegen:** Wasser und Strudel sind für uns neu und teuer. Schon oft erzählt.
+- **Quellen:** [Damn Interesting](https://www.damninteresting.com/lake-peigneur-the-swirling-vortex-of-doom/), [Wikipedia](https://en.wikipedia.org/wiki/Lake_Peigneur). Bericht der Bergbaubehörde von 1981 noch nicht gelesen. Strittig: 50 oder 55 Bergleute; eine Suchzusammenfassung bestritt das Auftauchen der Kähne. Schuldfrage offiziell offen. Drei Hunde sollen gestorben sein.
+- **Formen:** Eskalation. **Urteil: weiter**
+
+### 3. Der Olympiasieger im Auto (St. Louis, 1904)
+
+- **Bild und Frage:** Ein Läufer kommt frisch ins Stadion, alle jubeln. Warum ist er nicht müde?
+- **Verlauf:** Hitze, Staub, kaum Wasser. Fred Lorz fährt einen großen Teil im Auto. Félix Carvajal läuft in Straßenkleidung, isst Äpfel und bekommt Krämpfe. Thomas Hicks bekommt von seinen Betreuern Strychnin mit Eiweiß und Brandy.
+- **Auflösung:** Der Mann im Auto fliegt raus. Gold bekommt der mit dem Rattengift.
+- **Bildwelten:** Stadion, staubige Landstraße mit Auto, Apfelgarten.
+- **Potenzial: hoch**, der lustigste Stoff, Bewegung in jedem Bild.
+- **Dagegen:** Viele Figuren, droht zur Aufzählung zu werden. Laufen ist für uns aufwendig. Sehr bekannt.
+- **Quellen:** [Olympedia](https://www.olympedia.org/results/56131), [Wikipedia](https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon). Bei Olympedia sind die Äpfel grün, nicht faul. Das Nickerchen steht dort nicht.
+- **Formen:** Erwartungsbruch oder Eskalation. **Urteil: weiter**, mit nur zwei bis drei Läufern
+
+### 4. Die Insel, die nachts weiterfuhr (Java, 1942)
+
+- **Bild und Frage:** Ein Flugzeug zählt Inseln. Eine davon war gestern noch nicht da. Was ist das?
+- **Verlauf:** Ein langsames niederländisches Minensuchboot muss allein nach Australien. Die Besatzung bedeckt es mit Bäumen und Ästen. Tags liegt es still am Ufer, nachts fährt es. Die Blätter welken und müssen ständig erneuert werden.
+- **Auflösung:** Die Insel kommt in Australien an. Das Schiff steht heute im Museum.
+- **Bildwelten:** Bucht bei Tag, offene See bei Nacht, Deck unter Blättern. Held ist das Schiff.
+- **Potenzial: hoch**, ein Bild, das man sofort versteht.
+- **Dagegen:** Wenig Wendung am Ende. Der zählende Pilot wäre erfunden und müsste als Spielszene erkennbar sein.
+- **Quellen:** [Australian War Memorial](https://www.awm.gov.au/exhibitions/alliesinadversity/australia/crijnssen), [Wikipedia](https://en.wikipedia.org/wiki/HNLMS_Abraham_Crijnssen_(1936)). Ankunft strittig: Geraldton 15. März oder Fremantle 20. März.
+- **Formen:** Perspektive, bei uns noch nie benutzt. **Urteil: weiter**
+
+### 5. Unsichtbar durch Zitronensaft (Pittsburgh, 1995)
+
+- **Bild und Frage:** Ein Mann raubt ohne Maske eine Bank aus und schaut ruhig in die Kamera. Warum hat er keine Angst?
+- **Verlauf:** Zitronensaft ist unsichtbare Tinte, also macht er auch Gesichter unsichtbar, glaubt er. Er testet es mit einer Sofortbildkamera, und auf dem Foto fehlt er wirklich. Nach der Fahndung im Fernsehen wird er in unter einer Stunde gefasst.
+- **Auflösung:** Er versteht es nicht, er hatte doch den Saft. Der Fall bringt einen Forscher auf die Frage, warum Unwissende sich so sicher sind.
+- **Bildwelten:** Badezimmer, Bankschalter, Verhörraum. Held ist die Zitrone.
+- **Potenzial: hoch**, bester erster Satz, günstigste Umsetzung.
+- **Dagegen:** Sehr bekannt. Echte, vielleicht noch lebende Person: ohne Namen und ohne Spott erzählen.
+- **Quellen:** [Wikipedia](https://en.wikipedia.org/wiki/1995_Greater_Pittsburgh_bank_robberies), [IFLScience](https://www.iflscience.com/dunning-kruger-and-the-calamitous-lemon-juice-bank-robbery-that-launched-a-new-cognitive-bias-84242) (nur gefunden, nicht gelesen). Der Originalartikel der Post-Gazette fehlt. Der Fototest beruht auf der Aussage des Täters.
+- **Formen:** Rätsel. **Urteil: weiter**
+
+**Geprüft und nicht genommen:** Tanzwut 1518 (Zahl der Toten nicht belegt), Timothy Dexter (vieles nur Anekdote), Gimli Glider 1983 (gut belegt, aber Umrechnungsfehler schwer zu spielen).
+
 ## Neue Karte
 
 ```
