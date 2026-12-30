@@ -1,6 +1,6 @@
 # Änderungen im Qualitätsprojekt
 
-## Phase 14c: Sechs neue Stimmen (2026-12-30, REVIEW_REQUIRED, Armans Wahl offen)
+## Phase 14c: Sechs neue Stimmen (2026-12-30, REVIEW_REQUIRED, Arman wählt F)
 
 - Zwölf Kanäle untersucht, Belege und Vermutungen getrennt: [PHASE_14C_STIMMEN.md](PHASE_14C_STIMMEN.md)
 - Sechs erfundene Stimmen mit Qwen3-TTS VoiceDesign, lokal und kostenlos. Einmalige Ausnahme, benutzt und geschlossen

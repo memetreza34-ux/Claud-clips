@@ -87,7 +87,7 @@ Danach immer `words.py`. Zugeordnet wird über den Text: Eine neue Zeile am Anfa
 
 ## 6. Hörvergleich, gesprochen am 2026-12-30
 
-**Armans Urteil: „Alle klingen schwach“.** Die Stimme wird ersetzt, sechs neue stehen zur Wahl: [PHASE_14C_STIMMEN.md](PHASE_14C_STIMMEN.md). Bis dahin bleibt der Ablauf unverändert.
+**Armans Urteil: „Alle klingen schwach“.** Die Stimme wird ersetzt, Arman hat **Stimme F** gewählt, noch nicht integriert: [PHASE_14C_STIMMEN.md](PHASE_14C_STIMMEN.md). Bis dahin bleibt der Ablauf unverändert.
 
 Passage, Varianten, Blindtest, Freigabe und Befehle: [PHASE_14B_PLAN.md](PHASE_14B_PLAN.md). Kurz:
 

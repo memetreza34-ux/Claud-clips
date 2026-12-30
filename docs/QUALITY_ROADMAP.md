@@ -19,7 +19,7 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 11 | Kameraführung und Perspektiven | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-07, Q-09, Q-33, [REGIE.md](REGIE.md) 5 |
 | 12 | Bewegung, Physik und Animation | REVIEW_REQUIRED, technische Arbeitsgrundlage angenommen (ChatGPT, `5137040`); Bewegtbild und Ton nur teilweise beurteilt | Q-40 bis Q-47, [Plan](PHASE_12_PLAN.md) |
 | 13 | Schnitt, Übergänge und Timing | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-10, Q-16 teilweise, Q-37, [REGIE.md](REGIE.md) 6 |
-| 14 | Stimme und Sprachqualität | 14a VERIFIED (ChatGPT, Technik, Commit `ea89bd5`; Klang ungeprüft), 14b REVIEW_REQUIRED (Armans Urteil: alle klingen schwach, Stimme verworfen), 14c REVIEW_REQUIRED (sechs neue Stimmen, Armans Wahl offen) | Q-01, Q-03, Q-04, Q-24, Q-35, Q-36, Q-51, [Plan 14b](PHASE_14B_PLAN.md), [Stimmen 14c](PHASE_14C_STIMMEN.md), [Aufbau](STIMME.md), [Ausgangsanalyse](PHASE_14A_ANALYSE.md) |
+| 14 | Stimme und Sprachqualität | 14a VERIFIED (ChatGPT, Technik, Commit `ea89bd5`; Klang ungeprüft), 14b REVIEW_REQUIRED (Armans Urteil: alle klingen schwach, Stimme verworfen), 14c REVIEW_REQUIRED (Arman wählt Stimme F, Klontest offen) | Q-01, Q-03, Q-04, Q-24, Q-35, Q-36, Q-51, [Plan 14b](PHASE_14B_PLAN.md), [Stimmen 14c](PHASE_14C_STIMMEN.md), [Aufbau](STIMME.md), [Ausgangsanalyse](PHASE_14A_ANALYSE.md) |
 | 15 | Sounddesign und Musik | OPEN | Q-18, Q-19, Q-32 |
 | 16 | Untertitel und Typografie | OPEN | |
 | 17 | Rendergeschwindigkeit und Creditverbrauch | OPEN; dabei Renderprüfung in `render_short.py` einbauen ([Plan](PHASE_09_10B_PLAN.md) 7) | Q-16, Q-45 |

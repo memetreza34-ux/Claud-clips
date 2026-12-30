@@ -1,4 +1,6 @@
-# Phase 14c: Neue Sprecherstimme (2026-12-30, REVIEW_REQUIRED, Armans Wahl offen)
+# Phase 14c: Neue Sprecherstimme (2026-12-30, REVIEW_REQUIRED, Arman wählt F)
+
+**Entscheidung (Arman, 2026-12-30): Stimme F**, gewählt aus den schnellen Fassungen G, A und F (230 Wörter/min). Vorlage: `voice-ref/stimme-f.wav` mit `.txt`, unbeschleunigt, bitgleich mit Aufnahme F_1. Der Produktionsweg ist noch nicht umgestellt. Offen: Klontest (Abschnitt 6), braucht Armans Freigabe.
 
 Armans Urteil zu 14b: „Alle klingen schwach“. Die alte Stimme und seine eigene Stimme sind verworfen. Gesucht ist eine erfundene deutsche KI-Stimme.
 
