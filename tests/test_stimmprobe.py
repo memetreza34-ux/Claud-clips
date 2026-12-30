@@ -21,6 +21,7 @@ class Ausnahme(unittest.TestCase):
                 self.assertEqual(halt(), "")
                 self.assertTrue(S.hoerprobe_pruefen(p, r / "out/stimme/A", "A", True)[0])  # öffnet die andere Ausnahme nicht
                 for z in ("", gut.replace("erlaubt", "verbraucht"), gut.replace("Stimmproben", "Hörprobe"), gut + "\n" + gut, gut.replace("Arman", "Claude")): self.assertIn("aktiv", halt(z), z)
+                (r / "docs/PRODUCTION_STANDARD.md").write_text(f"## 0. Sperre\n\n{gut}\n"); self.assertTrue(S.stimmproben_pruefen(p, r / "out/stimmen_g", "Stimmprobe G", "out/stimmen_g"))  # eine Ausnahme öffnet die nächste nicht
                 self.assertIn("Ziel", halt(ziel=r / "projects/x/voice")); o.mkdir(parents=True); self.assertIn("verbraucht", halt())
 
 
@@ -33,6 +34,10 @@ class Messen(unittest.TestCase):
         self.assertEqual(P.wahl({"A_1": {**g, "textfehler": ["x"], "melodie": 9}, "A_2": g, "A_3": {**g, "melodie": 4.0}, "B_1": {**g, "melodie": 8}}, "A"), "A_3")
         self.assertEqual(P.wahl({"A_1": {**g, "lage": False, "melodie": 9}, "A_2": {**g, "sekunden": 40, "melodie": 9}, "A_3": g}, "A"), "A_3")
         self.assertTrue(P.brauchbar(g)); self.assertFalse(any(P.brauchbar({**g, **x}) for x in ({"textfehler": ["x"]}, {"lage": False}, {"sekunden": 40})))
+        with tempfile.TemporaryDirectory() as d:
+            a, b = Path(d) / "a.wav", Path(d) / "b.wav"; R = 24000; s = 0.3 * np.sin(2 * np.pi * 150 * np.arange(8 * R) / R)
+            P.sf.write(a, np.concatenate([s, np.zeros(R), s]), R); f = P.tempo(a, b); y, _ = P.sf.read(b)
+            self.assertAlmostEqual(len(y) / R, 16.2 / f, delta=0.2); self.assertAlmostEqual(P.melodie(y, R)["hz"], 150, delta=3); self.assertLessEqual(abs(y).max(), 0.9)
         r = 24000; t = np.arange(2 * r) / r
         self.assertAlmostEqual(P.melodie(np.sin(2 * np.pi * 120 * t), r)["hz"], 120, delta=2); self.assertEqual(P.melodie(np.zeros(r), r)["hz"], 0)
         self.assertEqual(P.fehler("Ein Tisch, drei Meter hoch.", "ein Tisch 3 Meter hoch"), []); self.assertEqual(P.fehler("Der Toast", "Der Rest"), ["toast > rest"])

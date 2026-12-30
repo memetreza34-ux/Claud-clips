@@ -1,0 +1,8 @@
+{
+ "modell": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+ "stand": "f90d617701d9f7f4ca499291e0b57f2b3c2fd2ee",
+ "seeds": [1, 2, 3],
+ "stimmen": {
+  "G": { "name": "Schneller Kurzgeschichten-Erzähler", "hz": [140, 200], "anweisung": "Male, mid twenties, native German speaker with clean standard German pronunciation. Light, bright and energetic voice. Narrates an unbelievable true story in a short video: very fast, driving pace, sentences follow each other almost without pauses, strong stress on the surprising words, wide lively pitch movement. Plays the quoted line like a proud cartoon character, then snaps straight back to the dry, amused narrator. Confident and conversational, never like an advertisement." }
+ }
+}

@@ -525,13 +525,13 @@ def ausnahme(name: str, text: str, standard: str) -> list[Befund]:
     return [] if m[1] == soll else [(FAIL, name, f"erlaubt ist nur der Text {m[1]}, dieser ist {soll}")]
 
 
-def stimmproben_pruefen(skript: Path, ziel: Path) -> list[Befund]:
-    """Einmalige Ausnahme für die sechs entworfenen Stimmen (scripts/stimmprobe.py), nur nach out/stimmen und nur, solange dort nichts liegt"""
-    out = ausnahme("Stimmproben", skript.read_text(encoding="utf-8"), (ROOT / "docs/PRODUCTION_STANDARD.md").read_text(encoding="utf-8"))
-    if ziel.resolve() != (ROOT / "out/stimmen").resolve():
-        out.append((FAIL, "Stimmproben", f"Ziel muss {ROOT / 'out/stimmen'} sein"))
+def stimmproben_pruefen(skript: Path, ziel: Path, name: str = "Stimmproben", ordner: str = "out/stimmen") -> list[Befund]:
+    """Einmalige Ausnahme für die sechs entworfenen Stimmen (scripts/stimmprobe.py), nur in ihren Ordner und nur, solange dort nichts liegt"""
+    out = ausnahme(name, skript.read_text(encoding="utf-8"), (ROOT / "docs/PRODUCTION_STANDARD.md").read_text(encoding="utf-8"))
+    if ziel.resolve() != (ROOT / ordner).resolve():
+        out.append((FAIL, name, f"Ziel muss {ROOT / ordner} sein"))
     elif ziel.exists():
-        out.append((FAIL, "Stimmproben", f"{ziel} gibt es schon, der eine erlaubte Lauf ist verbraucht"))
+        out.append((FAIL, name, f"{ziel} gibt es schon, der eine erlaubte Lauf ist verbraucht"))
     return out
 
 

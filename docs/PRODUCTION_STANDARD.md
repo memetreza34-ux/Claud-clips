@@ -23,6 +23,10 @@ Einmalige Ausnahme für sechs entworfene Stimmen ([PHASE_14C_STIMMEN.md](PHASE_1
 
 Stimmproben verbraucht: ac78f08b110f, Arman, 2026-12-30 (ein Modellstart, 18 Aufnahmen für sechs Stimmen, siehe PHASE_14C_STIMMEN.md 5)
 
+Einmalige Ausnahme für eine siebte Stimme, Armans Auftrag vom 2026-12-30: nur derselbe Text, nur `stimmprobe.py sprechen g`, nur `out/stimmen_g`, ein Lauf, höchstens drei Versuche.
+
+Stimmprobe G verbraucht: ac78f08b110f, Arman, 2026-12-30
+
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
 ## 1. Rangfolge der Dokumente

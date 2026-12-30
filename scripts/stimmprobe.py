@@ -4,6 +4,8 @@ usage: <venv>/bin/python scripts/stimmprobe.py sprechen     mikrotest/stimme/sti
                                                             Neuer Versuch nur, wenn Text, Länge oder Stimmlage nicht stimmen
        <venv>/bin/python scripts/stimmprobe.py pruefen      alle Versuche noch einmal messen
        <venv>/bin/python scripts/stimmprobe.py bauen        je Stimme der beste Versuch, gleich laut -> stimme_A.wav bis stimme_F.wav und alle_stimmen.mp3
+       <venv>/bin/python scripts/stimmprobe.py tempo <ein.wav> <aus.wav>   Pausen kürzen und auf 230 Wörter/min bringen, Tonhöhe bleibt
+Mit „g“ dahinter (sprechen g, pruefen g) gilt stimmen_g.json und out/stimmen_g.
 Spricht nur mit gültiger Zeile „Stimmproben erlaubt“ in docs/PRODUCTION_STANDARD.md Abschnitt 0 und nur ein einziges Mal.
 """
 from __future__ import annotations
@@ -25,6 +27,7 @@ from script_check import ROOT, voice_lines
 from sprechtext import pronunciation, sprechfassung
 
 SKRIPT, PLAN, ZIEL = ROOT / "mikrotest/stimme/SCRIPT.md", ROOT / "mikrotest/stimme/stimmen.json", ROOT / "out/stimmen"
+NAME, ORDNER = "Stimmproben", "out/stimmen"
 LAUT = -18.0  # LUFS für alle Proben
 HEIM = Path(os.environ.get("CLIPS_HOME", Path.home() / "claud-clips-work"))
 
@@ -35,7 +38,7 @@ def passage() -> str:
 
 
 def sprechen() -> None:
-    if funde := script_check.stimmproben_pruefen(SKRIPT, ZIEL):
+    if funde := script_check.stimmproben_pruefen(SKRIPT, ZIEL, NAME, ORDNER):
         sys.exit("\n".join(f"{a}  {b}: {c}" for a, b, c in funde) + "\nKeine Stimme erzeugt.")
     plan, text, d = json.loads(PLAN.read_text(encoding="utf-8")), passage(), ZIEL / "versuche"
     d.mkdir(parents=True)  # vor dem Modell: auch ein misslungener Lauf zählt
@@ -139,7 +142,28 @@ def bauen() -> None:
     print(gewaehlt, f"Lautheit {ziel:.1f} LUFS")
 
 
+def tempo(ein: Path, aus: Path, ziel: float = 230, pause: float = 0.14) -> float:
+    """kürzt Pausen, dann schneller ohne höhere Stimme, höchstens 1,25-fach. Gibt die Beschleunigung zurück."""
+    from tts import squeeze
+    x, r = sf.read(ein)
+    x = squeeze(x, r, pause)
+    f = min(1.25, max(1.0, ziel / (len(woerter(passage())) / (len(x) / r) * 60)))
+    with tempfile.TemporaryDirectory() as t:
+        sf.write(f"{t}/a.wav", x, r, subtype="PCM_16")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{t}/a.wav", "-af", f"atempo={f:.4f}", "-ar", str(r), f"{t}/b.wav"], check=True)
+        laut, spitze = lufs(Path(f"{t}/b.wav"))
+        y, r = sf.read(f"{t}/b.wav")
+    sf.write(aus, y * 10 ** (min(-20.5 - laut, -1.0 - spitze) / 20), r, subtype="PCM_16")
+    return round(f, 3)
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 4 and sys.argv[1] == "tempo":
+        sys.exit(print("schneller um", tempo(Path(sys.argv[2]), Path(sys.argv[3]))))
+    if sys.argv[2:] == ["g"] and sys.argv[1] != "bauen":
+        PLAN, NAME, ORDNER = ROOT / "mikrotest/stimme/stimmen_g.json", "Stimmprobe G", "out/stimmen_g"
+        ZIEL = ROOT / ORDNER
+        sys.argv.pop()
     if len(sys.argv) != 2 or sys.argv[1] not in ("sprechen", "pruefen", "bauen"):
         sys.exit(__doc__)
     {"sprechen": sprechen, "pruefen": pruefen, "bauen": bauen}[sys.argv[1]]()

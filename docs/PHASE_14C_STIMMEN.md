@@ -100,6 +100,19 @@ Nach Messwerten ist **F** der stärkste Kandidat: mittlere Lage, lebhafteste Mel
 
 `scripts/stimmprobe.py sprechen | pruefen | bauen`. Produktionsweg (`tts.py`, `words.py`), alte Stimme und fertige Clips sind unverändert.
 
+## 9. Nachtrag: StickRickClips und Stimme G (2026-12-30)
+
+Arman wünschte die Stimme dieses Kanals „1 zu 1“. **Nicht kopiert:** Wem sie gehört und womit sie erzeugt wurde, ist nicht belegt (Beschreibung nennt nur „Sticky Rick“, keine KI). Ohne Erlaubnis wird sie nicht geklont. Nachgebaut ist nur die Sprechweise.
+
+| | Hz | Melodie | Wörter/min | Pausen ab 0,15 s je Minute |
+|---|---|---|---|---|
+| Kanal, vier ganze Videos (7UQIB-nWuQo, 9YdqzBGVehE, LJBvT9NkM0c, vEoKBFj_eck) | 162–182 | 4,5–4,8 | 223–238 | 0–8 (Musik kann Pausen verdecken) |
+| unsere A bis F | 98–276 | 3,8–4,9 | 134–191 | 13–35 |
+
+Der größte messbare Unterschied ist das **Tempo**, nicht die Tonhöhe: A liegt in Höhe und Melodie schon gleichauf.
+
+**Stimme G** (`mikrotest/stimme/stimmen_g.json`): neu entworfen, ein Versuch, Text fehlerfrei. Keine Aufnahme des Kanals ging ins Modell. `stimmprobe.py tempo` kürzt Pausen auf 0,14 s und beschleunigt ohne höhere Stimme auf 230 Wörter/min, höchstens 1,25-fach. Dieselbe Behandlung für A und F. Ergebnis: `out/stimmen_g/schnell_G_A_F.mp3` und drei WAV-Dateien. Ausnahme verbraucht.
+
 ## Quellen
 
 1. https://de.wikipedia.org/wiki/70_Sekunden_Wiki
