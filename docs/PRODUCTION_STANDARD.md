@@ -55,6 +55,10 @@ Einmalige Ausnahme für das Licht, Armans Freigabe vom 2026-12-30 („Ja, zwei B
 
 Lichtbilder verbraucht: Küche Tag und Küche Nacht, je Bild 225, Arman, 2026-12-30 (je ein Render)
 
+Einmalige Ausnahme für die Hörprobe Ton, Armans Freigabe vom 2026-12-30 („Ja, Hörprobe“): nur Ton, nur die vorhandene Aufnahme `projects/peigneur/voice`, nur `mikrotest/hoerprobe.py`, nur `out/klang`, eine Fassung. Keine neue Sprache, kein Bild.
+
+Hörprobe Ton verbraucht: Arman, 2026-12-30 (`out/klang/peigneur_hoerprobe`, 65,4 s)
+
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
 ## 1. Rangfolge der Dokumente

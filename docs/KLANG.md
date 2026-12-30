@@ -1,6 +1,6 @@
 # Geräusche und Musik
 
-Stand 2026-12-30, REVIEW_REQUIRED. Gemessen, **noch nicht angehört**.
+Stand 2026-12-30, REVIEW_REQUIRED. Gemessen, Hörprobe erzeugt, **Urteil steht aus**.
 Code: `scripts/klang.py`, aufgerufen von `scripts/mix_audio.py`. Gilt nur für Clips mit Regieplan und dem Feld `klang`. Alle anderen laufen über den alten Weg.
 
 ## 1. Im Plan
@@ -71,4 +71,6 @@ Probemischung nur im Speicher: Sprachaufnahme von Peigneur, sieben Abschnitte, e
 | Musik im Stillefenster | 0 |
 | Alter Weg vorher und nachher (`toast`, `rattenschwanz`) | alle sechs Tondateien gleich |
 
-**Offen:** Hörprobe. Zahlen sagen nichts darüber, ob es gut klingt. Alte Clips nehmen ihre Tongrenzen weiter aus `shots.json` (Q-32), damit ihre Mischung gleich bleibt.
+**Hörprobe** (`mikrotest/hoerprobe.py`, 2026-12-30, eine Fassung, 65,4 s): vorhandene Stimme mit dem Plan aus Abschnitt 4, Musik auf −12. Mittlerer Abstand der Stimme 18 dB, enger als 3 dB nur „Was“, „Es sind“ und „zu“. Urteil von Arman steht aus.
+
+**Offen:** Zahlen sagen nichts darüber, ob es gut klingt. Alte Clips nehmen ihre Tongrenzen weiter aus `shots.json` (Q-32), damit ihre Mischung gleich bleibt.

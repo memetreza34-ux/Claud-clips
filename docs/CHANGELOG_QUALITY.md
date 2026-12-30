@@ -5,7 +5,7 @@
 - Neu für Clips mit Regieplan und `klang` ([KLANG.md](KLANG.md)): `scripts/klang.py`, 29 Klänge, 5 Klangbetten, Musik „Puls“ mit Tempo, Tonart und Stille vor dem Knall, Absenken unter der Stimme, 17 Tests
 - Kenney-Aufnahmen auf den Mac kopiert, die T7 ist nicht mehr nötig. Fehlende Aufnahmen werden gemeldet
 - Alter Weg unverändert: zwei alte Clips vorher und nachher Byte für Byte gleich. Kein Download, keine neue Abhängigkeit
-- Nur gemessen, nicht angehört. Keine Tondatei erzeugt außer Vergleichen in einem Wegwerfordner. Sperre aktiv
+- Eine freigegebene Hörprobe mit der vorhandenen Peigneur-Stimme erzeugt, Ausnahme verbraucht. Urteil steht aus. Sperre aktiv
 
 ## Kontaktschatten (2026-12-30, REVIEW_REQUIRED)
 
