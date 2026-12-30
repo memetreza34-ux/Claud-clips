@@ -19,6 +19,10 @@ Einmalige Ausnahme für den Hörvergleich ([PHASE_14B_PLAN.md](PHASE_14B_PLAN.md
 
 Hörprobe verbraucht: ac78f08b110f, Arman, 2026-12-30 (zwei Modellstarts, acht Stücke)
 
+Einmalige Ausnahme für sechs entworfene Stimmen ([PHASE_14C_STIMMEN.md](PHASE_14C_STIMMEN.md)), Armans Auftrag vom 2026-12-30: nur derselbe Text, nur `stimmprobe.py`, nur `out/stimmen`, ein Lauf.
+
+Stimmproben verbraucht: ac78f08b110f, Arman, 2026-12-30 (ein Modellstart, 18 Aufnahmen für sechs Stimmen, siehe PHASE_14C_STIMMEN.md 5)
+
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
 ## 1. Rangfolge der Dokumente

@@ -514,6 +514,27 @@ def datei_pruefen(skript: Path, streng: bool = False) -> tuple[list[Befund], str
     return (sperre() if streng else []) + pruefen(text, fruehere(p, language(text)), gesprochen(p, voice_lines(text)), streng, p.name in ALTBESTAND, zusatz), text
 
 
+def ausnahme(name: str, text: str, standard: str) -> list[Befund]:
+    """gilt in Abschnitt 0 genau eine Zeile „<name> erlaubt: <Fingerabdruck>, Arman, JJJJ-MM-TT“, und gehört sie zu diesem Text?"""
+    abschnitt = "\n".join(re.findall(r"^## 0\..*\n((?:(?!## ).*\n?)*)", standard, re.M))
+    zeilen = re.findall(rf"^{name} erlaubt:.*$", abschnitt, re.M)
+    m = re.fullmatch(rf"{name} erlaubt: ([0-9a-f]{{12}}), Arman, (.{{10}})", zeilen[0].strip()) if len(zeilen) == 1 else None
+    soll = fingerabdruck(voice_lines(text), pronunciation(text), language(text))
+    if not m or not vergangen(m[2]) or re.search(r"widerruf|<!--|```|~~", abschnitt, re.I):
+        return [(FAIL, "Produktionssperre", f"aktiv, keine gültige Ausnahme „{name}“ (docs/PRODUCTION_STANDARD.md Abschnitt 0)")]
+    return [] if m[1] == soll else [(FAIL, name, f"erlaubt ist nur der Text {m[1]}, dieser ist {soll}")]
+
+
+def stimmproben_pruefen(skript: Path, ziel: Path) -> list[Befund]:
+    """Einmalige Ausnahme für die sechs entworfenen Stimmen (scripts/stimmprobe.py), nur nach out/stimmen und nur, solange dort nichts liegt"""
+    out = ausnahme("Stimmproben", skript.read_text(encoding="utf-8"), (ROOT / "docs/PRODUCTION_STANDARD.md").read_text(encoding="utf-8"))
+    if ziel.resolve() != (ROOT / "out/stimmen").resolve():
+        out.append((FAIL, "Stimmproben", f"Ziel muss {ROOT / 'out/stimmen'} sein"))
+    elif ziel.exists():
+        out.append((FAIL, "Stimmproben", f"{ziel} gibt es schon, der eine erlaubte Lauf ist verbraucht"))
+    return out
+
+
 def hoerprobe_pruefen(skript: Path, ziel: Path, variante: str, neu: bool) -> tuple[list[Befund], str]:
     """Einmalige Ausnahme von der Produktionssperre für den Hörvergleich, nur für tts.py --variante. Gilt allein, wenn in
     PRODUCTION_STANDARD Abschnitt 0 genau eine Zeile „Hörprobe erlaubt: <Fingerabdruck>, Arman, JJJJ-MM-TT“ steht, der Text dazu passt,
@@ -522,15 +543,7 @@ def hoerprobe_pruefen(skript: Path, ziel: Path, variante: str, neu: bool) -> tup
         text, standard = (p.read_text(encoding="utf-8") for p in (skript, ROOT / "docs/PRODUCTION_STANDARD.md"))
     except (OSError, UnicodeDecodeError) as e:
         return [(FAIL, "Datei", f"nicht lesbar: {e}")], ""
-    abschnitt = "\n".join(re.findall(r"^## 0\..*\n((?:(?!## ).*\n?)*)", standard, re.M))
-    zeilen = re.findall(r"^Hörprobe erlaubt:.*$", abschnitt, re.M)
-    m = re.fullmatch(r"Hörprobe erlaubt: ([0-9a-f]{12}), Arman, (.{10})", zeilen[0].strip()) if len(zeilen) == 1 else None
-    soll, ort = fingerabdruck(voice_lines(text), pronunciation(text), language(text)), ROOT / "out/stimme" / variante
-    out = []
-    if not m or not vergangen(m[2]) or re.search(r"widerruf|<!--|```|~~", abschnitt, re.I):
-        out.append((FAIL, "Produktionssperre", "aktiv, keine gültige Ausnahme für eine Hörprobe (docs/PRODUCTION_STANDARD.md Abschnitt 0)"))
-    elif m[1] != soll:
-        out.append((FAIL, "Hörprobe", f"erlaubt ist nur der Text {m[1]}, dieser ist {soll}"))
+    ort, out = ROOT / "out/stimme" / variante, ausnahme("Hörprobe", text, standard)
     if ziel.resolve() != ort.resolve():
         out.append((FAIL, "Hörprobe", f"Ziel muss {ort} sein"))
     elif neu and (variante == "B" or ziel.exists()):

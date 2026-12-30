@@ -1,5 +1,13 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 14c: Sechs neue Stimmen (2026-12-30, REVIEW_REQUIRED, Armans Wahl offen)
+
+- Zwölf Kanäle untersucht, Belege und Vermutungen getrennt: [PHASE_14C_STIMMEN.md](PHASE_14C_STIMMEN.md)
+- Sechs erfundene Stimmen mit Qwen3-TTS VoiceDesign, lokal und kostenlos. Einmalige Ausnahme, benutzt und geschlossen
+- Fehler in der Prüfung führte zu 18 statt etwa 6 Aufnahmen, behoben ohne neues Sprechen
+- `scripts/stimmprobe.py` neu. `tts.py`, `words.py`, alte Stimme und Clips unverändert
+- `npm test`: 328 bestanden, 0 fehlgeschlagen, 1 übersprungen
+
 ## Phase 14b: Hörproben gesprochen, fremdes System analysiert (2026-12-30, REVIEW_REQUIRED)
 
 - Einmalige, eng begrenzte Ausnahme von der Sperre, benutzt und geschlossen. Zwei Modellstarts, acht Stücke
