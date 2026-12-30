@@ -78,11 +78,12 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
 
 ## 5. Stimme
 
-- Deutsch, Armans geklonte Stimme: Qwen3-TTS lokal, Vorlage `voice-ref/meine-stimme.wav` + `.txt`.
+- Deutsch, **Stimme F** (Armans Wahl vom 2026-12-30, erfundene KI-Stimme): Qwen3-TTS lokal, Vorlage `voice-ref/stimme-f.wav` + `.txt`. Die alte Stimme (`meine-stimme`) wird nicht mehr benutzt.
 - **Die Zeile `Format:` in SCRIPT.md muss „Deutsch“ nennen.** Ohne eindeutige Sprache startet kein Modell. „Englisch“ (Kokoro, fremde Stimme) und Piper nur auf Armans ausdrücklichen Wunsch.
-- Sprechgruppen und Pausen stehen in der Tabelle `## Sprachregie`, nie im Sprechertext. Sie richten sich nach dem Inhalt, nicht nach Kameraschnitten.
+- Sprechgruppen und Pausen stehen in der Tabelle `## Sprachregie`, nie im Sprechertext. Sie richten sich nach dem Inhalt, nicht nach Kameraschnitten. Richtwert 2 bis 4 Zeilen je Gruppe, sonst kann die Tonhöhe springen.
 - Zeitmarken gelten nur mit passendem Siegel. Meldet ein Werkzeug „veraltet“ oder „gehört nicht zu dieser Aufnahme“, wird das behoben, nicht umgangen. Bedienung: [STIMME.md](STIMME.md).
-- Gemessenes Tempo der deutschen Clips: 2,9–3,7 Wörter/s. Qwen kann das Tempo nicht steuern, `--speed` bricht deshalb ab (Q-03). Es gibt kein Soll-Tempo.
+- Tempo: 230 Wörter/min ohne geplante Pausen, höchstens 1,25-fach beschleunigt. `tts.py` macht das nach dem Sprechen, die Tonhöhe bleibt. Pausen innen höchstens 0,14 s. Länger nur, wo Pointe oder Spannung es brauchen: in der Sprachregie eintragen. (Alte Clips: 2,9–3,7 Wörter/s.)
+- Warnt `tts.py` vor einem Tonhöhensprung, wird die Gruppe angehört, bevor es weitergeht.
 
 ## 6. Formate
 

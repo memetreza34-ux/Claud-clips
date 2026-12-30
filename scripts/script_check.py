@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Skripte von vor „Vorlage: 2“. Abgeschlossene Liste: Alles andere ohne Kennzeichnung ist ein Fehler, kein Altprojekt.
 ALTBESTAND = frozenset("bats bibtest gertie gestank kprobe looktest millenium pigeon ratten rattenschwanz toast toastlang toastrick whale".split())
 FAIL, WARN, REVIEW, INFO = "FAIL", "WARN", "REVIEW", "INFO"
-TEMPO = {"de": (2.9, 3.7), "en": (3.5, 4.1)}  # Wörter/s: eigene deutsche Clips gemessen (PRODUCTION_STANDARD 5), Englisch aus der Style Bible
+TEMPO = {"de": (3.3, 3.9), "en": (3.5, 4.1)}  # Wörter/s: Deutsch gerechnet für Stimme F (230 je Minute, abzüglich geplanter Pausen), noch an keinem ganzen Clip gemessen
 DAUER = {"short": (51, 70), "long": (360, 720)}  # Sekunden, PRODUCTION_STANDARD 6; eine Zeile „Länge: 30-45 s“ im Skript geht vor
 WAHRHEIT = ("wahr", "erklärt", "hypothetisch", "fiktional")
 ARTEN = ("tatsache", "zahl", "zitat", "umstritten", "vereinfacht", "hypothetisch", "spielszene", "gag")
@@ -460,9 +460,11 @@ def pruefen(text: str, andere: dict[str, list[str]] | None = None, dauer: float 
     if fehler and (streng or vorlage == "2"):
         out.append((FAIL, "Format", fehler))
     elif wahl == "en" and vorlage == "2":
-        out.append((REVIEW, "Format", "englische Produktion mit der fremden Kokoro-Stimme, nicht mit Armans Stimme. Ist das gewollt?"))
+        out.append((REVIEW, "Format", "englische Produktion mit der fremden Kokoro-Stimme, nicht mit Stimme F. Ist das gewollt?"))
     plan, planfehler, planwarn = sprachplan.lesen(text, lines)
     out += [(FAIL, "Sprachregie", x) for x in planfehler] + [(WARN, "Sprachregie", x) for x in planwarn]
+    if vorlage == "2" and wahl == "de" and len(lines) > 2 and not planfehler and all(len(g["zeilen"]) == 1 for g in plan):
+        out.append((WARN, "Sprachregie", "jede Zeile wird einzeln gesprochen. Dabei kann die Tonhöhe springen, besser 2 bis 4 Zeilen je Sprechgruppe (docs/STIMME.md 2)"))
     if any(len(g["zeilen"]) > 1 or g["hinweise"] or g["danach"] is not None for g in plan):
         out.append((INFO, "Sprachregie", f"{len(plan)} Sprechgruppen, {sum(g['danach'] is not None for g in plan)} geplante Pausen. Nur Hinweis, steuert die Stimme nicht: "
                     + (", ".join(sorted({k for g in plan for k in g["hinweise"]})) or "nichts eingetragen")))

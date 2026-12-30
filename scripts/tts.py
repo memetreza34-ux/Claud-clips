@@ -4,10 +4,11 @@ usage: <venv>/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name
   (ohne --redo)  alles neu sprechen
   --redo         nur sprechen, was sich geändert hat. Wurden nur Pausen geändert, wird gar nicht gesprochen und kein Modell geladen
   --redo 4 7     dazu die Gruppen mit diesen Zeilen (Nummern wie in lines.json, ab 0), etwa mit anderem --seed
+  --tempo 230    Wörter je Minute ohne geplante Pausen, nur Qwen. 0 = wie gesprochen. Mit --redo ohne Modell änderbar
   --variante     A, B oder C für den Hörvergleich (docs/STIMME.md), nie in einen Produktionsordner
 Gruppen und Pausen: Tabelle „## Sprachregie“ in SCRIPT.md (scripts/sprachplan.py). Ohne Tabelle: jede Zeile einzeln, Pausen höchstens 0,10 s.
-Deutsch: Armans Stimme mit Qwen3-TTS (oder --engine piper). Englisch: Kokoro, nur wenn „Format:“ ausdrücklich Englisch nennt.
-Schreibt voice/neu/{voice.wav, roh.wav, takes.json}. roh.wav = Sprache ohne jede Kürzung, damit sich Pausen später ohne Modell ändern lassen.
+Deutsch: Stimme F mit Qwen3-TTS (oder --engine piper). Englisch: Kokoro, nur wenn „Format:“ ausdrücklich Englisch nennt.
+Schreibt voice/neu/{voice.wav, roh.wav, takes.json}. roh.wav = Sprache ungekürzt und im Tempo des Modells, damit sich Pausen und Tempo später ohne Modell ändern lassen.
 Hält an, solange scripts/script_check.py --vor-stimme nicht besteht (Freigabe, Produktionssperre).
 """
 from __future__ import annotations
@@ -16,7 +17,9 @@ import argparse
 import json
 import os
 import shutil
+import subprocess
 import sys
+import tempfile
 from importlib import metadata
 from pathlib import Path
 
@@ -27,12 +30,15 @@ import aufnahme
 import script_check
 import sprachplan
 from aufnahme import kennung
+from sprachplan import INNEN
 from sprechtext import pronunciation, sprechfassung
 
 QWEN = "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit"
 RAND = 0.02  # Sekunden Stille, die an jedem Ende einer Gruppe bleiben
 ABSTAND = 0.04  # eingefügte Stille ohne geplante Pause
 KEINE = "Keine Stimme erzeugt."
+TEMPO, HOECHSTENS = 230, 1.25  # Wörter je Minute und stärkste Beschleunigung, so hat Arman Stimme F gewählt (PHASE_14C_STIMMEN 9)
+SPRUNG = 4.0  # Halbtöne. Im Klontest waren es bis 4, das fand Arman gut
 
 
 def squeeze(audio: np.ndarray, rate: int, max_pause: float, edge: float = RAND, floor_db: float = -38.0) -> np.ndarray:
@@ -65,6 +71,47 @@ def squeeze(audio: np.ndarray, rate: int, max_pause: float, edge: float = RAND, 
     return np.concatenate(keep)
 
 
+def melodie(x: np.ndarray, r: int) -> dict:
+    """Tonhöhe (Hz, Mitte) und wie stark sie schwankt (Halbtöne). Lebendig ist nicht dasselbe wie gut."""
+    n, h = int(0.05 * r), int(0.01 * r)
+    i = np.arange(0, len(x) - n, h)
+    X = x[i[:, None] + np.arange(n)]
+    X = X - X.mean(1, keepdims=True)
+    e, w = np.sqrt((X ** 2).mean(1)), np.hanning(n)
+    def ak(y): return np.fft.irfft(np.abs(np.fft.rfft(y, 4 * n)) ** 2)[..., :n]
+    a, f = ak(X * w), ak(w)
+    a = a / (a[:, :1] + 1e-12) / (f / f[0] + 1e-3)
+    lo, hi = r // 400, r // 65
+    k = lo + a[:, lo:hi].argmax(1)
+    v = r / k[(a[np.arange(len(i)), k] > 0.7) & (e > np.percentile(e, 95) * 0.1)]
+    if not len(v):
+        return {"hz": 0, "melodie": 0.0}
+    st = 12 * np.log2(v / np.median(v))
+    return {"hz": round(float(np.median(v))), "melodie": round(float(st[np.abs(st) < 11].std()), 2)}
+
+
+def spruenge(hz: list[int]) -> list[tuple[int, float]]:
+    """(Gruppe ab 0, Halbtöne) für jede Gruppe, deren Tonhöhe weit neben der Mitte der Aufnahme liegt: Sie kann wie eine andere Person klingen."""
+    da = [h for h in hz if h]
+    return [(i, round(s, 1)) for i, h in enumerate(hz) if h and abs(s := 12 * float(np.log2(h / np.median(da)))) > SPRUNG]
+
+
+def faktor(roh: list[np.ndarray], worte: list[int], rate: int, ziel: float) -> float:
+    """eine Beschleunigung für die ganze Aufnahme, damit langsame und schnelle Stellen verschieden bleiben. Lange Pausen zählen nicht mit."""
+    sek = sum(len(squeeze(a, rate, INNEN)) for a in roh) / rate
+    return min(HOECHSTENS, max(1.0, ziel * sek / 60 / sum(worte))) if ziel else 1.0
+
+
+def schneller(audio: np.ndarray, rate: int, f: float) -> np.ndarray:
+    """schneller, ohne dass die Stimme höher wird"""
+    if f == 1:
+        return audio
+    with tempfile.TemporaryDirectory() as t:
+        sf.write(f"{t}/a.wav", audio, rate, subtype="PCM_16")
+        subprocess.run(["ffmpeg", "-v", "error", "-i", f"{t}/a.wav", "-af", f"atempo={f:.4f}", "-ar", str(rate), "-c:a", "pcm_s16le", f"{t}/b.wav"], check=True)
+        return sf.read(f"{t}/b.wav", dtype="int16")[0]
+
+
 def als_16bit(audio) -> np.ndarray:
     """Modellausgabe als 16-Bit-Werte. Ab hier wird nur noch geschnitten, so bleibt Wiederverwendetes bitgleich."""
     return np.round(np.clip(np.nan_to_num(np.asarray(audio, dtype=np.float64)), -1, 1) * 32767).astype(np.int16)
@@ -95,7 +142,7 @@ def einstellungen(args: argparse.Namespace, sprache: str) -> dict:
     """alles außer Text und Seed, was den Klang einer Gruppe bestimmt. Pausen gehören nicht dazu, sie entstehen danach."""
     if sprache == "de" and args.engine == "qwen":
         if args.speed or args.voice:
-            sys.exit(f"{'--speed' if args.speed else '--voice'}: Qwen hat dafür keine Wirkung (Q-03). Gewünschtes Tempo gehört als Hinweis in die Sprachregie. {KEINE}")
+            sys.exit(f"{'--speed' if args.speed else '--voice'}: Qwen hat dafür keine Wirkung (Q-03). Für das Tempo gibt es --tempo. {KEINE}")
         fehlt = [str(p) for p in (args.ref, args.ref.with_suffix(".txt")) if not p.exists()]
         if fehlt:
             sys.exit(f"Stimmvorlage fehlt: {', '.join(fehlt)}. {KEINE}")
@@ -180,7 +227,8 @@ def main() -> None:
     ap.add_argument("--voice", default=None, help="nur Piper und Kokoro")
     ap.add_argument("--speed", type=float, default=None, help="nur Piper und Kokoro; Qwen kann das nicht")
     ap.add_argument("--engine", choices=["qwen", "piper"], default="qwen", help="nur Deutsch")
-    ap.add_argument("--ref", type=Path, default=Path("voice-ref/meine-stimme.wav"))
+    ap.add_argument("--ref", type=Path, default=script_check.ROOT / "voice-ref/stimme-f.wav")
+    ap.add_argument("--tempo", type=float, default=None, help=f"nur Qwen, Standard {TEMPO}, 0 = aus")
     ap.add_argument("--seed", type=int, default=2)
     ap.add_argument("--redo", type=int, nargs="*")
     ap.add_argument("--variante", choices=["A", "B", "C"])
@@ -194,6 +242,8 @@ def main() -> None:
     plan, planfehler, _ = sprachplan.lesen(text, lines)
     if fehler or planfehler:
         sys.exit("; ".join([fehler] * bool(fehler) + planfehler) + f". {KEINE}")
+    if args.tempo is not None and (args.engine != "qwen" or sprache != "de" or not (args.tempo == 0 or 120 <= args.tempo <= 260)):
+        sys.exit(f"--tempo: nur mit Qwen, 0 oder 120 bis 260 Wörter je Minute. {KEINE}")
     if args.variante:
         if "voice" in args.out.resolve().parts:
             sys.exit(f"--variante ist nur für den Hörvergleich, Ziel darf kein Ordner voice sein. {KEINE}")
@@ -226,7 +276,11 @@ def main() -> None:
                     sys.exit(f"Gruppe {i + 1} („{x[:50]}“) {m}. Nichts geschrieben, die bisherige Aufnahme bleibt. Anderen --seed versuchen.")
                 roh[i] = (audio, args.seed)
                 print(f"gesprochen: Gruppe {i + 1}, {len(audio) / rate:.2f} s  {x[:70]}", flush=True)
-    ton, zeiten = zusammensetzen([a for a, _ in roh], plan, rate)
+    ziel = (TEMPO if args.tempo is None and not args.variante else args.tempo or 0) if jetzt["modell"] == QWEN else 0
+    worte = [len(x.split()) for x in texte]
+    f = faktor([a for a, _ in roh], worte, rate, ziel)
+    ton, zeiten = zusammensetzen([schneller(a, rate, f) for a, _ in roh], plan, rate)
+    hz = [melodie(a / 32768, rate)["hz"] if w >= 4 else 0 for (a, _), w in zip(roh, worte)]  # ein, zwei Wörter sagen nichts über die Tonlage
 
     # erst vollständig daneben schreiben, dann umbenennen: Ein Abbruch lässt keine halbe Aufnahme zurück
     tmp, neu = args.out / "neu.tmp", args.out / "neu"
@@ -235,17 +289,21 @@ def main() -> None:
     sf.write(tmp / "voice.wav", ton, rate, subtype="PCM_16")
     sf.write(tmp / "roh.wav", np.concatenate([a for a, _ in roh]), rate, subtype="PCM_16")
     gruppen, pos = [], 0
-    for g, laut, (audio, seed), (a, b) in zip(plan, gesprochen, roh, zeiten):
+    for g, laut, (audio, seed), (a, b), h in zip(plan, gesprochen, roh, zeiten, hz):
         gruppen.append({"zeilen": g["zeilen"], "geschrieben": [lines[i] for i in g["zeilen"]], "gesprochen": laut, "innen": g["innen"], "danach": g["danach"],
-                        "seed": seed, "start": a, "ende": b, "roh": [pos, pos + len(audio)]})
+                        "seed": seed, "hz": h, "start": a, "ende": b, "roh": [pos, pos + len(audio)]})
         pos += len(audio)
     (tmp / "takes.json").write_text(json.dumps({
         "fassung": aufnahme.FASSUNG, "dateien": {f: kennung(tmp / f) for f in ("voice.wav", "roh.wav")}, "einstellungen": jetzt,
-        "aussprache": say, "gruppen": gruppen}, indent=1, ensure_ascii=False), encoding="utf-8")
+        "tempo": {"ziel": ziel, "faktor": round(f, 4)}, "aussprache": say, "gruppen": gruppen}, indent=1, ensure_ascii=False), encoding="utf-8")
     shutil.rmtree(neu, ignore_errors=True)
     tmp.rename(neu)
     n = sum(len(l.split()) for l in lines)
     print(f"{len(plan)} Gruppen, {zeiten[-1][1]:.1f} s, {n} Wörter, {n / zeiten[-1][1]:.2f} Wörter/s -> {neu}")
+    if ziel:
+        print(f"Tempo: {f:.2f}-fach" + (f", mehr als {HOECHSTENS} wäre hörbar verzerrt, Ziel {ziel:.0f} Wörter/min nicht erreicht" if f == HOECHSTENS else ""))
+    for i, s in spruenge(hz):
+        print(f"WARN  Gruppe {i + 1} liegt {abs(s)} Halbtöne {'höher' if s > 0 else 'tiefer'} als der Rest, kann wie eine andere Person klingen. Anhören, sonst: --redo {plan[i]['zeilen'][0]} --seed {args.seed + 1}")
     hinweise = sorted({k for g in plan for k in g["hinweise"]})
     if hinweise:
         print(f"nur Hinweis, nicht an die Stimme übergeben: {', '.join(hinweise)}")

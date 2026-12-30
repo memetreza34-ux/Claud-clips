@@ -1,6 +1,6 @@
 # Phase 14c: Neue Sprecherstimme (2026-12-30, REVIEW_REQUIRED, Arman wählt F)
 
-**Entscheidung (Arman, 2026-12-30): Stimme F**, gewählt aus den schnellen Fassungen G, A und F (230 Wörter/min). Vorlage: `voice-ref/stimme-f.wav` mit `.txt`, unbeschleunigt, bitgleich mit Aufnahme F_1. Der Produktionsweg ist noch nicht umgestellt. Klontest: Abschnitt 10, Armans Urteil offen.
+**Entscheidung (Arman, 2026-12-30): Stimme F**, gewählt aus den schnellen Fassungen G, A und F (230 Wörter/min). Vorlage: `voice-ref/stimme-f.wav` mit `.txt`, unbeschleunigt, bitgleich mit Aufnahme F_1. **Eingebaut** nach dem Klontest (Abschnitt 10) auf Armans „Ja, F einbauen“: Abschnitt 11.
 
 Armans Urteil zu 14b: „Alle klingen schwach“. Die alte Stimme und seine eigene Stimme sind verworfen. Gesucht ist eine erfundene deutsche KI-Stimme.
 
@@ -130,6 +130,18 @@ Zum Vergleich, ebenfalls zur Vorlage: andere F-Aufnahmen 0,980 und 0,981, A 0,98
 **Auffällig:** Satz 1 und 3 sind etwa drei Halbtöne höher als die Vorlage, Satz 1 ist weniger lebhaft. Bei getrennt gesprochenen Sätzen kann die Tonhöhe also springen. Vor der Integration prüfen: längere Sprechgruppen statt einzelner Sätze, und eine Grenze für Tonhöhensprünge.
 
 Dateien: `out/klontest/klontest_F.mp3`, `1.wav` bis `3.wav`, `messung.json`. Ausnahme verbraucht.
+
+## 11. Einbau in den Produktionsweg (2026-12-30)
+
+- `tts.py` spricht Deutsch mit `voice-ref/stimme-f.wav`. Die alte Vorlage bleibt liegen
+- Tempo 230 Wörter/min nach dem Sprechen, ein gemeinsamer Faktor, höchstens 1,25. `roh.wav` bleibt unverändert, Tempo ist ohne Modell änderbar
+- Gruppen aus der Sprachregie: Pausen innen höchstens 0,14 s, außer die Tabelle sagt etwas anderes
+- Warnung bei mehr als 4 Halbtönen Abstand zur Mitte der Aufnahme
+- `script_check.py`: warnt, wenn jede Zeile einzeln gesprochen würde. Längenschätzung für Deutsch jetzt 3,3 bis 3,9 Wörter/s, **gerechnet, nicht an einem Clip gemessen**
+
+**Geprüft ohne neue Aufnahme:** `tts.py` und `words.py` mit den drei Klontest-Aufnahmen anstelle des Modells. 57 von 57 Wörtern mit sicherer Zeit, Text fehlerfrei erkannt, Faktor 1,04, keine Tonhöhenwarnung.
+
+**Nicht geprüft:** ein ganzer Text am Stück. Ob F über 50 bis 70 s gleich bleibt, zeigt erst die nächste freigegebene Aufnahme.
 
 ## Quellen
 

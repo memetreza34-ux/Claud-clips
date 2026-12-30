@@ -24,7 +24,9 @@ import soundfile as sf
 
 import script_check
 from script_check import ROOT, voice_lines
+from sprachplan import INNEN
 from sprechtext import pronunciation, sprechfassung
+from tts import TEMPO, faktor, melodie, schneller, squeeze
 
 SKRIPT, PLAN, ZIEL = ROOT / "mikrotest/stimme/SCRIPT.md", ROOT / "mikrotest/stimme/stimmen.json", ROOT / "out/stimmen"
 NAME, ORDNER = "Stimmproben", "out/stimmen"
@@ -58,25 +60,6 @@ def sprechen() -> None:
             if brauchbar(e):
                 break
     speichern(messung)
-
-
-def melodie(x: np.ndarray, r: int) -> dict:
-    """Tonhöhe (Hz, Mitte) und wie stark sie schwankt (Halbtöne). Lebendig ist nicht dasselbe wie gut."""
-    n, h = int(0.05 * r), int(0.01 * r)
-    i = np.arange(0, len(x) - n, h)
-    X = x[i[:, None] + np.arange(n)]
-    X = X - X.mean(1, keepdims=True)
-    e, w = np.sqrt((X ** 2).mean(1)), np.hanning(n)
-    def ak(y): return np.fft.irfft(np.abs(np.fft.rfft(y, 4 * n)) ** 2)[..., :n]
-    a, f = ak(X * w), ak(w)
-    a = a / (a[:, :1] + 1e-12) / (f / f[0] + 1e-3)
-    lo, hi = r // 400, r // 65
-    k = lo + a[:, lo:hi].argmax(1)
-    v = r / k[(a[np.arange(len(i)), k] > 0.7) & (e > np.percentile(e, 95) * 0.1)]
-    if not len(v):
-        return {"hz": 0, "melodie": 0.0}
-    st = 12 * np.log2(v / np.median(v))
-    return {"hz": round(float(np.median(v))), "melodie": round(float(st[np.abs(st) < 11].std()), 2)}
 
 
 def woerter(t: str) -> list[str]:
@@ -142,17 +125,14 @@ def bauen() -> None:
     print(gewaehlt, f"Lautheit {ziel:.1f} LUFS")
 
 
-def tempo(ein: Path, aus: Path, ziel: float = 230, pause: float = 0.14, worte: int = 0) -> float:
-    """kürzt Pausen, dann schneller ohne höhere Stimme, höchstens 1,25-fach. Gibt die Beschleunigung zurück."""
-    from tts import squeeze
-    x, r = sf.read(ein)
-    x = squeeze(x, r, pause)
-    f = min(1.25, max(1.0, ziel / ((worte or len(woerter(passage()))) / (len(x) / r) * 60)))
-    with tempfile.TemporaryDirectory() as t:
-        sf.write(f"{t}/a.wav", x, r, subtype="PCM_16")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{t}/a.wav", "-af", f"atempo={f:.4f}", "-ar", str(r), f"{t}/b.wav"], check=True)
-        laut, spitze = lufs(Path(f"{t}/b.wav"))
-        y, r = sf.read(f"{t}/b.wav")
+def tempo(ein: Path, aus: Path, worte: int = 0) -> float:
+    """Pausen und Tempo wie im normalen Ablauf (tts.py). Gibt die Beschleunigung zurück."""
+    x, r = sf.read(ein, dtype="int16")
+    x = squeeze(x, r, INNEN)
+    f = faktor([x], [worte or len(woerter(passage()))], r, TEMPO)
+    y = schneller(x, r, f) / 32768
+    sf.write(aus, y, r, subtype="PCM_16")
+    laut, spitze = lufs(aus)
     sf.write(aus, y * 10 ** (min(-20.5 - laut, -1.0 - spitze) / 20), r, subtype="PCM_16")
     return round(f, 3)
 

@@ -1,5 +1,12 @@
 # Änderungen im Qualitätsprojekt
 
+## Phase 14c: Stimme F eingebaut (2026-12-30, REVIEW_REQUIRED)
+
+- `tts.py`: Stimme F, Tempo 230 Wörter/min, kurze Pausen, Warnung bei Tonhöhensprung ([STIMME.md](STIMME.md) 5)
+- `script_check.py`: Warnung bei einzeln gesprochenen Zeilen, neue Längenschätzung
+- Nichts neu gesprochen, Sperre aktiv, alte Clips und alte Stimmvorlage unverändert
+- `npm test`: 330 bestanden, 0 fehlgeschlagen, 1 übersprungen
+
 ## Phase 14c: Sechs neue Stimmen (2026-12-30, REVIEW_REQUIRED, Arman wählt F)
 
 - Zwölf Kanäle untersucht, Belege und Vermutungen getrennt: [PHASE_14C_STIMMEN.md](PHASE_14C_STIMMEN.md)

@@ -50,7 +50,7 @@ def main() -> None:
             print(roh.stem, json.dumps(e, ensure_ascii=False), flush=True)
             if not e["textfehler"] and e["lage"]:
                 break
-        P.tempo(roh, ZIEL / f"{nr}.wav", worte=len(P.woerter(satz)))
+        P.tempo(roh, ZIEL / f"{nr}.wav", len(P.woerter(satz)))
         y, r = sf.read(ZIEL / f"{nr}.wav")
         alle += [y, np.zeros(int(0.9 * r))]
     (ZIEL / "messung.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

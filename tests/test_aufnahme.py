@@ -232,11 +232,27 @@ class Weg(unittest.TestCase):
 
     # ---- Hörvergleich, nur vorbereitet
 
+    def test_tempo_aendert_nur_die_fertige_stimme(self):
+        lang = ("Eins zwei drei vier fünf.", "Sechs sieben acht neun zehn."); k = dict(say="")
+        def ton(text, **_): self.gesagt.append(text); t = np.arange(int(1.6 * 24000)) / 24000; return [mock.Mock(audio=(.3 * np.sin(2 * np.pi * 150 * t)).astype("float32"), sample_rate=24000)]
+        self.fertig(*lang, ton=ton, **k); t, roh = self.json("takes.json"), (self.v / "roh.wav").read_bytes(); self.assertEqual(t["tempo"], {"ziel": 230, "faktor": round(230 * 3.2 / 60 / 10, 4)})
+        self.assertAlmostEqual(t["gruppen"][0]["ende"], 1.6 / t["tempo"]["faktor"], delta=.03); self.assertAlmostEqual(t["gruppen"][0]["hz"], 150, delta=3)
+        self.assertEqual(self.fertig(*lang, ton=ton, arg=("--redo", "--tempo", "0"), **k), []); self.assertEqual(self.geladen, 0)  # ohne Modell zurück
+        self.assertEqual((self.v / "roh.wav").read_bytes(), roh); self.assertAlmostEqual(self.json("takes.json")["gruppen"][0]["ende"], 1.6, delta=.01)
+        for x in ("50", "400"): self.halt("--tempo", lambda: self.sprich(*lang, arg=("--tempo", x), **k))
+        self.halt("--tempo", lambda: self.sprich(*lang, arg=("--tempo", "200", "--engine", "piper"), **k))
+
+    def test_tonhoehensprung_und_grenzen(self):
+        self.assertEqual(tts.spruenge([150, 182, 148, 0]), []); self.assertEqual(tts.spruenge([150, 150, 150, 200]), [(3, 5.0)]); self.assertEqual(tts.spruenge([0, 0]), []); self.assertEqual(tts.spruenge([100, 150, 150])[0][0], 0)
+        x = np.full(24000, 9000, "int16"); f = lambda n, z=230: tts.faktor([x], [n], 24000, z)
+        self.assertEqual((f(2), f(9), f(2, 0)), (1.25, 1.0, 1.0)); self.assertIs(tts.schneller(x, 24000, 1.0), x)
+        self.assertEqual(tts.kennung(ROOT / "voice-ref/stimme-f.wav"), "aaba2ea80d278276")  # Armans gewählte Stimme
+
     def test_varianten_fuer_den_hoervergleich(self):
         z = {v: self.p / f"probe/{v}" for v in "ABC"}
         for v in "ABC": self.sprich(regie=REGIE, arg=("--variante", v), ziel=z[v])
         t = {v: A.takes(z[v] / "neu") for v in "ABC"}; g = {v: [(x["zeilen"], x["innen"], x["danach"], x["seed"]) for x in t[v]["gruppen"]] for v in "ABC"}
-        self.assertEqual(g, {"A": [([0], .1, None, 2), ([1], .1, None, 2), ([2], .1, None, 2)], "B": [([0, 1], .1, None, 2), ([2], .1, None, 2)], "C": [([0, 1], None, .5, 2), ([2], None, None, 2)]})
+        self.assertEqual(g, {"A": [([0], .1, None, 2), ([1], .1, None, 2), ([2], .1, None, 2)], "B": [([0, 1], .1, None, 2), ([2], .1, None, 2)], "C": [([0, 1], .14, .5, 2), ([2], .14, None, 2)]})
         self.assertEqual(t["A"]["einstellungen"], t["C"]["einstellungen"])
         self.halt("kein Ordner voice", lambda: self.sprich(regie=REGIE, arg=("--variante", "A"))); self.halt("braucht eine Sprachregie", lambda: self.sprich(arg=("--variante", "B"), ziel=z["B"]))
 

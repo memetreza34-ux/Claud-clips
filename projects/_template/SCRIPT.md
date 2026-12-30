@@ -1,6 +1,6 @@
 # "[Title]" - Skript v1
 
-Format: Short 9:16, Deutsch, 51-70 s, Armans geklonte Stimme (Qwen3-TTS), ein Erzähler.
+Format: Short 9:16, Deutsch, 51-70 s, Stimme F (Qwen3-TTS), ein Erzähler.
 Vorlage: 2
 Wahrheit: [wahr | erklärt | hypothetisch | fiktional]
 Freigabe: offen

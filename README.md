@@ -24,8 +24,8 @@ npm ci
 ```
 
 ### Voice
-The channel voice is Arman's own voice, cloned with Qwen3-TTS (MLX, Apple Silicon) from
-`voice-ref/meine-stimme.wav` and its transcript `voice-ref/meine-stimme.txt`. The venv and the model (about 2 GB) live on
+The channel voice is "Stimme F", an invented AI voice (docs/PHASE_14C_STIMMEN.md), spoken with Qwen3-TTS (MLX, Apple Silicon) from
+`voice-ref/stimme-f.wav` and its transcript `voice-ref/stimme-f.txt`. The venv and the model (about 2 GB) live on
 the Mac in `~/claud-clips-work/` (`CLIPS_HOME`): loaded from the USB T7 the model stalls for minutes.
 `tts.py` sets `HF_HOME` to `$CLIPS_HOME/hf` itself. Setup once:
 

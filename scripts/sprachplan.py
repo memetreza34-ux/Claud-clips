@@ -17,6 +17,7 @@ TECHNISCH = ("Zeilen", "Pause danach", "Pausen innen")  # A: tts.py setzt das um
 SPAETER = ("Tempo",)  # B: ginge nur durch eine spätere Audiobearbeitung, heute gibt es keine
 HINWEIS = ("Stimmung", "Wichtige Wörter", "Dynamik", "Reaktion in der Pause", "Anschluss")  # C: nur für Menschen und Bildplanung
 PAUSEN = {"keine": 0.0, "kurz": 0.15, "mittel": 0.35, "lang": 0.7}  # Startwerte, noch an keiner Aufnahme angehört
+INNEN = 0.14  # Gruppen aus der Sprachregie ohne Angabe: so kurz sind die Pausen in Stimme F, wie Arman sie gewählt hat
 BISHER = 0.10  # so stark kürzt tts.py Pausen in Zeilen ohne Sprachregie
 
 
@@ -55,8 +56,10 @@ def lesen(text: str, zeilen: list[str]) -> tuple[list[dict], list[str], list[str
             fehler.append(f"Zeilen „{f['Zeilen']}“ gibt es nicht, erwartet zum Beispiel „1-2“ (Voice-over hat {n} Zeilen)")
             continue
         name, innen, danach = f"Zeilen {f['Zeilen']}", f.get("Pausen innen", ""), f.get("Pause danach", "")
-        g = {"zeilen": list(range(a - 1, b)), "innen": None, "danach": None, "hinweise": {k: v for k, v in f.items() if v and k not in TECHNISCH}}
-        if innen and innen.lower() != "natürlich":
+        g = {"zeilen": list(range(a - 1, b)), "innen": INNEN, "danach": None, "hinweise": {k: v for k, v in f.items() if v and k not in TECHNISCH}}
+        if innen.lower() == "natürlich":
+            g["innen"] = None
+        elif innen:
             g["innen"] = sekunden(re.sub(r"^höchstens\s+", "", innen, flags=re.I))
             if g["innen"] is None or g["innen"] < 0.04:
                 fehler.append(f"{name}: „Pausen innen: {innen}“ nicht lesbar, erlaubt: natürlich oder „höchstens 0,25 s“ (mindestens 0,04)")

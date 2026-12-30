@@ -1,6 +1,6 @@
 # "[Title]" - Skript v1
 
-Format: long video, 16:9, Deutsch, 6-12 min, Armans geklonte Stimme (Qwen3-TTS), ein Erzähler.
+Format: long video, 16:9, Deutsch, 6-12 min, Stimme F (Qwen3-TTS), ein Erzähler.
 Vorlage: 2
 Wahrheit: [wahr | erklärt | hypothetisch | fiktional]
 Freigabe: offen

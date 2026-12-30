@@ -133,7 +133,7 @@ class Sprachregie(unittest.TestCase):
 
     def test_gruppen_und_pausen(self):
         g, f, w = self.plan(["1-2 | 0,5 s | | schaut hoch | zwei | trocken", "3 | kurz | höchstens 0,25 s | | |", "4 | | natürlich | | |"])
-        self.assertEqual((f, w), ([], [])); self.assertEqual([(x["zeilen"], x["danach"], x["innen"]) for x in g], [([0, 1], .5, None), ([2], .15, .25), ([3], None, None)])
+        self.assertEqual((f, w), ([], [])); self.assertEqual([(x["zeilen"], x["danach"], x["innen"]) for x in g], [([0, 1], .5, .14), ([2], .15, .25), ([3], None, None)])
         self.assertEqual(g[0]["hinweise"], {"Reaktion in der Pause": "schaut hoch", "Wichtige Wörter": "zwei", "Stimmung": "trocken"})
 
     def test_fehlende_doppelte_und_unlesbare_zeilen(self):
