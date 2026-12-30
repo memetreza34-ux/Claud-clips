@@ -58,6 +58,7 @@ Kontrast entsteht durch `schattenhell` unter 1, nicht durch weniger Licht. Weiß
 | `sonne` | [Seite, Höhe] in Grad. 0 = Gegenlicht, 90 = rechts, -90 = links, 180 = hinter der Kamera | -180–180, 3–88 |
 | `staerke`, `schattenhell` | Hauptlicht und Schatten der Welt, 1 = Profil | 0,1–2 und 0,1–3 |
 | `lampen` | Lampen auf Wänden und Dingen, unter 1 dimmt auch Birne und Schirm, 0 = Lampe aus | 0–4 |
+| `kontakt` | Schatten, wo sich etwas berührt (Abschnitt 8), 1 = Profil, 0 = keine | 0–1,5 |
 | `dunst` | `ab`, `bis` in Metern, `max` als Anteil | |
 | `figur` | `hell` 0,3–1,2 · `schattenhell` 0,2–1 · `verlauf` 0–4 · `lampen` 0–2 · `wirft` ja/nein | |
 | `wechsel` | Liste: `ab`, dazu `dauer` oder `bis`, dann `auf` (Stimmung), `look` oder Werte von oben | |
@@ -88,7 +89,25 @@ Regel für neue Materialien: Lichtwerte nur über `satzVon(renderer)` binden, ni
 - Alte Clips mit Blenden behalten den Fehler Q-06, damit ihr Bild gleich bleibt.
 - Fenster folgen der Stimmung nur, wenn der Ort sie anmeldet (`userData.fenster`, `addLamp(… fenster: true)`). Das kann bisher nur `kueche`.
 - Lampen direkt an einem Schirm brennen ihn weiß aus. Lösung für neue Orte: `twoTone(material, 1, false)` und `leuchtet()` wie in `kueche`.
-- Kontaktschatten sind in jedem Profil gleich stark. Lampen werfen keine Schatten: Unter einem Tisch bleibt der Boden hell.
+- Lampen werfen nur Schatten von Figuren (Abschnitt 8), nicht von Möbeln. Unter einem Tisch dunkelt nur der Rand an den Beinen ab.
 - `lampen: 0` schaltet auch das Tageslicht durchs Fenster ab, nicht die Sonne.
 - Während eines Sonnenwechsels springt die gemalte Schattenseite runder Teile in Stufen von 45°.
 - `kueche`, `schwimmbad` und `buehne` geben eine Sonne über 105° an. Gerechnet wird wie bisher mit 105°, jetzt mit Hinweis.
+
+## 8. Kontaktschatten (2026-12-30, REVIEW_REQUIRED, noch nicht im Bild gesehen)
+
+Gilt für jeden Clip mit `look`. Clips ohne Look bleiben unverändert. Ein schon fertiger Clip mit Look sähe bei neuem Rendern anders aus; `"licht": {"kontakt": 0}` schaltet diese Schatten ab.
+
+| Schatten | Was er tut | Code |
+|---|---|---|
+| Kern und Hof | dunkler Kern je Fuß, weicher Hof unter dem Körper. Gehobener Fuß verliert den Kern, in der Luft wird der Hof blasser | `src/lib/kontakt.ts` |
+| Lampe | Figur wirft einen Schatten von der stärksten Lampe weg. Je heller die Sonne, desto schwächer. Fensterlicht zählt nicht als Lampe | `src/lib/kontakt.ts` |
+| Ecken | Möbel, Dinge und Wände dunkeln dort ab, wo sie sich nahe kommen, auch bewegte Dinge | `src/lib/ecken.ts` |
+
+Die Schattenfarbe wird aus dem Licht des Bildes gerechnet. Vorher war sie eine feste Zahl.
+
+**Warum nicht N8AO:** Es rechnet mit der Tiefe des ganzen Bildes, also auch mit unseren Figurenkarten, und kann dunkle Ränder um sie ziehen. Der Tuschepass zeichnet die Welt ohnehin schon ohne Figuren. Die Eckenschatten nutzen genau das. Keine neue Abhängigkeit.
+
+**Geprüft** (`tests/schatten.test.mjs`, 7 Tests): Der Shader läuft in echtem Chrome an einer Probeszene aus Kisten, ausgegeben werden nur Zahlen. Wandecke 17 % dunkler, Fuß der Kiste 43 % dunkler, freie Fläche, Himmel, Figur und die Fläche daneben unverändert, zweimal gerechnet gleich.
+
+**Offen:** Wirkung und Stärke in einem echten Bild. Zusammen mit den gemalten Schatten im Labor (`kontakt()` in `raumbild.ts`) könnte es dort zu dunkel werden. Renderzeit nicht gemessen.

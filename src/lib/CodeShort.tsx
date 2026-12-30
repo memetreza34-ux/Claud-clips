@@ -11,6 +11,8 @@ import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
 import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect, HueSaturationEffect } from "postprocessing";
+import { EckenPass } from "./ecken";
+import { rest } from "./kontakt";
 import { InkPass, noInkFallback, type InkOptions } from "../videos/pigeon/ink";
 import { HazeRays, Grain, type AtmosLook } from "./atmos";
 import { LensBlur } from "../videos/pigeon/lensblur";
@@ -120,6 +122,7 @@ const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet
   }, [kit, set, gl, look, eigen]);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
+    ecken: null as EckenPass | null,
     haze: new HazeRays(),
     grain: new Grain(),
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
@@ -131,8 +134,8 @@ const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet
     sat: new HueSaturationEffect({ saturation: wal ? 0.32 : 0.08 }),
     vig: new VignetteEffect(wal ? { offset: 0.32, darkness: 0.42 } : { offset: 0.34, darkness: 0.36 }),
   }), [camera, scene, h, wal]);
-  if (look) fx.ink.tiefeHalten();
-  useEffect(() => () => fx.ink.dispose(), [fx]);
+  if (look) { fx.ink.tiefeHalten(); fx.ecken ??= new EckenPass(fx.ink, camera as THREE.PerspectiveCamera); }
+  useEffect(() => () => { fx.ink.dispose(); fx.ecken?.dispose(); }, [fx]);
   useEffect(() => {
     let n = 0;
     const step = () => { if (++n < 3) requestAnimationFrame(step); else release(warm); };
@@ -143,6 +146,7 @@ const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet
   const post = useMemo(() => (
     <EffectComposer multisampling={4}>
       <primitive object={fx.ink} dispose={null} />
+      <>{fx.ecken && <primitive object={fx.ecken} dispose={null} />}</>
       <primitive object={fx.haze} dispose={null} />
       <primitive object={fx.lens.pre} dispose={null} />
       <primitive object={fx.lens.main} dispose={null} />
@@ -171,7 +175,7 @@ const Inner: React.FC<{ id: number; f: number; kit: Kit; warm: Warm; set: OwnSet
   const wv = world.whipVel;
   fx.whip.setVel(wv ? wv[0] : 0, wv ? wv[1] : 0);
   { const tag = fx as unknown as { _own?: unknown }; if (tag._own !== world) { tag._own = world; if (world.ink && !wal) fx.ink.set(world.ink); if (world.bloom !== undefined && !wal) fx.bloom.intensity = world.bloom; } }
-  if (Z) nachbearbeiten(fx, gl, Z);
+  if (Z) { nachbearbeiten(fx, gl, Z); fx.ecken?.setze(0.7 * Z.kontakt, rest(Z.licht)); }
   else if (wal) applyGrade(fx.grade, light === "night" ? "night" : "day", false);
   else if (world.grade) { const g = fx.grade as unknown as { _light?: string }; if (g._light !== "own") { fx.grade.set(world.grade); fx.grade.amount = 1; g._light = "own"; } }
   else applyGrade(fx.grade, light, !!world.inside);

@@ -8,7 +8,8 @@
 import * as THREE from "three";
 import { Figurkarte, lagenVon } from "./spiel";
 import type { AtmosLook } from "./atmos";
-import type { LichtPlan } from "./look";
+import type { Lampe } from "./kontakt";
+import type { LichtPlan, Zustand } from "./look";
 import { Batch, quad, boxGeo, V } from "../videos/pigeon/build";
 import { Pen, fxContact } from "../videos/pigeon/toon";
 import { LIGHTS, LOOK, LightPreset, type WorldLook } from "../videos/pigeon/lights";
@@ -416,7 +417,7 @@ export abstract class RoomWorld {
     }
     this.satz = satz; this.lichtplan = plan ?? null;
     if (plan) {
-      this.root.traverse((o) => { if (o.userData.fenster !== undefined) this.fenster.push(o); if (o.userData.leuchtet) this.leuchten.push(o as THREE.Mesh); });
+      this.root.traverse((o) => { if (o.userData.fenster !== undefined) this.fenster.push(o); if (o.userData.leuchtet) this.leuchten.push(o as THREE.Mesh); if (o instanceof THREE.PointLight && o.userData.fenster === undefined) this.lichter.push(o); });
       // tiefer am Himmel, sonst sieht eine Kamera auf Augenhöhe nie eine Wolke
       this.skyRig?.clouds.forEach((m, i) => { m.position.y = 62 + ((i * 5) % 4) * 17; });
       // und doppelt so viele: Zwischen neun Wolken ist die Lücke breiter als ein Hochformatbild
@@ -430,6 +431,10 @@ export abstract class RoomWorld {
   private karten: Figurkarte[] = [];
   private fenster: THREE.Object3D[] = [];
   private leuchten: THREE.Mesh[] = [];
+  private lichter: THREE.PointLight[] = [];
+  /** Licht des laufenden Bildes, nur mit Look. Gesetzt vor stage() */ protected zustand: Zustand | null = null;
+  /** Lampen im Raum, ohne Tageslicht der Fenster */
+  protected lampen(): Lampe[] { const k = this.zustand?.lampen ?? 0; return k <= 0 ? [] : this.lichter.map((l) => { l.updateWorldMatrix(true, false); const e = l.matrixWorld.elements; return { bei: [e[12], e[13], e[14]] as V3, kraft: l.visible ? l.intensity * k : 0, reichweite: l.distance || 99 }; }); }
   private winkelSonne(id: number, azDeg: number, elDeg: number) {
     const c = this.camAt(id, this.PSHOTS[id - 1].a), fw = V(c.look[0] - c.pos[0], 0, c.look[2] - c.pos[2]).normalize(), rt = V(-fw.z, 0, fw.x), az = rad(azDeg), el = rad(elDeg);
     return fw.multiplyScalar(Math.cos(az)).addScaledVector(rt, Math.sin(az)).multiplyScalar(Math.cos(el)).setY(Math.sin(el)).normalize();
@@ -470,6 +475,7 @@ export abstract class RoomWorld {
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
     const sh = this.PSHOTS[id - 1], { TONE, CHAR, KARTE } = this.satz, P = this.lichtplan?.stand(id, f), Z = P?.z;
     const L = Z ? Z.licht : this.lightFor(sh.light), K: Pick<WorldLook, "sky" | "bounce" | "sat"> = Z ? { sky: Z.himmel, bounce: Z.bounce, sat: Z.sat } : lookOf(sh.light);
+    this.zustand = Z ?? null;
     TONE.uLampK.value = Z ? Z.lampen : this.inside ? LAMP_INSIDE : 1;
     for (const o of Z ? this.leuchten : []) { const m = o.material as THREE.MeshBasicMaterial & { emissive?: THREE.Color }; (m.emissive ?? m.color).copy(o.userData.aus).lerp(o.userData.leuchtet, Math.min(1, Z!.lampen)); }
     for (const o of Z ? this.fenster : []) { // Licht, Scheibe oder Nachtbild hinter der Scheibe

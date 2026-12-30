@@ -199,7 +199,8 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ursache:** Karten empfangen Schatten, aber `charShade` 0,76–0,88 dunkelt nur um 12–24 % ab. Lampen (`lamps.ts`) wirken nur auf Zwei-Ton-Materialien. Mit `charLook` (0,52) gibt es einen Hebel, den bisher nur `rattenwal/amt.ts` nutzt.
 - **Auswirkung:** Figuren sehen aus wie aufgeklebt.
 - **Lösung:** `charLook` ins Look-Profil, Raumfarbe und nächste Lampe in die Kartenfarbe einrechnen.
-- **Teilweise (10a):** `figur.schattenhell`, `figur.hell` und Lampen auf Figuren sind planbar. Vorher trafen Lampen Figuren gar nicht. Nach der Sichtprobe: Figuren werfen Schatten in voller Breite (unsichtbare Karte zur Sonne). Offen: Lampen werfen keine Schatten, Stärke des Kontaktschattens, Urteil von Arman.
+- **Teilweise (10a):** `figur.schattenhell`, `figur.hell` und Lampen auf Figuren sind planbar. Vorher trafen Lampen Figuren gar nicht. Nach der Sichtprobe: Figuren werfen Schatten in voller Breite (unsichtbare Karte zur Sonne). Offen: Urteil von Arman.
+- **Umgesetzt (2026-12-30):** Kontakt-, Lampen- und Eckenschatten ([LICHT.md](LICHT.md) 8), im Bild noch nicht geprüft.
 
 ### Q-18 Geräusche hängen an der T7
 - **Ort:** `scripts/mix_audio.py` `SAMPLES`, `kenney()`

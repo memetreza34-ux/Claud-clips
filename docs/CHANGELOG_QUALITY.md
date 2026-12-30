@@ -1,5 +1,11 @@
 # Änderungen im Qualitätsprojekt
 
+## Kontaktschatten (2026-12-30, REVIEW_REQUIRED)
+
+- Neu für Clips mit Look: Kern und Hof unter Figuren, Schatten weg von der stärksten Lampe, Eckenschatten der Welt ([LICHT.md](LICHT.md) 8), Regler `kontakt`, 7 Tests
+- N8AO verworfen, eigener Weg ohne Ränder um Figuren. Keine neue Abhängigkeit
+- Nichts gerendert, Wirkung im Bild offen. Sperre aktiv
+
 ## Natürliche Figurenbewegung (2026-12-30, REVIEW_REQUIRED)
 
 - Neu: `"bewegung": "natuerlich"` im Plan ([FIGUREN.md](FIGUREN.md) 6), `src/lib/schauspiel.ts`, 12 Tests. Keine neue Abhängigkeit, alte Clips unverändert

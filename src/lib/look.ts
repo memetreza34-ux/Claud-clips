@@ -14,7 +14,7 @@ type RGB = [number, number, number];
 /** alles, was Welt, Figuren und Nachbearbeitung für ein Bild brauchen */
 export type Zustand = {
   licht: LightPreset; himmel: { c: string[]; e: number[] }; wolken: "day" | "golden" | "night"; wolkenDeckung: number; scheibe: number;
-  bounce: RGB; sat: number; lampen: number; /** Lampen treffen Figuren */ figurLampen: number; figurHell: number; /** Figuren werfen einen Schlagschatten */ figurWirft: boolean;
+  bounce: RGB; sat: number; lampen: number; /** Lampen treffen Figuren */ figurLampen: number; figurHell: number; /** Figuren werfen einen Schlagschatten */ figurWirft: boolean; /** Kontakt-, Lampen- und Eckenschatten, 0 = keine */ kontakt: number;
   /** Fenster von innen: Farbe draußen, Tageslicht das hereinfällt (1 = wie gebaut), Nachtbild (Mond, helle Fenster gegenüber) */ fenster: { farbe: string; licht: number; nacht: number };
   belichtung: number; saettigung: number; bloom: number; vignette: { offset: number; darkness: number }; grade: GradeParams; pool: PoolLook; dunst: AtmosLook;
 };
@@ -43,7 +43,7 @@ const HIMMEL = { day: LOOK.day.sky, warm: LOOK.day.sky, golden: LOOK.golden.sky,
 const profil = (name: string, zweck: string, stand: string, licht: Record<Stimmung, LightPreset>, lampen: Record<Stimmung, number>, figur: Record<Stimmung, [hell: number, lampen: number]>): LookProfil => ({
   name, zweck, stand, stimmungen: Object.fromEntries((Object.keys(HELL) as Stimmung[]).map((s) => [s, {
     ...bild(), licht: licht[s], himmel: HIMMEL[s], wolken: s === "golden" || s === "night" ? s : "day", wolkenDeckung: 1, scheibe: s === "golden" ? 1 : 0,
-    bounce: [0, 0, 0] as RGB, sat: LOOK.day.sat * 1.1, lampen: lampen[s], figurHell: figur[s][0], figurLampen: figur[s][1], figurWirft: true, fenster: FENSTER[s],
+    bounce: [0, 0, 0] as RGB, sat: LOOK.day.sat * 1.1, lampen: lampen[s], figurHell: figur[s][0], figurLampen: figur[s][1], figurWirft: true, kontakt: 1, fenster: FENSTER[s],
     sonne: [s === "golden" ? 40 : s === "night" ? -35 : licht[s].az, licht[s].el] as [number, number],
   }])) as LookProfil["stimmungen"],
 });
@@ -63,6 +63,7 @@ export type LichtWerte = {
   /** Hauptlicht auf Welt und Dingen, 1 = Profil */ staerke?: number;
   /** Helligkeit der Schatten in der Welt, 1 = Profil, kleiner = mehr Kontrast */ schattenhell?: number;
   /** Lampen auf Wänden und Dingen, 1 = wie am Ort gebaut */ lampen?: number;
+  /** Schatten, wo sich etwas berührt: unter Füßen, in Ecken, weg von Lampen. 1 = Profil, 0 = keine */ kontakt?: number;
   /** Dunst trennt Ebenen: beginnt bei ab, voll bei bis (Meter ab Kamera), max = Anteil. null = keiner */ dunst?: { ab: number; bis: number; max: number } | null;
   figur?: { /** ganze Figur, 1 = Profil */ hell?: number; /** was im Schlagschatten übrig bleibt, 1 = kein Schatten */ schattenhell?: number; /** Verlauf zur Schattenseite, 1 = Profil */ verlauf?: number; /** Lampen auf Figuren, 0 = keine */ lampen?: number;
     /** Figur wirft einen Schlagschatten, sonst ja */ wirft?: boolean };
@@ -75,8 +76,8 @@ type Sonne = { winkel: [number, number]; fest: boolean };
 export type Stand = { z: Zustand; von: Sonne; nach: Sonne; u: number; /** Einstellung, deren erste Kamera die Sonnenwinkel festlegt */ achse: number };
 export type LichtPlan = { look: string; stand: (id: number, f: number) => Stand; protokoll: { id: number; look: string; light: Stimmung; licht?: SzenenLicht; wechsel: [number, number][] }[] };
 
-const GRENZEN: Record<string, [number, number]> = { staerke: [0.1, 2], schattenhell: [0.1, 3], lampen: [0, 4], hell: [0.3, 1.2], "figur.schattenhell": [0.2, 1], verlauf: [0, 4], "figur.lampen": [0, 2] };
-const WERTE = ["sonne", "staerke", "schattenhell", "lampen", "dunst", "figur"], FIGUR = ["hell", "schattenhell", "verlauf", "lampen", "wirft"];
+const GRENZEN: Record<string, [number, number]> = { staerke: [0.1, 2], schattenhell: [0.1, 3], lampen: [0, 4], kontakt: [0, 1.5], hell: [0.3, 1.2], "figur.schattenhell": [0.2, 1], verlauf: [0, 4], "figur.lampen": [0, 2] };
+const WERTE = ["sonne", "staerke", "schattenhell", "lampen", "kontakt", "dunst", "figur"], FIGUR = ["hell", "schattenhell", "verlauf", "lampen", "wirft"];
 const zahl = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
 const gleich = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -85,7 +86,7 @@ const pruefe = (wo: string, o: LichtWerte, extra: string[], f0: (t: string) => v
   const feld = (w: string, x: object, da: string[]) => Object.keys(x).filter((k) => !da.includes(k)).forEach((k) => f0(`${w}: Feld „${k}“ gibt es nicht (da: ${da.join(", ")})`));
   const wert = (w: string, k: string, v: unknown, g = GRENZEN[k]) => { if (v !== undefined && (!zahl(v) || v < g[0] || v > g[1])) f0(`${w}: ${k.split(".").pop()} muss eine Zahl von ${g[0]} bis ${g[1]} sein, ist ${v}`); };
   feld(wo, o, [...WERTE, ...extra]);
-  for (const k of ["staerke", "schattenhell", "lampen"] as const) wert(wo, k, o[k]);
+  for (const k of ["staerke", "schattenhell", "lampen", "kontakt"] as const) wert(wo, k, o[k]);
   if (o.sonne !== undefined && !(Array.isArray(o.sonne) && o.sonne.length === 2 && o.sonne.every(zahl) && Math.abs(o.sonne[0]) <= 180 && o.sonne[1] >= 3 && o.sonne[1] <= 88)) f0(`${wo}: sonne ist [Seite -180 bis 180, Höhe 3 bis 88], ist ${JSON.stringify(o.sonne)}`);
   if (o.dunst) { const d = o.dunst; feld(`${wo}, dunst`, d, ["ab", "bis", "max"]); if (![d.ab, d.bis, d.max].every(zahl) || d.ab < 0 || d.bis <= d.ab || d.max < 0 || d.max > 1) f0(`${wo}: dunst braucht 0 <= ab < bis (Meter) und max von 0 bis 1`); }
   if (o.figur !== undefined) {
@@ -102,7 +103,7 @@ export const loese = (w: Wahl): { z: Zustand; sonne: Sonne } => {
   const { sonne, ...z } = kopie(PROFILE[w.look].stimmungen[w.light]), L = z.licht, F = w.figur ?? {}, mal = (v: RGB, k: number) => v.map((x) => x * k) as RGB;
   const st = w.staerke ?? 1, sh = w.schattenhell ?? 1;
   L.lit = mal(L.lit, st); L.sunI *= st; L.shade = mal(L.shade, sh); L.lift = mal(L.lift, sh);
-  z.lampen *= w.lampen ?? 1; z.figurLampen = F.lampen ?? z.figurLampen; z.figurHell *= F.hell ?? 1;
+  z.lampen *= w.lampen ?? 1; z.kontakt *= w.kontakt ?? 1; z.figurLampen = F.lampen ?? z.figurLampen; z.figurHell *= F.hell ?? 1;
   L.charShade = F.schattenhell ?? L.charShade; L.charGrad *= F.verlauf ?? 1; L.bodyGrad *= F.verlauf ?? 1; z.figurWirft = F.wirft ?? z.figurWirft;
   // Dunst in der Farbe des Horizonts, damit ferne Flächen im Himmel verschwinden und nicht in einem fremden Grau
   const h = new THREE.Color(z.himmel.c[0]); z.dunst = { haze: [h.r, h.g, h.b], near: w.dunst?.ab ?? 1, far: w.dunst?.bis ?? 2, max: w.dunst?.max ?? 0 };

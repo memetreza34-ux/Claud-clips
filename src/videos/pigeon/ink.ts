@@ -321,6 +321,9 @@ export class InkPass extends Pass {
     this.maskMat.uniforms.pxScale.value = height / 1920; // widths are specified at 1080x1920
   }
 
+  /** Tiefe und Flächenrichtung der Welt ohne Figuren, für src/lib/ecken.ts. Gültig nach render() */
+  get welt() { return { tiefe: this.rt.depthTexture!, richtung: this.rt.texture }; }
+
   private tiefe: THREE.WebGLRenderTarget | null = null;
   /** Tiefenkarte des Bildes bis zum Ende der Nachbearbeitung behalten (Clips mit Look). Sonst löscht sie jeder Effekt, der in denselben Puffer
    *  zurückschreibt. In CodeShort traf das die Hauptunschärfe: Sie sah überall „unendlich weit“ und zeichnete auch die scharfe Figur weich (Q-39). */

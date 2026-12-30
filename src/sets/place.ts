@@ -12,6 +12,7 @@ import { gelenke, type Anzug } from "../lib/figur";
 import { RequisitPlan, baueRequisit, besitzer, bewege } from "./requisiten";
 import { type Buehne as Spielort, achse, auftritt, fertig, koerperVon, standort } from "./auftritt";
 import type { Schritt } from "../lib/kamera";
+import { figurSchatten } from "../lib/kontakt";
 import type { SzenenLicht } from "../lib/look";
 import {
   RoomWorld, ShotCam, ShotRow, Stage, V3, LEAD, LiveCanvas, blinkAt, contact, personAt, q, clamp01,
@@ -208,7 +209,8 @@ export class PlaceWorld extends RoomWorld {
         const zu = this.kamera.clone().sub(new THREE.Vector3(...pos)).setY(0).normalize(), vorn = K.fuesse.map((x) => ({ x, d: (x.bei[0] - pos[0]) * zu.x + (x.bei[2] - pos[2]) * zu.z })).sort((l, r) => r.d - l.d)[0];
         (out.figuren ??= []).push({ name: `${this.def.key}-${c.who}-${ci}`, anzug: outfit, pos, scale, haltung: h, seed: 11 + ci * 7, licht: L, anker: griff, ...(vorn.d > 0 && { vorn: vorn.x.bei }) });
         const A = achse(this, this.quelle(id));
-        for (const x of K.fuesse) { const z = 14 * SU * scale * x.zeh; contact(out, x.bei[0] + A.r[0] * z, x.bei[1] + 0.003, x.bei[2] + A.r[2] * z, 0.24 * scale * (1 - 0.6 * clamp01(x.hoch / 0.1))); }
+        if (this.zustand) figurSchatten(out, K.fuesse.map((x) => { const z = 14 * SU * scale * x.zeh; return { bei: [x.bei[0] + A.r[0] * z, x.bei[1], x.bei[2] + A.r[2] * z] as V3, hoch: x.hoch }; }), scale, this.zustand.licht, this.zustand.kontakt, this.lampen());
+        else for (const x of K.fuesse) { const z = 14 * SU * scale * x.zeh; contact(out, x.bei[0] + A.r[0] * z, x.bei[1] + 0.003, x.bei[2] + A.r[2] * z, 0.24 * scale * (1 - 0.6 * clamp01(x.hoch / 0.1))); }
         return;
       }
       out.places.push(personAt(`${this.def.key}-${c.who}-${ci}`, outfit, s.x, s.z, {
@@ -216,7 +218,8 @@ export class PlaceWorld extends RoomWorld {
         look: s.look, facing: s.facing, blink: blinkAt(f, 11 + ci * 7, s.swaps), light: L, seed: 11 + ci * 7,
         headTilt: Math.round(Math.sin(f * 0.11 + ci) * 2), hold: s.walking ? undefined : s.hold,
       }, undefined, (s.y ?? y) + this.floorAt(s.x, s.z), false, scale));
-      contact(out, s.x, (s.y ?? y) + this.floorAt(s.x, s.z) + 0.003, s.z, 0.5 * scale);
+      if (this.zustand) figurSchatten(out, [-0.1, 0.1].map((d) => ({ bei: [s.x + d * scale, (s.y ?? y) + this.floorAt(s.x, s.z), s.z] as V3, hoch: 0 })), scale, this.zustand.licht, this.zustand.kontakt, this.lampen());
+      else contact(out, s.x, (s.y ?? y) + this.floorAt(s.x, s.z) + 0.003, s.z, 0.5 * scale);
     });
     for (const [r, g] of this.dinge) g.visible = false;
     for (const r of plan.requisiten ?? []) if (r.bahn || r.straenge || r.tu) bewege(this.ding(id, r), r, f);
