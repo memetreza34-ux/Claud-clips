@@ -25,7 +25,7 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 17 | Rendergeschwindigkeit und Creditverbrauch | REVIEW_REQUIRED, Renderweg gebaut ([RENDERN.md](RENDERN.md)); Zeit je Bild zeigt der erste echte Lauf | Q-16, Q-45 |
 | 18 | Automatische Qualitätskontrolle | 18a VERIFIED (ChatGPT, Commit `860850a`), 18b REVIEW_REQUIRED (strenge QA im Renderweg, [RENDERN.md](RENDERN.md)); Bildwirkung bleibt Menschensache | Q-14, Q-15, Q-20, Q-22, Q-31 |
 | 19 | Integration des Gesamtsystems | OPEN | Q-21 |
-| 20 | Erstes vollständiges Testvideo | OPEN | |
+| 20 | Erstes vollständiges Testvideo | IN_PROGRESS | Lake Peigneur, Entwurf in halber Größe, wartet auf Armans Urteil |
 | 21 | Videoanalyse und Nachbesserung | OPEN | |
 
 ## Reihenfolge (von ChatGPT angenommen, 2026-12-22)

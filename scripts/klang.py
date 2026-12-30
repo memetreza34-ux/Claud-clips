@@ -114,7 +114,7 @@ def gurgeln(dauer, r, tief=1.0):
     """Abfluss: große Blasen, die im Rohr dröhnen, dazu Sog"""
     n = int(dauer * SR); t = np.arange(n) / SR
     schub = np.clip(0.55 + 0.6 * np.sin(2 * np.pi * (2.3 * t + 0.25 * np.sin(1.9 * t))) + 0.3 * dsp.smooth_noise(n, r, 5), 0.05, 1.3)
-    b = G.bubbles(dauer, r, 46, 110 / tief, 620 / tief, (0.02, 0.07), schub, rise=(1, 5))
+    b = G.bubbles(dauer, r, 46, 110 / tief, 620 / tief, (0.02, 0.07), schub, rise=(1, 5))[:n]; b = np.pad(b, (0, n - len(b)))  # rundet intern anders
     return dsp.fades(norm(dsp.resbank(b, [(150 / tief, 6, 1.0), (310 / tief, 7, 0.6), (540 / tief, 8, 0.35)])) + 0.7 * norm(b) + 0.35 * norm(rauschen(dauer, r, 120, 900) * schub), 0.05, 0.2)
 
 

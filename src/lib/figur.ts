@@ -114,7 +114,7 @@ export const gelenke = (h: Haltung, seed = 1) => {
 // ---------------- Zeichnen ----------------
 /** welche Lage gezeichnet wird: alles, oder nur ein Arm (bis zur Handfläche) oder nur die Finger davor */
 export type Lage = "alles" | "koerper" | "arm_links" | "arm_rechts" | "finger_links" | "finger_rechts";
-export type Anzug = Outfit & { /** Morgenmantel: Farbe und Aufschlag */ mantel?: string; aufschlag?: string; /** Jackett aus `jacket` über einem Hemd in dieser Farbe, dazu feste Schuhe */ hemd?: string; /** Einstecktuch */ tuch?: string; /** Haarform, sonst vom Bett zerzaust */ frisur?: "glatt" | "glatze" };
+export type Anzug = Outfit & { /** Morgenmantel: Farbe und Aufschlag */ mantel?: string; aufschlag?: string; /** Jackett aus `jacket` über einem Hemd in dieser Farbe, dazu feste Schuhe */ hemd?: string; /** Einstecktuch */ tuch?: string; /** Haarform, sonst vom Bett zerzaust */ frisur?: "glatt" | "glatze"; /** Schutzhelm in dieser Farbe */ helm?: string; /** Lampe am Helm */ helmlampe?: boolean; /** Latzhose in der Farbe von `pants`, dazu feste Schuhe statt Schlafanzug */ latz?: boolean };
 const MUND = "#5a1e28", ZUNGE = "#e2707a", SCHATTEN: [number, number, number] = [0.66, 0.62, 0.74], HAUT: [number, number, number] = [0.93, 0.8, 0.82];
 
 const kreis = (c: P2, r: number): P2[] => Array.from({ length: 28 }, (_, i) => weg(c, (i / 28) * 2 * Math.PI, r));
@@ -165,8 +165,8 @@ const arm = (p: Pen, o: Anzug, j: ReturnType<typeof gelenke>["links"], z: Hand, 
 const bein = (p: Pen, o: Anzug, j: ReturnType<typeof gelenke>["beine"][number], f: Fuss, fern: boolean) => {
   const hose = fern ? mul(o.pants, [0.72, 0.7, 0.8]) : o.pants, l = gebogen(j.a, j.k, j.f, 0.4), schuh = fern ? mul(o.boots, [0.72, 0.7, 0.8]) : o.boots, w = (f.ferse ?? 0) * G * f.zeh;
   p.poly(schlauch(l, 11.5 * U, 11 * U), hose, 2.9 * U);
-  if (o.buttons) for (const q of [-0.22, 0.22]) p.stroke(l.map((x, i) => { const a = l[Math.max(0, i - 1)], b = l[Math.min(l.length - 1, i + 1)], d = abstand(a, b) || 1; return [x[0] - ((b[1] - a[1]) / d) * q * 11 * U, x[1] + ((b[0] - a[0]) / d) * q * 11 * U] as P2; }), 1.5 * U, mix(hose, o.buttons, 0.75));
-  if (o.hemd) { // fester Schuh: Hosensaum, Kappe, Sohle mit Absatz
+  if (o.buttons && !o.latz) for (const q of [-0.22, 0.22]) p.stroke(l.map((x, i) => { const a = l[Math.max(0, i - 1)], b = l[Math.min(l.length - 1, i + 1)], d = abstand(a, b) || 1; return [x[0] - ((b[1] - a[1]) / d) * q * 11 * U, x[1] + ((b[0] - a[0]) / d) * q * 11 * U] as P2; }), 1.5 * U, mix(hose, o.buttons, 0.75));
+  if (o.hemd || o.latz) { // fester Schuh: Hosensaum, Kappe, Sohle mit Absatz
     const S = (x: number, y: number): P2 => { const X = x * f.zeh * U, Y = y * U; return [j.f[0] + X * Math.cos(w) - Y * Math.sin(w), j.f[1] + X * Math.sin(w) + Y * Math.cos(w)]; };
     p.poly([S(-7, -4), S(5, -4), S(10, -2.4), S(19, 0), S(22.5, 4.4), S(-7.5, 4.4)], schuh, 2.8 * U); p.poly([S(-7.6, 4), S(-7.6, 6.6), S(22.4, 6.6), S(22.8, 4)], mix(schuh, INK, 0.5), 2 * U);
     p.poly(schlauch([mitte(j.f, j.k, 0.16), mitte(j.f, j.k, 0.03)], 13 * U, 13.6 * U), hose, 2.6 * U); return;
@@ -228,6 +228,12 @@ const rumpf = (p: Pen, o: Anzug, h: Haltung, j: ReturnType<typeof gelenke>, lich
     tuch(p, K, stoff, licht, j.ruecken(0.55)); p.stroke(K.slice(0, -1).concat([K[K.length - 1]]), ow * 0.8);
     p.stroke([[xo, (R[1] + L[1]) / 2 - 3 * U], mitte([xo, R[1]], [xs, yu], 0.55), [xs + 1.5 * U, yu - 13 * U]], 1.8 * U, dunkel); for (const t of [0.1, 0.45]) { const c = mitte([xo, (R[1] + L[1]) / 2], [xs, yu - 13 * U], t); p.dot(c[0] + 5 * U, c[1], 2.1 * U, dunkel); }
     for (const s of [-1, 1]) { const x = xu + (s0 * 0.35 + s * 0.6) * b1, y = yu - 19 * U; if (Math.abs(x - xs) > 13 * U) p.poly([[x - 7.5 * U, y], [x + 7.5 * U, y], [x + 7 * U, y + 5 * U], [x - 7 * U, y + 5 * U]], mix(stoff, INK, 0.16), 1.4 * U); }
+  }
+  if (o.latz) { // Hose bis zur Taille, Latz, Träger, Tasche
+    const hell = mix(o.pants, "#ffffff", 0.16), kn = o.buttons ?? "#ffd987", q = (s: number) => grenze(s * 0.56 + s0 * 0.42, -0.97, 0.97), U1: P2[] = []; for (let i = 0; i <= 10; i++) U1.push(T(-0.985 + 1.97 * (i / 10), 0.33 - 0.03 * Math.cos(i / 10 * Math.PI * 2)));
+    const unten: P2[] = []; for (let i = 0; i <= 10; i++) unten.push(T(0.985 - 1.97 * (i / 10), 0.02)); tuch(p, [...U1, ...unten], o.pants, licht, j.ruecken(0.55)); p.stroke(U1, 2.6 * U);
+    for (const s of [-1, 1]) p.stroke([T(q(s * 0.8), 0.64), T(q(s * 1.02), 0.82), T(grenze(s * 0.6 + s0 * 0.25, -0.95, 0.95), 0.965)], 7.4 * U + 4 * U); for (const s of [-1, 1]) p.stroke([T(q(s * 0.8), 0.64), T(q(s * 1.02), 0.82), T(grenze(s * 0.6 + s0 * 0.25, -0.95, 0.95), 0.965)], 7.4 * U, o.pants);
+    p.poly([T(q(-1.05), 0.31), T(q(-0.98), 0.66), T(q(0.98), 0.66), T(q(1.05), 0.31)], o.pants, 2.6 * U); p.poly([T(q(-0.5), 0.4), T(q(-0.5), 0.55), T(q(0.5), 0.55), T(q(0.5), 0.4)], hell, 1.8 * U); for (const s of [-1, 1]) { const c = T(q(s * 0.8), 0.635); p.dot(c[0], c[1], 3.4 * U, INK); p.dot(c[0], c[1], 2.2 * U, kn); }
   }
   if (o.mantel) { // Gürtel mit Schleife
     const g: P2[] = []; for (let i = 0; i <= 10; i++) { const s = -0.99 + 1.98 * (i / 10); g.push(T(s, 0.235 - 0.025 * Math.cos(s * 1.5))); }
@@ -291,6 +297,14 @@ const kopf = (p: Pen, o: Anzug, h: Haltung, j: ReturnType<typeof gelenke>, licht
     p.poly(O, MUND, 0); p.clip(O, () => p.ell(mx, my + 2 * U + mo.offen * 11 * U, b * 0.7, mo.offen * 5.5 * U, ZUNGE, 0)); p.poly(O, null, 2.8 * U);
   } else { p.stroke(L1, 3.3 * U); if (mo.bogen > 0.5) for (const t of [-1, 1]) { const [x, y] = lip(t); p.stroke([[x - 1.2 * U * t, y - 2.6 * U], [x + 1.8 * U * t, y + 1.4 * U]], 1.9 * U, falte); } }
   if (o.moustache) { const q = Math.max(0.55, Math.cos(dreh * G)), B: P2[] = [[0, -5], [7, -6], [14, -2], [18, 3], [12, 3.4], [5, 1.4], [0, 0.4], [-5, 1.4], [-12, 3.4], [-18, 3], [-14, -2], [-7, -6]].map(([x, y]) => [mx + x * U * q, my + (y - 6.5 - 2.5 * mo.offen - (mo.bogen - 0.1) * 5.5 * (x / 18) ** 2) * U] as P2); p.poly(B, o.moustache, 2.4 * U); }
+  if (o.helm) { // Schale über dem Haar, Krempe läuft um die Stirn, Rippe und Lampe wandern mit der Drehung
+    const he = o.helm, hd = mul(he, [0.72, 0.68, 0.8]), rand = (y: number, r: number) => { const q: P2[] = []; for (let i = 0; i <= 28; i++) q.push(auf(von + ((bis - von) * i) / 28, y, r)); return q; };
+    const R = rand(-0.5, 1.1), a0 = Math.atan2((R[28][1] - cy) / H.b, (R[28][0] - cx) / A), a1 = -Math.PI - Math.atan2((R[0][1] - cy) / H.b, -(R[0][0] - cx) / A), schale: P2[] = []; for (let i = 0; i <= 40; i++) { const w = a0 + ((a1 - a0) * i) / 40; schale.push([cx + Math.cos(w) * A * 1.13, cy + Math.sin(w) * H.b * 1.19]); }
+    p.shadedFill([...R, ...schale], he, hd, lichtK, H.a, 0.45, 0.85, 1.35); p.poly([...R, ...schale], null, ow * 0.8);
+    if (tief(0) > 0.1) { const g: P2[] = []; for (let i = 0; i <= 10; i++) { const y = -0.56 - 0.42 * (i / 10); g.push([auf(0, y, 1.1)[0] - Math.sin(dreh * G) * 6 * U * (i / 10), cy + (auf(0, y, 1.12)[1] - cy) * (1 + 0.14 * (i / 10))]); } p.stroke(g, 7 * U, hd); p.stroke(g, 4 * U, mix(he, "#ffffff", 0.3)); }
+    const u = rand(-0.44, 1.16), k = rand(-0.56, 1.15); p.poly([...u, ...k.reverse()], he, 2.6 * U);
+    if (o.helmlampe && tief(0) > 0.1) { const [lx, ly] = auf(0, -0.7, 1.12); p.ell(lx, ly, 8.4 * U, 8.4 * U, "#4a4f66", 2.6 * U); p.ell(lx, ly, 5.4 * U, 5.4 * U, "#fff3b8", 1.4 * U); }
+  }
   p.rot = null;
 };
 

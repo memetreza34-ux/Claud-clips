@@ -81,7 +81,7 @@ Vor jedem Render: `node scripts/bewegungsbogen.mjs <shots.json> out/bogen.svg` a
 
 ## 5. Grenzen
 
-- Drei Figuren (`hausherr`, `moderator`, `gewinner`). Die beiden im Anzug (`hemd`, `tie`, `tuch`, `frisur`) sind im Pokal-Test gerendert, von Arman noch nicht angenommen. Hut und Brille fehlen.
+- Drei Figuren (`hausherr`, `moderator`, `gewinner`). Die beiden im Anzug (`hemd`, `tie`, `tuch`, `frisur`) sind im Pokal-Test gerendert, von Arman noch nicht angenommen. Hut und Brille fehlen. Für Lake Peigneur dazu: Schutzhelm (`helm`), Helmlampe (`helmlampe`), Latzhose mit festen Schuhen (`latz`), an Standbildern gesehen.
 - Bewegung ist an einem Test gesehen (`mikrotest/`), nicht an einer Folge.
 - Gehen passt quer und schräg zur Kamera, nicht direkt auf sie zu.
 - Reicht ein Arm nicht bis zum Ding, wird er gestreckt gezeichnet. `gelenke().zug` über 1 zeigt es, gemeldet wird es noch nicht.

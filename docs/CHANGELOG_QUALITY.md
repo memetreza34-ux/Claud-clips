@@ -1,5 +1,14 @@
 # Änderungen im Qualitätsprojekt
 
+## Lake Peigneur, Entwurf v1 (2026-12-30, REVIEW_REQUIRED)
+
+- Freigabe von Arman nur für diesen Clip, Entwurf in halber Größe. Volle Größe erst nach seiner Abnahme
+- Drei neue Orte (`bohrsee`, `salzbergwerk`, `schnitt`), gemeinsame Bauteile (`bauteile.ts`), Helm und Latzhose für Figuren, zwei Requisiten, 29 Einstellungen, 65,4 s, 5 neue Tests
+- Behoben: flache Platten ohne Vorderseite (`platte()` statt eigener Extrusion), Klangbett „Abfluss“ brach bei manchen Längen ab
+- Erster Lauf fertig gerendert, von der Prüfung wegen zweier stehender Stellen gestoppt. Nachgebessert: Kamera, Hand am Schalter, Flimmern an Seegrund und Boot, Gischt
+- Zweiter Lauf: alle technischen Prüfungen bestanden, an Einzelbildern durchgesehen. Nicht am laufenden Film mit Ton beurteilt, das macht Arman
+- Renderzeit in halber Größe: rund 29 Minuten für 1962 Bilder, etwa 0,9 s je Bild
+
 ## Render- und Qualitätsprüfungen (2026-12-30, REVIEW_REQUIRED)
 
 - Neuer Renderweg für Clips mit Regieplan ([RENDERN.md](RENDERN.md)): Produktionssperre auch vor dem Render, Vorprüfung, geprüfte Teilstücke, Weitermachen nach Abbruch, Ton am Stück, strenge QA vor dem richtigen Namen. 7 Tests

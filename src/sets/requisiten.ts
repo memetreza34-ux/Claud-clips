@@ -75,6 +75,15 @@ export const REQUISITEN = {
     for (const [y, r] of [[0.452, 0.1295], [0.176, 0.027]]) dazu(g, new THREE.TorusGeometry(r, 0.006, 8, 40).rotateX(Math.PI / 2).translate(0, y, 0), tief, 0);
     dazu(g, new THREE.CylinderGeometry(0.043, 0.043, 0.012, 32).rotateX(Math.PI / 2 + 0.13).translate(0, 0.35, 0.119), tief, 0.004); dazu(g, new THREE.CircleGeometry(0.037, 32).rotateX(0.13).translate(0, 0.349, 0.1265), lam("rqMedaille", () => ({ map: medaille() })), 0);
   } },
+  bohrplan: { note: "Bohrplan als großes Blatt, Zeichnung zur Kamera: See, Turm, darunter nichts eingetragen", punkte: { griff_l: [-0.33, 0.2, 0], griff_r: [0.33, 0.2, 0], mitte: [0, 0.24, 0], rand: [0, 0.48, 0] }, bau: (g) => {
+    dazu(g, new THREE.BoxGeometry(0.68, 0.48, 0.008).translate(0, 0.24, 0), stoff("Papier", "#fff6df"));
+    dazu(g, new THREE.PlaneGeometry(0.66, 0.46).translate(0, 0.24, 0.0055), lam("rqBohrplan", () => ({ map: ctex("rqBohrplan", 1024, 714, (c) => { c.fillStyle = "#fff6df"; c.fillRect(0, 0, 1024, 714); c.lineWidth = 16; c.strokeStyle = "#241726"; c.lineJoin = "round"; c.fillStyle = "#4fb8cf"; c.fillRect(70, 250, 884, 90); c.fillStyle = "#c98a4a"; c.fillRect(70, 340, 884, 304); c.strokeRect(70, 250, 884, 394); c.beginPath(); c.moveTo(70, 340); c.lineTo(954, 340); c.stroke(); c.strokeStyle = "#d8402c"; c.lineWidth = 18; c.beginPath(); c.moveTo(440, 250); c.lineTo(512, 50); c.lineTo(584, 250); c.moveTo(462, 190); c.lineTo(562, 190); c.stroke(); c.setLineDash([34, 24]); c.beginPath(); c.moveTo(512, 250); c.lineTo(512, 600); c.stroke(); c.fillStyle = "#241726"; c.font = '900 84px "Arial Rounded MT Bold", Arial, sans-serif'; c.textAlign = "center"; c.fillText("SEE", 230, 324); }) })), 0);
+  } },
+  mappe: { note: "aufgeklappte Aktenmappe, innen leer, offene Seite zur Kamera", punkte: { griff_l: [-0.3, 0.17, 0], griff_r: [0.3, 0.17, 0], mitte: [0, 0.2, 0], rand: [0, 0.4, 0] }, bau: (g) => {
+    for (const s of [-1, 1]) dazu(g, new THREE.BoxGeometry(0.3, 0.4, 0.012).translate(s * 0.151, 0.2, 0).rotateY(-s * 0.2), stoff("Mappe", "#d99a3c"));
+    for (const s of [-1, 1]) dazu(g, new THREE.PlaneGeometry(0.255, 0.35).translate(s * 0.151, 0.2, 0.0075).rotateY(-s * 0.2), stoff("MappeI", "#f3d79a"), 0);
+    dazu(g, new THREE.BoxGeometry(0.09, 0.03, 0.02).translate(0.151, 0.37, 0.012).rotateY(-0.2), stoff("Klemme", "#7d88a3"), 0.006); dazu(g, new THREE.BoxGeometry(0.12, 0.05, 0.01).translate(-0.2, 0.415, 0), stoff("Mappe", "#d99a3c"));
+  } },
   fluessig: { note: "fließende Flüssigkeit auf einer unsichtbaren Fläche, braucht straenge (nur aus Code)", punkte: { mitte: [0, 0, 0] }, bau: (g, r) => { g.add(new Fluessigkeit(...(r?.flaeche ?? [1, 1]), { liegt: r?.liegt })); } },
   henkel: { note: "nur der Henkel, Ursprung am Griff, offene Seite nach links", punkte: { mitte: [-0.03, 0, 0] }, bau: (g) => {
     dazu(g, bogen(-GRIFF[0], -GRIFF[1]), stoff("Tasse", TASSE)); for (const s of [-1, 1]) dazu(g, tropfen(0.0135).scale(0.75, 1, 1).translate(0.079 - GRIFF[0] + 1.2 * 0.048 * Math.cos(Math.PI * 0.58), s * 0.048 * Math.sin(Math.PI * 0.58), 0), stoff("Ton", TON), 0.004);

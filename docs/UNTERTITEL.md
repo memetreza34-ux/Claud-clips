@@ -1,6 +1,6 @@
 # Untertitel und Schrift
 
-Stand 2026-12-30, REVIEW_REQUIRED. Gerechnet und in Chrome vermessen, **noch nicht im Bild gesehen**.
+Stand 2026-12-30, REVIEW_REQUIRED. Gerechnet und in Chrome vermessen, im Entwurf von Lake Peigneur gesehen: lesbar, nichts abgeschnitten.
 Gilt für Clips mit Regieplan. Alte Clips behalten `Captions.tsx` und ihr Aussehen.
 Code: `src/lib/untertitel.ts` (Aufteilung, Größe), `src/lib/Schrift.tsx` (Anzeige).
 

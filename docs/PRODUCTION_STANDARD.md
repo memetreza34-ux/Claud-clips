@@ -59,6 +59,10 @@ Einmalige Ausnahme für die Hörprobe Ton, Armans Freigabe vom 2026-12-30 („Ja
 
 Hörprobe Ton verbraucht: Arman, 2026-12-30 (`out/klang/peigneur_hoerprobe`, 65,4 s)
 
+Freigabe für einen ganzen Clip, Armans Ansage vom 2026-12-30 („Ja, Peigneur bauen“): Orte, Regieplan, Ton, Standbilder zur Kontrolle und ein Entwurf in halber Größe. Die volle Größe erst, wenn Arman den Entwurf abgenommen hat. Keine neue Sprache, keine Veröffentlichung.
+
+Renderfreigabe: peigneur, Arman, 2026-12-30
+
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
 ## 1. Rangfolge der Dokumente

@@ -42,4 +42,4 @@ Geplantes Schwarz oder Standbild: `"planned": [[a, b]]` in `projects/<name>/shot
 - Paket nur mit einem Clip: 93 MB.
 - `tests/test_renderweg.py`: guter Film, Weitermachen, kaputtes Teil, alte Mischung, zu leiser Ton, verschobener Ton, Sperre.
 
-**Offen:** Renderzeit je Bild mit den neuen Schatten. Der erste echte Lauf zeigt sie nach jedem Teil an.
+**Erster echter Lauf** (Lake Peigneur, halbe Größe, 2026-12-30): 1962 Bilder in 29,2 Minuten, etwa 0,9 s je Bild. **Offen:** Zeit in voller Größe.

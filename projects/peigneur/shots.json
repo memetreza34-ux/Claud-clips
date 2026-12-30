@@ -1,0 +1,2998 @@
+{
+ "fassung": 2,
+ "look": "wal",
+ "bewegung": "natuerlich",
+ "ende": {
+  "zeile": 23,
+  "ende": true,
+  "plus": 50
+ },
+ "schreibweise": {
+  "neunzehnhundertachtzig": "1980"
+ },
+ "klang": {
+  "tempo": 100,
+  "grund": "D",
+  "moll": true,
+  "musik": -12,
+  "schluss": "offen",
+  "stille": [
+   {
+    "vor": "turm",
+    "dauer": 0.35
+   },
+   {
+    "vor": "taucht",
+    "dauer": 0.5
+   }
+  ]
+ },
+ "people": {
+  "bohrer": {
+   "skin": "#fbdcc2",
+   "boots": "#3a2c3e",
+   "frisur": "glatt",
+   "latz": true,
+   "jacket": "#e8853a",
+   "pants": "#39405e",
+   "buttons": "#fff0c8",
+   "hair": "#5a3a2c",
+   "helm": "#e2452f"
+  },
+  "bohrer2": {
+   "skin": "#fbdcc2",
+   "boots": "#3a2c3e",
+   "frisur": "glatt",
+   "latz": true,
+   "jacket": "#2f8f86",
+   "pants": "#39405e",
+   "buttons": "#c8efe4",
+   "hair": "#8c4a26",
+   "moustache": "#8c4a26",
+   "helm": "#f7c531"
+  },
+  "elektriker": {
+   "skin": "#fbdcc2",
+   "boots": "#3a2c3e",
+   "frisur": "glatt",
+   "latz": true,
+   "jacket": "#2f6fc0",
+   "pants": "#2c3a66",
+   "buttons": "#cfe2ff",
+   "hair": "#6b4230",
+   "helm": "#f7c531",
+   "helmlampe": true
+  },
+  "kumpel1": {
+   "skin": "#fbdcc2",
+   "boots": "#3a2c3e",
+   "frisur": "glatt",
+   "latz": true,
+   "jacket": "#c8483c",
+   "pants": "#46415f",
+   "buttons": "#efe2c8",
+   "hair": "#3a2e36",
+   "helm": "#fff6df",
+   "helmlampe": true
+  },
+  "kumpel2": {
+   "skin": "#fbdcc2",
+   "boots": "#3a2c3e",
+   "frisur": "glatt",
+   "latz": true,
+   "jacket": "#7a5aa8",
+   "pants": "#46415f",
+   "buttons": "#efe2c8",
+   "hair": "#8c5a36",
+   "helm": "#f7c531",
+   "helmlampe": true,
+   "moustache": "#8c5a36"
+  },
+  "kumpel3": {
+   "skin": "#fbdcc2",
+   "boots": "#3a2c3e",
+   "frisur": "glatt",
+   "latz": true,
+   "jacket": "#d99a3c",
+   "pants": "#46415f",
+   "buttons": "#efe2c8",
+   "hair": "#5a3a2c",
+   "helm": "#fff6df",
+   "helmlampe": true
+  },
+  "kumpel4": {
+   "skin": "#fbdcc2",
+   "boots": "#3a2c3e",
+   "frisur": "glatt",
+   "latz": true,
+   "jacket": "#4f9a80",
+   "pants": "#46415f",
+   "buttons": "#efe2c8",
+   "hair": "#d9d4d2",
+   "helm": "#f7c531",
+   "helmlampe": true,
+   "moustache": "#d9d4d2"
+  },
+  "kumpel5": {
+   "skin": "#fbdcc2",
+   "boots": "#3a2c3e",
+   "frisur": "glatt",
+   "latz": true,
+   "jacket": "#e8853a",
+   "pants": "#46415f",
+   "buttons": "#efe2c8",
+   "hair": "#6b4230",
+   "helm": "#f7c531",
+   "helmlampe": true
+  },
+  "kumpel6": {
+   "skin": "#fbdcc2",
+   "boots": "#3a2c3e",
+   "frisur": "glatt",
+   "latz": true,
+   "jacket": "#2f6fc0",
+   "pants": "#46415f",
+   "buttons": "#efe2c8",
+   "hair": "#3a2e36",
+   "helm": "#fff6df",
+   "helmlampe": true,
+   "moustache": "#3a2e36"
+  },
+  "chef": {
+   "skin": "#fbdcc2",
+   "boots": "#3a2c3e",
+   "frisur": "glatt",
+   "jacket": "#3f5f9e",
+   "pants": "#34466f",
+   "buttons": "#8fa3cf",
+   "hair": "#d9d4d2",
+   "hemd": "#f6f1e6",
+   "tie": "#d8a02c",
+   "moustache": "#d9d4d2",
+   "helm": "#ffffff"
+  },
+  "ermittler": {
+   "skin": "#fbdcc2",
+   "boots": "#3a2c3e",
+   "frisur": "glatt",
+   "jacket": "#a8633a",
+   "pants": "#4a4260",
+   "hair": "#3a2e36",
+   "hemd": "#fff6df",
+   "tie": "#2f6fc0"
+  }
+ },
+ "szenen": {
+  "1": {
+   "zeilen": [
+    0,
+    1
+   ],
+   "zweck": "Rätsel stellen",
+   "handlung": "Ein Bohrturm kippt und rutscht senkrecht weg. Daneben steht ein Reiher im flachen Wasser, es reicht ihm bis zu den Knien",
+   "vorher": "Turm steht schief im See",
+   "nachher": "glatte Wasserfläche, nur Ringe",
+   "schwerpunkt": "die leere Stelle",
+   "bildton": "demonstriert",
+   "reaktion": "Der Reiher schaut hin und dann auf seine Beine",
+   "anschluss": "Wohin ist er?",
+   "frage": "offen: Wohin verschwindet ein Turm in flachem Wasser?"
+  },
+  "2": {
+   "zeilen": [
+    2,
+    5
+   ],
+   "zweck": "Lage klären, Gefahr aufdecken",
+   "handlung": "a) Arbeiter springen auf ein Boot. b) Blick durch den Seeboden nach unten, am Gestänge entlang, bis das erleuchtete Bergwerk erscheint",
+   "vorher": "Wir sehen nur einen See",
+   "nachher": "Wir sehen, dass Menschen darunter sind",
+   "schwerpunkt": "der dünne Boden zwischen See und Bergwerk",
+   "bildton": "ergänzt",
+   "reaktion": "Ein Arbeiter schaut auf seinen Plan, auf dem kein Bergwerk ist",
+   "anschluss": "deshalb betrifft das Loch auch die Leute unten",
+   "frage": "beantwortet: dort unten ist Platz. Offen: Kommen sie raus?"
+  },
+  "3": {
+   "zeilen": [
+    6,
+    9
+   ],
+   "zweck": "Flucht",
+   "handlung": "Fässer schlagen auf einem Schlammstrom aneinander. Der Elektriker greift zum Schalter, das Licht geht dreimal aus und an. Alle laufen zum Förderkorb",
+   "vorher": "normale Schicht",
+   "nachher": "leerer Stollen, volles Ufer",
+   "schwerpunkt": "der Schalter",
+   "bildton": "demonstriert",
+   "reaktion": "Oben zählt jemand Köpfe und nickt",
+   "anschluss": "aber das Wasser läuft weiter",
+   "frage": "beantwortet: alle leben. Offen: Was macht der See?"
+  },
+  "4": {
+   "zeilen": [
+    10,
+    12
+   ],
+   "zweck": "Erklärung",
+   "handlung": "Schnitt durch den Boden. Wasser fließt durch ein Loch im Salz, die Kanten lösen sich auf, der Strahl wird dicker",
+   "vorher": "schmale Öffnung",
+   "nachher": "Öffnung so breit wie das Bild",
+   "schwerpunkt": "die schmelzende Salzkante",
+   "bildton": "demonstriert",
+   "anschluss": "deshalb wächst oben der Wirbel",
+   "frage": "beantwortet: Warum hört es nicht auf?"
+  },
+  "5": {
+   "zeilen": [
+    13,
+    15
+   ],
+   "zweck": "Höhepunkt",
+   "handlung": "Flacher, breiter Wirbel dreht sich. Plattform, Kähne und Uferstück rutschen hinein. Dann liegt nur noch Schlamm da",
+   "vorher": "voller See",
+   "nachher": "leerer Krater",
+   "schwerpunkt": "ein Kahn, den wir wiedererkennen, mit rotem Streifen",
+   "bildton": "demonstriert",
+   "reaktion": "Der Reiher steht jetzt im Trockenen",
+   "anschluss": "deshalb liegt der See tiefer als der Kanal",
+   "frage": "offen: Bleibt er leer?"
+  },
+  "6": {
+   "zeilen": [
+    16,
+    18
+   ],
+   "zweck": "Wendung",
+   "handlung": "Der Kanal strömt rückwärts in den Krater. Der See füllt sich. Der Kahn mit dem roten Streifen schießt hoch und schaukelt",
+   "vorher": "leerer Krater",
+   "nachher": "voller See mit Kahn",
+   "schwerpunkt": "der rote Streifen",
+   "bildton": "demonstriert",
+   "reaktion": "Der Reiher landet auf dem Kahn",
+   "anschluss": "aber warum ist das alles passiert?",
+   "frage": "offen: Wer war schuld?"
+  },
+  "7": {
+   "zeilen": [
+    19,
+    23
+   ],
+   "zweck": "ehrliche Auflösung und Pointe",
+   "handlung": "Ein Ermittler sitzt am Ufer vor einer leeren Aktenmappe. Der Kahn treibt vorbei. Er schaut ins Wasser, wartet, nichts kommt",
+   "vorher": "Mappe offen",
+   "nachher": "Mappe zu, immer noch leer",
+   "schwerpunkt": "leere Mappe",
+   "bildton": "ergänzt",
+   "reaktion": "kleines Blinzeln nach dem letzten Wort",
+   "anschluss": "Schluss",
+   "frage": "beantwortet: Man weiß es bis heute nicht sicher, und der See hat die Belege"
+  }
+ },
+ "ereignisse": {
+  "kippt": {
+   "ab": {
+    "bild": 6
+   },
+   "dauer": 48
+  },
+  "turm": {
+   "ab": {
+    "zeile": 0,
+    "ende": true,
+    "plus": -6
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "turm_kippt",
+    "raum": "aussen"
+   }
+  },
+  "schaut": {
+   "ab": {
+    "zeile": 1,
+    "plus": 4
+   },
+   "dauer": 9
+  },
+  "beine": {
+   "ab": {
+    "zeile": 1,
+    "wort": "keine"
+   },
+   "dauer": 10
+  },
+  "wackelt": {
+   "ab": {
+    "zeile": 2,
+    "plus": 6
+   },
+   "dauer": 40
+  },
+  "boot": {
+   "ab": {
+    "zeile": 2,
+    "ende": true
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "platsch_klein",
+    "raum": "aussen",
+    "gain": -3
+   }
+  },
+  "atmet": {
+   "ab": {
+    "zeile": 2,
+    "wort": "gerettet",
+    "plus": -8
+   },
+   "dauer": 12
+  },
+  "dreht": {
+   "ab": {
+    "zeile": 2,
+    "wort": "Arbeiter"
+   },
+   "dauer": 9
+  },
+  "klemmt": {
+   "ab": {
+    "zeile": 3,
+    "wort": "fest"
+   },
+   "dauer": 40,
+   "ton": {
+    "sfx": "stahl_aechzt",
+    "raum": "aussen",
+    "gain": -5,
+    "dauer": 0.9
+   }
+  },
+  "neigt": {
+   "ab": {
+    "zeile": 3,
+    "wort": "dann"
+   },
+   "dauer": 30
+  },
+  "aechzt": {
+   "ab": {
+    "zeile": 3,
+    "ende": true,
+    "plus": -8
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "stahl_aechzt",
+    "raum": "aussen",
+    "gain": -3,
+    "dauer": 0.7
+   }
+  },
+  "stutzt": {
+   "ab": {
+    "zeile": 4,
+    "wort": "niemand"
+   },
+   "dauer": 8
+  },
+  "runter": {
+   "ab": {
+    "zeile": 4,
+    "wort": "Unter",
+    "plus": -3
+   },
+   "dauer": 46,
+   "ton": {
+    "sfx": "wusch_tief",
+    "raum": "aussen",
+    "gain": -8
+   }
+  },
+  "horcht": {
+   "ab": {
+    "zeile": 6,
+    "wort": "plötzlich"
+   },
+   "dauer": 7
+  },
+  "schepper": {
+   "ab": {
+    "zeile": 6,
+    "ende": true,
+    "plus": -12
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "scheppern",
+    "raum": "bergwerk",
+    "gain": -8
+   }
+  },
+  "fass": {
+   "ab": {
+    "zeile": 7,
+    "wort": "Fässer"
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "fass",
+    "raum": "bergwerk",
+    "gain": -6
+   }
+  },
+  "sieht": {
+   "ab": {
+    "zeile": 7,
+    "wort": "direkt"
+   },
+   "dauer": 7
+  },
+  "fass2": {
+   "ab": {
+    "zeile": 7,
+    "ende": true,
+    "plus": 1
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "fass",
+    "raum": "bergwerk",
+    "gain": -6,
+    "pan": -0.4
+   }
+  },
+  "schalter": {
+   "ab": {
+    "zeile": 8,
+    "wort": "dreimal",
+    "plus": 1
+   },
+   "dauer": 40
+  },
+  "raus": {
+   "ab": {
+    "zeile": 8,
+    "wort": "Alle",
+    "plus": -2
+   },
+   "dauer": 40
+  },
+  "los": {
+   "ab": {
+    "zeile": 8,
+    "wort": "Das"
+   },
+   "dauer": 30
+  },
+  "hoch": {
+   "ab": {
+    "zeile": 8,
+    "ende": true,
+    "plus": -4
+   },
+   "dauer": 20
+  },
+  "tritt1": {
+   "ab": {
+    "zeile": 8,
+    "ende": true,
+    "plus": 1
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "schritt",
+    "raum": "bergwerk",
+    "gain": -4
+   }
+  },
+  "tritt2": {
+   "ab": {
+    "zeile": 8,
+    "ende": true,
+    "plus": 5
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "schritt",
+    "raum": "bergwerk",
+    "gain": -5
+   }
+  },
+  "zaehlt": {
+   "ab": {
+    "zeile": 9,
+    "wort": "alle"
+   },
+   "dauer": 20
+  },
+  "nickt": {
+   "ab": {
+    "zeile": 9,
+    "wort": "unverletzt"
+   },
+   "dauer": 9
+  },
+  "wirbelt": {
+   "ab": {
+    "zeile": 10,
+    "plus": -45
+   },
+   "dauer": 60
+  },
+  "schluck": {
+   "ab": {
+    "zeile": 10,
+    "ende": true,
+    "plus": -4
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "schluck",
+    "raum": "aussen",
+    "gain": -3
+   }
+  },
+  "laeuft": {
+   "ab": {
+    "zeile": 11,
+    "plus": 2
+   },
+   "dauer": 30
+  },
+  "loest": {
+   "ab": {
+    "zeile": 11,
+    "wort": "löst"
+   },
+   "dauer": 100,
+   "ton": {
+    "sfx": "salz",
+    "raum": "bergwerk",
+    "gain": -4
+   }
+  },
+  "gurgelt": {
+   "ab": {
+    "zeile": 11,
+    "ende": true,
+    "plus": -3
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "gurgeln",
+    "raum": "bergwerk",
+    "gain": -5,
+    "dauer": 0.8
+   }
+  },
+  "bricht": {
+   "ab": {
+    "zeile": 12,
+    "wort": "Loch",
+    "nr": 1
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "knacks",
+    "raum": "bergwerk",
+    "gain": -5
+   }
+  },
+  "dreht_sich": {
+   "ab": {
+    "zeile": 12,
+    "ende": true,
+    "plus": -3
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "sog",
+    "raum": "aussen",
+    "gain": -7,
+    "dauer": 2.6
+   }
+  },
+  "plattform": {
+   "ab": {
+    "zeile": 14,
+    "wort": "Plattform",
+    "plus": -14
+   },
+   "dauer": 40
+  },
+  "platsch1": {
+   "ab": {
+    "zeile": 14,
+    "wort": "Plattform",
+    "plus": 12
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "platsch",
+    "raum": "aussen",
+    "gain": -3
+   }
+  },
+  "kaehne": {
+   "ab": {
+    "zeile": 14,
+    "wort": "Lastkähne",
+    "plus": -16
+   },
+   "dauer": 50
+  },
+  "platsch2": {
+   "ab": {
+    "zeile": 14,
+    "wort": "Lastkähne",
+    "plus": 16
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "platsch",
+    "raum": "aussen",
+    "gain": -4,
+    "pan": 0.4
+   }
+  },
+  "ufer": {
+   "ab": {
+    "zeile": 14,
+    "wort": "Ufer",
+    "plus": -8
+   },
+   "dauer": 50,
+   "ton": {
+    "sfx": "geroell",
+    "raum": "aussen",
+    "gain": -6,
+    "dauer": 1.3
+   }
+  },
+  "leert": {
+   "ab": {
+    "zeile": 15
+   },
+   "dauer": 45
+  },
+  "leer": {
+   "ab": {
+    "zeile": 15,
+    "ende": true,
+    "plus": 4
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "schluck",
+    "raum": "aussen",
+    "gain": 3
+   }
+  },
+  "trocken": {
+   "ab": {
+    "zeile": 15,
+    "wort": "leer"
+   },
+   "dauer": 10
+  },
+  "kanal": {
+   "ab": {
+    "zeile": 16,
+    "wort": "rückwärts"
+   },
+   "dauer": 40,
+   "ton": {
+    "sfx": "flut",
+    "raum": "aussen",
+    "gain": -7,
+    "dauer": 1.6
+   }
+  },
+  "fuellt": {
+   "ab": {
+    "zeile": 17
+   },
+   "dauer": 60
+  },
+  "taucht": {
+   "ab": {
+    "zeile": 18,
+    "wort": "tauchen"
+   },
+   "dauer": 30,
+   "ton": {
+    "sfx": "auftauchen",
+    "raum": "aussen"
+   }
+  },
+  "landet": {
+   "ab": {
+    "zeile": 18,
+    "wort": "auf"
+   },
+   "dauer": 12
+  },
+  "fragt": {
+   "ab": {
+    "zeile": 19,
+    "wort": "Wer"
+   },
+   "dauer": 9
+  },
+  "stoepsel": {
+   "ab": {
+    "zeile": 19,
+    "ende": true,
+    "plus": -1
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "plopp",
+    "raum": "aussen",
+    "gain": 1
+   }
+  },
+  "mappe": {
+   "ab": {
+    "sekunde": 58.2
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "papier",
+    "raum": "zimmer",
+    "gain": -6
+   }
+  },
+  "seufzt": {
+   "ab": {
+    "zeile": 21,
+    "wort": "nie"
+   },
+   "dauer": 9
+  },
+  "gibt": {
+   "ab": {
+    "zeile": 23,
+    "wort": "zurückgegeben",
+    "plus": -6
+   },
+   "dauer": 9
+  },
+  "wartet": {
+   "ab": {
+    "zeile": 23,
+    "wort": "nicht"
+   },
+   "dauer": 9
+  },
+  "tropfen": {
+   "ab": {
+    "zeile": 23,
+    "ende": true,
+    "plus": 13
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "tropfen",
+    "raum": "aussen"
+   }
+  },
+  "blinzelt": {
+   "ab": {
+    "zeile": 23,
+    "ende": true,
+    "plus": 27
+   },
+   "dauer": 5
+  },
+  "klack1": {
+   "ab": {
+    "zeile": 8,
+    "wort": "dreimal",
+    "plus": 1
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "schalter",
+    "raum": "bergwerk",
+    "gain": -2,
+    "pan": 0.2
+   }
+  },
+  "klack2": {
+   "ab": {
+    "zeile": 8,
+    "wort": "dreimal",
+    "plus": 14
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "schalter",
+    "raum": "bergwerk",
+    "gain": -2,
+    "pan": 0.2
+   }
+  },
+  "klack3": {
+   "ab": {
+    "zeile": 8,
+    "wort": "dreimal",
+    "plus": 27
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "schalter",
+    "raum": "bergwerk",
+    "gain": -2,
+    "pan": 0.2
+   }
+  }
+ },
+ "shots": [
+  {
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "hook",
+   "ambience": "see",
+   "zweck": "Turm kippt und rutscht senkrecht weg",
+   "fx": {
+    "turm": "@kippt",
+    "reiher": "",
+    "schaut": "@schaut",
+    "beine": "@beine"
+   },
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -0.7,
+       2.1,
+       23.6
+      ],
+      "look": [
+       0.05,
+       1.7,
+       -4
+      ],
+      "fov": 49,
+      "focus": [
+       -1.5,
+       1,
+       14.3
+      ],
+      "blur": 0
+     }
+    },
+    {
+     "vor": 1.4,
+     "dauer": 58,
+     "kurve": "linear"
+    },
+    {
+     "stoss": 0.7,
+     "ab": "turm"
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 1
+   },
+   "place": "bohrsee",
+   "weiter": true,
+   "zweck": "Reiher sieht hin, dann auf seine Beine",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.6,
+       1.5,
+       19.6
+      ],
+      "look": [
+       -1.0,
+       0.62,
+       13.8
+      ],
+      "fov": 36,
+      "focus": [
+       -1.4,
+       1.2,
+       14.35
+      ],
+      "blur": 2
+     }
+    },
+    {
+     "vor": 0.7,
+     "dauer": 80
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 2
+   },
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "suspense",
+   "ambience": "see",
+   "zweck": "Arbeiter im Boot, hinter ihnen neigt sich der Turm",
+   "fx": {
+    "boot": "",
+    "turm_wackelt": "@wackelt"
+   },
+   "cast": [
+    {
+     "who": "bohrer",
+     "at": "boot_l",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        250,
+        640
+       ]
+      },
+      "rechts": {
+       "zu": [
+        440,
+        560
+       ],
+       "griff": "offen"
+      },
+      "dreh": 40,
+      "beuge": 6,
+      "kopf": {
+       "dreh": 48,
+       "nick": -6
+      },
+      "miene": "schreck"
+     },
+     "on": [
+      {
+       "word": "@atmet",
+       "haltung": {
+        "miene": "angestrengt",
+        "kopf": {
+         "dreh": 8,
+         "nick": 12
+        },
+        "dreh": 10,
+        "schulter": 6,
+        "rechts": {
+         "zu": [
+          352,
+          300
+         ],
+         "griff": "flach"
+        }
+       },
+       "dauer": 12
+      }
+     ]
+    },
+    {
+     "who": "bohrer2",
+     "at": "boot_r",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        180,
+        560
+       ],
+       "griff": "offen"
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ]
+      },
+      "dreh": -30,
+      "kopf": {
+       "dreh": -36,
+       "nick": -4
+      },
+      "miene": "erstaunt"
+     },
+     "on": [
+      {
+       "word": "@atmet",
+       "haltung": {
+        "miene": "genervt",
+        "kopf": {
+         "dreh": -10,
+         "nick": 10
+        },
+        "links": {
+         "zu": [
+          205,
+          735
+         ]
+        },
+        "schulter": 8
+       },
+       "dauer": 12
+      }
+     ]
+    }
+   ],
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.6,
+       2.1,
+       17.2
+      ],
+      "look": [
+       1.5,
+       1.75,
+       6
+      ],
+      "fov": 42,
+      "focus": [
+       1.2,
+       1.6,
+       9.4
+      ],
+      "blur": 1
+     }
+    },
+    {
+     "vor": 1.1,
+     "dauer": 110
+    }
+   ],
+   "motive": [
+    "bohrer2.kopf"
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 3
+   },
+   "place": "schnitt",
+   "light": "day",
+   "mood": "suspense",
+   "ambience": "see",
+   "zweck": "Bohrkopf steckt im Salz fest",
+   "fx": {
+    "turm": "",
+    "klemmt": "@klemmt"
+   },
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.6,
+       -15.5,
+       8.5
+      ],
+      "look": [
+       0,
+       -16.5,
+       0
+      ],
+      "fov": 42
+     }
+    },
+    {
+     "hoch": -4.6,
+     "dauer": 34,
+     "kurve": "ausklang"
+    },
+    {
+     "stoss": 0.8,
+     "ab": "klemmt"
+    },
+    {
+     "vor": 0.9,
+     "ab": "klemmt",
+     "dauer": 50
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 3,
+    "wort": "und",
+    "plus": -1
+   },
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "suspense",
+   "ambience": "see",
+   "zweck": "Turm neigt sich über uns",
+   "fx": {
+    "turm_wackelt": "@neigt",
+    "boot": ""
+   },
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       6.6,
+       1.3,
+       9.5
+      ],
+      "look": [
+       1.6,
+       6.2,
+       -5
+      ],
+      "fov": 50
+     }
+    },
+    {
+     "rolle": -5,
+     "dauer": 40
+    },
+    {
+     "vor": 1.0,
+     "dauer": 45
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 4
+   },
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "suspense",
+   "ambience": "see",
+   "zweck": "auf dem Plan ist unter dem See nichts eingetragen",
+   "fx": {
+    "boot": "",
+    "turm_wackelt": ""
+   },
+   "requisiten": [
+    {
+     "was": "bohrplan",
+     "traegt": "bohrer2"
+    }
+   ],
+   "cast": [
+    {
+     "who": "bohrer2",
+     "at": "boot_r",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        140,
+        430
+       ]
+      },
+      "rechts": {
+       "zu": [
+        460,
+        430
+       ]
+      },
+      "dreh": 0,
+      "kopf": {
+       "dreh": 0,
+       "nick": 18
+      },
+      "miene": "angestrengt",
+      "blick": [
+       0,
+       0.8
+      ],
+      "trage": {
+       "zu": [
+        0,
+        95
+       ],
+       "vor": 0.2,
+       "kipp": 0
+      }
+     },
+     "on": [
+      {
+       "word": "@stutzt",
+       "haltung": {
+        "miene": "erstaunt",
+        "kopf": {
+         "dreh": 0,
+         "nick": 2
+        },
+        "blick": [
+         0,
+         0
+        ]
+       },
+       "dauer": 8
+      }
+     ]
+    }
+   ],
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       1.75,
+       1.95,
+       13.0
+      ],
+      "look": [
+       1.8,
+       1.7,
+       9
+      ],
+      "fov": 36,
+      "focus": [
+       1.85,
+       1.6,
+       9.35
+      ],
+      "blur": 2
+     }
+    },
+    {
+     "vor": 0.6,
+     "dauer": 40
+    }
+   ],
+   "motive": [
+    "bohrer2.kopf"
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 4,
+    "wort": "Unter",
+    "plus": -3
+   },
+   "place": "schnitt",
+   "light": "day",
+   "mood": "suspense",
+   "ambience": "bergwerk",
+   "zweck": "durch den dünnen Boden hinab ins Bergwerk",
+   "fx": {
+    "turm": ""
+   },
+   "kamera": [
+    {
+     "von": "oben"
+    },
+    {
+     "vor": 0.9,
+     "dauer": 26
+    },
+    {
+     "zu": "kammern",
+     "ab": {
+      "zeile": 4,
+      "wort": "See"
+     },
+     "dauer": 40
+    },
+    {
+     "vor": 5.2,
+     "ab": {
+      "zeile": 5
+     },
+     "dauer": 54,
+     "kurve": "weich"
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 6
+   },
+   "place": "salzbergwerk",
+   "light": "night",
+   "look": "lampen",
+   "mood": "escalate",
+   "ambience": "bergwerk",
+   "zweck": "Elektriker hört etwas",
+   "fx": {
+    "schlamm_kommt": "@schepper"
+   },
+   "cast": [
+    {
+     "who": "elektriker",
+     "at": "absatz_m",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        430,
+        640
+       ]
+      },
+      "dreh": 30,
+      "kopf": {
+       "dreh": 34,
+       "nick": 6
+      },
+      "miene": "ruhig"
+     },
+     "on": [
+      {
+       "word": "@horcht",
+       "haltung": {
+        "miene": "erstaunt",
+        "kopf": {
+         "dreh": -42,
+         "nick": -4
+        },
+        "dreh": -20,
+        "links": {
+         "zu": [
+          170,
+          640
+         ],
+         "griff": "offen"
+        }
+       },
+       "dauer": 7
+      }
+     ]
+    },
+    {
+     "who": "kumpel1",
+     "at": "strecke_2",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ]
+      },
+      "dreh": -40,
+      "kopf": {
+       "dreh": -40
+      },
+      "miene": "ruhig"
+     }
+    },
+    {
+     "who": "kumpel2",
+     "at": "strecke_4",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ]
+      },
+      "dreh": 30,
+      "kopf": {
+       "dreh": 30
+      },
+      "miene": "ruhig"
+     }
+    },
+    {
+     "who": "kumpel3",
+     "at": "strecke_5",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ]
+      },
+      "dreh": 40,
+      "kopf": {
+       "dreh": 40
+      },
+      "miene": "ruhig"
+     }
+    }
+   ],
+   "kamera": [
+    {
+     "von": "stollen"
+    },
+    {
+     "vor": 2.6,
+     "dauer": 66
+    }
+   ],
+   "motive": [
+    "kumpel3.kopf"
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 7
+   },
+   "place": "salzbergwerk",
+   "light": "night",
+   "look": "lampen",
+   "mood": "escalate",
+   "ambience": "bergwerk",
+   "zweck": "Fässer auf dem Schlammstrom",
+   "fx": {
+    "schlamm": ""
+   },
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.2,
+       0.85,
+       -3.9
+      ],
+      "look": [
+       -0.2,
+       -0.95,
+       -8.4
+      ],
+      "fov": 56
+     }
+    },
+    {
+     "vor": 1.2,
+     "dauer": 48
+    },
+    {
+     "stoss": 0.5,
+     "ab": "fass"
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 7,
+    "wort": "direkt",
+    "plus": -3
+   },
+   "place": "salzbergwerk",
+   "light": "night",
+   "look": "lampen",
+   "mood": "escalate",
+   "ambience": "bergwerk",
+   "zweck": "von den Fässern aus auf ihn zu",
+   "fx": {
+    "schlamm": ""
+   },
+   "cast": [
+    {
+     "who": "elektriker",
+     "at": "absatz_m",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ]
+      },
+      "dreh": 0,
+      "beuge": 4,
+      "kopf": {
+       "dreh": 0,
+       "nick": 8
+      },
+      "miene": "erstaunt",
+      "blick": [
+       0,
+       0.6
+      ]
+     },
+     "on": [
+      {
+       "word": "@sieht",
+       "haltung": {
+        "miene": "schreck",
+        "beuge": -8,
+        "links": {
+         "zu": [
+          140,
+          520
+         ],
+         "griff": "offen"
+        },
+        "rechts": {
+         "zu": [
+          460,
+          520
+         ],
+         "griff": "offen"
+        }
+       },
+       "dauer": 5
+      }
+     ]
+    }
+   ],
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -0.6,
+       0.55,
+       -8.6
+      ],
+      "look": [
+       0.3,
+       0.75,
+       -1
+      ],
+      "fov": 46,
+      "focus": [
+       0.35,
+       1.2,
+       -1
+      ],
+      "blur": 0
+     }
+    },
+    {
+     "vor": 2.6,
+     "dauer": 40,
+     "kurve": "anlauf"
+    }
+   ],
+   "motive": [
+    "elektriker.kopf"
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 8
+   },
+   "place": "salzbergwerk",
+   "light": "night",
+   "look": "lampen",
+   "mood": "escalate",
+   "ambience": "bergwerk",
+   "zweck": "dreimal Strom aus und an",
+   "fx": {
+    "schlamm": "",
+    "schaltet": "@schalter"
+   },
+   "licht": {
+    "wechsel": [
+     {
+      "ab": "klack1",
+      "dauer": 1,
+      "lampen": 0
+     },
+     {
+      "ab": {
+       "nach": "klack1",
+       "plus": 0
+      },
+      "dauer": 1,
+      "lampen": 1
+     },
+     {
+      "ab": "klack2",
+      "dauer": 1,
+      "lampen": 0
+     },
+     {
+      "ab": {
+       "nach": "klack2",
+       "plus": 0
+      },
+      "dauer": 1,
+      "lampen": 1
+     },
+     {
+      "ab": "klack3",
+      "dauer": 1,
+      "lampen": 0
+     },
+     {
+      "ab": {
+       "nach": "klack3",
+       "plus": 0
+      },
+      "dauer": 1,
+      "lampen": 1
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "elektriker",
+     "at": "kasten",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        215,
+        700
+       ]
+      },
+      "rechts": {
+       "an": [
+        2.46,
+        1.9,
+        -1.6
+       ],
+       "griff": "henkel"
+      },
+      "dreh": 42,
+      "beuge": 8,
+      "kopf": {
+       "dreh": 44,
+       "nick": 4
+      },
+      "miene": "angestrengt"
+     },
+     "on": [
+      {
+       "word": "@klack1",
+       "haltung": {
+        "rechts": {
+         "an": [
+          2.46,
+          1.44,
+          -1.36
+         ],
+         "griff": "henkel"
+        }
+       },
+       "dauer": 3
+      },
+      {
+       "word": "@klack1.ende",
+       "haltung": {
+        "rechts": {
+         "an": [
+          2.46,
+          1.9,
+          -1.6
+         ],
+         "griff": "henkel"
+        }
+       },
+       "dauer": 4
+      },
+      {
+       "word": "@klack2",
+       "haltung": {
+        "rechts": {
+         "an": [
+          2.46,
+          1.44,
+          -1.36
+         ],
+         "griff": "henkel"
+        }
+       },
+       "dauer": 3
+      },
+      {
+       "word": "@klack2.ende",
+       "haltung": {
+        "rechts": {
+         "an": [
+          2.46,
+          1.9,
+          -1.6
+         ],
+         "griff": "henkel"
+        }
+       },
+       "dauer": 4
+      },
+      {
+       "word": "@klack3",
+       "haltung": {
+        "rechts": {
+         "an": [
+          2.46,
+          1.44,
+          -1.36
+         ],
+         "griff": "henkel"
+        }
+       },
+       "dauer": 3
+      },
+      {
+       "word": "@klack3.ende",
+       "haltung": {
+        "rechts": {
+         "an": [
+          2.46,
+          1.9,
+          -1.6
+         ],
+         "griff": "henkel"
+        }
+       },
+       "dauer": 4
+      }
+     ]
+    }
+   ],
+   "kamera": [
+    {
+     "von": "kasten"
+    },
+    {
+     "vor": 0.5,
+     "dauer": 60
+    }
+   ],
+   "motive": [
+    "elektriker.kopf"
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 8,
+    "wort": "Das",
+    "plus": -2
+   },
+   "place": "salzbergwerk",
+   "light": "night",
+   "look": "lampen",
+   "mood": "escalate",
+   "ambience": "bergwerk",
+   "zweck": "alle in den Förderkorb",
+   "fx": {
+    "schlamm": "",
+    "korb_faehrt": "@hoch"
+   },
+   "cast": [
+    {
+     "who": "kumpel1",
+     "at": "korb_1",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ]
+      },
+      "dreh": 30,
+      "kopf": {
+       "dreh": 30
+      },
+      "miene": "schreck"
+     }
+    },
+    {
+     "who": "kumpel2",
+     "at": "korb_3",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ]
+      },
+      "dreh": -20,
+      "kopf": {
+       "dreh": -20
+      },
+      "miene": "erstaunt"
+     }
+    },
+    {
+     "who": "elektriker",
+     "at": "korb_vor",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        440,
+        480
+       ],
+       "griff": "offen"
+      },
+      "dreh": -30,
+      "kopf": {
+       "dreh": 30
+      },
+      "miene": "schreck"
+     },
+     "on": [
+      {
+       "word": "@los",
+       "walk": "korb_2"
+      }
+     ]
+    }
+   ],
+   "kamera": [
+    {
+     "von": "korb"
+    },
+    {
+     "seit": -0.35,
+     "dauer": 50
+    },
+    {
+     "hoch": 0.7,
+     "neigen": 0,
+     "ab": "hoch",
+     "dauer": 20
+    }
+   ],
+   "motive": [
+    "elektriker.kopf"
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 9
+   },
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "groove",
+   "ambience": "see",
+   "zweck": "oben zählt jemand Köpfe und nickt",
+   "cast": [
+    {
+     "who": "kumpel1",
+     "at": "ufer_1",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ]
+      },
+      "dreh": 25,
+      "kopf": {
+       "dreh": 25
+      },
+      "miene": "strahlt"
+     }
+    },
+    {
+     "who": "kumpel2",
+     "at": "ufer_3",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ]
+      },
+      "dreh": 20,
+      "kopf": {
+       "dreh": 20
+      },
+      "miene": "ruhig"
+     }
+    },
+    {
+     "who": "kumpel3",
+     "at": "ufer_4",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ]
+      },
+      "dreh": 10,
+      "kopf": {
+       "dreh": 10
+      },
+      "miene": "strahlt"
+     }
+    },
+    {
+     "who": "elektriker",
+     "at": "ufer_5",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ]
+      },
+      "dreh": 25,
+      "kopf": {
+       "dreh": 28,
+       "nick": 4
+      },
+      "miene": "vorfreude"
+     }
+    },
+    {
+     "who": "kumpel4",
+     "at": "ufer_6",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ]
+      },
+      "dreh": -20,
+      "kopf": {
+       "dreh": -20
+      },
+      "miene": "ruhig"
+     }
+    },
+    {
+     "who": "kumpel5",
+     "at": "vorn_1",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ]
+      },
+      "dreh": -30,
+      "kopf": {
+       "dreh": -30
+      },
+      "miene": "vorfreude"
+     }
+    },
+    {
+     "who": "kumpel6",
+     "at": "vorn_2",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ]
+      },
+      "dreh": -20,
+      "kopf": {
+       "dreh": -20
+      },
+      "miene": "strahlt"
+     }
+    },
+    {
+     "who": "chef",
+     "at": "ufer_2",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        205,
+        735
+       ]
+      },
+      "rechts": {
+       "zu": [
+        450,
+        470
+       ],
+       "griff": "zeig"
+      },
+      "dreh": 36,
+      "kopf": {
+       "dreh": 40,
+       "nick": 4
+      },
+      "miene": "angestrengt"
+     },
+     "on": [
+      {
+       "word": "@zaehlt",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          490,
+          440
+         ],
+         "griff": "zeig"
+        },
+        "kopf": {
+         "dreh": 20,
+         "nick": 0
+        }
+       },
+       "dauer": 16
+      },
+      {
+       "word": "@nickt",
+       "haltung": {
+        "miene": "strahlt",
+        "kopf": {
+         "dreh": 24,
+         "nick": 16
+        },
+        "rechts": {
+         "zu": [
+          395,
+          735
+         ]
+        }
+       },
+       "dauer": 9
+      }
+     ]
+    }
+   ],
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.0,
+       2.5,
+       28.9
+      ],
+      "look": [
+       -0.1,
+       1.2,
+       17
+      ],
+      "fov": 43,
+      "focus": [
+       -0.5,
+       1.5,
+       18
+      ],
+      "blur": 2
+     }
+    },
+    {
+     "vor": 0.8,
+     "dauer": 66
+    }
+   ],
+   "motive": [
+    "chef.kopf"
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 10
+   },
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "groove",
+   "ambience": "see",
+   "zweck": "der See beginnt sich zu drehen",
+   "fx": {
+    "wirbel": "@wirbelt",
+    "flotte": "",
+    "ufer": ""
+   },
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0,
+       7.5,
+       24
+      ],
+      "look": [
+       0,
+       -0.4,
+       -4
+      ],
+      "fov": 42
+     }
+    },
+    {
+     "vor": 2,
+     "dauer": 34
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 11
+   },
+   "place": "schnitt",
+   "light": "day",
+   "mood": "groove",
+   "ambience": "abfluss",
+   "zweck": "das Loch im Salz",
+   "fx": {
+    "leer": "",
+    "laeuft": "@laeuft",
+    "waechst": "@loest"
+   },
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.9,
+       -1.8,
+       13.5
+      ],
+      "look": [
+       1.15,
+       -2.6,
+       0
+      ],
+      "fov": 44
+     }
+    },
+    {
+     "zu": "loch",
+     "dauer": 60
+    },
+    {
+     "vor": 1.6,
+     "ab": "loest",
+     "dauer": 40
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 12
+   },
+   "place": "schnitt",
+   "weiter": true,
+   "mood": "groove",
+   "ambience": "abfluss",
+   "zweck": "Loch breiter, mehr Wasser, Loch breiter",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       1.3,
+       -19.5,
+       21
+      ],
+      "look": [
+       1.0,
+       -20.4,
+       0
+      ],
+      "fov": 46
+     }
+    },
+    {
+     "vor": 3.0,
+     "dauer": 96
+    },
+    {
+     "stoss": 0.4,
+     "ab": "bricht"
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 13
+   },
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "action",
+   "ambience": "stroemung",
+   "zweck": "breiter flacher Wirbel",
+   "fx": {
+    "wirbel_voll": "",
+    "flotte": "",
+    "ufer": "",
+    "deck_weg": "@plattform",
+    "kahn_weg": "@kaehne",
+    "ufer_weg": "@ufer"
+   },
+   "kamera": [
+    {
+     "von": "wirbel"
+    },
+    {
+     "kreis": 14,
+     "dauer": 80,
+     "kurve": "linear"
+    },
+    {
+     "vor": 3,
+     "dauer": 80
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 14
+   },
+   "place": "bohrsee",
+   "weiter": true,
+   "mood": "action",
+   "ambience": "stroemung",
+   "zweck": "Plattform und Kähne verschwinden",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       4,
+       8.2,
+       17.5
+      ],
+      "look": [
+       -0.8,
+       -0.6,
+       -4.5
+      ],
+      "fov": 48
+     }
+    },
+    {
+     "kreis": -16,
+     "dauer": 84,
+     "kurve": "linear"
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 14,
+    "wort": "Ufer",
+    "plus": -12
+   },
+   "place": "bohrsee",
+   "weiter": true,
+   "mood": "action",
+   "ambience": "stroemung",
+   "zweck": "Ufer rutscht mit Haus hinein",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -3,
+       6.4,
+       19
+      ],
+      "look": [
+       -12.2,
+       0.6,
+       4.4
+      ],
+      "fov": 46
+     }
+    },
+    {
+     "vor": 1.4,
+     "dauer": 45
+    },
+    {
+     "stoss": 0.5,
+     "ab": "ufer"
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 15
+   },
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "silent",
+   "ambience": "leer",
+   "zweck": "der See ist leer, der Reiher steht im Trockenen",
+   "fx": {
+    "leert": "@leert",
+    "reiher": "",
+    "beine": "@trocken",
+    "papier": ""
+   },
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -0.2,
+       6.6,
+       23.5
+      ],
+      "look": [
+       -0.3,
+       -4.9,
+       -4
+      ],
+      "fov": 52,
+      "focus": [
+       -1.35,
+       0.5,
+       12
+      ],
+      "blur": 0
+     }
+    },
+    {
+     "vor": 1.8,
+     "dauer": 62
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 16
+   },
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "groove",
+   "ambience": "stroemung",
+   "zweck": "der Kanal läuft rückwärts in den Krater",
+   "fx": {
+    "leer": "",
+    "kanal": ""
+   },
+   "kamera": [
+    {
+     "von": "kanal"
+    },
+    {
+     "vor": 3.0,
+     "dauer": 94
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 17
+   },
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "groove",
+   "ambience": "stroemung",
+   "zweck": "der See füllt sich",
+   "fx": {
+    "fuellt": "@fuellt",
+    "kanal": ""
+   },
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -9,
+       7.6,
+       15
+      ],
+      "look": [
+       12,
+       -4.4,
+       -6
+      ],
+      "fov": 52
+     }
+    },
+    {
+     "vor": 2,
+     "dauer": 62
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 18
+   },
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "groove",
+   "ambience": "see",
+   "zweck": "der Kahn mit dem roten Streifen schießt hoch, Reiher landet",
+   "fx": {
+    "taucht_auf": "@taucht",
+    "landet": "@landet"
+   },
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -1.6,
+       3.0,
+       13.2
+      ],
+      "look": [
+       0.2,
+       1.5,
+       1.5
+      ],
+      "fov": 44
+     }
+    },
+    {
+     "stoss": 0.6,
+     "ab": "taucht"
+    },
+    {
+     "vor": 1.3,
+     "dauer": 76
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 19
+   },
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "deadpan",
+   "ambience": "see",
+   "zweck": "Ermittler steht vor dem See",
+   "fx": {
+    "kahn_da": ""
+   },
+   "cast": [
+    {
+     "who": "ermittler",
+     "at": "ufer_4",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        238,
+        640
+       ]
+      },
+      "rechts": {
+       "zu": [
+        330,
+        402
+       ]
+      },
+      "dreh": 34,
+      "kopf": {
+       "dreh": 40,
+       "nick": 4
+      },
+      "miene": "angestrengt"
+     },
+     "on": [
+      {
+       "word": "@fragt",
+       "haltung": {
+        "kopf": {
+         "dreh": -6,
+         "nick": 0
+        },
+        "dreh": 0,
+        "miene": "erstaunt"
+       },
+       "dauer": 9
+      }
+     ]
+    }
+   ],
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -0.5,
+       2.3,
+       24.6
+      ],
+      "look": [
+       0.4,
+       2.0,
+       16
+      ],
+      "fov": 34,
+      "focus": [
+       0.05,
+       2,
+       17.9
+      ],
+      "blur": 2
+     }
+    },
+    {
+     "vor": 0.8,
+     "dauer": 64
+    }
+   ],
+   "motive": [
+    "ermittler.kopf"
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 20
+   },
+   "place": "schnitt",
+   "light": "day",
+   "mood": "deadpan",
+   "ambience": "see",
+   "zweck": "Bohrer oder Bergwerk",
+   "fx": {
+    "turm": "",
+    "leer": ""
+   },
+   "kamera": [
+    {
+     "von": "kopf"
+    },
+    {
+     "vor": 0.5,
+     "dauer": 40
+    },
+    {
+     "zu": {
+      "pos": [
+       0.4,
+       -24.6,
+       17
+      ],
+      "look": [
+       0,
+       -25.6,
+       0
+      ],
+      "fov": 46
+     },
+     "ab": {
+      "zeile": 20,
+      "wort": "oder",
+      "plus": -6
+     },
+     "dauer": 34
+    },
+    {
+     "vor": 1.2,
+     "ab": {
+      "zeile": 20,
+      "wort": "Bergwerk"
+     },
+     "dauer": 60
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 21
+   },
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "deadpan",
+   "ambience": "see",
+   "zweck": "die Mappe ist leer",
+   "fx": {
+    "kahn_da": ""
+   },
+   "requisiten": [
+    {
+     "was": "mappe",
+     "traegt": "ermittler"
+    }
+   ],
+   "cast": [
+    {
+     "who": "ermittler",
+     "at": "ufer_4",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        150,
+        430
+       ]
+      },
+      "rechts": {
+       "zu": [
+        450,
+        430
+       ]
+      },
+      "dreh": 0,
+      "kopf": {
+       "dreh": 0,
+       "nick": 16
+      },
+      "miene": "angestrengt",
+      "blick": [
+       0,
+       0.8
+      ],
+      "trage": {
+       "zu": [
+        0,
+        95
+       ],
+       "vor": 0.2,
+       "kipp": 0
+      }
+     },
+     "on": [
+      {
+       "word": "@seufzt",
+       "haltung": {
+        "miene": "genervt",
+        "kopf": {
+         "dreh": 0,
+         "nick": 0
+        },
+        "blick": [
+         0,
+         0
+        ]
+       },
+       "dauer": 9
+      }
+     ]
+    }
+   ],
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.05,
+       2.15,
+       21.6
+      ],
+      "look": [
+       0.1,
+       1.85,
+       17.5
+      ],
+      "fov": 36,
+      "focus": [
+       0.05,
+       2,
+       17.9
+      ],
+      "blur": 2
+     }
+    },
+    {
+     "vor": 0.4,
+     "dauer": 34
+    }
+   ],
+   "motive": [
+    "ermittler.kopf"
+   ]
+  },
+  {
+   "ab": {
+    "sekunde": 58.4
+   },
+   "place": "schnitt",
+   "light": "day",
+   "mood": "deadpan",
+   "ambience": "see",
+   "zweck": "das Bergwerk steht unter Wasser",
+   "fx": {
+    "leer": "",
+    "geflutet": ""
+   },
+   "kamera": [
+    {
+     "von": "kammern"
+    },
+    {
+     "vor": 1.6,
+     "dauer": 44
+    }
+   ]
+  },
+  {
+   "ab": {
+    "sekunde": 59.6
+   },
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "deadpan",
+   "ambience": "leer",
+   "zweck": "Protokolle im Krater",
+   "fx": {
+    "leer": "",
+    "papier": ""
+   },
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       1.5,
+       -10.0,
+       -4.4
+      ],
+      "look": [
+       2.6,
+       -13.2,
+       1.8
+      ],
+      "fov": 40
+     }
+    },
+    {
+     "vor": 1.6,
+     "dauer": 56
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 23
+   },
+   "place": "bohrsee",
+   "light": "day",
+   "mood": "deadpan",
+   "ambience": "see",
+   "zweck": "Kahn treibt vorbei, er wartet, nichts kommt",
+   "bewusst": [
+    "bewegung"
+   ],
+   "fx": {
+    "treibt": "",
+    "landet": "",
+    "tropfen": "@tropfen"
+   },
+   "requisiten": [
+    {
+     "was": "mappe",
+     "traegt": "ermittler"
+    }
+   ],
+   "cast": [
+    {
+     "who": "ermittler",
+     "at": "ufer_3",
+     "haltung": {
+      "becken": [
+       0,
+       -14
+      ],
+      "links": {
+       "zu": [
+        150,
+        430
+       ]
+      },
+      "rechts": {
+       "zu": [
+        450,
+        430
+       ]
+      },
+      "dreh": 30,
+      "kopf": {
+       "dreh": 46,
+       "nick": 4
+      },
+      "miene": "erstaunt",
+      "trage": {
+       "zu": [
+        0,
+        95
+       ],
+       "vor": 0.2,
+       "kipp": 0
+      }
+     },
+     "on": [
+      {
+       "word": "@gibt",
+       "haltung": {
+        "kopf": {
+         "dreh": 20,
+         "nick": 14
+        },
+        "miene": "vorfreude"
+       },
+       "dauer": 10
+      },
+      {
+       "word": "@wartet",
+       "haltung": {
+        "miene": "genervt",
+        "kopf": {
+         "dreh": 34,
+         "nick": 14
+        }
+       },
+       "dauer": 10
+      },
+      {
+       "word": "@blinzelt",
+       "haltung": {
+        "zu": 1
+       },
+       "dauer": 2
+      },
+      {
+       "word": "@blinzelt.ende",
+       "haltung": {
+        "zu": 0
+       },
+       "dauer": 3
+      }
+     ]
+    }
+   ],
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.3,
+       2.5,
+       25.6
+      ],
+      "look": [
+       0.0,
+       1.35,
+       14
+      ],
+      "fov": 40,
+      "focus": [
+       -0.85,
+       2,
+       17.2
+      ],
+      "blur": 1
+     }
+    },
+    {
+     "vor": 0.8,
+     "dauer": 110
+    }
+   ],
+   "motive": [
+    "ermittler.kopf"
+   ]
+  }
+ ]
+}

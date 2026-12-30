@@ -170,3 +170,106 @@ See mit Wald, Steg, Schilf und einem flachen Lastkahn mit rotem Streifen. Wasser
 - `sinkt`: Pegel fällt in acht Sekunden um 2,6 m
 - `steigt`: Pegel steigt von -2,6 m zurück
 - `platsch`: Spritzer am Kahn
+
+## bohrsee
+See mit Bohrturm, Arbeitsdeck, zwei Lastkähnen, Ruderboot, Reiher, Kanal mit Wasserfall und Krater unter dem Wasser. Kann leer laufen und sich wieder füllen. Gebaut für Lake Peigneur.
+
+**Winkel**
+- `turm`: vom flachen Ufer: Reiher vorn, Bohrturm dahinter
+- `wirbel`: von oben auf den Wirbel
+- `krater`: über die Kante in den leeren See
+- `kanal`: aus dem Krater auf den Kanal, der hineinfällt
+- `ufer`: Leute am Ufer, See dahinter
+
+**Marken**
+- `boot_l`: im Boot links
+- `boot_r`: im Boot rechts
+- `ufer_1`: am Ufer im Gras
+- `ufer_2`: am Ufer im Gras
+- `ufer_3`: am Ufer im Gras
+- `ufer_4`: am Ufer im Gras
+- `ufer_5`: am Ufer im Gras
+- `ufer_6`: am Ufer im Gras
+- `ufer_7`: am Ufer im Gras
+- `vorn_1`: am Ufer, näher
+- `vorn_2`: am Ufer, näher
+
+**Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
+- `turm`: Bohrturm kippt und versinkt in zwei Sekunden
+- `turm_steht`: Bohrturm steht
+- `turm_wackelt`: Bohrturm ruckt und neigt sich
+- `blasen`: Blasen und Ringe, wo der Turm war
+- `boot`: Ruderboot liegt im Wasser
+- `flotte`: Arbeitsdeck und zwei Lastkähne
+- `ufer`: Uferstück mit Haus ist da
+- `wirbel`: Wirbel wächst
+- `wirbel_voll`: Wirbel ist von Anfang an da
+- `deck_weg`: Arbeitsdeck strudelt hinein
+- `kahn_weg`: Lastkähne strudeln hinein
+- `ufer_weg`: Uferstück rutscht hinein
+- `leert`: der See läuft leer
+- `leer`: leerer Krater
+- `kanal`: Kanal stürzt in den Krater
+- `fuellt`: der See füllt sich
+- `taucht_auf`: Kahn schießt hoch
+- `kahn_da`: Kahn mit rotem Streifen schwimmt
+- `treibt`: Kahn treibt vorbei
+- `reiher`: Reiher steht im flachen Wasser
+- `schaut`: Reiher schaut zur leeren Stelle
+- `beine`: Reiher schaut auf seine Beine
+- `landet`: Reiher landet auf dem Kahn
+- `papier`: Bohrprotokolle liegen im Krater
+- `tropfen`: ein Tropfen fällt ins Wasser
+
+## salzbergwerk
+Stollen aus Salz mit Lampenkette, Schaltkasten, Förderkorb und tiefer Strecke, durch die Schlamm mit Fässern strömen kann. Gebaut für Lake Peigneur, Look „lampen“.
+
+**Winkel**
+- `stollen`: ganzer Stollen mit Absatz, Korb links, Kasten rechts
+- `kasten`: Schaltkasten halbnah
+- `strom`: über die Kante auf den Schlammstrom
+- `korb`: Förderkorb
+
+**Marken**
+- `strecke_1`: unten in der Strecke
+- `strecke_2`: unten in der Strecke
+- `strecke_3`: unten in der Strecke
+- `strecke_4`: unten in der Strecke
+- `strecke_5`: unten in der Strecke
+- `strecke_6`: unten in der Strecke
+- `strecke_7`: unten in der Strecke
+- `absatz_l`: auf dem Absatz links
+- `absatz_m`: auf dem Absatz Mitte
+- `kasten`: links vor dem Schaltkasten
+- `korb_vor`: vor dem Korb
+- `korb_1`: im Korb
+- `korb_2`: im Korb
+- `korb_3`: im Korb
+- `rechts`: rechts am Rand
+
+**Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
+- `schlamm`: Schlamm mit Fässern strömt durch die Strecke
+- `schlamm_kommt`: Schlamm steigt
+- `schaltet`: Hebel wird dreimal umgelegt
+- `korb_faehrt`: Förderkorb fährt hoch
+
+## schnitt
+Aufgeschnittener Boden: See mit Bohrturm, Erde, Fels, Salzstock mit erleuchteten Kammern und kleinen Menschen. Das Loch wächst, das Wasser stürzt hinein. Nicht maßstäblich.
+
+**Winkel**
+- `oben`: See, Turm und dünner Boden
+- `kopf`: Bohrkopf im Salz
+- `kammern`: Kammern mit Menschen
+- `loch`: Loch im Salz
+- `ganz`: alles: See oben, Kammern unten
+
+**Marken**
+- `mitte`: nur der Vollständigkeit halber
+
+**Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
+- `turm`: Turm steht oben
+- `klemmt`: Bohrgestänge ruckt fest
+- `leer`: keine Menschen mehr unten
+- `geflutet`: alle Kammern stehen voll Wasser
+- `laeuft`: dünner Strahl fließt in die Kammer
+- `waechst`: Loch wächst ruckweise, Salz bricht ab

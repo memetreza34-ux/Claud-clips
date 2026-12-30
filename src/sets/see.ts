@@ -20,11 +20,11 @@ export const seeBoden = (x: number, z: number) => { const d = abstand(x, z); ret
 export const SEE_WIRBEL: Omit<Wirbel, "staerke"> = { x: 0, z: 0, radius: 13, kern: 3.4, mulde: 0.85, tempo: 3.2, sog: 0.32, sinn: -1 };
 export const KAHN = { laenge: 6.4, breite: 2.6, tiefgang: 0.38 };
 const KAHN_START = { x: 5.2, z: -6.5, dreh: 0.35 };
-const STEG = { x0: -6.3, x1: -4.7, z0: 7.6, z1: 18.4, y: 0.6 }, PFAEHLE: [number, number][] = [8, 10.8, 13.6].flatMap((z) => [[STEG.x0, z], [STEG.x1, z]] as [number, number][]);
+export const STEG = { x0: -6.3, x1: -4.7, z0: 7.6, z1: 18.4, y: 0.6 }, PFAEHLE: [number, number][] = [8, 10.8, 13.6].flatMap((z) => [[STEG.x0, z], [STEG.x1, z]] as [number, number][]);
 const FPS = 30;
 
-const kahn = () => {
-  const g = new THREE.Group(), b = new Batch(), h = KAHN.breite / 2, rumpf = lam("seeRumpf", () => ({ color: "#f3e3c2" })), rot = lam("seeRot", () => ({ color: "#e0382c" })), deck = lam("seeDeck", () => ({ color: "#cf9450" })), dunkel = lam("seeLuke", () => ({ color: "#5a3a34" })), blau = lam("seeBlau", () => ({ color: "#2f6fa8" })), eisen = lam("seeEisen", () => ({ color: "#4a4f66" }));
+export const kahn = (streif = "#e0382c") => {
+  const g = new THREE.Group(), b = new Batch(), h = KAHN.breite / 2, rumpf = lam("seeRumpf", () => ({ color: "#f3e3c2" })), rot = lam("seeRot" + (streif === "#e0382c" ? "" : streif), () => ({ color: streif })), deck = lam("seeDeck", () => ({ color: "#cf9450" })), dunkel = lam("seeLuke", () => ({ color: "#5a3a34" })), blau = lam("seeBlau", () => ({ color: "#2f6fa8" })), eisen = lam("seeEisen", () => ({ color: "#4a4f66" }));
   // Seitenriss: Bug und Heck schräg wie bei einem Schubkahn
   const riss = (y0: number, y1: number, br: number, m: THREE.Material) => { const x = (y: number) => 2.45 + 0.75 * Math.min(1, y / 0.75), s = new THREE.Shape([new THREE.Vector2(-x(y0), y0), new THREE.Vector2(x(y0), y0), new THREE.Vector2(x(y1), y1), new THREE.Vector2(-x(y1), y1)]);
     b.add(new THREE.ExtrudeGeometry(s, { depth: br, bevelEnabled: false }).translate(0, 0, -br / 2), m); };
@@ -38,11 +38,13 @@ const kahn = () => {
   b.build(g); return g;
 };
 
-const build = (w: PlaceWorld) => {
+/** Ufer, Wald, Steg, Schilf und Wasserfläche. Ein anderer Ort am See gibt eigenen Boden, eigene Bodenfarbe und Farben des Wassers mit */
+export const baueSee = (w: PlaceWorld, o: { boden?: typeof seeBoden; grund?: (x: number, z: number, y: number, c: THREE.Color) => void } = {}) => {
+  const grundriss = o.boden ?? seeBoden;
   const R = w.root, r = rng(4711); w.sky({ fogNear: 80, fogFar: 560 });
   // ---- Boden: Sand am Wasser, Wiese darüber
   const g = netz(linien(-150, 150, 0, 0.5, 0.012), linien(-190, 60, 8, 0.5, 0.009)), p = g.attributes.position, far = new Float32Array(p.count * 3), sand = new THREE.Color("#efd49a"), wiese = new THREE.Color("#79b84a"), satt = new THREE.Color("#5fa544"), nass = new THREE.Color("#c9ae78"), c = new THREE.Color();
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), y = seeBoden(x, z); p.setY(i, y); c.copy(y < 0.08 ? nass : sand); if (y > 0.4) c.copy(Math.sin(x * 0.45 + 2 * Math.sin(z * 0.21)) * Math.sin(z * 0.5) > 0.25 ? satt : wiese); c.toArray(far, i * 3); }
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), y = grundriss(x, z); p.setY(i, y); c.copy(y < 0.08 ? nass : sand); if (y > 0.4) c.copy(Math.sin(x * 0.45 + 2 * Math.sin(z * 0.21)) * Math.sin(z * 0.5) > 0.25 ? satt : wiese); o.grund?.(x, z, y, c); c.toArray(far, i * 3); }
   g.setAttribute("color", new THREE.BufferAttribute(far, 3)); g.computeVertexNormals();
   const boden = new THREE.Mesh(g, twoTone(new THREE.MeshLambertMaterial({ vertexColors: true }))); boden.receiveShadow = true; R.add(boden);
   // ---- Hügel, je weiter desto blauer
@@ -76,9 +78,10 @@ const build = (w: PlaceWorld) => {
   const halme = new THREE.Group(); schilf.build(halme); halme.traverse((o) => o.layers.set(NOINK)); R.add(halme);
   // ---- Wasser und was darauf liegt
   const ufer: Uferbild = { ...UFER, linie };
-  R.add((w.parts.wasser = new Wasserflaeche({ X: linien(-56, 56, 0, 0.3, 0.05), Z: linien(-60, 20, 4, 0.28, 0.035), boden: seeBoden, ufer, zeichnung: { glanzRichtung: [0.1, 0.36, -0.93] } })));
+  R.add((w.parts.wasser = new Wasserflaeche({ X: linien(-56, 56, 0, 0.3, 0.05), Z: linien(-60, 20, 4, 0.28, 0.035), boden: grundriss, ufer, zeichnung: { glanzRichtung: [0.1, 0.36, -0.93] } })));
   R.add((w.parts.kahn = kahn())); R.add((w.parts.tropfen = new Tropfen()));
 };
+const build = (w: PlaceWorld) => baueSee(w);
 
 /** Wasser des Sees in Einstellung id, mit den Effekten des Plans */
 export const seeWasser = (w: PlaceWorld, id: number) => {
