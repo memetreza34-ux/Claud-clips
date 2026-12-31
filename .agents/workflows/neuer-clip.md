@@ -1,5 +1,5 @@
 ---
-description: Make a new animated story clip (short or long video) in the Ricks Clips look, entirely in code
+description: Make a new animated clip, story or explainer (short or long video) in the Ricks Clips look, entirely in code
 ---
 1. Read `docs/PRODUCTION_STANDARD.md`. If section 0 says AKTIV, only steps 2 to 4 are allowed (text): stop after step 4 and tell Arman. Then read `AGENTS.md` and `.agents/skills/neuer-clip/SKILL.md`.
 2. Ask Arman for the topic, or pitch at most three from the pool in `IDEAS.md` (`docs/THEMEN.md`), and the format: short (9:16, 45-90 s) or long video (16:9, 6-12 min).

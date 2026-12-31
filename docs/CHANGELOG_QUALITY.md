@@ -1,5 +1,15 @@
 # Änderungen im Qualitätsprojekt
 
+## Kanalidentität und Videoarten (2026-12-31, REVIEW_REQUIRED)
+
+Anlass: Arman stellt klar, dass wir ein Erklär- und Unterhaltungskanal sind, kein reiner Geschichten- und kein True-Crime-Kanal.
+- **Regeln:** `THEMEN.md` 1 bis 5 und `SKRIPT_HANDBUCH.md` 1 bis 10 passten nur auf Geschichten. Jetzt sechs Videoarten mit eigener Probe, eigenem Kernsatz und eigener Bedeutung der Faden-Funktionen. Dazu Regeln fürs Erklären, für Kulturen, Gedankenexperimente und Studien. Rollen, Skill, Workflow, `AGENTS.md`, `README.md` angeglichen.
+- **Vorlagen und Prüfer:** Kopfzeile `Videoart:`, „Geschichte in einem Satz“ heißt „Kern in einem Satz“ (alter Name bleibt gültig), je Art ein Zusatzfeld. Ohne Geschichte verlangt der Prüfer keinen Höhepunkt, dafür die Antwort des Redakteurs aus dem Kopf. Pauschale Sätze über ein Volk geben WARN. Fehlt die Zeile, gilt Geschichte.
+- **Analyse:** `SKRIPT_ANALYSE.md` 4, Runde 3 mit 28 weiteren Videos.
+- **Themen:** 19 neue Kandidaten nach Videoart in `IDEAS.md`.
+- **Bankraub:** Skript v2, Schluss auf dem Mietvertrag, Anzeige gegen Robert gestrichen. Freigabe offen.
+- **Offen:** Die neuen Arten sind noch an keinem Skript erprobt. Lake Peigneur unverändert, Sperre aktiv.
+
 ## Skriptsystem, Abschluss (2026-12-31, REVIEW_REQUIRED)
 
 - Themen und Skripte brauchen keine Freigabe mehr, Stimme, Bild und Video weiterhin. `new_short.py <name> --text` legt nur das Skript an

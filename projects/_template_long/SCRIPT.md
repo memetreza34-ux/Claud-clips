@@ -2,6 +2,7 @@
 
 Format: long video, 16:9, Deutsch, 6-12 min, Stimme F (Qwen3-TTS), ein Erzähler.
 Vorlage: 3
+Videoart: [Geschichte | Erklärung | Kultur | Wissenschaft | Gedankenexperiment | Humor]
 Wahrheit: [wahr | erklärt | hypothetisch | fiktional]
 Freigabe: offen
 
@@ -10,10 +11,15 @@ Prüfen: `python3 scripts/script_check.py projects/<name>`. Nur den Text lesen: 
 Erst nach Armans Ja zu genau diesem Text: `Freigabe: Arman, JJJJ-MM-TT`, darunter `Freigabe-Text:` mit der Kennung aus der Prüfung.
 
 ## Kern
-- Geschichte in einem Satz: [Jemand will ..., aber ..., deshalb ..., und am Ende ...]
-- Frage des Zuschauers: [was er bis zum Höhepunkt wissen will]
+Der Satz und das Zusatzfeld hängen an der Videoart (Handbuch, Abschnitt 2). Nicht benötigte Zusatzfelder löschen.
+- Kern in einem Satz: [Geschichte: Jemand will ..., aber ..., deshalb ... Sonst: Alle sehen ..., aber warum ...? Weil ..., also ...]
+- Antwort: [nur Erklärung, Wissenschaft: ein Satz mit weil und also, den der Zuschauer am Ende selbst sagen kann]
+- Gilt für: [nur Kultur: wer genau, wo, seit wann, und für wen nicht]
+- Annahme: [nur Gedankenexperiment: genau eine Änderung, alles andere bleibt]
+- Erkenntnis: [nur Humor: was man nach dem Lachen verstanden hat]
+- Frage des Zuschauers: [was er bis zur Auflösung wissen will]
 - Nötig zu wissen: [jeder Zusammenhang so, wie du ihn einem Kind erklärst: Weil ..., passiert ...]
-- Stärkster Moment: [ein Augenblick, kein Thema]
+- Stärkster Moment: [ein Augenblick, kein Thema. Bei Erklärungen: das Bild, bei dem es Klick macht]
 - Bleibt hängen: [was man morgen weitererzählt]
 
 ## Kapitel
@@ -33,7 +39,7 @@ Fünf Ideen, nicht fünf Wortlaute. Ein Satz genügt je Idee.
 - Gewählt: [Buchstabe, weil ... Eingelöst in Zeile ...]
 
 ## Faden
-Funktion: Hook, Einleitung, Hauptteil, Steigerung, Höhepunkt, Auflösung, Schluss. Reihenfolge frei, zwei dürfen zusammenfallen.
+Funktion: Hook, Einleitung, Hauptteil, Steigerung, Höhepunkt, Auflösung, Schluss. Ohne Geschichte auch: Frage, Annahme, Herleitung, Vorführung, Antwort. Reihenfolge frei, zwei dürfen zusammenfallen.
 
 | Zeilen | Funktion | Was passiert | Ausgelöst durch | Offene Frage danach |
 |---|---|---|---|---|
@@ -56,6 +62,7 @@ Die übrigen Fragen druckt der Prüfer. Dazu nur etwas aufschreiben, wenn es ein
 - Missverständlich:
 - Schwächster Satz:
 - Schluss:
+- Selbst beantwortet: [löschen bei Geschichte: Ausgangsfrage aus dem Kopf beantwortet]
 - Geändert:
 - Urteil: [neu anfangen | überarbeiten | vorlegen]
 
@@ -79,7 +86,7 @@ Die übrigen Fragen druckt der Prüfer. Dazu nur etwas aufschreiben, wenn es ein
 ## Posting
 Title: [unter 70 Zeichen, verspricht nur, was das Video hält]
 Description: [ein bis zwei Sätze, hier dürfen Ort, Jahr und Namen stehen, dann die Quelle]
-Hashtags: #geschichte [Thema]
+Hashtags: [Thema]
 
 ## Pronunciation
 - [Wort] = [gesprochene Schreibweise]

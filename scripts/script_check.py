@@ -11,6 +11,7 @@ Ende: 0 = kein FAIL, 1 = FAIL. WARN und REVIEW ändern den Rückgabewert nie.
 Liest projects/<name>/SCRIPT.md. Neue Skripte tragen „Vorlage: 3“ (projects/_template): Kern, Einstiege, Faden, Fakten, Redaktion und
 nach der Textfreigabe Szenen und Welt. „Vorlage: 2“ bleibt für ältere Projekte unverändert, noch ältere ohne diese Zeile werden nur
 geprüft, soweit ihre Form es hergibt.
+„Videoart:“ (Geschichte, Erklärung, Kultur, Wissenschaft, Gedankenexperiment, Humor) bestimmt, was im Kern steht und was der Redakteur beantwortet.
 Freigabe, nur nach Armans Ja zu genau diesem Text: „Freigabe: Arman, JJJJ-MM-TT“ und „Freigabe-Text: <Fingerabdruck>“, bei alten
 Projekten in projects/<name>/FREIGABE.txt, damit ihr Skript unverändert bleibt.
 Handbuch: docs/SKRIPT_HANDBUCH.md. Vergleich mit früheren Skripten: projects/*/SCRIPT.md, ohne Netz und ohne Sprachmodell.
@@ -47,12 +48,17 @@ FELDER = {
     "Welt": ("Figuren", "Gegenstände", "Orte und Zeit", "Maßstab und Regeln"),
 }
 FELDER3 = {
-    "Kern": ("Geschichte in einem Satz", "Frage des Zuschauers", "Nötig zu wissen", "Stärkster Moment", "Bleibt hängen"),
+    "Kern": ("Kern in einem Satz", "Frage des Zuschauers", "Nötig zu wissen", "Stärkster Moment", "Bleibt hängen"),
 }
+KERN_ALT = "Geschichte in einem Satz"  # früherer Name von „Kern in einem Satz“, bleibt gültig
+# Kopfzeile „Videoart:“ -> das eine Kernfeld, das nur diese Art braucht (Handbuch 2). Fehlt die Zeile, ist es eine Geschichte.
+VIDEOART = {"geschichte": "", "erklärung": "Antwort", "wissenschaft": "Antwort", "kultur": "Gilt für", "gedankenexperiment": "Annahme", "humor": "Erkenntnis"}
+SELBST = "Selbst beantwortet"
 SZENE3 = ("Handlung", "Vorher", "Nachher", "Blick", "Bild zum Ton")  # Funktion, Anschluss und Frage stehen im Faden
 FUNKTIONEN = ("hook", "einleitung", "hauptteil", "steigerung", "höhepunkt", "auflösung", "schluss")
+FUNKTIONEN_ERKLAERT = ("frage", "annahme", "herleitung", "vorführung", "antwort")  # zusätzlich, wenn keine Geschichte erzählt wird
 REDAKTION = {
-    "Nacherzählt": "Kannst du die Geschichte nach einmal Hören in zwei Sätzen wiedergeben?",
+    "Nacherzählt": "Kannst du nach einmal Hören in zwei Sätzen sagen, was passiert ist oder wie es funktioniert?",
     "Nach drei Sekunden": "Würdest du weiterschauen, und warum?",
     "Worum es geht": "Ab welcher Zeile weißt du es?",
     "Versprochen und eingelöst": "Welche Frage stellt der Anfang, und in welcher Zeile wird sie beantwortet?",
@@ -63,9 +69,16 @@ REDAKTION = {
     "Schluss": "Ist das ein Ende oder nur das Aufhören?",
     "Gesprochenes Deutsch": "Wo stolpert die Zunge, wo würdest du es anders sagen?",
     "Weitererzählen": "Was genau würdest du einem Freund erzählen?",
-    "Kein KI-Text, weil": "Was gibt es nur in dieser Geschichte?",
+    "Kein KI-Text, weil": "Was gibt es nur in diesem Clip?",
     "Geändert": "Was wurde nach der ersten Fassung wirklich umgebaut?",
 }
+REDAKTION_ART = {  # zusätzliche Fragen je Videoart
+    "erklärt": {SELBST: "Beantworte die Ausgangsfrage aus dem Kopf, mit weil und also. Wo musstest du etwas dazudenken?"},
+    "kultur": {"Pauschal": "Würde jemand, der diesen Brauch lebt, das so unterschreiben? Wo steht ein ganzes Volk, obwohl nur manche gemeint sind?"},
+    "gedankenexperiment": {"Annahme gehalten": "Gilt die Annahme bis zum Schluss, und hört man, was erfunden und was echte Folge ist?"},
+}
+PAUSCHAL = re.compile(r"\b(?i:die|alle|jeder)\s+(?:[A-ZÄÖÜ]\w+(?:aner|esen|länder|ier)|Deutschen|Türken|Russen|Polen|Franzosen|Briten|Schotten|Griechen|Schweden|Dänen|Finnen"
+                      r"|Inder|Araber|Afrikaner|Asiaten|Europäer|Muslime|Juden|Christen|Hindus)\b")
 REIHUNG = re.compile(r"^(und dann|dann|danach|außerdem|zudem|übrigens|ferner|des weiteren|weiter geht)\b", re.I)
 FLOSKEL = re.compile(r"\b(was dann geschah|niemand ahnte|ahnte niemand|doch damit nicht genug|das ist noch nicht alles|die antwort (wird|dürfte) (dich|euch)"
                      r"|am ende des tages|nicht nur [^.?!]{2,40}, sondern auch|es stellt(e)? sich heraus|aber hier ist der haken|willkommen in der welt)\b", re.I)
@@ -81,7 +94,7 @@ FRAGEN = {
     "Fakten": "Trägt die Quelle genau diesen Satz? Ist Erfundenes als Spielszene erkennbar?",
 }
 PFLICHT = ("Nacherzählt", "Interesse sinkt bei", "Missverständlich", "Schwächster Satz", "Schluss", "Geändert")  # schriftlich; die übrigen Fragen liest der Redakteur nur
-LAENGE3 = (45, 90)  # Sekunden, Vorlage 3: üblich 45-75, bis 90, wenn die Geschichte es braucht (PRODUCTION_STANDARD 6)
+LAENGE3 = (45, 90)  # Sekunden, Vorlage 3: üblich 45-75, bis 90, wenn jeder Abschnitt nötig ist (PRODUCTION_STANDARD 6)
 VORLAGE2 = frozenset({"peigneur"})  # abgeschlossen: neue Skripte brauchen Vorlage 3
 AMTLICH = re.compile(r"\b(aufgrund|mittels|hinsichtlich|bezüglich|infolge|sowie|jedoch|welche[rsmn]|derartig\w*|erfolgt\w*|befindet sich|befanden sich|handelt(e)? es sich|kam es zu|zum Einsatz)\b", re.I)
 ABSTRAKT = re.compile(r"\b\w{4,}(?:ung|ungen|heit|heiten|keit|keiten|tion|tionen|ität|itäten)\b")
@@ -160,6 +173,15 @@ def nummern(s: str, n: int) -> list[int] | None:
             return None
         out += range(a, b + 1)
     return out or None
+
+
+def videoart(text: str) -> str:
+    return kopf(text, "Videoart").lower() or "geschichte"
+
+
+def redaktionsfragen(text: str) -> dict[str, str]:
+    art = videoart(text)
+    return {**REDAKTION, **(REDAKTION_ART["erklärt"] if art != "geschichte" else {}), **REDAKTION_ART.get(art, {})}
 
 
 def leer(wert: str) -> bool:
@@ -348,6 +370,8 @@ def tabelle(block: str) -> list[list[str]]:
 def faden(text: str, lines: list[str]) -> list[Befund]:
     """Hängt jeder Abschnitt am vorigen? Geprüft wird nur, ob es überlegt und lückenlos eingetragen ist. Ob es stimmt, liest ein Mensch."""
     zeilen, out, naechste = tabelle(section(text, "Faden")), [], 1
+    erzaehlt = videoart(text) == "geschichte"
+    erlaubt = FUNKTIONEN if erzaehlt else FUNKTIONEN + FUNKTIONEN_ERKLAERT
     if not zeilen:
         return [(FAIL, "Faden", "keine Zeile in der Tabelle unter „## Faden“")]
     for i, z in enumerate(zeilen, 1):
@@ -359,21 +383,22 @@ def faden(text: str, lines: list[str]) -> list[Befund]:
         if not ref or ref != list(range(naechste, naechste + len(ref))):
             out.append((FAIL, "Faden", f"Abschnitt {i}: Zeilen „{nr}“ passen nicht, es fehlt der Anschluss an Zeile {naechste} oder die Zeile gibt es nicht"))
         naechste = ref[-1] + 1 if ref else naechste
-        if not any(f in funktion.lower() for f in FUNKTIONEN):
-            out.append((WARN, "Faden", f"Abschnitt {i}: Funktion „{kurz(funktion, 30)}“ ist keine der sieben. Wozu ist er da?"))
+        if not any(f in funktion.lower() for f in erlaubt):
+            out.append((WARN, "Faden", f"Abschnitt {i}: Funktion „{kurz(funktion, 30)}“ ist keine der bekannten (Handbuch 7). Wozu ist er da?"))
         if i > 1 and REIHUNG.match(verbindung):
             out.append((WARN, "Faden", f"Abschnitt {i}: „{kurz(verbindung, 40)}“ reiht nur an. Was löst ihn aus: deshalb, aber, oder eine offene Frage?"))
     if naechste != len(lines) + 1:
         out.append((FAIL, "Faden", f"Voice-over-Zeilen ab {naechste} gehören zu keinem Abschnitt"))
     alles = " ".join(z[1] for z in zeilen).lower()
-    fehlt = [n for n, w in (("ein Hook", ("hook",)), ("ein Höhepunkt", ("höhepunkt",)), ("eine Auflösung oder ein Schluss", ("auflösung", "schluss"))) if not any(x in alles for x in w)]
+    fehlt = [n for n, w in (("ein Hook", ("hook",)), *([("ein Höhepunkt", ("höhepunkt",))] if erzaehlt else [("eine Herleitung", ("herleitung", "vorführung", "hauptteil"))]),
+                              ("eine Auflösung oder ein Schluss", ("auflösung", "schluss", "antwort"))) if not any(x in alles for x in w)]
     return out + [(WARN, "Faden", f"nicht eingetragen: {', '.join(fehlt)}. Absicht?")] * bool(fehlt)
 
 
 def redaktion(text: str, lines: list[str], streng: bool) -> list[Befund]:
     """Gehört die Kritik zu genau diesem Text, und nennt sie eine echte Schwäche? Ob sie recht hat, prüft niemand außer Menschen."""
     stufe, f, soll = FAIL if streng else REVIEW, felder(section(text, "Redaktion")), fingerabdruck(lines, pronunciation(text), language(text))
-    offen = [k for k in ("Gelesen von", *PFLICHT, "Urteil") if leer(f.get(k, ""))]
+    offen = [k for k in ("Gelesen von", *PFLICHT, *([SELBST] if videoart(text) != "geschichte" else []), "Urteil") if leer(f.get(k, ""))]
     if offen:
         return [(stufe, "Redaktion", f"noch offen: {', '.join(offen)}")]
     out: list[Befund] = []
@@ -391,13 +416,21 @@ def redaktion(text: str, lines: list[str], streng: bool) -> list[Befund]:
 
 def aufbau3(text: str, lines: list[str], streng: bool) -> list[Befund]:
     out: list[Befund] = []
+    art = videoart(text)
+    if art not in VIDEOART:
+        out.append((FAIL, "Videoart", f"Kopfzeile „Videoart:“ muss eins davon sein: {', '.join(x.capitalize() for x in VIDEOART)}"))
     for name, keys in FELDER3.items():
         f = felder(section(text, name))
+        f.setdefault("Kern in einem Satz", f.get(KERN_ALT, ""))
+        keys += (VIDEOART[art],) if VIDEOART.get(art) else ()
         fehlt = [k for k in keys if leer(f.get(k, ""))]
         if fehlt:
             out.append((FAIL, name, f"leer oder Platzhalter: {', '.join(fehlt)}"))
-        elif name == "Kern" and len(re.findall(r"[.!?](?:\s|$)", f["Geschichte in einem Satz"])) > 1:
-            out.append((WARN, name, "„Geschichte in einem Satz“ sind mehrere Sätze. Dann sind es oft auch mehrere Geschichten"))
+        elif name == "Kern" and len(re.findall(r"[.!?](?:\s|$)", f["Kern in einem Satz"])) > 1:
+            out.append((WARN, name, "„Kern in einem Satz“ sind mehrere Sätze. Dann sind es oft auch mehrere Videos"))
+    if art == "gedankenexperiment" and kopf(text, "Wahrheit").lower() != "hypothetisch":
+        out.append((WARN, "Videoart", "Gedankenexperiment ohne „Wahrheit: hypothetisch“. Weiß der Zuschauer, was angenommen und was wahr ist?"))
+    out += [(WARN, "Videoart", f"klingt nach einem ganzen Volk, „{m[0]}“: {kurz(l, 60)} Wer genau?") for l in lines if (m := PAUSCHAL.search(l))]
     out += einstiege(text, 5) + faden(text, lines) + redaktion(text, lines, streng)
     bild = szenen(text, lines, SZENE3)
     fehlt = [k for k in FELDER["Welt"] if leer(felder(section(text, "Welt")).get(k, ""))]
@@ -507,7 +540,7 @@ def erzaehlfluss(lines: list[str]) -> list[Befund]:
         out.append((WARN, "Rhythmus", f"{laengster} sehr kurze Sätze hintereinander. Gehören sie zusammen?"))
     mit = [x for x in s if ZAHL.search(x) or ZAHLWORT.search(x)]
     if len(mit) >= 6 and len(mit) > 0.3 * len(s):
-        out.append((INFO, "Dichte", f"{len(mit)} von {len(s)} Sätzen enthalten eine Zahl. Welche davon braucht die Geschichte?"))
+        out.append((INFO, "Dichte", f"{len(mit)} von {len(s)} Sätzen enthalten eine Zahl. Welche davon braucht man zum Verstehen?"))
     spaet = [x for x in s[-max(2, len(s) // 5):] if x.endswith("?")]
     if spaet:
         out.append((INFO, "Faden", f"Frage kurz vor Schluss: {kurz(spaet[0], 60)} War sie vorher schon offen, oder beginnt hier ein neues Thema?"))
@@ -574,7 +607,7 @@ def vergleich(lines: list[str], andere: dict[str, list[str]]) -> list[Befund]:
 def gegenlesen(text: str, lines: list[str]) -> list[Befund]:
     if kopf(text, "Vorlage") == "3":
         g = felder(section(text, "Redaktion"))
-        return [(REVIEW, k, (f"Notiz: {kurz(g[k], 110)}" if not leer(g.get(k, "")) else q)) for k, q in REDAKTION.items()]
+        return [(REVIEW, k, (f"Notiz: {kurz(g[k], 110)}" if not leer(g.get(k, "")) else q)) for k, q in redaktionsfragen(text).items()]
     g, s = felder(section(text, "Gegenlesen")), saetze(lines)
     zeig = {"Hook": f" Erster Satz: {kurz(s[0], 60)}", "Spannung": f" Letzter Satz: {kurz(s[-1], 60)}"}
     return [(REVIEW, k, (f"Notiz: {kurz(g[k], 90)}" if not leer(g.get(k, "")) else q + zeig.get(k, ""))) for k, q in FRAGEN.items()]

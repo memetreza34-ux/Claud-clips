@@ -1,9 +1,10 @@
 # Skript-Handbuch
 
 Stand 2026-12-31. Verbindlich für das Schreiben, für Shorts und Langvideos. Das Thema kommt aus [THEMEN.md](THEMEN.md).
-Warum es so ist, mit Belegen aus 26 fremden Videos und unseren eigenen Fehlern: [SKRIPT_ANALYSE.md](SKRIPT_ANALYSE.md). Ganzes Beispiel: [beispiel-skript](beispiel-skript/SCRIPT.md).
+Warum es so ist, mit Belegen aus 54 fremden Videos und unseren eigenen Fehlern: [SKRIPT_ANALYSE.md](SKRIPT_ANALYSE.md). Ganzes Beispiel: [beispiel-skript](beispiel-skript/SCRIPT.md).
 
-**Der wichtigste Satz:** Wir erzählen eine Geschichte, in der jemand etwas will. Wir berichten nicht über ein Ereignis.
+**Der wichtigste Satz:** Wir machen etwas verständlich, und zwar so, dass man dranbleiben will. Mal mit einer Geschichte, mal mit einer Frage, einem Brauch, einem Gerät oder einer verrückten Annahme. Wir halten keinen Vortrag.
+Zuerst wird die **Videoart** gewählt (2). Sie bestimmt, was der Text braucht. Keine Art muss eine Hauptfigur, einen Konflikt oder eine Pointe haben, wenn das Thema sie nicht hergibt.
 Verbindlich ist der Arbeitsweg. Pflichtwörter, Pflichtstellen und feste Zeiten gibt es nicht.
 
 ## 1. Arbeitsweg
@@ -16,7 +17,7 @@ Erst der Text, dann das Bild. Eine Rolle nach der anderen, jede macht nur ihre S
 |---|---|---|---|
 | A | Themenredaktion | Karte in `IDEAS.md` ([THEMEN.md](THEMEN.md)) | Arman hat das Thema gewählt |
 | B | Recherche | Fakten mit Fundstelle, Widersprüche, offene Punkte (9) | Kern an einer Hauptquelle gelesen |
-| C | Dramaturgie | `## Kern` und Grobfassung von `## Faden` (7) | die Geschichte passt in **einen** Satz |
+| C | Dramaturgie | `Videoart:` (2), `## Kern` und Grobfassung von `## Faden` (7) | der Kern passt in **einen** Satz |
 | D | Hook | fünf Ideen in `## Einstiege` (3) | eine gewählt und begründet |
 | E | Autor | Sprechtext am Stück (4) | einmal ohne Absetzen vorgelesen |
 | F | Kritischer Redakteur | `## Redaktion`, liest **nur** den Text ([Rolle](../.agents/skills/neuer-clip/roles/script-editor.md)) | Schwächen stehen da |
@@ -31,13 +32,34 @@ Erst der Text, dann das Bild. Eine Rolle nach der anderen, jede macht nur ihre S
 - **Nicht endlos polieren.** Meist reichen zwei Fassungen. Nach der dritten ohne „vorlegen“ liegt es am Kern oder am Thema.
 - **Zurückgehen ist normal.** Fällt der Redakteur beim Kern durch, wird nicht poliert, sondern bei C neu angefangen. Trägt das Thema nicht, zurück zu A.
 
-## 2. Erzählformen
+## 2. Videoarten und Erzählformen
 
-Werkzeuge zum Kombinieren, keine Pflichtauswahl. Hilft nur, wenn C stockt.
+Die Videoart steht im Skriptkopf (`Videoart:`). Mischungen sind normal, eingetragen wird, **was am Ende hängen bleiben soll**.
+
+| Videoart | Kern in einem Satz | Braucht unbedingt | Nicht erzwingen | Bricht, wenn |
+|---|---|---|---|---|
+| **Geschichte** | Jemand will etwas, aber etwas steht im Weg, deshalb …, und am Ende … | Entwicklung: Danach ist etwas anders | eine Lehre | es ein Bericht mit Datum wird |
+| **Erklärung** | Alle kennen es, aber warum ist es so? Weil …, also … | eine Ausgangsfrage, eine Herleitung ohne Lücke, **eine** Antwort | Bösewicht, Gefahr, Pointe | die Antwort nur ein Fachwort ist |
+| **Kultur** | Von außen wirkt es seltsam, von innen ergibt es Sinn, weil … | wer genau, wo, seit wann, warum. Eine Stimme von dort | Exotik, „verrückt“ | ein ganzes Volk zur Figur wird |
+| **Wissenschaft, Funktionsweise** | Eigentlich müsste …, trotzdem …, weil … | ein sichtbarer Vorgang, jeder Schritt gezeigt | ein genialer Erfinder | man nur glaubt statt sieht |
+| **Gedankenexperiment** | Wir ändern genau eine Regel, dann …, und deshalb … | klare Annahme, Folgen, die auseinander folgen | Weltuntergang | es eine Liste beliebiger Folgen wird |
+| **Humor** | Jemand macht etwas völlig Normales, und dabei merkt man, dass … | eine Lage, die man wiedererkennt, und eine echte Erkenntnis | ein Witz je Satz | man lacht und nichts bleibt |
+
+**Kultur, zusätzlich:**
+- „In vielen Familien in …“, „in dieser Gegend“, „seit den Sechzigern“ statt „die Japaner“. Wer macht es nicht, oder nicht mehr?
+- Mindestens eine Quelle aus dem Land oder von Leuten, die es leben. Herkunftslegenden sind fast immer `umstritten` und klingen im Text auch so.
+- Unsere Figuren dürfen sich wundern. Der Witz gilt dem, der sich wundert, nie dem Brauch.
+- Probe: Würde jemand von dort nicken?
+
+**Gedankenexperiment, zusätzlich:** Die Annahme fällt in den ersten zwei Sätzen. Alles andere bleibt, wie es ist. Erst kommt die Folge, die jeder erwartet, dann die, an die keiner denkt. Eine Schlussfrage ist hier gut, wenn man sie jetzt selbst beantworten kann.
+
+**Was die Figuren tun,** wenn niemand einen Kampf austrägt: vorführen, ausprobieren, beobachten, vergleichen, sich irren, dem Zuschauer die nächste Frage abnehmen. Reagieren reicht oft.
+
+**Erzählformen** sind Werkzeuge zum Kombinieren, keine Pflichtauswahl. Hilft nur, wenn C stockt.
 
 | Form | Passt zu | Trägt durch | Bricht, wenn |
 |---|---|---|---|
-| Figurengeschichte | fast allem | jemand will etwas und zahlt dafür | die Figur nur Fakten vorträgt |
+| Figurengeschichte | Ereignissen mit einem Menschen, der etwas will | jemand will etwas und zahlt dafür | die Figur nur Fakten vorträgt |
 | Rätsel | Spuren, Betrug, Natur | eine Vermutung nach der anderen fällt | die Antwort langweiliger ist als die Frage |
 | Eskalation | Notlösungen, Sturheit, Fehlanreiz | jede Lösung macht das nächste Problem | die Schritte nichts miteinander zu tun haben |
 | Vom Ende her | absurden Folgen | jeder Schritt zurück macht den Rest seltsamer | das Ende die einzige Überraschung war |
@@ -67,7 +89,8 @@ Werkzeuge zum Kombinieren, keine Pflichtauswahl. Hilft nur, wenn C stockt.
 
 Jede Idee an sieben Fragen messen, mit Worten, ohne Punkte: beim ersten Hören verstanden? Neugierig? Schon oft gehört? Bild im Kopf? Glaubhaft und wahr? Führt sie zur Auflösung? Würde das ein Mensch so sagen?
 
-- **Erst wer, dann was.** Ein Gegenstand, der verschwindet, ist seltsam. Ein Mensch, dem dabei etwas passieren kann, ist spannend.
+- **Bei Geschichten erst wer, dann was.** Ein Gegenstand, der verschwindet, ist seltsam. Ein Mensch, dem dabei etwas passieren kann, ist spannend.
+- **Bei Erklärungen erst die Beobachtung, dann die Frage.** Zeig etwas, das nicht sein dürfte: Glücksspiel ist verboten, aber an jeder Ecke steht eine Halle. Die Frage stellt sich dann von selbst. „Wie funktioniert eigentlich …?“ ist nur gut, wenn man sich das wirklich schon gefragt hat.
 - **Die Frage öffnen, nicht beantworten.** Verrät der erste Satz den Trick, bleibt danach nur die Erklärung.
 - **Weder nebelig noch fertig.** „Du glaubst nicht, was dann geschah“ sagt nichts. Der ganze Ausgang im ersten Satz sagt zu viel.
 - Eine Frage ist ein guter Einstieg, wenn der Zuschauer sie wirklich haben will. Nur nicht aus Gewohnheit bei jedem Clip.
@@ -77,7 +100,7 @@ Jede Idee an sieben Fragen messen, mit Worten, ohne Punkte: beim ersten Hören v
 
 Erzähl es einem Freund, der nebenbei Kaffee macht. Mit Haltung, trocken, ohne Vortrag.
 
-**Szene statt Bericht.** Das war unser größter Fehler:
+**Szene statt Bericht, Vorführen statt Vortragen.** Das war unser größter Fehler:
 > Bericht: „Louisiana, 1980: Die Arbeiter haben sich gerade noch gerettet. Ihr Bohrer steckte fest, fast vierhundert Meter tief.“
 > Szene: „Der Bohrer steckt fest. Sie ziehen, und statt dass der Bohrer hochkommt, kippt der Turm.“
 
@@ -85,16 +108,20 @@ Erzähl es einem Freund, der nebenbei Kaffee macht. Mit Haltung, trocken, ohne V
 - **Maße zum Anfassen:** „eine Münze passt durch“, „so lange wie eine Schulstunde“.
 - **Sätze dürfen lang sein**, wenn sie eine Bewegung erzählen: „Er wartet, bis die Tür zufällt, zieht den Schein aus dem Müll und steckt ihn ein, als wäre es immer seiner gewesen.“ Kurz ist der Aufprall. Fünf kurze Sätze am Stück klingen nach Schlagzeilen.
 - **Zusammenhang hörbar machen:** weil, also, nur, trotzdem, bis, während. Nicht jeder Satz braucht so ein Wort, aber jeder Schritt einen Grund.
-- **Erklärung, wenn man sie wissen will**, dann kurz und mit etwas aus der Küche oder vom Schulweg.
+- **Erklärung, wenn man sie wissen will**, dann mit etwas aus der Küche oder vom Schulweg.
 - **Wörtliche Rede** ist stark, wenn sie Haltung zeigt. Echte Menschen bekommen kein erfundenes Zitat als Tatsache.
 - **Bezüge:** Bei „er“, „sie“, „das“ gibt es genau einen Kandidaten.
 - **Eine Zeitform** durchhalten, meistens Gegenwart.
 
-**Technik für jemanden ohne Vorwissen.** So lange umbauen, bis alle vier Punkte stimmen:
+**Erklären für jemanden ohne Vorwissen.** Gilt in jeder Videoart. So lange umbauen, bis alles stimmt:
 1. Erst zeigen, was passiert. Dann, warum. Dann, was daraus folgt.
-2. Pro Satz nur ein neuer Gedanke. Ein Fachwort kommt nach der Sache, nie davor.
-3. Jeden Zwischenschritt aussprechen. „Das weiß man doch“ ist fast immer falsch.
-4. Danach die Probe: Kann jemand mit „weil … also …“ wiederholen, was los ist?
+2. Pro Satz nur ein neuer Gedanke. Ein Fachwort kommt nach der Sache, nie davor. Braucht man es nicht, fällt es weg.
+3. Jede nötige Ursache aussprechen. „Das weiß man doch“ ist fast immer falsch.
+4. **Ein Vergleich, und der trägt bis zum Ende.** Nicht drei angefangene. Prüfen, wo er schief ist: Führt das zu einem falschen Bild, nimm einen anderen.
+5. **Den Einwand vorwegnehmen.** An welcher Stelle denkt man „Moment, aber dann müsste doch …“? Genau dort kommt die Antwort.
+6. Nur so viel, wie die Ausgangsfrage braucht. Der zweitbeste Fakt gehört in die Beschreibung.
+7. Vereinfachen ja, falsch werden nein. Was wegfällt, steht in der Faktentabelle.
+8. **Die Probe:** Kann jemand die Ausgangsfrage nach einmal Hören selbst beantworten, mit „weil … also …“? Das prüft der Redakteur aus dem Kopf (`Selbst beantwortet`).
 
 > Schwer: „Süßwasser löst Salz, dadurch vergrößert sich die Öffnung.“ Woraus ist das Bergwerk? Was für ein Wasser? Wer vergrößert was?
 > Leicht: „Das ganze Bergwerk ist aus Salz. Und jetzt läuft da Seewasser rein. Du weißt, was mit Salz im Nudelwasser passiert. Hier sind es die Wände.“
@@ -114,7 +141,7 @@ Erzähl es einem Freund, der nebenbei Kaffee macht. Mit Haltung, trocken, ohne V
 
 **Für Stimme F:** Sie erzählt gut am Stück und trocken. Also Gruppen aus zwei bis vier Zeilen, Wechsel im Satzbau, keine Zungenbrecher, keine Klammern, keine Abkürzungen, Zahlen so, wie man sie spricht. Ausrufe und gespielte Aufregung sind nicht belegt gut. Pausen stehen in `## Sprachregie` ([STIMME.md](STIMME.md)) und haben einen Grund: jemand begreift etwas, oder ein Bild braucht Platz.
 
-**Länge folgt der Geschichte.** Ist sie nach 45 Sekunden fertig, ist sie fertig. Fehlt etwas zum Verstehen, kommt es hinein. Meist sind es 45 bis 75 Sekunden. **Bis 90 ist in Ordnung, wenn jeder Abschnitt die Streichprobe besteht** (7). Nie kürzen, bis die Erklärung unklar wird.
+**Länge folgt dem Inhalt.** Ist er nach 45 Sekunden erzählt, ist der Clip fertig. Fehlt etwas zum Verstehen, kommt es hinein. Meist sind es 45 bis 75 Sekunden, eine einzelne Erklärung darf auch kürzer sein (`Länge:` im Kopf). **Bis 90 ist in Ordnung, wenn jeder Abschnitt die Streichprobe besteht** (7). Nie kürzen, bis die Erklärung unklar wird.
 
 ## 5. Visuelles Schreiben
 
@@ -144,9 +171,20 @@ Wozu die Szene da ist und was sie auslöst, steht schon in `## Faden`.
 
 **Nicht aufkrampfen** (Arman, 2026-12-13): Nicht jeder Halbsatz braucht eine Aktion. Eine klare Handlung schlägt drei kleine.
 
+**Zeigen, was man nicht sehen kann.** Bei Erklärungen ist das Bild der halbe Text:
+
+| Mittel | Wofür | Achtung |
+|---|---|---|
+| Querschnitt | Körper, Haus, Maschine, Erde | außen beginnen, dann aufschneiden, damit man weiß, wo man ist |
+| Größenvergleich | winzig, riesig, sehr viele | ein bekanntes Ding daneben, immer dasselbe |
+| Perspektivwechsel | die Pille, der Tropfen, der Fahrer im Stau | ein Wechsel, der etwas zeigt, nicht drei zur Zierde |
+| Vergleich als Ort | der Körper als Haus mit Rauchmeldern | die Figur geht wirklich hinein |
+| früh hinlegen, spät brauchen | die Limodose steht schon da, bevor der Text sie braucht | nicht ankündigen |
+| zweimal dasselbe | einmal mit, einmal ohne die Ursache | nur **ein** Unterschied |
+
 **Heldengegenstand:** Schreib seine Zustände als Kette auf. Wal: „heil → gesprengt → überall“. Auto: „neu → Schatten → platt“. Kommt er nur einmal vor, ist er Dekoration.
 
-**Stummtest:** Lies nur die Felder „Handlung“ hintereinander. Erkennt man die Geschichte?
+**Stummtest:** Lies nur die Felder „Handlung“ hintereinander. Erkennt man die Geschichte, oder bei einer Erklärung, was wovon abhängt?
 
 Einstellungen, Kamera und Schnitt legt erst die Regie fest (Phase 06). Hier steht nur, **was** passiert.
 
@@ -178,32 +216,33 @@ Plane pro Clip höchstens einen Gegenstand, der wiederkehrt, und gib ihm beim le
 
 ## 7. Der rote Faden
 
-**Vor dem Schreiben steht `## Kern`:** Geschichte in einem Satz, Frage des Zuschauers, Nötig zu wissen, stärkster Moment, was hängen bleibt.
-Der eine Satz hat diese Bauart: **Jemand will etwas, aber etwas steht im Weg, deshalb tut er etwas, und am Ende ist etwas anders.** Steht da nur „Ein See läuft aus“, fehlt die Geschichte.
+**Vor dem Schreiben steht `## Kern`:** Kern in einem Satz, Frage des Zuschauers, Nötig zu wissen, stärkster Moment, was hängen bleibt.
+Die Bauart des Satzes hängt an der Videoart (2). Steht da nur „Ein See läuft aus“ oder „Wie Kühlschränke funktionieren“, fehlt noch, warum man dranbleibt.
+Dazu kommt je Art ein Feld: **Antwort** (Erklärung, Wissenschaft), **Gilt für** (Kultur), **Annahme** (Gedankenexperiment), **Erkenntnis** (Humor). Eine Geschichte braucht keins.
 
 **Dann `## Faden`:** eine Zeile je Abschnitt, mit Funktion, Ereignis, Auslöser und offener Frage.
 
-| Funktion | Frage, die sie beantwortet |
-|---|---|
-| Hook | Warum bleibe ich? |
-| Einleitung | Wer will was, und was droht? Nur das Nötigste |
-| Hauptteil | Was versucht er, und was geht dabei schief? |
-| Steigerung | Warum wird es schlimmer oder enger? |
-| Höhepunkt | Jetzt entscheidet es sich |
-| Auflösung | Die Frage vom Anfang ist beantwortet |
-| Schluss | Was sehe ich jetzt anders? |
+| Funktion | In einer Geschichte | In einer Erklärung |
+|---|---|---|
+| Hook | Warum bleibe ich? | Was stimmt hier nicht? (auch `Frage`, `Annahme`) |
+| Einleitung | Wer will was, und was droht? Nur das Nötigste | Was denken alle, wie es ist? |
+| Hauptteil | Was versucht er, und was geht dabei schief? | Schritt für Schritt vom Bekannten zum Neuen (`Herleitung`, `Vorführung`) |
+| Steigerung | Warum wird es schlimmer oder enger? | Der Einwand oder der Fall, der nicht passt |
+| Höhepunkt | Jetzt entscheidet es sich | Das Bild, bei dem es Klick macht. Darf fehlen |
+| Auflösung | Die Frage vom Anfang ist beantwortet | Die `Antwort`, angewendet auf den Anfang |
+| Schluss | Was sehe ich jetzt anders? | Wo begegnet mir das morgen? |
 
 Das sind Funktionen, keine Reihenfolge und keine Dauer. Ein Abschnitt darf zwei haben, eine darf fehlen, wenn du weißt, warum.
 
 **Prüfungen, der Reihe nach:**
-1. **Deshalb oder aber.** Zwischen zwei Abschnitten passt „deshalb“, „aber“ oder „nur dass“. Passt nur „und dann“, streichen oder umbauen.
+1. **Deshalb oder aber.** Zwischen zwei Abschnitten passt „deshalb“, „aber“, „nur dass“ oder, bei Erklärungen, „weil“. Passt nur „und dann“, streichen oder umbauen.
 2. **Vertauschen.** Kannst du zwei Abschnitte tauschen, ohne dass etwas kaputtgeht? Dann ist es eine Faktenkette.
 3. **Streichen.** Lass einen Abschnitt weg. Fehlt nichts? Dann bleibt er weg, auch wenn der Fakt schön ist.
 4. **Nie ohne offene Frage.** Wird eine beantwortet, ist die nächste schon da. Die größte bleibt bis zum Höhepunkt.
-5. **Kein neues Thema am Ende.** Eine Frage am Schluss ist gut, wenn sie aus der Geschichte wächst. Sie schadet, wenn sie eine neue aufmacht.
+5. **Kein neues Thema am Ende.** Eine Frage am Schluss ist gut, wenn sie aus der Geschichte wächst. Sie schadet, wenn sie eine neue aufmacht. Beim Gedankenexperiment darf sie an den Zuschauer gehen.
 6. **Der letzte Satz** löst ein, dreht etwas um oder zeigt ein Bild. Er fasst nicht zusammen und bettelt nicht um ein Abo.
 
-Sind mehrere Handlungen wahr, erzählen wir **eine**. Der Rest gehört in die Beschreibung oder in einen anderen Clip.
+Sind mehrere Handlungen oder Gründe wahr, tragen wir **einen** durch. Der Rest gehört in die Beschreibung oder in einen anderen Clip.
 
 **Langvideo:** Eine Hauptfrage trägt das Ganze, jedes Kapitel hat eine eigene und verändert die Lage. Kapitel dürfen ruhig enden und verschieden erzählt sein.
 
@@ -236,7 +275,8 @@ Tabelle `| Zeile | Aussage | Art | Quelle und Fundstelle | Typ | Geprüft |`
 | Spielszene, Gag | keine Quelle. Im Bild oder Ton als Inszenierung erkennbar |
 
 **Gestellte Szene, wahrer Kern.** Mit `Wahrheit: erklärt` darf eine namenlose Figur etwas erleben, das so typisch ist, aber nicht genau so belegt. Dann gilt: Der Mechanismus ist belegt, die Figur ist erkennbar niemand Bestimmtes, und der Text sagt an einer Stelle, was es wirklich gab.
-Unsere Vorbilder erfinden oft mehr und sagen es nicht. Das übernehmen wir nicht.
+Unsere Vorbilder erfinden oft mehr und sagen es nicht. Der Stachel am Lenkrad war zum Beispiel nur ein Gedankenexperiment, bei Rick baut ihn jemand ein. Das übernehmen wir nicht.
+**Studien:** Eine einzelne Studie ist ein Hinweis. Vor dem Schreiben suchen, ob jemand sie wiederholt hat, und wenn das Ergebnis nicht hielt, erzählen wir genau das.
 
 - **Hauptquelle:** Akte, Studie, Augenzeuge, Originalaufnahme oder die maßgebliche Facharbeit, die solche Quellen auswertet. Wikipedia ist ein Wegweiser und zählt als Nebenquelle.
 - Mindestens eine Hauptquelle, außer bei Fiktion. **Trägt eine Aussage die Pointe, braucht sie selbst eine.** Sonst sagst du es Arman, wenn er den Text bekommt.
@@ -248,7 +288,7 @@ Unsere Vorbilder erfinden oft mehr und sagen es nicht. Das übernehmen wir nicht
 `script_check.py` trennt drei Dinge:
 - **FAIL:** kaputt oder Pflichtteil fehlt. Blockiert.
 - **WARN:** fällt auf. Darf richtig sein. Kein Skript wird nur wegen einer WARN geändert.
-- **REVIEW:** die dreizehn Fragen des Redakteurs. Sechs Antworten stehen im Skript, die übrigen liest er mit und notiert nur Probleme.
+- **REVIEW:** die dreizehn Fragen des Redakteurs, ohne Geschichte eine bis zwei mehr. Sechs Antworten (sonst sieben) stehen im Skript, die übrigen liest er mit und notiert nur Probleme.
 
 **Ein Lauf ohne FAIL sagt nichts über die Qualität.** Lake Peigneur hatte keinen FAIL und war trotzdem schwach.
 Der Prüfer sieht, ob die Kritik zu genau diesem Text gehört und einen Satz wörtlich nennt. Er sieht nicht, ob sie ehrlich ist.

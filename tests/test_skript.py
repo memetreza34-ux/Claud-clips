@@ -124,11 +124,42 @@ class Vorlage3(unittest.TestCase):
         self.assertEqual({b for s, b, _ in S.pruefen(skript3()) if s == S.REVIEW}, set(S.REDAKTION))
 
     def test_kern_und_fuenf_einstiege_sind_pflicht(self):
-        self.assertIn("Geschichte in einem Satz", self.f(**{"Geschichte in einem Satz": ""}))
-        self.assertIn("mehrere Sätze", self.f(S.WARN, **{"Geschichte in einem Satz": "Er zieht. Sie lacht."}))
+        self.assertIn("Kern in einem Satz", self.f(**{"Kern in einem Satz": ""}))
+        self.assertIn("mehrere Sätze", self.f(S.WARN, **{"Kern in einem Satz": "Er zieht. Sie lacht."}))
+        self.assertEqual(von(S.pruefen(skript3().replace("Kern in einem Satz", S.KERN_ALT)), S.FAIL), [])
         self.assertIn("3 von 5", self.f(einstiege="- A (x): Eins.\n- B (y): Zwei.\n- C (z): Drei.\n- Gewählt: A, weil sie trägt\n"))
         gleich = "".join(f"- {b} (x): {w} rostige Kiste klemmt zwischen zwei Mauern\n" for b, w in zip("ABCDE", ("Eine", "Diese", "Jene", "Seine", "Ihre"))) + "- Gewählt: A, weil sie trägt\n"
         self.assertIn("Umformulierung", self.f(S.WARN, einstiege=gleich))
+
+    def art(self, art, wahrheit="erklärt", **k):
+        kopf = f"Format: Short 9:16, Deutsch\nVorlage: 3\nVideoart: {art}\nWahrheit: {wahrheit}\n" + frei(k.get("text", TEXT))
+        n = len(k.get("text", TEXT).splitlines())
+        faden = f"| 1 | Hook, Frage | Kiste klemmt | Anfang | Warum? |\n| 2-{n} | Herleitung, Antwort | Sie ist breiter | Deshalb | – |\n"
+        return skript3(**{"kopf": kopf, "faden": faden, "red": {S.SELBST: "Weil sie breiter ist, also klemmt sie", **k.pop("red", {})}, **k})
+
+    def test_jede_videoart_geht_ohne_hauptfigur_und_hoehepunkt(self):
+        self.assertEqual(set(S.VIDEOART), {"geschichte", "erklärung", "kultur", "wissenschaft", "gedankenexperiment", "humor"})
+        for art, feld in S.VIDEOART.items():
+            if not feld: continue
+            ohne = self.art(art.capitalize(), "hypothetisch")
+            mit = ohne.replace("## Einstiege", f"- {feld}: gesetzt\n\n## Einstiege", 1)
+            with self.subTest(art):
+                self.assertIn(feld, " ".join(von(S.pruefen(ohne), S.FAIL)))
+                for streng in (False, True): self.assertEqual(von(S.pruefen(mit, streng=streng), S.FAIL), [])
+                self.assertEqual([x for x in von(S.pruefen(mit), S.WARN) if x.startswith(("Faden", "Videoart"))], [])
+                self.assertIn(S.SELBST, " ".join(von(S.pruefen(mit.replace(f"- {S.SELBST}: Weil", "- Notiz: Weil"), streng=True), S.FAIL)))
+
+    def test_videoart_falsch_oder_fehlend(self):
+        self.assertIn("muss eins davon sein", " ".join(von(S.pruefen(self.art("Krimi")), S.FAIL)))
+        self.assertEqual(S.videoart(skript3()), "geschichte")
+        self.assertIn("ein Höhepunkt", self.f(S.WARN, faden=f"| 1-{len(TEXT.splitlines())} | Hook, Schluss | x | Anfang | – |\n"))
+        self.assertIn("hypothetisch", " ".join(von(S.pruefen(self.art("Gedankenexperiment")), S.WARN)))
+
+    def test_pauschales_ueber_ein_volk_faellt_auf_und_blockiert_nie(self):
+        for satz, treffer in (("Die Kiste mögen alle Japaner sehr gern.", True), ("Und die Deutschen lachen darüber.", True), ("In vielen Familien in Japan steht so eine Kiste.", False), ("Alle vier Tiere ziehen.", False)):
+            f = S.pruefen(self.art("Kultur", text=TEXT + "\n" + satz))
+            with self.subTest(satz): self.assertEqual("ganzen Volk" in " ".join(von(f, S.WARN)), treffer); self.assertNotIn("ganzen Volk", " ".join(von(f, S.FAIL)))
+        self.assertIn("Pauschal", {b for s, b, _ in S.pruefen(self.art("Kultur")) if s == S.REVIEW})
 
     def test_faden_muss_lueckenlos_sein_und_reihung_faellt_auf(self):
         n, zeile = len(TEXT.splitlines()), "| {} | Hook, Höhepunkt, Schluss | x | {} | y |\n"

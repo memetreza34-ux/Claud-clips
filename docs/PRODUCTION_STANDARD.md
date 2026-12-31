@@ -128,9 +128,9 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
 | | Short | Langvideo |
 |---|---|---|
 | Bild | 1080x1920, 30 fps | 1920x1080, 30 fps |
-| Länge | meist 45–75 s, bis 90 s, wenn die Geschichte es braucht. Keine feste Grenze, darüber oder darunter entscheidet Arman beim Lesen | 6–12 min |
+| Länge | meist 45–75 s, bis 90 s, wenn der Inhalt es braucht. Keine feste Grenze, darüber oder darunter entscheidet Arman beim Lesen | 6–12 min |
 | Untertitel ([UNTERTITEL.md](UNTERTITEL.md)) | 1 bis 3 Wörter, Mitte bei 77,5 % der Höhe | Zeile bis 7 Wörter, Mitte bei 89 % der Höhe |
-| Orte | Richtwert 2–4 dichte Orte, die Geschichte entscheidet | Orte über Kapitel wiederverwenden |
+| Orte | Richtwert 2–4 dichte Orte, der Inhalt entscheidet | Orte über Kapitel wiederverwenden |
 
 Lautheit: −15 LUFS, Spitze höchstens −1,2 dBTP (`mix_audio.py`). Neue Clips bekommen das Feld `klang` ([KLANG.md](KLANG.md)).
 

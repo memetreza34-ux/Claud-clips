@@ -1,6 +1,6 @@
 # Themenliste
 
-Neueste Auswahl: [2026-12-31, zweite Runde](#auswahl-2026-12-31-zweite-runde-nächstes-richtiges-video).
+Als Nächstes: **Bankraub im Radio** (Geschichte, Verbrechen). Danach zuerst hier schauen: [Vorrat nach Videoart](#vorrat-nach-videoart-2026-12-31).
 Geführt nach [docs/THEMEN.md](docs/THEMEN.md). Keine Punkte. Arman wählt.
 **Fakten hier sind ungeprüft**, wenn kein Clip mit Quellen existiert. Vor „weiter“ den Kern an einer Quelle prüfen.
 
@@ -16,7 +16,40 @@ Geführt nach [docs/THEMEN.md](docs/THEMEN.md). Keine Punkte. Arman wählt.
 | toast, toastlang, toastrick | Warum fällt Toast auf die Butter? | Toast | Erwartungsbruch + Vorführung | absurder Ratschlag oder „das Universum“ |
 | gertie, millenium | Warum schaukelt eine Brücke? | Brücke | Rätsel + Vorführung | Hund beißt / Spitzname bleibt |
 
-**Noch nie benutzt:** Perspektive, Gedankenexperiment, reine Figurengeschichte. Auch noch nie: Psychologie, Körper, Alltag, offene Unterhaltung.
+**Videoart rückblickend:** toast = Erklärung, gertie und millenium = Wissenschaft, alle anderen = Geschichte. Dazu kommen peigneur (Geschichte, Unglück) und bankraub (Geschichte, Verbrechen, in Arbeit).
+**Noch nie gemacht:** Kultur, Gedankenexperiment, Humor als eigene Art. Auch noch nie: Psychologie, Körper, Alltag außer Toast.
+
+## Vorrat nach Videoart, 2026-12-31
+
+**Prüfung auf Einseitigkeit:** Die 24 Kandidaten der zweiten Runde sind alle einzelne Ereignisse aus der Vergangenheit, etwa zehn davon Verbrechen, Krieg oder Flucht. Kein Brauch, kein Gedankenexperiment, nichts aus dem Körper oder dem Alltag. Schuld war unsere Probe „Wer will was, was steht im Weg?“.
+Deshalb hier nur, was fehlte. Geschichten haben wir genug. „Gelesen“ heißt: genannte Seite oder Zusammenfassung selbst gelesen, vor dem Skript folgt die Hauptquelle.
+
+| Videoart | Frage | Antwort in einem Satz | Bild in unserer Welt | Dagegen | Beleg | Urteil |
+|---|---|---|---|---|---|---|
+| Erklärung | **Warum steht man im Stau, und vorne ist nichts?** | Weil einer bremst, der hinter ihm etwas mehr und so weiter, wandert der Stau nach hinten, während alle nach vorne fahren | Kreis aus kleinen Autos, einer niest | viele Autos animieren | [Verkehrsstau](https://en.wikipedia.org/wiki/Traffic_congestion) gelesen, [Versuch auf der Kreisbahn, 2008](https://doi.org/10.1088/1367-2630/10/3/033001) nur gefunden | **weiter** |
+| Erklärung | Warum bestellen im Flugzeug so viele Tomatensaft? | Weil Lärm Süßes schwächer und Herzhaftes stärker schmecken lässt, schmeckt er oben besser als unten | Zunge als Mischpult, Regler wandern | „so viele“ braucht eine eigene Quelle | [Studie mit 48 Leuten](https://doi.org/10.1037/xhp0000044), Zusammenfassung gelesen. Lösungen, nicht Saft | **weiter** |
+| Erklärung | Warum steht die 1 am Telefon oben und am Taschenrechner unten? | Weil beide unabhängig entstanden, und beim Telefon haben sie ausprobiert, womit Leute gut wählen | zwei Tastenfelder streiten | kleine Frage | [Telefontasten](https://en.wikipedia.org/wiki/Telephone_keypad) gelesen | umbauen: braucht mehr Fallhöhe |
+| Erklärung | Warum ist die andere Schlange immer schneller? | Weil es bei drei gleichen Kassen zwei andere gibt, gewinnt meistens eine davon | drei Kassen, unsere Figur wechselt | sehr kurz | eigene Rechnung, zwei von drei | **weiter**, eher 30 s |
+| Kultur | **Warum ist es in Äthiopien ein anderes Jahr und eine andere Uhrzeit?** | Weil dort anders gerechnet wird, seit wann Jesus gelebt hat, und weil der Tag mit dem Licht beginnt und nicht mitten in der Nacht | Reisender kommt sechs Stunden daneben, alle anderen sind pünktlich | Kalenderrechnung kurz halten. Quelle aus dem Land fehlt | [Kalender](https://en.wikipedia.org/wiki/Ethiopian_calendar), [Uhrzeit](https://en.wikipedia.org/wiki/Date_and_time_notation_in_Ethiopia) gelesen | **weiter** |
+| Kultur | Wie wird ein Baby in Südkorea am zweiten Lebenstag zwei? | Weil man mit eins anfing und an Neujahr alle gemeinsam älter wurden | Baby bekommt um Mitternacht die zweite Kerze | amtlich seit 2023 anders, im Alltag gemischt | [Alterszählung](https://en.wikipedia.org/wiki/East_Asian_age_reckoning) gelesen | **weiter** |
+| Kultur | Warum lassen sich manche Familien in Ghana in einem Fisch begraben? | Weil der Sarg bei den Ga oft zeigt, was jemand im Leben war, und das Leben für sie danach weitergeht | Werkstatt, ein Schreiner hobelt an einer Flosse | Trauer: Wärme statt Witz. Nur im Süden, nicht „die Ghanaer“ | [Figurensärge](https://en.wikipedia.org/wiki/Fantasy_coffin) gelesen, Teile ohne Nachweis | **weiter**, mit Quelle aus der Werkstatt |
+| Kultur | Warum schaut Deutschland an Silvester einen englischen Sketch, den in England kaum einer kennt? | Weil ein deutscher Showmaster ihn in Blackpool sah, aufnehmen ließ und die Wiederholung zum Brauch wurde | Butler stolpert, nebenan ratlose Briten | Sketch selbst ist geschützt, nicht nachspielen | [Dinner for One](https://en.wikipedia.org/wiki/Dinner_for_One) gelesen | **weiter**, für Ende 2027 |
+| Kultur | Warum isst man in Spanien um Mitternacht zwölf Trauben? | Den Brauch gab es schon, groß wurde er, als Winzer 1909 zu viele Trauben hatten | zwölf Glockenschläge, volle Backen | Herkunft umstritten, Saison | [Zwölf Trauben](https://en.wikipedia.org/wiki/Twelve_Grapes) gelesen | parken bis Herbst 2027 |
+| Wissenschaft | **Woher weiß die Zapfpistole, dass der Tank voll ist?** | Weil sie an der Spitze Luft ansaugt, und wenn dort Benzin steht, kommt keine mehr, also klappt der Hebel zu | Querschnitt durch den Griff, ganz ohne Elektronik | Unterdruck muss man fühlen können: Strohhalm | [Zapfsäule](https://en.wikipedia.org/wiki/Fuel_dispenser) gelesen, Technikquelle fehlt | **weiter** |
+| Wissenschaft | Wie dreht sich eine Katze in der Luft, wenn sie sich nirgends abstoßen kann? | Weil sie vorne und hinten getrennt dreht, stößt sie sich an sich selbst ab | Zeitlupe, unsere Figur versucht es auf dem Bürostuhl | keine echte Katze fallen lassen, auch nicht im Witz | [Stellreflex](https://en.wikipedia.org/wiki/Cat_righting_reflex) gelesen | **weiter** |
+| Wissenschaft | Warum macht der Wombat Würfel? | Weil sein Darm rundherum mal weich und mal steif ist, drückt er Ecken hinein | Fließband im Bauch | Kackwitz trägt nur einmal | [Studie 2021](https://doi.org/10.1039/d0sm01230k), Zusammenfassung gelesen | **weiter** |
+| Wissenschaft | Was knackt da im Finger? | Beim Ziehen entsteht im Gelenk schlagartig ein Hohlraum | in das Gelenk hineinfahren | ob Entstehen oder Platzen knackt, wird diskutiert | [MRT-Studie 2015](https://doi.org/10.1371/journal.pone.0119470), Zusammenfassung gelesen | umbauen: Streit ehrlich erzählen |
+| Gedankenexperiment | **Du springst in ein Loch durch die ganze Erde. Wo kommst du raus?** | Weil du bis zur Mitte schneller und danach langsamer wirst, bleibst du auf der anderen Seite genau an der Kante stehen und fällst zurück | Erde im Querschnitt, winzige Figur, 38 Minuten | Luft, Hitze und Drehung wegdenken und das sagen | [Schwerkraftzug](https://en.wikipedia.org/wiki/Gravity_train) gelesen, Rechnung von Klotz 2015 nur gefunden | **weiter** |
+| Gedankenexperiment | Eine Minute lang gibt es keine Reibung | Weil Schrauben, Knoten und Schuhe nur durch Reibung halten, zerfällt zuerst das Kleine | Schnürsenkel, Regal, Haus, in dieser Reihenfolge | Physikquelle nötig, Folgen müssen auseinander folgen | eigene Überlegung | umbauen |
+| Gedankenexperiment | Jeder bekommt über Nacht eine Million | Weil es dadurch nicht mehr Brötchen gibt, wird nur das Brötchen teurer | Bäcker am nächsten Morgen allein im Laden | nicht so einfach: Schulden, Verteilung. Fachquelle nötig, keine Politik | eigene Überlegung | umbauen |
+| Humor | **Warum redet die Sitzung zwei Minuten über das Atomkraftwerk und eine Stunde über den Fahrradschuppen?** | Weil beim Kraftwerk keiner mitreden kann und beim Schuppen jeder | Sitzung eskaliert wegen der Farbe | Satire von Parkinson, kein Messergebnis. Genaue Minuten sind unsere Übertreibung | [Trivialitätsgesetz](https://en.wikipedia.org/wiki/Law_of_triviality) gelesen | **weiter** |
+| Humor | Warum liebt man das schiefe Regal, das man selbst gebaut hat? | Weil die eigene Mühe mitzählt, ist es einem mehr wert als ein gerades | Regal kippt, Besitzer ist gerührt | Wiederholungen der Studie suchen | [IKEA-Effekt](https://en.wikipedia.org/wiki/IKEA_effect) gelesen | **weiter** |
+| Humor | 23 Leute, und zwei haben wahrscheinlich am selben Tag Geburtstag | Weil nicht jeder mit dir verglichen wird, sondern jeder mit jedem, und das sind 253 Paare | Party, bei der zwei auf dieselbe Torte zeigen | Rechnen im Kopf, Paare muss man sehen | [Geburtstagsproblem](https://en.wikipedia.org/wiki/Birthday_problem) gelesen | **weiter** |
+
+**Zuerst ausarbeiten,** wenn der Bankraub fertig ist, aus drei Videoarten. Arman wählt:
+- **Stau aus dem Nichts** (Erklärung): „Du stehst eine halbe Stunde im Stau. Dann bist du vorne, und da ist: nichts.“
+- **Das andere Jahr** (Kultur): „In Addis Abeba verabredest du dich für zwei Uhr und kommst sechs Stunden zu spät. Alle anderen waren pünktlich.“
+- **Loch durch die Erde** (Gedankenexperiment): „Du springst in ein Loch, das unten wieder rauskommt. Das Problem ist nicht der Aufprall. Es gibt keinen.“
 
 ## Offene Themen, neu beurteilt am 2026-12-22
 
@@ -259,7 +292,7 @@ Redaktionelle Übung zum neuen Ablauf, **keine Produktionsfreigabe**. Alle Karte
 
 ```
 ### Titel (Ort, Jahr)
-**Kern:** Jemand will ..., aber ..., deshalb ..., und am Ende ...
+**Videoart:** ... **Kern:** ein Satz in der Bauart dieser Videoart (Handbuch 2)
 1. bis 12. Antworten auf die zwölf Fragen (docs/THEMEN.md 3)
 **Einstiege:** mindestens drei verschiedene Ideen
 **Dagegen:** ... **Aufwand:** ...

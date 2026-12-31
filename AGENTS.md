@@ -1,6 +1,7 @@
 # Claud-Clips: instructions for coding agents (Claude Code, Codex, Antigravity)
 
-Animated story clips for YouTube, TikTok and Instagram, built entirely in code: three.js sets inside Remotion with flat
+An animated **explainer and entertainment channel** with its own recognisable world (Arman, 2026-12-31): true stories, explanations, cultures, science,
+thought experiments and humour. Not a story-only and not a true-crime channel (`docs/THEMEN.md` section 1). Clips for YouTube, TikTok and Instagram, built entirely in code: three.js sets inside Remotion with flat
 2D cartoon characters, Arman's cloned German voice, short captions (1-3 words), our own music and effects. Vertical shorts
 (45-90 s as the story needs, 1080x1920) and long videos (6-12 min, 1920x1080).
 
@@ -9,7 +10,7 @@ Animated story clips for YouTube, TikTok and Instagram, built entirely in code: 
    `git show origin/main:START-HERE.md`. ChatGPT maintains it; do not copy it into this branch.
 1. `docs/PRODUCTION_STANDARD.md` is the single source of truth. If any other file disagrees, it wins.
    **Scripts are our weakest point** (Arman, 2026-12-31: picture good, hook and story too weak). Any work on a topic or a text
-   follows `docs/THEMEN.md` and `docs/SKRIPT_HANDBUCH.md` section 1: story core in one sentence, five different openings, a separate
+   follows `docs/THEMEN.md` and `docs/SKRIPT_HANDBUCH.md` section 1: kind of video, core in one sentence, five different openings, a separate
    editor pass, a real rewrite, then Arman reads the bare text. Pictures come after his yes. A passed check proves nothing about quality.
 2. **Production lock:** its section 0 is currently AKTIV: no new clip, no voice, no render (drafts, previews
    and Blender included), no stills unless Arman asks for them one by one, no subagents, no paid or external services.

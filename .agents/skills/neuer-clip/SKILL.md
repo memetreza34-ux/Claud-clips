@@ -1,6 +1,6 @@
 ---
 name: neuer-clip
-description: Make a new animated story clip in the Ricks Clips look, built entirely in code (three.js sets in Remotion, flat 2D Pen characters, our own voice, captions and mix). Covers vertical shorts (45-90 s, 9:16) and long videos (6-12 min, 16:9). Use when Arman asks for topics, video ideas, a hook, a story or a script (text only, always allowed), a new clip, short, long video, test animation or a new set, or to fix the look of one. Never use AI image or video generators.
+description: Make a new animated clip (true story, explainer, culture, science, thought experiment or humour) in the Ricks Clips look, built entirely in code (three.js sets in Remotion, flat 2D Pen characters, our own voice, captions and mix). Covers vertical shorts (45-90 s, 9:16) and long videos (6-12 min, 16:9). Use when Arman asks for topics, video ideas, a hook, a story or a script (text only, always allowed), a new clip, short, long video, test animation or a new set, or to fix the look of one. Never use AI image or video generators.
 ---
 
 # Neuer Clip: short or long video, all in code
@@ -32,9 +32,9 @@ Claude writes only the IDEAS.md card, SCRIPT.md and shots.json. The detailed ste
 ## Steps (short and long)
 1. **Scaffold** (needs the release; for the script alone use `--text` and start with step 2, later run it again without `--text`, SCRIPT.md stays): `python3 scripts/new_short.py <name> --title "..."` (short) or `... --long` (16:9 long video).
    It creates the project, timeline, set registry, a placeholder set, the composition and registers it; it renders at once.
-2. **Story** (role `roles/story-writer.md`): at most three cards from the pool in `IDEAS.md`
-   (`docs/THEMEN.md`), Arman picks; then fill `projects/<name>/SCRIPT.md` in the order of `docs/SKRIPT_HANDBUCH.md` section 1: research,
-   story core in one sentence, thread, five different openings, text. Then switch roles: `roles/script-editor.md` reads only
+2. **Topic and text** (role `roles/story-writer.md`): at most three cards from the pool in `IDEAS.md`
+   (`docs/THEMEN.md`), Arman picks; then fill `projects/<name>/SCRIPT.md` in the order of `docs/SKRIPT_HANDBUCH.md` section 1: kind of video (`Videoart:`), research,
+   core in one sentence, thread, five different openings, text. Then switch roles: `roles/script-editor.md` reads only
    `script_check.py projects/<name> --lesen`, you rebuild what it names, it reads again. No fixed formula, no required phrases,
    no thoughts about sets or cost while writing.
    `python3 scripts/script_check.py projects/<name>`: fix every FAIL; WARN are places to look at; REVIEW is answered by reading

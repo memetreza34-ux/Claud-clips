@@ -3,7 +3,7 @@
 **Start here:** `docs/PRODUCTION_STANDARD.md` (binding rules and the production lock), then `AGENTS.md` (commands for
 Claude Code, Codex and Antigravity) and the skill `.agents/skills/neuer-clip/SKILL.md`.
 
-Animated story clips (shorts and long videos): flat 2D characters in a colourful 3D world, rendered with three.js inside
+Animated explainers and entertainment (shorts and long videos): flat 2D characters in a colourful 3D world, rendered with three.js inside
 Remotion on your own computer. German narration with Arman's cloned voice. No AI image or video generator.
 
 Built on the MIT-licensed [claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts), linked as a submodule in `vendor/`.

@@ -154,6 +154,53 @@ Satzzeichen setzt bei fremden Videos ein Automat, die Satzlänge ist also nur gr
 7. **Nicht übernehmen:** Alle elf sagen „You see“. Das ist Ricks Stimme, bei uns wurde es zur Schablone. Und mehrere Szenen sind erfunden, ohne es zu sagen.
 8. **Deutsche Kanäle** erklären sauber, beginnen aber oft mit Datum, Namen und Hintergrund. Da ist Platz für erzählte Geschichten auf Deutsch.
 
+### Runde 3: Erklärvideos statt Geschichten (2026-12-31)
+
+Anlass: Unsere Regeln passten nur auf Geschichten. Deshalb 28 weitere Videos, ausgesucht nach Titel: 17 von Rick, 6 von Kurzgesagt (englisch), 4 von Dinge Erklärt, 1 von AJ+ zu einem Brauch. Aufrufe vom selben Tag, keine Prognose.
+
+| Bestandteil | Untersucht? | Womit |
+|---|---|---|
+| Sprache | ja | automatische Untertitel, zwei brechen am Ende ab (rosa Zelle, Zahlen) |
+| Handlung im Bild | teilweise | fünf Rick-Videos als Vorschaubilder, etwa ein Bild je Sekunde (Schmerzmittel, Japan, Zahlen, Teleportation, Taucher) |
+| Stimme, Bewegung, Zusammenspiel | nein | |
+
+| Rick, Mio. Aufrufe | Was nicht sein kann | Wie es sich entwickelt | Vergleich |
+|---|---|---|---|
+| [Looping](https://www.youtube.com/shorts/QlDPMzGmYac) 17,4 | Einer biegt den Looping krumm. Warum hält gerade das? | Rivale kopiert, hämmert, sabotiert | Haarnadelkurve |
+| [Glücksspiel in Japan](https://www.youtube.com/shorts/eQR3pgMiUF0) 17,1 | Verboten, aber an jeder Straße eine Halle | „du“ gewinnst und willst Geld | keiner nötig, der Weg zum Fenster **ist** die Erklärung |
+| [Kugeln beim Einschlafen](https://www.youtube.com/shorts/PL-Yro2meY4) 17,1 | Zwei Stahlkugeln sollen dich zum Genie machen | Anleitung zum Nachmachen, Fachwort erst nach dem Knall | keiner |
+| [Baum an leerer Straße](https://www.youtube.com/shorts/aD73kaL_PtY) 16,0 | Alle fahren gegen den einzigen Baum | jede Lösung macht es schlimmer, Fachwort erst am Ende | Leuchtturm |
+| [Rosa Zelle](https://www.youtube.com/shorts/HxqtHI62otM) 12,4 | Zelle wird rosa gestrichen. Wozu? | Versuch klappt, dann vergisst man jemanden | keiner |
+| [Zweiter zieht schneller](https://www.youtube.com/shorts/LC8hYwUZ-kU) 10,8 | Nie zuerst ziehen | „du“ verlierst, dann die Erklärung | fallendes Handy |
+| [Taucher in der Röhre](https://www.youtube.com/shorts/DQr2hAThkjk) 10,2 | Tür auf, und vier Leute sterben | „du“ erlebst einen Arbeitstag | Limodose, liegt schon früh im Bild |
+| [Speer gegen Schild](https://www.youtube.com/shorts/PLe2Gu3FDuA) 9,9 | Beides unbesiegbar, beides verkauft | Parabel, niemand wagt den Versuch | keiner |
+| [Erfundene Zahlen](https://www.youtube.com/shorts/TgyHSIttwdM) 9,8 | Ausgedachte Zahlen verraten dich | ein Betrug, dann ein einziger Vergleich | Fahrstuhlknöpfe |
+| [Teleportation](https://www.youtube.com/shorts/WbRdDyaPuAU) 7,4 | Milliarden sterben, keiner merkt es | Alltag damit, dann **eine** Panne | keiner |
+| [Fall vom Turm](https://www.youtube.com/shorts/hdhggSABEws) 7,0 | Läuft Zeit bei Angst langsamer? | Versuch mit Vorhersage und Ergebnis | keiner |
+| [Gehirn hochladen](https://www.youtube.com/shorts/eSRnuL-fVSE) 4,0 | Gehirn im Glas, und dann? | drei Stufen, jede mit Haken | Muster kopieren |
+| [Stachel am Lenkrad](https://www.youtube.com/shorts/fRiuArwaa5E) 3,0 | Gefährlicher heißt sicherer | alles Sichere hilft nicht, dann der Stachel | keiner |
+| [Hubschrauber unter Wasser](https://www.youtube.com/shorts/MXtEFoqZHmc) 0,7 | Kopfüber angeschnallt im Dunkeln | „du“ mittendrin, Grund danach | keiner |
+| [Schmerzmittel](https://www.youtube.com/shorts/_sUAXTvJquk) 0,4 | Woher weiß die Pille, wo es wehtut? | Frage, falsche Vermutung, Vergleich, Einwand | Haus mit Rauchmeldern |
+| [Spielautomat](https://www.youtube.com/shorts/CJwgTrfrHL0) 0,2 | Zweimal knapp daneben | Aufschneiden, hineinschauen, Ende | Liste |
+| [Ab wann ist man kahl?](https://www.youtube.com/shorts/4PDRar_uKPE) 0,04, vom selben Tag | Jeden Tag ein Haar mehr | eine Regel stur wiederholt, bis sie bricht | keiner |
+
+**Andere:**
+- **Kurzgesagt** ([Erde doppelt so schnell](https://www.youtube.com/shorts/hCkyIuXEGGk), [mehr Schwerkraft](https://www.youtube.com/shorts/EqkRVbaBxtg), [nie schlafen](https://www.youtube.com/shorts/hiIIGMeMEuE), [Koffein](https://www.youtube.com/shorts/lRvN5SJR2LQ), [Staub](https://www.youtube.com/shorts/YqAI0oqtt7w), [Armut ist teuer](https://www.youtube.com/shorts/VYhUa3WC4nU)): Annahme oder Frage im ersten Satz, sehr sauber, Humor nur im letzten Satz. Oft viele Folgen nebeneinander, die man vertauschen könnte. „Armut ist teuer“ ist die Ausnahme, dort löst ein Schritt den nächsten aus. Es hat von diesen sechs die meisten Aufrufe.
+- **Dinge Erklärt** ([Ampel](https://www.youtube.com/shorts/4XbP19DZBDk), [Flugmodus](https://www.youtube.com/shorts/2G8KtbyEbgI), [Kopfhörer](https://www.youtube.com/shorts/iAHnyLFBV-s), [Feuerwerk](https://www.youtube.com/shorts/UcEPFYNin0g)): gute Alltagsfragen und am Ende etwas zum Benutzen. Der Flugmodus räumt zuerst die falsche Angst ab. Die Ampel stapelt vier Fachwörter in zwei Sätzen, da steigt man aus. Sehr kleiner Kanal, also kein Beleg für Erfolg.
+- **AJ+** ([Tag der Toten](https://www.youtube.com/shorts/oj7nsq48BcQ)): sagt, was es nicht ist, dann eine Aufzählung. Man erfährt, was die Leute tun, aber nicht, wie es sich für eine Familie anfühlt. Ein einziges Kulturvideo, die Grundlage ist hier dünn.
+
+**Was daraus folgt (Empfehlung):**
+1. **Rick braucht für eine Erklärung keinen Helden mit Ziel.** Es gibt vier Wege: „du“ erlebst es, jemand macht einen Versuch, eine kleine Parabel, oder reine Frage und Antwort.
+2. **Am Anfang steht eine Beobachtung, die nicht sein kann.** Nur einer der 17 beginnt mit einer Wie-Frage.
+3. **Ein Vergleich reicht.** Wo es einen gibt, trägt er bis zum Schluss, und im Bild geht man hinein: Der Körper wird ein Haus, die Pillen treten die Tür ein. Die Limodose schwimmt schon am Meeresboden, bevor der Text sie braucht.
+4. **Das Fachwort kommt nach der Sache oder gar nicht.** „Target fixation“ fällt erst, als man es verstanden hat. Das Gesetz hinter den Zahlen wird nie genannt.
+5. **Der Einwand wird beantwortet.** Schmerzmittel: Wenn die Pille überall wirkt, warum merke ich es nur im Kopf? Weil es überall sonst schon still war.
+6. **Der letzte Satz wendet die Antwort auf den Anfang an.** Die Tür vom ersten Satz ist jetzt eine geschüttelte Dose.
+7. **Gedankenexperiment:** eine Regel, dann Alltag damit, dann eine Panne, die zeigt, was die Regel wirklich bedeutet. Die Schlussfrage geht an den Zuschauer, und er kann sie beantworten.
+8. **Die zwei schwächsten älteren (Schmerzmittel, Spielautomat) sind die kürzesten und nüchternsten.** Das kann an der Form liegen, am Thema oder am Zufall. Wir halten den Text zum Schmerzmittel trotzdem für eine der klarsten Erklärungen der Liste.
+
+**Nicht übernehmen:** Der Stachel am Lenkrad war ein [Gedankenexperiment des Ökonomen Gordon Tullock](https://en.wikipedia.org/wiki/Gordon_Tullock), bei Rick ist er wirklich eingebaut. Die Wirkung der rosa Zelle ist [umstritten](https://en.wikipedia.org/wiki/Baker-Miller_pink), das sagt er nicht. Die übrigen Behauptungen haben wir nicht geprüft.
+
 ## 5. Methoden
 
 | Quelle | Was sie stützt | Grenze |

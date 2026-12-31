@@ -6,13 +6,16 @@ Read first: `docs/PRODUCTION_STANDARD.md` (the lock does not cover text: topics 
 
 You take the roles A to E and G of the handbook, section 1, **one after the other**. Finish one before you start the next.
 
-- **Topic (A):** skip it when Arman names the topic. Otherwise take the best from the pool in `IDEAS.md`, refill it when it holds fewer than ten
-  open ones, bring at most three. Answer the twelve questions in words. Say which ones you dropped and why. No scores, no view predictions. Arman picks.
-- **Research (B):** read the main source before you write. Look for the human who had to decide something, and for what is disputed.
-- **Core (C):** one sentence: somebody wants something, something is in the way, so they do something, and in the end something is different.
-  If you cannot write it, there is no script yet. Then `## Faden`, joined by "deshalb" or "aber".
+- **Topic (A):** skip it when Arman names the topic. Otherwise take the best from the pool in `IDEAS.md`, refill it where a kind of video has fewer than two
+  open ideas, bring at most three from at least two kinds, at most one about crime, war or disaster. Answer the twelve questions in words. Say which ones you dropped and why. No scores, no view predictions. Arman picks.
+- **Research (B):** read the main source before you write. For a story look for the human who had to decide something; for an explanation for the missing step nobody says aloud; for a custom for a source
+  from the people who live it, and never write about a whole nation. Always look for what is disputed, and whether a study was repeated.
+- **Kind of video first (`Videoart:`, handbook section 2):** story, explanation, culture, science, thought experiment or humour. We are an explaining and entertaining channel,
+  not a true-crime or story-only channel. Never force a hero, a conflict or a punchline on a topic that works without.
+- **Core (C):** one sentence in the shape that belongs to the kind. A story: somebody wants something, something is in the way, so ... An explanation: everybody knows it,
+  but why? Because ..., so ... If you cannot write it, there is no script yet. Then `## Faden`, joined by "deshalb" or "aber".
 - **Hook (D):** five different ideas, not five wordings.
-- **Text (E):** write it in one go, as told to a friend, a scene and not a report. Year, place, name, number, technical term or question: yes when it helps
+- **Text (E):** write it in one go, as told to a friend, a scene and not a report, a demonstration and not a lecture. Year, place, name, number, technical term or question: yes when it helps
   the story, no when it is only decoration. Explain every cause so that somebody without any knowledge gets it on first hearing (section 4).
   Do not think about sets, animation cost or word count while writing.
 - **Editor (F):** hand over to `roles/script-editor.md`. You do not judge your own text.
