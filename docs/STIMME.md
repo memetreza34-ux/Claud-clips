@@ -75,6 +75,10 @@ Danach immer `words.py`. Zugeordnet wird über den Text: Eine neue Zeile am Anfa
 | mehrdeutig | wiederholtes Wort, passt an mehreren Stellen |
 | geteilt | nur zusammen mit dem Nachbarwort erkannt |
 | ohne Pause | nur bei Zeilen: keine messbare Stille an der Grenze |
+| Messungen uneins | Zeitmarke und Abgleich mit der Tonspur liegen mehr als 0,12 s auseinander |
+| zu kurz | kürzer als 0,07 s, eine der Grenzen stimmt nicht; gilt auch für das Wort danach |
+
+Seit Q-68 kommt der Beginn aus der Stille davor oder aus dem Abgleich (`messen()` in `words.py`). Beim Bankraub sind danach 140 von 309 Wörtern als unsicher markiert: ehrlich, aber zum Schneiden bleibt genug. Ereignisse hängen am letzten sicheren Wort davor plus Bilder.
 
 **Auch Wörter ohne `unsicher` schwanken** mitten im Satz um mehrere Bilder (Q-51, [PHASE_14B_PLAN.md](PHASE_14B_PLAN.md) 4). Genaue Treffer nur auf Wörter nach einer hörbaren Pause.
 `code_check.py` warnt, wenn ein Schnitt oder `beat()` darauf liegt. Erkennt Whisper weniger als die Hälfte einer Gruppe, wird nichts übernommen.

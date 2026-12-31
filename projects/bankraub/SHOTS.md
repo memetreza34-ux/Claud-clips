@@ -1,6 +1,6 @@
 # "Der Bankraub im Radio": Regie-Idee
 
-Stand 2026-12-31. **Nur Ideen, kein Plan.** `shots.json` entsteht erst nach Armans Ja zum Text und zur Regie. Zeilen = Sprechtext in [SCRIPT.md](SCRIPT.md).
+Stand 2026-12-31. Das war die Idee **vor** dem Plan. Der gebaute Plan steht in `shots.json` (erzeugt von `plan_bauen.py`), das Ergebnis in [RESULTS.md](RESULTS.md). Zeilen = Sprechtext in [SCRIPT.md](SCRIPT.md).
 Freie Spielszenen sind mit (S) markiert, sie sind nicht belegt. Echte Gesichter bilden wir nicht nach.
 
 ## Der Leitgedanke

@@ -43,3 +43,4 @@ Geplantes Schwarz oder Standbild: `"planned": [[a, b]]` in `projects/<name>/shot
 - `tests/test_renderweg.py`: guter Film, Weitermachen, kaputtes Teil, alte Mischung, zu leiser Ton, verschobener Ton, Sperre.
 
 **Erster echter Lauf** (Lake Peigneur, halbe Größe, 2026-12-30): 1962 Bilder in 29,2 Minuten, etwa 0,9 s je Bild. **Offen:** Zeit in voller Größe.
+**Zweiter Lauf** (Bankraub, halbe Größe, 2026-12-31): 2568 Bilder in 22,0 Minuten samt Prüfung, 0,3 bis 0,7 s je Bild. Die QA hat ein stehendes Bild (16 Bilder) gefunden, der Film heißt deshalb `.FEHLER.mp4`. Seitdem gibt es `stillstand_pruefen.mjs`, es findet solche Stellen vor dem Render.

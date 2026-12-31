@@ -275,7 +275,7 @@ Aufgeschnittener Boden: See mit Bohrturm, Erde, Fels, Salzstock mit erleuchteten
 - `waechst`: Loch wächst ruckweise, Salz bricht ab
 
 ## funkwohnung
-Wohnzimmer eines Funkamateurs, London 1971, nachts: Tisch für das Funkgerät, Sitzplätze, Schiebefenster zu den Dächern, Funkkarten, Stehlampe, Tischlampe, Gasofen. Look „lampen“.
+Wohnzimmer eines Funkamateurs, London 1971, nachts oder am Morgen (light day): Tisch für das Funkgerät, Sitzplätze, Schiebefenster zu den Dächern, Funkkarten, Stehlampe, Tischlampe, Gasofen. Look „lampen“.
 
 **Winkel**
 - `runde`: alle um das Funkgerät, Fenster dahinter
@@ -301,6 +301,11 @@ Dächer von London bei Nacht: Dach mit Brüstung, Schornstein, Oberlicht, Sitzki
 - `kiste`: sitzt auf der Kiste
 - `bruestung`: steht an der Brüstung
 
+**Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
+- `morgen`: Fensterlicht und Laternen aus, Rauch hell (dazu light golden oder day)
+- `taube_weg`: die Taube fliegt auf und davon
+- `taube_da`: die Taube landet auf der Brüstung
+
 ## unterwelt
 Bank von unten: Tresorgang mit Stahltür und Zeitschloss, Tresorraum mit aufgebrochenen Schließfächern, Loch im Beton, Tunnel mit Bahnschwellen, Ladenkeller, Straße. Mit `schnitt` als aufgeschnittenes Modell. Look „lampen“.
 
@@ -319,7 +324,106 @@ Bank von unten: Tresorgang mit Stahltür und Zeitschloss, Tresorraum mit aufgebr
 - `loch_links`: links am Loch
 - `loch_rechts`: rechts am Loch
 - `loch_hinten`: hinter dem Loch
+- `lokal_links`: Gast im Hähnchenlokal (fx schnitt)
+- `lokal_rechts`: Gast im Hähnchenlokal (fx schnitt)
 
 **Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
 - `offen`: Tresortür schwingt auf
 - `schnitt`: alles vor der Schnittebene verschwindet, Tunnel wird sichtbar
+- `uhr`: die Uhr im Schloss läuft von Sonntag halb vier bis Montag neun
+- `montag`: die Uhr steht schon auf Montag neun
+
+## stadtmodell
+London als Tischmodell mit Themse, Parks, Wahrzeichen und genau 750 Bankfähnchen, die aufploppen. Kleines Haus mit Antenne und die eine goldene Fahne, dazwischen ein gestrichelter Weg.
+
+**Winkel**
+- `ganz`: die ganze Stadt
+- `nah`: Roberts Haus und die Bank
+
+**Marken**
+- `mitte`: Mitte des Modells, nur für Dinge
+
+**Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
+- `faehnchen`: 750 Fähnchen ploppen von der Mitte nach außen auf (45 Bilder)
+- `banken`: alle Fähnchen stehen schon
+- `weg`: gestrichelter Weg von Roberts Haus zur Bank, danach das Schild unter 1 km
+
+## banktueren
+Drei Bankeingänge im gleichen Ausschnitt (Säulen, Backstein mit Blumen, Glasfront) für schnelle Schnitte: Tür geht auf, Haken, nächste.
+
+**Winkel**
+- `bank1`: Eingang 1
+- `bank2`: Eingang 2
+- `bank3`: Eingang 3
+
+**Marken**
+- `leiter1`: wer Bank 1 aufschließt
+- `polizei1`: wer bei Bank 1 den Haken macht
+- `leiter2`: wer Bank 2 aufschließt
+- `polizei2`: wer bei Bank 2 den Haken macht
+- `leiter3`: wer Bank 3 aufschließt
+- `polizei3`: wer bei Bank 3 den Haken macht
+
+**Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
+- `auf1`: Tür 1 geht auf
+- `auf2`: Tür 2 geht auf
+- `auf3`: Tür 3 geht auf
+
+## bakerstrasse
+Londoner Häuserzeile am Nachmittag: Bank, Hähnchenlokal, Taschenladen mit Rollo, Telefonzelle, Briefkasten, Streifenwagen, vorbeifahrender Doppeldecker.
+
+**Winkel**
+- `zeile`: Bank, Lokal und Laden nebeneinander
+- `tuer`: Eingang der Bank
+
+**Marken**
+- `tuer_l`: links vor der Bank
+- `tuer_m`: an der Tür
+- `tuer_r`: rechts vor der Bank
+
+**Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
+- `bus`: Doppeldecker fährt nach rechts durchs Bild und gibt die Häuser frei (55 Bilder)
+
+## wache
+Polizeiwache um 1970: Tresen, Aktenschränke, Plakat „Augen und Ohren offen halten“, müdes grünliches Deckenlicht. Der Tresen dient auch als Ablage von oben. Look „lampen“.
+
+**Winkel**
+- `tresen`: wer hinter dem Tresen sitzt oder steht
+- `oben`: Tresen von oben: Akten, Stempel
+
+**Marken**
+- `hinter`: steht hinter dem Tresen (auf dem Podest)
+
+## pausenkiste
+Eine Holzkiste irgendwo im Dunkeln, nur im Schein einer Taschenlampe, von oben. Verrät bewusst nicht, wo sie steht. Look „lampen“, night.
+
+**Winkel**
+- `oben`: Hände und Dinge auf der Kiste
+- `schraeg`: flach über die Kiste
+
+**Marken**
+- `hinter`: dahinter, im Dunkeln
+
+## ladentisch
+Theke im gemieteten Taschenladen mit grüner Unterlage, dahinter Regale voller Taschen und Berge von Erde. Für Dinge von oben und den Mietvertrag. Look „lampen“.
+
+**Winkel**
+- `oben`: Theke von oben
+- `laden`: Theke, dahinter Taschen und Erde
+
+**Marken**
+- `hinter`: steht hinter der Theke
+
+## tuerschnitt
+Tresortür von der Seite aufgeschnitten: rechts der Gang, links der Tresorraum mit gestrichelten Umrissen, in der Tür Riegel und Uhrwerk. Look „lampen“.
+
+**Winkel**
+- `mitte`: beide Seiten der Tür
+- `tresor`: nur die Tresorseite
+
+**Marken**
+- `aussen`: steht im Gang vor der Tür
+- `aussen2`: dahinter im Gang
+
+**Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
+- `umrisse`: gestrichelte Umrisse erscheinen nacheinander

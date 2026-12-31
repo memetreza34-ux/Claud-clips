@@ -8,7 +8,7 @@
  {
   "id": 1,
   "text": "Es gibt nur ein Problem: Sie hat keine Ahnung, welche Bank.",
-  "start": 2.99,
+  "start": 3.0,
   "end": 5.26
  },
  {
@@ -20,14 +20,19 @@
  {
   "id": 3,
   "text": "Die reden über Walkie-Talkies, und da hört jeder mit, der in der Nähe denselben Kanal anhat.",
-  "start": 11.68,
-  "end": 15.42
+  "start": 11.7,
+  "end": 15.73
  },
  {
   "id": 4,
   "text": "Gerade haben sie Streit: Alle wollen Pause machen, nur der Mann auf dem Dach soll weiter aufpassen.",
-  "start": 15.56,
-  "end": 19.45
+  "start": 15.75,
+  "end": 19.45,
+  "unsicher": {
+   "grund": "Messungen uneins",
+   "von": 15.57,
+   "bis": 15.75
+  }
  },
  {
   "id": 5,
@@ -51,12 +56,12 @@
   "id": 8,
   "text": "Jetzt weiß die Polizei also, wann die Einbrecher Feierabend haben. Nur die Adresse sagt keiner.",
   "start": 32.95,
-  "end": 37.13
+  "end": 37.3
  },
  {
   "id": 9,
   "text": "Dann fragt einer noch, ob sie den Kanal wechseln wollen, und danach hört Robert nichts mehr.",
-  "start": 37.27,
+  "start": 37.39,
   "end": 40.94
  },
  {

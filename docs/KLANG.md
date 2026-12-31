@@ -44,6 +44,12 @@ Code: `scripts/klang.py`, aufgerufen von `scripts/mix_audio.py`. Gilt nur für C
 - Stahl und Bergwerk: `stahl_aechzt`, `turm_kippt`, `scheppern`, `fass`, `schalter`, `strom_an`, `geroell`, `salz`, `knacks`, `knall`
 - Kleines: `schritt`, `schritt_holz`, `stoff`, `papier`, `stempel`, `wusch`, `wusch_tief`, `plopp`, `glas`, `holz`
 
+- Funk und Büro: `funk_suche`, `funk_stimme` (absichtlich ohne verstehbare Wörter), `funk_aus`, `klick`, `taste`, `bandlauf`, `waehlscheibe`, `hoerer`, `stift`, `stift_tipp`, `porzellan`, `keks`, `biss`, `block_zu`, `karte`
+- Stadt: `wind`, `flattern`, `bus`, `schluessel_tuer`, `haken`, `plopps`, `strichel`
+- Tresor und Tunnel: `bohren`, `tief`, `schluessel`, `schluessel_klemmt`, `schluessel_unten`, `uhrwerk`, `uhr_schnell`, `klopf_blech`, `klopf_stahl`, `riegel`, `tresortuer`, `schritte_fern`, `stein`, `graben`, `zeichnet`, `streicht`
+- Schläge auf den Tisch: `schlag_holz`, `schlag_metall`, `schlag_papier`
+- Räume dazu: `tunnel`. Betten dazu: `zimmer`, `zimmer_nacht`, `wache`, `gang`, `stadt`, `stadt_morgen`, `stadt_tag`, `tunnel`
+
 Wasser, Sog und Stahlächzen sind berechnet, Schläge kommen aus den 282 Kenney-Aufnahmen (CC0). Sie liegen jetzt auf dem Mac in `~/claud-clips-work/assets/kenney-audio`. Anderer Ordner: Variable `CLIPS_KLANG`.
 Nichts heruntergeladen. Klingt das berechnete Wasser beim Anhören künstlich, sind echte CC0-Aufnahmen der nächste Schritt.
 

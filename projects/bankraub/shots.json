@@ -1,0 +1,10138 @@
+{
+ "fassung": 2,
+ "look": "lampen",
+ "bewegung": "natuerlich",
+ "raumfest": true,
+ "ende": {
+  "nach": "zuklappt",
+  "plus": 20
+ },
+ "schreibweise": {
+  "Siebenhundertfünfzig": "750"
+ },
+ "klang": {
+  "tempo": 100,
+  "grund": "D",
+  "moll": true,
+  "musik": -13,
+  "schluss": "zu",
+  "stille": [
+   {
+    "vor": "leer",
+    "dauer": 0.9
+   },
+   {
+    "vor": "oeffnet",
+    "dauer": 1.6
+   },
+   {
+    "vor": "aufschlag",
+    "dauer": 0.9
+   }
+  ]
+ },
+ "people": {
+  "robert": {
+   "skin": "#f8d9bd",
+   "jacket": "#d9a02e",
+   "pants": "#6b5a4c",
+   "boots": "#8a3f3a",
+   "hemd": "#cfe0ea",
+   "schnitt": "strickjacke",
+   "pantoffeln": true,
+   "hair": "#6e4526",
+   "haar": "locken",
+   "koteletten": true,
+   "kopfhoerer": "#c8483c",
+   "aufschlag": "#f0dcb8",
+   "leben": {
+    "wange": "#e8836a",
+    "nase": 1.1
+   },
+   "statur": {
+    "breit": 0.9,
+    "rumpf": 0.98,
+    "kopf": [
+     0.98,
+     1.03
+    ]
+   }
+  },
+  "kommissar": {
+   "skin": "#f1c7a4",
+   "jacket": "#4c4a5e",
+   "pants": "#4a4354",
+   "boots": "#3a2723",
+   "mantel": "#b07d47",
+   "aufschlag": "#8f6236",
+   "hemd": "#f4eedf",
+   "tie": "#7d2f3c",
+   "schnitt": "trench",
+   "hair": "#3a2b2c",
+   "haar": "scheitel",
+   "koteletten": true,
+   "bart": "schmal",
+   "leben": {
+    "wange": "#d9795c",
+    "nase": 1.25
+   },
+   "statur": {
+    "breit": 1.12,
+    "bauch": 0.12,
+    "kopf": [
+     0.97,
+     1.08
+    ]
+   }
+  },
+  "langer": {
+   "skin": "#f9d5c0",
+   "jacket": "#2c3d6e",
+   "pants": "#26345c",
+   "boots": "#20202c",
+   "hemd": "#e8eef6",
+   "tie": "#1f2436",
+   "schnitt": "uniform",
+   "hair": "#c06a32",
+   "haar": "lang",
+   "hut": "bobby",
+   "hutfarbe": "#26325a",
+   "leben": {
+    "wange": "#ee7f6c",
+    "nase": 0.9
+   },
+   "statur": {
+    "breit": 0.8,
+    "rumpf": 1.2,
+    "kopf": [
+     0.86,
+     0.98
+    ]
+   }
+  },
+  "dachmann": {
+   "skin": "#f3c9a6",
+   "jacket": "#6a4a3a",
+   "pants": "#4b5470",
+   "boots": "#3a2a2a",
+   "hemd": "#d8c8a8",
+   "schnitt": "pullover",
+   "hair": "#5a3a2c",
+   "haar": "lang",
+   "hut": "wollmuetze",
+   "hutfarbe": "#c4502e",
+   "decke": [
+    "#3f7a68",
+    "#f0c65a"
+   ],
+   "handschuh": "#7a4a5a",
+   "bart": "voll",
+   "leben": {
+    "wange": "#e2604e",
+    "nase": 1.2
+   },
+   "statur": {
+    "breit": 1.05,
+    "kopf": [
+     1.02,
+     0.98
+    ]
+   }
+  },
+  "filialleiter": {
+   "skin": "#fbdcc8",
+   "jacket": "#7a4a5c",
+   "pants": "#5c3a4c",
+   "boots": "#4a2a22",
+   "hemd": "#f7e9c8",
+   "tie": "#e09a2c",
+   "tuch": "#f7e9c8",
+   "hair": "#b9b3b0",
+   "frisur": "glatze",
+   "brille": "#6a3d22",
+   "leben": {
+    "wange": "#ef8f80",
+    "nase": 1.05
+   },
+   "statur": {
+    "breit": 1.16,
+    "bauch": 0.24,
+    "rumpf": 0.94,
+    "kopf": [
+     1.05,
+     0.96
+    ]
+   }
+  },
+  "wachtmeister": {
+   "skin": "#8a5a3c",
+   "jacket": "#2c3d6e",
+   "pants": "#26345c",
+   "boots": "#20202c",
+   "hemd": "#e8eef6",
+   "tie": "#1f2436",
+   "schnitt": "uniform",
+   "hair": "#2a1d1e",
+   "frisur": "glatt",
+   "koteletten": true,
+   "leben": {
+    "wange": "#a8533c",
+    "nase": 1.15
+   },
+   "statur": {
+    "breit": 1.2,
+    "bauch": 0.2,
+    "rumpf": 0.95,
+    "kopf": [
+     1.06,
+     0.98
+    ]
+   },
+   "moustache": "#2a1d1e"
+  },
+  "beamter": {
+   "skin": "#f6d3b8",
+   "jacket": "#2c3d6e",
+   "pants": "#26345c",
+   "boots": "#20202c",
+   "hemd": "#e8eef6",
+   "tie": "#1f2436",
+   "schnitt": "uniform",
+   "hair": "#8a7a70",
+   "haar": "scheitel",
+   "brille": "#4a3a34",
+   "moustache": "#8a7a70",
+   "leben": {
+    "wange": "#e8836a",
+    "nase": 1.2
+   },
+   "statur": {
+    "breit": 1.15,
+    "bauch": 0.2,
+    "kopf": [
+     1.08,
+     0.94
+    ]
+   }
+  },
+  "leiter1": {
+   "skin": "#fbdcc2",
+   "boots": "#3a2c3e",
+   "jacket": "#efe4cd",
+   "pants": "#c9b8e0",
+   "buttons": "#8a6a9c",
+   "mantel": "#4f8fa8",
+   "aufschlag": "#d8eef0",
+   "hair": "#a89a94",
+   "pantoffeln": true,
+   "leben": {
+    "wange": "#ee8f7a",
+    "nase": 1.1
+   },
+   "statur": {
+    "breit": 1.1,
+    "bauch": 0.2
+   }
+  },
+  "leiter2": {
+   "skin": "#fbdcc2",
+   "boots": "#3a2c3e",
+   "jacket": "#7a8a4a",
+   "pants": "#6a5a44",
+   "hemd": "#f0e2c0",
+   "schnitt": "pullover",
+   "hut": "wollmuetze",
+   "hutfarbe": "#a8a05a",
+   "hair": "#6b4230",
+   "haar": "lang",
+   "bart": "voll",
+   "leben": {
+    "wange": "#e8836a",
+    "nase": 1.2
+   }
+  },
+  "leiter3": {
+   "skin": "#c98f66",
+   "boots": "#3a2c3e",
+   "latz": true,
+   "jacket": "#e8b45a",
+   "pants": "#3f7a5a",
+   "buttons": "#fff0c8",
+   "hair": "#2e2326",
+   "haar": "locken",
+   "leben": {
+    "wange": "#c8684a",
+    "nase": 1.0
+   },
+   "statur": {
+    "breit": 0.95
+   }
+  },
+  "gast1": {
+   "skin": "#fbdcc2",
+   "boots": "#3a2c3e",
+   "jacket": "#e07a3c",
+   "pants": "#5a4a6a",
+   "hemd": "#fff3d6",
+   "schnitt": "pullover",
+   "hair": "#4a2f26",
+   "haar": "lang",
+   "koteletten": true,
+   "leben": {
+    "wange": "#e8836a",
+    "nase": 1.0
+   }
+  },
+  "gast2": {
+   "skin": "#8a5a3c",
+   "boots": "#3a2c3e",
+   "jacket": "#4f9a8a",
+   "pants": "#3a3f60",
+   "hemd": "#fff3d6",
+   "schnitt": "pullover",
+   "hair": "#241a1c",
+   "haar": "locken",
+   "leben": {
+    "wange": "#a8533c",
+    "nase": 1.0
+   }
+  }
+ },
+ "ereignisse": {
+  "bohrt": {
+   "ab": {
+    "zeile": 0,
+    "wort": "Die",
+    "nr": 1
+   },
+   "dauer": 60,
+   "ton": {
+    "sfx": "bohren",
+    "raum": "zimmer",
+    "gain": -7,
+    "dauer": 2.1
+   }
+  },
+  "nippt": {
+   "ab": {
+    "zeile": 0,
+    "wort": "Polizei",
+    "nr": 1,
+    "plus": 5
+   },
+   "dauer": 14
+  },
+  "traut": {
+   "ab": {
+    "zeile": 0,
+    "wort": "live",
+    "nr": 1,
+    "plus": 7
+   },
+   "dauer": 10
+  },
+  "huch": {
+   "ab": {
+    "zeile": 0,
+    "wort": "Bank",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 8
+  },
+  "tasse_ab": {
+   "ab": {
+    "zeile": 0,
+    "wort": "Bank",
+    "nr": 1,
+    "plus": 16
+   },
+   "dauer": 12,
+   "ton": {
+    "sfx": "porzellan",
+    "raum": "zimmer",
+    "gain": -10
+   }
+  },
+  "tippt": {
+   "ab": {
+    "zeile": 1,
+    "wort": "gibt",
+    "nr": 1,
+    "plus": 8
+   },
+   "dauer": 8,
+   "ton": {
+    "sfx": "stift_tipp",
+    "raum": "zimmer",
+    "gain": -8
+   }
+  },
+  "tippt2": {
+   "ab": {
+    "zeile": 1,
+    "wort": "gibt",
+    "nr": 1,
+    "plus": 19
+   },
+   "dauer": 8,
+   "ton": {
+    "sfx": "stift_tipp",
+    "raum": "zimmer",
+    "gain": -10
+   }
+  },
+  "fragt_r": {
+   "ab": {
+    "zeile": 1,
+    "wort": "gibt",
+    "nr": 1,
+    "plus": 32
+   },
+   "dauer": 9
+  },
+  "zuckt": {
+   "ab": {
+    "zeile": 1,
+    "wort": "gibt",
+    "nr": 1,
+    "plus": 45
+   },
+   "dauer": 9,
+   "ton": {
+    "sfx": "stoff",
+    "raum": "zimmer",
+    "gain": -12
+   }
+  },
+  "laesst": {
+   "ab": {
+    "zeile": 1,
+    "wort": "gibt",
+    "nr": 1,
+    "plus": 62
+   },
+   "dauer": 9
+  },
+  "nacht": {
+   "ab": {
+    "zeile": 1,
+    "wort": "gibt",
+    "nr": 1,
+    "plus": 75
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "klick",
+    "raum": "zimmer",
+    "gain": -6
+   }
+  },
+  "sucht": {
+   "ab": {
+    "zeile": 2,
+    "wort": "hat",
+    "nr": 1,
+    "plus": 1
+   },
+   "dauer": 40,
+   "ton": {
+    "sfx": "funk_suche",
+    "raum": "zimmer",
+    "gain": -9,
+    "dauer": 3.6
+   }
+  },
+  "gaehnt": {
+   "ab": {
+    "zeile": 2,
+    "wort": "Der",
+    "nr": 1,
+    "plus": 14
+   },
+   "dauer": 12
+  },
+  "zurueck": {
+   "ab": {
+    "zeile": 2,
+    "wort": "an",
+    "nr": 1,
+    "plus": 3
+   },
+   "dauer": 26
+  },
+  "da": {
+   "ab": {
+    "zeile": 2,
+    "wort": "und",
+    "nr": 1
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "funk_stimme",
+    "raum": "zimmer",
+    "gain": -9,
+    "dauer": 1.0
+   }
+  },
+  "stutzt": {
+   "ab": {
+    "zeile": 2,
+    "wort": "hat",
+    "nr": 2,
+    "plus": 2
+   },
+   "dauer": 7
+  },
+  "ohr": {
+   "ab": {
+    "zeile": 2,
+    "wort": "einmal",
+    "nr": 1,
+    "plus": 6
+   },
+   "dauer": 14,
+   "ton": {
+    "sfx": "stoff",
+    "raum": "zimmer",
+    "gain": -12
+   }
+  },
+  "raus": {
+   "ab": {
+    "zeile": 3,
+    "wort": "Die",
+    "nr": 1,
+    "plus": 15
+   },
+   "dauer": 30,
+   "ton": {
+    "sfx": "wusch_tief",
+    "raum": "aussen",
+    "gain": -12
+   }
+  },
+  "oben": {
+   "ab": {
+    "zeile": 3,
+    "wort": "hört",
+    "nr": 1
+   },
+   "dauer": 20,
+   "ton": {
+    "sfx": "wind",
+    "raum": "aussen",
+    "gain": -14,
+    "dauer": 2.4
+   }
+  },
+  "quakt": {
+   "ab": {
+    "zeile": 3,
+    "wort": "Nähe",
+    "nr": 1,
+    "plus": 6
+   },
+   "dauer": 20,
+   "ton": {
+    "sfx": "funk_stimme",
+    "raum": "aussen",
+    "gain": -6,
+    "dauer": 1.2
+   }
+  },
+  "aerger": {
+   "ab": {
+    "zeile": 4,
+    "wort": "sie",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 9,
+   "ton": {
+    "sfx": "funk_stimme",
+    "raum": "aussen",
+    "gain": -5,
+    "pan": 0.2,
+    "dauer": 0.8
+   }
+  },
+  "brot1": {
+   "ab": {
+    "zeile": 4,
+    "wort": "Alle",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 14,
+   "ton": {
+    "sfx": "papier",
+    "raum": "zimmer",
+    "gain": -8
+   }
+  },
+  "greift": {
+   "ab": {
+    "zeile": 4,
+    "wort": "Alle",
+    "nr": 1,
+    "plus": 12
+   },
+   "dauer": 8,
+   "ton": {
+    "sfx": "stoff",
+    "raum": "zimmer",
+    "gain": -10
+   }
+  },
+  "biss": {
+   "ab": {
+    "zeile": 4,
+    "wort": "Pause",
+    "nr": 1,
+    "plus": 10
+   },
+   "dauer": 5,
+   "ton": {
+    "sfx": "biss",
+    "raum": "zimmer",
+    "gain": -6
+   }
+  },
+  "decke": {
+   "ab": {
+    "zeile": 4,
+    "wort": "nur",
+    "nr": 1,
+    "plus": 6
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "stoff",
+    "raum": "aussen",
+    "gain": -6
+   }
+  },
+  "schimpft": {
+   "ab": {
+    "zeile": 4,
+    "wort": "nur",
+    "nr": 1,
+    "plus": 16
+   },
+   "dauer": 9,
+   "ton": {
+    "sfx": "funk_stimme",
+    "raum": "aussen",
+    "gain": -9,
+    "dauer": 0.9
+   }
+  },
+  "flattert": {
+   "ab": {
+    "zeile": 4,
+    "wort": "nur",
+    "nr": 1,
+    "plus": 30
+   },
+   "dauer": 30,
+   "ton": {
+    "sfx": "flattern",
+    "raum": "aussen",
+    "gain": -7,
+    "pan": -0.4
+   }
+  },
+  "waehlt": {
+   "ab": {
+    "zeile": 4,
+    "wort": "nur",
+    "nr": 1,
+    "plus": 57
+   },
+   "dauer": 14,
+   "ton": {
+    "sfx": "waehlscheibe",
+    "raum": "zimmer",
+    "gain": -6,
+    "dauer": 0.9
+   }
+  },
+  "haelt": {
+   "ab": {
+    "zeile": 5,
+    "wort": "die",
+    "nr": 1,
+    "plus": 9
+   },
+   "dauer": 9,
+   "ton": {
+    "sfx": "stoff",
+    "raum": "zimmer",
+    "gain": -12
+   }
+  },
+  "wache": {
+   "ab": {
+    "zeile": 5,
+    "wort": "Die",
+    "nr": 2
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "hoerer",
+    "raum": "halle",
+    "gain": -8
+   }
+  },
+  "bohrt2": {
+   "ab": {
+    "zeile": 5,
+    "wort": "hält",
+    "nr": 1,
+    "plus": 1
+   },
+   "dauer": 40,
+   "ton": {
+    "sfx": "bohren",
+    "raum": "halle",
+    "gain": -20,
+    "dauer": 1.8
+   }
+  },
+  "tunkt": {
+   "ab": {
+    "zeile": 5,
+    "wort": "einen",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 12
+  },
+  "bricht": {
+   "ab": {
+    "zeile": 5,
+    "wort": "und",
+    "nr": 1,
+    "plus": 6
+   },
+   "dauer": 4,
+   "ton": {
+    "sfx": "keks",
+    "raum": "halle",
+    "gain": -4
+   }
+  },
+  "hebt": {
+   "ab": {
+    "zeile": 5,
+    "wort": "sagt",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 12
+  },
+  "sieht_keks": {
+   "ab": {
+    "zeile": 5,
+    "wort": "soll's",
+    "nr": 1,
+    "plus": 3
+   },
+   "dauer": 8
+  },
+  "schaut_weg": {
+   "ab": {
+    "zeile": 5,
+    "wort": "aufnehmen",
+    "nr": 1,
+    "plus": 4
+   },
+   "dauer": 9
+  },
+  "druckt": {
+   "ab": {
+    "zeile": 6,
+    "wort": "er",
+    "nr": 1
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "taste",
+    "raum": "zimmer",
+    "gain": -2
+   }
+  },
+  "laeuft": {
+   "ab": {
+    "zeile": 6,
+    "wort": "er",
+    "nr": 1,
+    "plus": 4
+   },
+   "dauer": 88,
+   "ton": {
+    "sfx": "bandlauf",
+    "raum": "zimmer",
+    "gain": -15,
+    "dauer": 2.8
+   }
+  },
+  "muede": {
+   "ab": {
+    "zeile": 6,
+    "wort": "Und",
+    "nr": 1,
+    "plus": 13
+   },
+   "dauer": 14
+  },
+  "schlaeft": {
+   "ab": {
+    "zeile": 6,
+    "wort": "Und",
+    "nr": 1,
+    "plus": 29
+   },
+   "dauer": 12
+  },
+  "hell": {
+   "ab": {
+    "zeile": 6,
+    "wort": "Und",
+    "nr": 1,
+    "plus": 27
+   },
+   "dauer": 34
+  },
+  "kommt": {
+   "ab": {
+    "zeile": 6,
+    "wort": "in",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 24,
+   "ton": {
+    "sfx": "schritt_holz",
+    "raum": "zimmer",
+    "gain": -7,
+    "pan": -0.3
+   }
+  },
+  "tritt2": {
+   "ab": {
+    "zeile": 6,
+    "wort": "in",
+    "nr": 1,
+    "plus": 12
+   },
+   "dauer": 4,
+   "ton": {
+    "sfx": "schritt_holz",
+    "raum": "zimmer",
+    "gain": -8,
+    "pan": -0.1
+   }
+  },
+  "beugt": {
+   "ab": {
+    "zeile": 6,
+    "wort": "Scotland",
+    "nr": 1,
+    "plus": 3
+   },
+   "dauer": 9
+  },
+  "wacht": {
+   "ab": {
+    "zeile": 6,
+    "wort": "Yard",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "stoff",
+    "raum": "zimmer",
+    "gain": -6
+   }
+  },
+  "alle": {
+   "ab": {
+    "zeile": 7,
+    "wort": "Am",
+    "nr": 1,
+    "plus": 14
+   },
+   "dauer": 12
+  },
+  "naeher": {
+   "ab": {
+    "zeile": 7,
+    "wort": "neben",
+    "nr": 1
+   },
+   "dauer": 14,
+   "ton": {
+    "sfx": "stoff",
+    "raum": "zimmer",
+    "gain": -12
+   }
+  },
+  "taube": {
+   "ab": {
+    "zeile": 7,
+    "wort": "Da",
+    "nr": 1,
+    "plus": 3
+   },
+   "dauer": 30,
+   "ton": {
+    "sfx": "flattern",
+    "raum": "aussen",
+    "gain": -9,
+    "pan": -0.4
+   }
+  },
+  "steht_auf": {
+   "ab": {
+    "zeile": 7,
+    "wort": "bedanken",
+    "nr": 1,
+    "plus": 3
+   },
+   "dauer": 24,
+   "ton": {
+    "sfx": "stoff",
+    "raum": "aussen",
+    "gain": -6
+   }
+  },
+  "streckt": {
+   "ab": {
+    "zeile": 7,
+    "wort": "bedanken",
+    "nr": 1,
+    "plus": 29
+   },
+   "dauer": 12,
+   "ton": {
+    "sfx": "knacks",
+    "raum": "aussen",
+    "gain": -12
+   }
+  },
+  "muetze": {
+   "ab": {
+    "zeile": 7,
+    "wort": "Dach",
+    "nr": 1,
+    "plus": 1
+   },
+   "dauer": 9
+  },
+  "nickt": {
+   "ab": {
+    "zeile": 7,
+    "wort": "und",
+    "nr": 2,
+    "plus": 6
+   },
+   "dauer": 8,
+   "ton": {
+    "sfx": "funk_stimme",
+    "raum": "aussen",
+    "gain": -6,
+    "dauer": 0.7
+   }
+  },
+  "freut": {
+   "ab": {
+    "zeile": 7,
+    "wort": "am",
+    "nr": 2,
+    "plus": 4
+   },
+   "dauer": 8
+  },
+  "staunt": {
+   "ab": {
+    "zeile": 7,
+    "wort": "am",
+    "nr": 2,
+    "plus": 12
+   },
+   "dauer": 10
+  },
+  "stolz": {
+   "ab": {
+    "zeile": 7,
+    "wort": "sind",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 9
+  },
+  "schreibt": {
+   "ab": {
+    "zeile": 8,
+    "wort": "Jetzt",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 58,
+   "ton": {
+    "sfx": "stift",
+    "raum": "zimmer",
+    "gain": -5,
+    "dauer": 1.4
+   }
+  },
+  "strich": {
+   "ab": {
+    "zeile": 8,
+    "wort": "Jetzt",
+    "nr": 1,
+    "plus": 47
+   },
+   "dauer": 14,
+   "ton": {
+    "sfx": "stift",
+    "raum": "zimmer",
+    "gain": -5,
+    "dauer": 0.45
+   }
+  },
+  "rutscht": {
+   "ab": {
+    "zeile": 8,
+    "wort": "Jetzt",
+    "nr": 1,
+    "plus": 69
+   },
+   "dauer": 14
+  },
+  "tippt3": {
+   "ab": {
+    "zeile": 8,
+    "wort": "Nur",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 5,
+   "ton": {
+    "sfx": "stift_tipp",
+    "raum": "zimmer",
+    "gain": -7
+   }
+  },
+  "tippt4": {
+   "ab": {
+    "zeile": 8,
+    "wort": "Adresse",
+    "nr": 1,
+    "plus": 3
+   },
+   "dauer": 5,
+   "ton": {
+    "sfx": "stift_tipp",
+    "raum": "zimmer",
+    "gain": -7
+   }
+  },
+  "beugen": {
+   "ab": {
+    "zeile": 8,
+    "wort": "Adresse",
+    "nr": 1,
+    "plus": 13
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "stoff",
+    "raum": "zimmer",
+    "gain": -12
+   }
+  },
+  "fragt": {
+   "ab": {
+    "zeile": 9,
+    "wort": "fragt",
+    "nr": 1
+   },
+   "dauer": 20,
+   "ton": {
+    "sfx": "funk_stimme",
+    "raum": "zimmer",
+    "gain": -7,
+    "dauer": 1.5
+   }
+  },
+  "nimmt": {
+   "ab": {
+    "zeile": 9,
+    "wort": "fragt",
+    "nr": 1,
+    "plus": 14
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "stoff",
+    "raum": "zimmer",
+    "gain": -12
+   }
+  },
+  "knopf": {
+   "ab": {
+    "zeile": 9,
+    "wort": "fragt",
+    "nr": 1,
+    "plus": 46
+   },
+   "dauer": 8,
+   "ton": {
+    "sfx": "klick",
+    "raum": "zimmer",
+    "gain": -3
+   }
+  },
+  "los": {
+   "ab": {
+    "zeile": 9,
+    "wort": "fragt",
+    "nr": 1,
+    "plus": 55
+   },
+   "dauer": 8
+  },
+  "weg_ist": {
+   "ab": {
+    "zeile": 9,
+    "wort": "und",
+    "nr": 1,
+    "plus": 3
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "funk_aus",
+    "raum": "zimmer",
+    "gain": -3,
+    "dauer": 0.5
+   }
+  },
+  "klopft": {
+   "ab": {
+    "zeile": 9,
+    "wort": "und",
+    "nr": 1,
+    "plus": 14
+   },
+   "dauer": 5,
+   "ton": {
+    "sfx": "klopf_blech",
+    "raum": "zimmer",
+    "gain": -6
+   }
+  },
+  "zurueck_hand": {
+   "ab": {
+    "zeile": 9,
+    "wort": "und",
+    "nr": 1,
+    "plus": 19
+   },
+   "dauer": 5
+  },
+  "leer": {
+   "ab": {
+    "zeile": 9,
+    "wort": "und",
+    "nr": 1,
+    "plus": 25
+   },
+   "dauer": 10
+  },
+  "stadt": {
+   "ab": {
+    "zeile": 9,
+    "wort": "und",
+    "nr": 1,
+    "plus": 51
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "wusch",
+    "raum": "aussen",
+    "gain": -12
+   }
+  },
+  "fahnen": {
+   "ab": {
+    "zeile": 10,
+    "wort": "die",
+    "nr": 1,
+    "plus": 38
+   },
+   "dauer": 45,
+   "ton": {
+    "sfx": "plopps",
+    "raum": "aussen",
+    "gain": -7,
+    "dauer": 1.6
+   }
+  },
+  "auf1": {
+   "ab": {
+    "zeile": 10,
+    "wort": "Sonntag",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 11,
+   "ton": {
+    "sfx": "schluessel_tuer",
+    "raum": "aussen",
+    "gain": -3,
+    "dauer": 0.5
+   }
+  },
+  "hak1": {
+   "ab": {
+    "zeile": 10,
+    "wort": "muss",
+    "nr": 2,
+    "plus": 3
+   },
+   "dauer": 5,
+   "ton": {
+    "sfx": "haken",
+    "raum": "aussen",
+    "gain": -6
+   }
+  },
+  "auf2": {
+   "ab": {
+    "zeile": 10,
+    "wort": "muss",
+    "nr": 2,
+    "plus": 12
+   },
+   "dauer": 11,
+   "ton": {
+    "sfx": "schluessel_tuer",
+    "raum": "aussen",
+    "gain": -3,
+    "dauer": 0.5
+   }
+  },
+  "hak2": {
+   "ab": {
+    "zeile": 10,
+    "wort": "erst",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 5,
+   "ton": {
+    "sfx": "haken",
+    "raum": "aussen",
+    "gain": -6
+   }
+  },
+  "auf3": {
+   "ab": {
+    "zeile": 10,
+    "wort": "aufschließen",
+    "nr": 1
+   },
+   "dauer": 11,
+   "ton": {
+    "sfx": "schluessel_tuer",
+    "raum": "aussen",
+    "gain": -3,
+    "dauer": 0.5
+   }
+  },
+  "hak3": {
+   "ab": {
+    "zeile": 10,
+    "wort": "aufschließen",
+    "nr": 1,
+    "plus": 11
+   },
+   "dauer": 5,
+   "ton": {
+    "sfx": "haken",
+    "raum": "aussen",
+    "gain": -6
+   }
+  },
+  "bus": {
+   "ab": {
+    "zeile": 11,
+    "wort": "Um",
+    "nr": 1
+   },
+   "dauer": 55,
+   "ton": {
+    "sfx": "bus",
+    "raum": "aussen",
+    "gain": -5,
+    "pan": 0.2,
+    "dauer": 2.0
+   }
+  },
+  "sehen": {
+   "ab": {
+    "zeile": 11,
+    "wort": "Polizisten",
+    "nr": 1,
+    "plus": 12
+   },
+   "dauer": 12
+  },
+  "weg": {
+   "ab": {
+    "zeile": 11,
+    "wort": "keinen",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 30,
+   "ton": {
+    "sfx": "strichel",
+    "raum": "aussen",
+    "gain": -8,
+    "dauer": 0.8
+   }
+  },
+  "schild": {
+   "ab": {
+    "zeile": 11,
+    "wort": "von",
+    "nr": 1,
+    "plus": 4
+   },
+   "dauer": 7,
+   "ton": {
+    "sfx": "plopp",
+    "raum": "aussen",
+    "gain": -4
+   }
+  },
+  "tuer": {
+   "ab": {
+    "zeile": 11,
+    "wort": "vor",
+    "nr": 1
+   },
+   "dauer": 20,
+   "ton": {
+    "sfx": "tief",
+    "raum": "halle",
+    "gain": -6,
+    "dauer": 1.6
+   }
+  },
+  "hoch": {
+   "ab": {
+    "zeile": 11,
+    "wort": "Tresortür",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 14
+  },
+  "streicht": {
+   "ab": {
+    "zeile": 12,
+    "wort": "Die",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 18,
+   "ton": {
+    "sfx": "streicht",
+    "raum": "halle",
+    "gain": -10,
+    "dauer": 0.6
+   }
+  },
+  "sauber": {
+   "ab": {
+    "zeile": 12,
+    "wort": "ist",
+    "nr": 1,
+    "plus": 20
+   },
+   "dauer": 8
+  },
+  "dreht": {
+   "ab": {
+    "zeile": 12,
+    "wort": "Reinschauen",
+    "nr": 1,
+    "plus": 4
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "schluessel",
+    "raum": "halle",
+    "gain": -3,
+    "dauer": 0.6
+   }
+  },
+  "nochmal": {
+   "ab": {
+    "zeile": 12,
+    "wort": "Reinschauen",
+    "nr": 1,
+    "plus": 16
+   },
+   "dauer": 8,
+   "ton": {
+    "sfx": "schluessel_klemmt",
+    "raum": "halle",
+    "gain": -10,
+    "dauer": 0.4
+   }
+  },
+  "nichts": {
+   "ab": {
+    "zeile": 12,
+    "wort": "Reinschauen",
+    "nr": 1,
+    "plus": 24
+   },
+   "dauer": 8
+  },
+  "zeigt": {
+   "ab": {
+    "zeile": 12,
+    "wort": "Das",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 9,
+   "ton": {
+    "sfx": "stoff",
+    "raum": "halle",
+    "gain": -14
+   }
+  },
+  "tickt": {
+   "ab": {
+    "zeile": 12,
+    "wort": "Das",
+    "nr": 1,
+    "plus": 6
+   },
+   "dauer": 40,
+   "ton": {
+    "sfx": "uhrwerk",
+    "raum": "halle",
+    "gain": -8,
+    "dauer": 2.0
+   }
+  },
+  "klopf1": {
+   "ab": {
+    "zeile": 12,
+    "wort": "die",
+    "nr": 2,
+    "plus": 1
+   },
+   "dauer": 3,
+   "ton": {
+    "sfx": "klopf_stahl",
+    "raum": "halle",
+    "gain": -4
+   }
+  },
+  "klopf2": {
+   "ab": {
+    "zeile": 12,
+    "wort": "Bank",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 3,
+   "ton": {
+    "sfx": "klopf_stahl",
+    "raum": "halle",
+    "gain": -5
+   }
+  },
+  "holt": {
+   "ab": {
+    "zeile": 12,
+    "wort": "Das",
+    "nr": 1,
+    "plus": 40
+   },
+   "dauer": 8
+  },
+  "ab1": {
+   "ab": {
+    "zeile": 12,
+    "wort": "die",
+    "nr": 2,
+    "plus": 4
+   },
+   "dauer": 3
+  },
+  "lauscht": {
+   "ab": {
+    "zeile": 12,
+    "wort": "Bank",
+    "nr": 1,
+    "plus": 6
+   },
+   "dauer": 6
+  },
+  "hak": {
+   "ab": {
+    "zeile": 13,
+    "wort": "Sieht",
+    "nr": 1,
+    "plus": 3
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "haken",
+    "raum": "halle",
+    "gain": -2
+   }
+  },
+  "zufrieden": {
+   "ab": {
+    "zeile": 13,
+    "wort": "Sieht",
+    "nr": 1,
+    "plus": 11
+   },
+   "dauer": 8
+  },
+  "klappt": {
+   "ab": {
+    "zeile": 13,
+    "wort": "Sieht",
+    "nr": 1,
+    "plus": 22
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "papier",
+    "raum": "halle",
+    "gain": -7
+   }
+  },
+  "gehen": {
+   "ab": {
+    "zeile": 13,
+    "wort": "Weiter",
+    "nr": 1,
+    "plus": 1
+   },
+   "dauer": 30,
+   "ton": {
+    "sfx": "schritte_fern",
+    "raum": "halle",
+    "gain": -7,
+    "dauer": 1.4
+   }
+  },
+  "licht_aus": {
+   "ab": {
+    "zeile": 13,
+    "wort": "Weiter",
+    "nr": 1,
+    "plus": 21
+   },
+   "dauer": 4,
+   "ton": {
+    "sfx": "schalter",
+    "raum": "halle",
+    "gain": -5
+   }
+  },
+  "uhr": {
+   "ab": {
+    "zeile": 13,
+    "wort": "Weiter",
+    "nr": 1,
+    "plus": 23
+   },
+   "dauer": 34,
+   "ton": {
+    "sfx": "uhr_schnell",
+    "raum": "halle",
+    "gain": -10,
+    "dauer": 1.0
+   }
+  },
+  "licht_an": {
+   "ab": {
+    "zeile": 14,
+    "wort": "Am",
+    "nr": 1,
+    "plus": 6
+   },
+   "dauer": 4,
+   "ton": {
+    "sfx": "schalter",
+    "raum": "halle",
+    "gain": -3
+   }
+  },
+  "riegel": {
+   "ab": {
+    "zeile": 14,
+    "wort": "Am",
+    "nr": 1,
+    "plus": 12
+   },
+   "dauer": 8,
+   "ton": {
+    "sfx": "riegel",
+    "raum": "halle",
+    "gain": 1,
+    "dauer": 1.0
+   }
+  },
+  "oeffnet": {
+   "ab": {
+    "zeile": 14,
+    "wort": "die",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 52,
+   "ton": {
+    "sfx": "tresortuer",
+    "raum": "halle",
+    "gain": -3,
+    "dauer": 2.0
+   }
+  },
+  "sehen_loch": {
+   "ab": {
+    "zeile": 14,
+    "wort": "im",
+    "nr": 1,
+    "plus": 4
+   },
+   "dauer": 10
+  },
+  "schreck": {
+   "ab": {
+    "zeile": 14,
+    "wort": "ist",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 8
+  },
+  "faellt": {
+   "ab": {
+    "zeile": 14,
+    "wort": "ein",
+    "nr": 1,
+    "plus": 3
+   },
+   "dauer": 14,
+   "ton": {
+    "sfx": "schluessel",
+    "raum": "halle",
+    "gain": -4,
+    "dauer": 0.3
+   }
+  },
+  "aufschlag": {
+   "ab": {
+    "zeile": 15,
+    "wort": "die",
+    "nr": 1,
+    "plus": 11
+   },
+   "dauer": 5,
+   "ton": {
+    "sfx": "schluessel_unten",
+    "raum": "tunnel",
+    "gain": -1
+   }
+  },
+  "zuckt_alle": {
+   "ab": {
+    "zeile": 15,
+    "wort": "die",
+    "nr": 1,
+    "plus": 13
+   },
+   "dauer": 5
+  },
+  "blick_hoch": {
+   "ab": {
+    "zeile": 15,
+    "wort": "die",
+    "nr": 1,
+    "plus": 23
+   },
+   "dauer": 10
+  },
+  "faellt2": {
+   "ab": {
+    "zeile": 14,
+    "wort": "Loch",
+    "nr": 1,
+    "plus": 1
+   },
+   "dauer": 9
+  },
+  "haus1": {
+   "ab": {
+    "zeile": 15,
+    "wort": "Zwei",
+    "nr": 1
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "stein",
+    "raum": "aussen",
+    "gain": -3
+   }
+  },
+  "haus2": {
+   "ab": {
+    "zeile": 15,
+    "wort": "Zwei",
+    "nr": 1,
+    "plus": 18
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "stein",
+    "raum": "aussen",
+    "gain": -3
+   }
+  },
+  "graben": {
+   "ab": {
+    "zeile": 15,
+    "wort": "und",
+    "nr": 1,
+    "plus": 4
+   },
+   "dauer": 40,
+   "ton": {
+    "sfx": "graben",
+    "raum": "tunnel",
+    "gain": -5,
+    "dauer": 1.6
+   }
+  },
+  "umriss": {
+   "ab": {
+    "zeile": 16,
+    "wort": "saßen",
+    "nr": 1
+   },
+   "dauer": 26,
+   "ton": {
+    "sfx": "zeichnet",
+    "raum": "halle",
+    "gain": -8,
+    "dauer": 1.0
+   }
+  },
+  "horcht": {
+   "ab": {
+    "zeile": 16,
+    "wort": "Tresorraum",
+    "nr": 1,
+    "plus": 20
+   },
+   "dauer": 10,
+   "ton": {
+    "sfx": "stoff",
+    "raum": "halle",
+    "gain": -14
+   }
+  },
+  "tickt2": {
+   "ab": {
+    "zeile": 16,
+    "wort": "Vielleicht",
+    "nr": 1,
+    "plus": 3
+   },
+   "dauer": 100,
+   "ton": {
+    "sfx": "uhrwerk",
+    "raum": "halle",
+    "gain": -10,
+    "dauer": 3.4
+   }
+  },
+  "zweifel": {
+   "ab": {
+    "zeile": 16,
+    "wort": "Tresorraum",
+    "nr": 1,
+    "plus": 38
+   },
+   "dauer": 9
+  },
+  "akte0": {
+   "ab": {
+    "zeile": 17,
+    "wort": "Vier",
+    "nr": 1,
+    "plus": 1
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "karte",
+    "raum": "halle",
+    "gain": -4,
+    "pan": -0.3
+   }
+  },
+  "stempel0": {
+   "ab": {
+    "zeile": 17,
+    "wort": "gefasst",
+    "nr": 1
+   },
+   "dauer": 3,
+   "ton": {
+    "sfx": "stempel",
+    "raum": "halle",
+    "gain": -3,
+    "pan": -0.3
+   }
+  },
+  "akte1": {
+   "ab": {
+    "zeile": 17,
+    "wort": "von",
+    "nr": 1
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "karte",
+    "raum": "halle",
+    "gain": -4,
+    "pan": -0.09999999999999998
+   }
+  },
+  "stempel1": {
+   "ab": {
+    "zeile": 17,
+    "wort": "gefasst",
+    "nr": 1,
+    "plus": 4
+   },
+   "dauer": 3,
+   "ton": {
+    "sfx": "stempel",
+    "raum": "halle",
+    "gain": -5,
+    "pan": -0.09999999999999998
+   }
+  },
+  "akte2": {
+   "ab": {
+    "zeile": 17,
+    "wort": "ihnen",
+    "nr": 1
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "karte",
+    "raum": "halle",
+    "gain": -4,
+    "pan": 0.10000000000000003
+   }
+  },
+  "stempel2": {
+   "ab": {
+    "zeile": 17,
+    "wort": "gefasst",
+    "nr": 1,
+    "plus": 8
+   },
+   "dauer": 3,
+   "ton": {
+    "sfx": "stempel",
+    "raum": "halle",
+    "gain": -5,
+    "pan": 0.10000000000000003
+   }
+  },
+  "akte3": {
+   "ab": {
+    "zeile": 17,
+    "wort": "werden",
+    "nr": 1
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "karte",
+    "raum": "halle",
+    "gain": -4,
+    "pan": 0.3000000000000001
+   }
+  },
+  "stempel3": {
+   "ab": {
+    "zeile": 17,
+    "wort": "gefasst",
+    "nr": 1,
+    "plus": 12
+   },
+   "dauer": 3,
+   "ton": {
+    "sfx": "stempel",
+    "raum": "halle",
+    "gain": -5,
+    "pan": 0.3000000000000001
+   }
+  },
+  "schlag1": {
+   "ab": {
+    "zeile": 17,
+    "wort": "Tunnel",
+    "nr": 1
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "schlag_holz",
+    "raum": "zimmer"
+   }
+  },
+  "schlag2": {
+   "ab": {
+    "zeile": 17,
+    "wort": "Wache",
+    "nr": 1
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "schlag_metall",
+    "raum": "zimmer",
+    "gain": -1
+   }
+  },
+  "schlag3": {
+   "ab": {
+    "zeile": 17,
+    "wort": "Dach",
+    "nr": 1
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "schlag_metall",
+    "raum": "zimmer",
+    "gain": -3
+   }
+  },
+  "schlag4": {
+   "ab": {
+    "zeile": 17,
+    "wort": "Wochenende",
+    "nr": 1
+   },
+   "dauer": 6,
+   "ton": {
+    "sfx": "schlag_papier",
+    "raum": "zimmer"
+   }
+  },
+  "rueckt": {
+   "ab": {
+    "zeile": 17,
+    "wort": "Zeit",
+    "nr": 1
+   },
+   "dauer": 8,
+   "ton": {
+    "sfx": "stoff",
+    "raum": "zimmer",
+    "gain": -10
+   }
+  },
+  "streicht_tisch": {
+   "ab": {
+    "zeile": 17,
+    "wort": "hatten",
+    "nr": 1
+   },
+   "dauer": 26,
+   "ton": {
+    "sfx": "streicht",
+    "raum": "zimmer",
+    "gain": -12,
+    "dauer": 0.9
+   }
+  },
+  "hand_weg": {
+   "ab": {
+    "zeile": 17,
+    "wort": "alles",
+    "nr": 1,
+    "plus": 5
+   },
+   "dauer": 10
+  },
+  "flug1": {
+   "ab": {
+    "zeile": 17,
+    "wort": "gedacht",
+    "nr": 1,
+    "plus": 4
+   },
+   "dauer": 7
+  },
+  "flug2": {
+   "ab": {
+    "zeile": 17,
+    "wort": "Tunnel",
+    "nr": 1,
+    "plus": 8
+   },
+   "dauer": 7
+  },
+  "flug3": {
+   "ab": {
+    "zeile": 17,
+    "wort": "auf",
+    "nr": 1,
+    "plus": 1
+   },
+   "dauer": 7
+  },
+  "flug4": {
+   "ab": {
+    "zeile": 17,
+    "wort": "ein",
+    "nr": 1,
+    "plus": 6
+   },
+   "dauer": 7
+  },
+  "feder": {
+   "ab": {
+    "zeile": 18,
+    "wort": "für",
+    "nr": 1,
+    "plus": 2
+   },
+   "dauer": 40,
+   "ton": {
+    "sfx": "stift",
+    "raum": "zimmer",
+    "gain": -3,
+    "dauer": 1.4
+   }
+  },
+  "ipunkt": {
+   "ab": {
+    "zeile": 18,
+    "wort": "den",
+    "nr": 2,
+    "plus": 46
+   },
+   "dauer": 10
+  },
+  "tupf": {
+   "ab": {
+    "zeile": 18,
+    "wort": "den",
+    "nr": 2,
+    "plus": 52
+   },
+   "dauer": 4,
+   "ton": {
+    "sfx": "stift_tipp",
+    "raum": "zimmer",
+    "gain": -7
+   }
+  },
+  "fertig_hand": {
+   "ab": {
+    "zeile": 18,
+    "wort": "den",
+    "nr": 2,
+    "plus": 60
+   },
+   "dauer": 12
+  },
+  "kommt_hand": {
+   "ab": {
+    "zeile": 18,
+    "wort": "Mietvertrag",
+    "nr": 1
+   },
+   "dauer": 14
+  },
+  "schnitt_ende": {
+   "ab": {
+    "zeile": 18,
+    "ende": true,
+    "plus": 4
+   },
+   "dauer": 5
+  },
+  "adresse": {
+   "ab": {
+    "nach": "schnitt_ende",
+    "plus": 5
+   },
+   "dauer": 22,
+   "ton": {
+    "sfx": "stift",
+    "raum": "zimmer",
+    "gain": -5,
+    "dauer": 0.75
+   }
+  },
+  "punktum": {
+   "ab": {
+    "nach": "schnitt_ende",
+    "plus": 30
+   },
+   "dauer": 5,
+   "ton": {
+    "sfx": "stift_tipp",
+    "raum": "zimmer",
+    "gain": 0
+   }
+  },
+  "zieht": {
+   "ab": {
+    "nach": "schnitt_ende",
+    "plus": 33
+   },
+   "dauer": 9
+  },
+  "zuklappt": {
+   "ab": {
+    "nach": "schnitt_ende",
+    "plus": 40
+   },
+   "dauer": 7,
+   "ton": {
+    "sfx": "block_zu",
+    "raum": "zimmer",
+    "gain": 3
+   }
+  }
+ },
+ "shots": [
+  {
+   "ab": {
+    "zeile": 0,
+    "wort": "Die",
+    "nr": 1
+   },
+   "place": "funkwohnung",
+   "light": "day",
+   "mood": "hook",
+   "ambience": "zimmer",
+   "zweck": "Nadel zittert, Rückfahrt zu drei Gesichtern, die die Luft anhalten",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -0.2,
+       0.915,
+       0.42
+      ],
+      "look": [
+       -0.185,
+       0.885,
+       -0.05
+      ],
+      "fov": 34,
+      "focus": [
+       -0.18,
+       0.89,
+       0
+      ],
+      "blur": 5
+     }
+    },
+    {
+     "zu": {
+      "pos": [
+       0.08,
+       1.3,
+       3.3
+      ],
+      "look": [
+       0.06,
+       1.0,
+       -0.5
+      ],
+      "fov": 53,
+      "focus": [
+       0.05,
+       1.1,
+       -0.2
+      ],
+      "blur": 1.2
+     },
+     "ab": {
+      "zeile": 0,
+      "wort": "Londoner",
+      "nr": 1
+     },
+     "dauer": 62,
+     "kurve": "weich"
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 1.0,
+     "lampen": 0.6
+    },
+    "lampen": 1.0
+   },
+   "requisiten": [
+    {
+     "was": "funkgeraet",
+     "bei": [
+      0.06,
+      0.66,
+      -0.14
+     ],
+     "dreh": [
+      0,
+      -8,
+      0
+     ],
+     "groesse": 1.16
+    },
+    {
+     "was": "tonband",
+     "bei": [
+      0.6,
+      0.66,
+      0.16
+     ],
+     "dreh": [
+      0,
+      10,
+      0
+     ]
+    },
+    {
+     "was": "block",
+     "hand": "kommissar.links",
+     "dreh": [
+      -8,
+      0,
+      26
+     ],
+     "groesse": 1.2
+    },
+    {
+     "was": "bleistift",
+     "hand": "kommissar.rechts"
+    },
+    {
+     "was": "bluemchentasse",
+     "hand": "langer.rechts"
+    }
+   ],
+   "motive": [
+    "robert.kopf"
+   ],
+   "bewusst": [
+    "naehe"
+   ],
+   "cast": [
+    {
+     "who": "langer",
+     "at": "hocker",
+     "haltung": {
+      "sitz": 1,
+      "dreh": -12,
+      "kopf": {
+       "dreh": -20,
+       "nick": 10,
+       "neig": -4
+      },
+      "blick": {
+       "an": "funkgeraet.oben"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        225,
+        640
+       ],
+       "griff": "flach",
+       "finger": 90,
+       "hinten": true
+      },
+      "rechts": {
+       "zu": [
+        405,
+        520
+       ],
+       "griff": "henkel",
+       "finger": 180
+      }
+     },
+     "on": [
+      {
+       "word": "@nippt",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          372,
+          450
+         ],
+         "griff": "henkel",
+         "finger": 180
+        },
+        "kopf": {
+         "dreh": -6,
+         "nick": 4,
+         "neig": -2
+        }
+       },
+       "dauer": 14
+      },
+      {
+       "word": "@traut",
+       "haltung": {
+        "blick": {
+         "an": "funkgeraet.oben"
+        },
+        "miene": "ertappt"
+       },
+       "dauer": 6,
+       "still": true
+      },
+      {
+       "word": "@tasse_ab",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          408,
+          540
+         ],
+         "griff": "henkel",
+         "finger": 180
+        },
+        "miene": "peinlich",
+        "kopf": {
+         "dreh": -20,
+         "nick": 12,
+         "neig": -4
+        }
+       },
+       "dauer": 14
+      }
+     ]
+    },
+    {
+     "who": "kommissar",
+     "at": "rechts",
+     "haltung": {
+      "dreh": -26,
+      "beuge": -9,
+      "rund": -8,
+      "kopf": {
+       "dreh": -34,
+       "nick": 9,
+       "neig": -3
+      },
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "miene": "skeptisch",
+      "links": {
+       "zu": [
+        206,
+        610
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "rechts": {
+       "zu": [
+        312,
+        590
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "fuesse": [
+       {
+        "x": 262,
+        "zeh": -1
+       },
+       {
+        "x": 352,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@huch",
+       "haltung": {
+        "blick": {
+         "an": "langer.kopf"
+        },
+        "kopf": {
+         "dreh": -20,
+         "nick": 4,
+         "neig": -6
+        },
+        "miene": "genervt"
+       },
+       "dauer": 9
+      }
+     ]
+    },
+    {
+     "who": "robert",
+     "at": "stuhl",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 38,
+      "beuge": 7,
+      "kopf": {
+       "dreh": 38,
+       "nick": 6,
+       "neig": 5
+      },
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        345,
+        610
+       ],
+       "griff": "flach",
+       "finger": 20,
+       "hinten": true
+      },
+      "rechts": {
+       "an": "funkgeraet.knopf",
+       "griff": "spitz",
+       "finger": 0
+      }
+     },
+     "on": [
+      {
+       "word": "@traut",
+       "haltung": {
+        "beuge": 11,
+        "kopf": {
+         "dreh": 40,
+         "nick": 9,
+         "neig": 9
+        },
+        "miene": "angestrengt"
+       },
+       "dauer": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 1,
+    "wort": "Es",
+    "nr": 1
+   },
+   "place": "funkwohnung",
+   "light": "day",
+   "mood": "suspense",
+   "ambience": "zimmer",
+   "zweck": "der Stift wartet über der leeren Adresse",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.45,
+       1.14,
+       0.42
+      ],
+      "look": [
+       0.42,
+       0.67,
+       0.16
+      ],
+      "fov": 40,
+      "focus": [
+       0.42,
+       0.67,
+       0.16
+      ],
+      "blur": 2
+     }
+    },
+    {
+     "vor": 0.07,
+     "dauer": 31,
+     "kurve": "linear"
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 1.0,
+     "lampen": 0.6
+    },
+    "lampen": 1.0
+   },
+   "requisiten": [
+    {
+     "was": "block_liegt",
+     "bei": [
+      0.42,
+      0.664,
+      0.12
+     ],
+     "dreh": [
+      0,
+      6,
+      0
+     ],
+     "groesse": 1.2,
+     "stand": {
+      "hand": 1,
+      "tippt": 0
+     },
+     "lauf": [
+      {
+       "was": "tippt",
+       "ab": "@tippt",
+       "auf": 1,
+       "dauer": 4
+      },
+      {
+       "was": "tippt",
+       "ab": "@tippt2",
+       "auf": 0,
+       "dauer": 3
+      }
+     ]
+    }
+   ],
+   "motive": []
+  },
+  {
+   "ab": {
+    "zeile": 1,
+    "wort": "gibt",
+    "nr": 1,
+    "plus": 29
+   },
+   "place": "funkwohnung",
+   "light": "day",
+   "mood": "deadpan",
+   "ambience": "zimmer",
+   "zweck": "Kommissar sieht Robert an, Robert zuckt mit den Schultern",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -1.12,
+       1.42,
+       2.55
+      ],
+      "look": [
+       -0.04,
+       1.12,
+       -0.3
+      ],
+      "fov": 53,
+      "focus": [
+       0.0,
+       1.2,
+       -0.2
+      ],
+      "blur": 1.5
+     }
+    },
+    {
+     "vor": 0.2,
+     "seit": 0.08,
+     "dauer": 46,
+     "kurve": "weich"
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 1.0,
+     "lampen": 0.6
+    },
+    "lampen": 1.0
+   },
+   "requisiten": [
+    {
+     "was": "funkgeraet",
+     "bei": [
+      0.06,
+      0.66,
+      -0.14
+     ],
+     "dreh": [
+      0,
+      -8,
+      0
+     ],
+     "groesse": 1.16
+    },
+    {
+     "was": "block",
+     "hand": "kommissar.links",
+     "dreh": [
+      -8,
+      0,
+      26
+     ],
+     "groesse": 1.2
+    },
+    {
+     "was": "bleistift",
+     "hand": "kommissar.rechts"
+    },
+    {
+     "was": "bluemchentasse",
+     "hand": "langer.rechts"
+    }
+   ],
+   "motive": [
+    "robert.kopf",
+    "kommissar.kopf"
+   ],
+   "cast": [
+    {
+     "who": "langer",
+     "at": "hocker",
+     "haltung": {
+      "sitz": 1,
+      "dreh": -12,
+      "kopf": {
+       "dreh": -20,
+       "nick": 10,
+       "neig": -4
+      },
+      "blick": {
+       "an": "funkgeraet.oben"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        225,
+        640
+       ],
+       "griff": "flach",
+       "finger": 90,
+       "hinten": true
+      },
+      "rechts": {
+       "zu": [
+        405,
+        520
+       ],
+       "griff": "henkel",
+       "finger": 180
+      }
+     },
+     "on": [
+      {
+       "word": "@zuckt",
+       "haltung": {
+        "blick": {
+         "an": "kommissar.kopf"
+        },
+        "kopf": {
+         "dreh": 14,
+         "nick": 4,
+         "neig": 3
+        },
+        "miene": "fragt"
+       },
+       "dauer": 14
+      }
+     ]
+    },
+    {
+     "who": "kommissar",
+     "at": "rechts",
+     "haltung": {
+      "dreh": -26,
+      "beuge": -9,
+      "rund": -8,
+      "kopf": {
+       "dreh": -34,
+       "nick": 9,
+       "neig": -3
+      },
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "miene": "skeptisch",
+      "links": {
+       "zu": [
+        206,
+        610
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "rechts": {
+       "zu": [
+        312,
+        590
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "fuesse": [
+       {
+        "x": 262,
+        "zeh": -1
+       },
+       {
+        "x": 352,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@fragt_r",
+       "haltung": {
+        "blick": {
+         "an": "robert.kopf"
+        },
+        "kopf": {
+         "dreh": -38,
+         "nick": 5,
+         "neig": -5
+        },
+        "miene": "fragt",
+        "rechts": {
+         "zu": [
+          330,
+          560
+         ],
+         "griff": "spitz",
+         "finger": 230
+        }
+       },
+       "dauer": 9
+      }
+     ]
+    },
+    {
+     "who": "robert",
+     "at": "stuhl",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 38,
+      "beuge": 7,
+      "kopf": {
+       "dreh": 38,
+       "nick": 6,
+       "neig": 5
+      },
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        345,
+        610
+       ],
+       "griff": "flach",
+       "finger": 20,
+       "hinten": true
+      },
+      "rechts": {
+       "an": "funkgeraet.knopf",
+       "griff": "spitz",
+       "finger": 0
+      }
+     },
+     "on": [
+      {
+       "word": "@zuckt",
+       "haltung": {
+        "schulter": 20,
+        "kopf": {
+         "dreh": 16,
+         "nick": -2,
+         "neig": 10
+        },
+        "blick": {
+         "an": "kommissar.kopf"
+        },
+        "miene": "peinlich",
+        "links": {
+         "zu": [
+          190,
+          640
+         ],
+         "griff": "offen",
+         "finger": 200
+        },
+        "rechts": {
+         "zu": [
+          440,
+          620
+         ],
+         "griff": "offen",
+         "finger": -20
+        }
+       },
+       "dauer": 8,
+       "hol": 0.4
+      },
+      {
+       "word": "@laesst",
+       "haltung": {
+        "schulter": 4,
+        "links": {
+         "zu": [
+          215,
+          700
+         ],
+         "griff": "offen",
+         "finger": 160
+        },
+        "rechts": {
+         "zu": [
+          420,
+          690
+         ],
+         "griff": "offen",
+         "finger": 20
+        }
+       },
+       "dauer": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 1,
+    "wort": "gibt",
+    "nr": 1,
+    "plus": 75
+   },
+   "place": "funkwohnung",
+   "light": "night",
+   "mood": "night",
+   "ambience": "zimmer_nacht",
+   "zweck": "dasselbe Zimmer, nachts, nur Robert",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.08,
+       1.3,
+       3.3
+      ],
+      "look": [
+       0.0,
+       1.0,
+       -0.5
+      ],
+      "fov": 51,
+      "focus": [
+       -0.3,
+       1.1,
+       0
+      ],
+      "blur": 1.2
+     }
+    },
+    {
+     "zu": {
+      "pos": [
+       -0.1,
+       1.24,
+       2.05
+      ],
+      "look": [
+       -0.42,
+       1.06,
+       -0.1
+      ],
+      "fov": 46,
+      "focus": [
+       -0.4,
+       1.15,
+       0.1
+      ],
+      "blur": 2
+     },
+     "ab": {
+      "zeile": 2,
+      "wort": "hat",
+      "nr": 1,
+      "plus": 1
+     },
+     "dauer": 104,
+     "kurve": "weich"
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 0.85,
+     "lampen": 1.0
+    }
+   },
+   "requisiten": [
+    {
+     "was": "funkgeraet",
+     "bei": [
+      0.06,
+      0.66,
+      -0.14
+     ],
+     "dreh": [
+      0,
+      -8,
+      0
+     ],
+     "groesse": 1.16,
+     "stand": {
+      "stille": 0.75,
+      "suchen": -0.7
+     },
+     "lauf": [
+      {
+       "was": "suchen",
+       "ab": "@sucht",
+       "auf": 0.55,
+       "dauer": 40
+      },
+      {
+       "was": "suchen",
+       "ab": "@zurueck",
+       "auf": 0.1,
+       "dauer": 26
+      },
+      {
+       "was": "stille",
+       "ab": "@da",
+       "auf": 0,
+       "dauer": 5
+      }
+     ]
+    },
+    {
+     "was": "lautsprecher",
+     "bei": [
+      0.5,
+      0.66,
+      -0.22
+     ],
+     "dreh": [
+      0,
+      -14,
+      0
+     ]
+    },
+    {
+     "was": "bluemchentasse",
+     "bei": [
+      0.42,
+      0.66,
+      0.2
+     ],
+     "dreh": [
+      0,
+      20,
+      0
+     ]
+    }
+   ],
+   "motive": [
+    "robert.kopf"
+   ],
+   "cast": [
+    {
+     "who": "robert",
+     "at": "stuhl",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 38,
+      "beuge": 7,
+      "kopf": {
+       "dreh": 38,
+       "nick": 6,
+       "neig": 5
+      },
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        345,
+        610
+       ],
+       "griff": "flach",
+       "finger": 20,
+       "hinten": true
+      },
+      "rechts": {
+       "an": "funkgeraet.knopf",
+       "griff": "spitz",
+       "finger": 0
+      }
+     },
+     "on": [
+      {
+       "word": "@sucht",
+       "haltung": {
+        "kopf": {
+         "dreh": 34,
+         "nick": 9,
+         "neig": 8
+        },
+        "miene": "ruhig"
+       },
+       "dauer": 14
+      },
+      {
+       "word": "@gaehnt",
+       "haltung": {
+        "kopf": {
+         "dreh": 26,
+         "nick": -7,
+         "neig": 3
+        },
+        "miene": "genervt",
+        "zu": 0.7,
+        "beuge": 2,
+        "links": {
+         "zu": [
+          300,
+          500
+         ],
+         "griff": "flach",
+         "finger": -60
+        }
+       },
+       "dauer": 12
+      },
+      {
+       "word": "@zurueck",
+       "haltung": {
+        "kopf": {
+         "dreh": 40,
+         "nick": 9,
+         "neig": 9
+        },
+        "miene": "lauscht",
+        "zu": 0,
+        "beuge": 10,
+        "links": {
+         "zu": [
+          345,
+          610
+         ],
+         "griff": "flach",
+         "finger": 20,
+         "hinten": true
+        }
+       },
+       "dauer": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 2,
+    "wort": "Funkgerät",
+    "nr": 1
+   },
+   "place": "funkwohnung",
+   "light": "night",
+   "mood": "suspense",
+   "ambience": "zimmer_nacht",
+   "zweck": "er hört etwas, die Augen werden groß",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.1,
+       1.24,
+       1.5
+      ],
+      "look": [
+       -0.4,
+       1.17,
+       0.05
+      ],
+      "fov": 38,
+      "focus": [
+       -0.5,
+       1.2,
+       0.1
+      ],
+      "blur": 4
+     }
+    },
+    {
+     "vor": 0.2,
+     "ab": "stutzt",
+     "dauer": 34,
+     "kurve": "ausklang"
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 0.85,
+     "lampen": 1.0
+    }
+   },
+   "requisiten": [
+    {
+     "was": "funkgeraet",
+     "bei": [
+      0.06,
+      0.66,
+      -0.14
+     ],
+     "dreh": [
+      0,
+      -8,
+      0
+     ],
+     "groesse": 1.16,
+     "stand": {
+      "stille": 0.75,
+      "suchen": 0.1
+     },
+     "lauf": [
+      {
+       "was": "stille",
+       "ab": "@da",
+       "auf": 0,
+       "dauer": 5
+      }
+     ]
+    },
+    {
+     "was": "lautsprecher",
+     "bei": [
+      0.5,
+      0.66,
+      -0.22
+     ],
+     "dreh": [
+      0,
+      -14,
+      0
+     ]
+    }
+   ],
+   "motive": [
+    "robert.kopf"
+   ],
+   "bewusst": [
+    "sprung"
+   ],
+   "cast": [
+    {
+     "who": "robert",
+     "at": "stuhl",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 38,
+      "beuge": 10,
+      "kopf": {
+       "dreh": 40,
+       "nick": 9,
+       "neig": 9
+      },
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        345,
+        610
+       ],
+       "griff": "flach",
+       "finger": 20,
+       "hinten": true
+      },
+      "rechts": {
+       "an": "funkgeraet.knopf",
+       "griff": "spitz",
+       "finger": 0
+      }
+     },
+     "on": [
+      {
+       "word": "@stutzt",
+       "haltung": {
+        "blick": [
+         0.2,
+         0
+        ],
+        "kopf": {
+         "dreh": 30,
+         "nick": 0,
+         "neig": 0
+        },
+        "miene": "erstaunt"
+       },
+       "dauer": 6
+      },
+      {
+       "word": "@ohr",
+       "haltung": {
+        "blick": {
+         "an": "funkgeraet.skala"
+        },
+        "kopf": {
+         "dreh": 44,
+         "nick": 10,
+         "neig": 16
+        },
+        "miene": "schreck",
+        "beuge": 16,
+        "links": {
+         "zu": [
+          200,
+          372
+         ],
+         "griff": "flach",
+         "finger": -60,
+         "knick": -1
+        }
+       },
+       "dauer": 13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 3,
+    "wort": "Die",
+    "nr": 1
+   },
+   "place": "funkwohnung",
+   "light": "night",
+   "mood": "suspense",
+   "ambience": "zimmer_nacht",
+   "zweck": "vom Gerät zum Fenster, hinaus über die Dächer",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.2,
+       1.16,
+       0.78
+      ],
+      "look": [
+       0.08,
+       0.86,
+       -0.25
+      ],
+      "fov": 44,
+      "focus": [
+       0.1,
+       0.9,
+       0
+      ],
+      "blur": 3
+     }
+    },
+    {
+     "zu": {
+      "pos": [
+       0.35,
+       1.9,
+       0.35
+      ],
+      "look": [
+       0.5,
+       1.78,
+       -2.4
+      ],
+      "fov": 50,
+      "focus": [
+       0.6,
+       1.8,
+       -2.3
+      ],
+      "blur": 1
+     },
+     "dauer": 24,
+     "kurve": "weich"
+    },
+    {
+     "zu": {
+      "pos": [
+       0.6,
+       1.88,
+       -1.85
+      ],
+      "look": [
+       0.66,
+       1.86,
+       -4
+      ],
+      "fov": 50,
+      "focus": [
+       0.7,
+       1.8,
+       -3
+      ],
+      "blur": 1
+     },
+     "ab": {
+      "zeile": 3,
+      "wort": "Walkie-Talkies",
+      "nr": 1,
+      "plus": 2
+     },
+     "dauer": 26,
+     "kurve": "anlauf"
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 0.85,
+     "lampen": 1.0
+    }
+   },
+   "requisiten": [
+    {
+     "was": "funkgeraet",
+     "bei": [
+      0.06,
+      0.66,
+      -0.14
+     ],
+     "dreh": [
+      0,
+      -8,
+      0
+     ],
+     "groesse": 1.16,
+     "stand": {
+      "suchen": 0.1
+     }
+    },
+    {
+     "was": "lautsprecher",
+     "bei": [
+      0.5,
+      0.66,
+      -0.22
+     ],
+     "dreh": [
+      0,
+      -14,
+      0
+     ]
+    }
+   ],
+   "motive": [],
+   "bewusst": [
+    "bewegung"
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 3,
+    "wort": "hört",
+    "nr": 1
+   },
+   "place": "daecher",
+   "light": "night",
+   "mood": "suspense",
+   "ambience": "stadt",
+   "zweck": "über die Dächer zum Wachposten, hinter ihm Roberts Fenster",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.0,
+       2.35,
+       -0.9
+      ],
+      "look": [
+       0.1,
+       1.5,
+       -12
+      ],
+      "fov": 50
+     }
+    },
+    {
+     "zu": {
+      "pos": [
+       -0.75,
+       1.75,
+       3.5
+      ],
+      "look": [
+       -0.12,
+       1.05,
+       -2.4
+      ],
+      "fov": 48,
+      "focus": [
+       -0.2,
+       1.05,
+       0
+      ],
+      "blur": 0.8
+     },
+     "dauer": 52,
+     "kurve": "weich"
+    },
+    {
+     "vor": 0.45,
+     "ab": {
+      "zeile": 3,
+      "wort": "anhat",
+      "nr": 1,
+      "plus": 1
+     },
+     "dauer": 46,
+     "kurve": "weich"
+    }
+   ],
+   "licht": {
+    "staerke": 1.5,
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "requisiten": [
+    {
+     "was": "walkie",
+     "hand": "dachmann.rechts",
+     "dreh": [
+      0,
+      -18,
+      -262
+     ]
+    }
+   ],
+   "motive": [
+    "dachmann.kopf"
+   ],
+   "cast": [
+    {
+     "who": "dachmann",
+     "at": "kiste",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 30,
+      "rund": 8,
+      "schulter": 6,
+      "kopf": {
+       "dreh": 34,
+       "nick": -2,
+       "neig": 6
+      },
+      "blick": [
+       0.7,
+       0.1
+      ],
+      "miene": "friert",
+      "links": {
+       "zu": [
+        315,
+        730
+       ],
+       "griff": "locker",
+       "finger": 20
+      },
+      "rechts": {
+       "zu": [
+        430,
+        520
+       ],
+       "griff": "henkel",
+       "finger": -90
+      }
+     },
+     "on": [
+      {
+       "word": "@quakt",
+       "haltung": {
+        "blick": [
+         0.5,
+         0.4
+        ],
+        "kopf": {
+         "dreh": 24,
+         "nick": 8,
+         "neig": 10
+        },
+        "miene": "skeptisch"
+       },
+       "dauer": 10
+      },
+      {
+       "word": "@aerger",
+       "haltung": {
+        "miene": "genervt",
+        "kopf": {
+         "dreh": 36,
+         "nick": -6,
+         "neig": -4
+        },
+        "schulter": 14,
+        "links": {
+         "zu": [
+          230,
+          600
+         ],
+         "griff": "offen",
+         "finger": 200
+        }
+       },
+       "dauer": 8,
+       "hol": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 4,
+    "wort": "Alle",
+    "nr": 1
+   },
+   "place": "pausenkiste",
+   "light": "night",
+   "mood": "groove",
+   "ambience": "zimmer_nacht",
+   "zweck": "Handschuhe packen im Taschenlampenlicht Butterbrote aus",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.02,
+       1.42,
+       0.42
+      ],
+      "look": [
+       -0.01,
+       0.5,
+       0.0
+      ],
+      "fov": 40,
+      "focus": [
+       0,
+       0.5,
+       0
+      ],
+      "blur": 1
+     }
+    },
+    {
+     "vor": 0.12,
+     "dauer": 32
+    }
+   ],
+   "requisiten": [
+    {
+     "was": "brotpapier",
+     "bei": [
+      -0.06,
+      0.503,
+      0.02
+     ],
+     "dreh": [
+      0,
+      12,
+      0
+     ]
+    },
+    {
+     "was": "butterbrot",
+     "name": "brot_a",
+     "bei": [
+      -0.05,
+      0.512,
+      -0.05
+     ],
+     "dreh": [
+      0,
+      24,
+      0
+     ],
+     "groesse": 1.25,
+     "lauf": [
+      {
+       "was": "biss",
+       "ab": "@biss",
+       "auf": 1,
+       "dauer": 1
+      }
+     ],
+     "weg": [
+      {
+       "ab": "@greift",
+       "dauer": 12,
+       "bei": [
+        -0.07,
+        0.62,
+        0.08
+       ],
+       "dreh": [
+        0,
+        -14,
+        0
+       ],
+       "bogen": 0.03
+      }
+     ]
+    },
+    {
+     "was": "butterbrot",
+     "name": "brot_b",
+     "bei": [
+      0.09,
+      0.512,
+      0.03
+     ],
+     "dreh": [
+      0,
+      200,
+      0
+     ],
+     "groesse": 1.25
+    },
+    {
+     "was": "taschenlampe",
+     "bei": [
+      0.34,
+      0.5,
+      0.05
+     ],
+     "dreh": [
+      0,
+      62,
+      0
+     ]
+    },
+    {
+     "was": "walkie",
+     "bei": [
+      0.3,
+      0.53,
+      -0.24
+     ],
+     "dreh": [
+      -90,
+      0,
+      30
+     ]
+    },
+    {
+     "was": "handschuh_l",
+     "bei": [
+      -0.3,
+      0.53,
+      0.3
+     ],
+     "dreh": [
+      0,
+      -30,
+      0
+     ],
+     "groesse": 1.25,
+     "stand": {
+      "greift": 0.2
+     },
+     "lauf": [
+      {
+       "was": "greift",
+       "ab": "@greift",
+       "auf": 0.75,
+       "dauer": 5
+      }
+     ],
+     "weg": [
+      {
+       "ab": "@brot1",
+       "dauer": 10,
+       "bei": [
+        -0.12,
+        0.545,
+        0.06
+       ],
+       "dreh": [
+        0,
+        -24,
+        0
+       ]
+      },
+      {
+       "ab": "@greift",
+       "dauer": 12,
+       "bei": [
+        -0.13,
+        0.65,
+        0.18
+       ],
+       "dreh": [
+        0,
+        -28,
+        0
+       ],
+       "bogen": 0.03
+      }
+     ]
+    },
+    {
+     "was": "handschuh_r",
+     "bei": [
+      0.34,
+      0.53,
+      0.42
+     ],
+     "dreh": [
+      0,
+      26,
+      0
+     ],
+     "groesse": 1.25,
+     "stand": {
+      "greift": 0.1
+     },
+     "weg": [
+      {
+       "ab": "@brot1",
+       "dauer": 12,
+       "bei": [
+        0.17,
+        0.545,
+        0.16
+       ],
+       "dreh": [
+        0,
+        20,
+        0
+       ]
+      },
+      {
+       "ab": "@biss",
+       "dauer": 8,
+       "bei": [
+        0.2,
+        0.56,
+        0.19
+       ],
+       "dreh": [
+        0,
+        12,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "motive": []
+  },
+  {
+   "ab": {
+    "zeile": 4,
+    "wort": "nur",
+    "nr": 1
+   },
+   "place": "daecher",
+   "light": "night",
+   "mood": "groove",
+   "ambience": "stadt",
+   "zweck": "er schimpft, die Taube geht",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -0.4,
+       1.45,
+       3.1
+      ],
+      "look": [
+       -0.3,
+       1.05,
+       -0.7
+      ],
+      "fov": 48,
+      "focus": [
+       -0.2,
+       1.1,
+       0
+      ],
+      "blur": 1.5
+     }
+    },
+    {
+     "seit": -0.1,
+     "vor": 0.2,
+     "dauer": 55
+    }
+   ],
+   "licht": {
+    "staerke": 1.5,
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "fx": {
+    "taube_weg": "@flattert"
+   },
+   "requisiten": [
+    {
+     "was": "walkie",
+     "hand": "dachmann.rechts",
+     "dreh": [
+      0,
+      -18,
+      -262
+     ]
+    }
+   ],
+   "motive": [
+    "dachmann.kopf"
+   ],
+   "cast": [
+    {
+     "who": "dachmann",
+     "at": "kiste",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 30,
+      "rund": 8,
+      "schulter": 12,
+      "kopf": {
+       "dreh": 34,
+       "nick": -2,
+       "neig": 6
+      },
+      "blick": [
+       0.7,
+       0.1
+      ],
+      "miene": "genervt",
+      "links": {
+       "zu": [
+        315,
+        730
+       ],
+       "griff": "locker",
+       "finger": 20
+      },
+      "rechts": {
+       "zu": [
+        430,
+        520
+       ],
+       "griff": "henkel",
+       "finger": -90
+      }
+     },
+     "on": [
+      {
+       "word": "@decke",
+       "haltung": {
+        "schulter": 16,
+        "rund": 14,
+        "links": {
+         "zu": [
+          335,
+          560
+         ],
+         "griff": "locker",
+         "finger": 40
+        },
+        "miene": "friert"
+       },
+       "dauer": 9
+      },
+      {
+       "word": "@schimpft",
+       "haltung": {
+        "kopf": {
+         "dreh": 40,
+         "nick": 6,
+         "neig": -8
+        },
+        "miene": "angestrengt",
+        "links": {
+         "zu": [
+          170,
+          560
+         ],
+         "griff": "offen",
+         "finger": 210
+        },
+        "beuge": 8
+       },
+       "dauer": 7,
+       "hol": 0.5
+      },
+      {
+       "word": "@flattert",
+       "haltung": {
+        "blick": [
+         -0.9,
+         -0.2
+        ],
+        "kopf": {
+         "dreh": -30,
+         "nick": -4,
+         "neig": 4
+        },
+        "miene": "peinlich",
+        "links": {
+         "zu": [
+          260,
+          690
+         ],
+         "griff": "locker",
+         "finger": 90
+        },
+        "schulter": 6
+       },
+       "dauer": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 4,
+    "wort": "nur",
+    "nr": 1,
+    "plus": 55
+   },
+   "place": "funkwohnung",
+   "light": "night",
+   "mood": "groove",
+   "ambience": "zimmer_nacht",
+   "zweck": "Robert hält den Hörer an den Lautsprecher",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.0,
+       1.3,
+       2.55
+      ],
+      "look": [
+       -0.36,
+       1.02,
+       -0.15
+      ],
+      "fov": 48,
+      "focus": [
+       -0.3,
+       1.1,
+       0
+      ],
+      "blur": 2
+     }
+    },
+    {
+     "schwenk": 3,
+     "vor": 0.1,
+     "dauer": 30,
+     "kurve": "weich"
+    },
+    {
+     "schwenk": 26,
+     "ab": {
+      "zeile": 5,
+      "wort": "an",
+      "nr": 1
+     },
+     "dauer": 9,
+     "kurve": "anlauf",
+     "wisch": true
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 0.85,
+     "lampen": 1.0
+    }
+   },
+   "requisiten": [
+    {
+     "was": "funkgeraet",
+     "bei": [
+      0.24,
+      0.66,
+      -0.2
+     ],
+     "dreh": [
+      0,
+      -8,
+      0
+     ],
+     "groesse": 1.16,
+     "stand": {
+      "suchen": 0.1
+     }
+    },
+    {
+     "was": "telefon",
+     "bei": [
+      -0.02,
+      0.66,
+      0.2
+     ],
+     "dreh": [
+      0,
+      14,
+      0
+     ],
+     "groesse": 1.05,
+     "stand": {
+      "waehlt": 0.6
+     },
+     "lauf": [
+      {
+       "was": "waehlt",
+       "ab": "@waehlt",
+       "auf": 0,
+       "dauer": 14,
+       "kurve": "linear"
+      }
+     ]
+    },
+    {
+     "was": "hoerer",
+     "hand": "robert.links",
+     "dreh": [
+      0,
+      0,
+      165
+     ]
+    }
+   ],
+   "motive": [
+    "robert.kopf"
+   ],
+   "bewusst": [
+    "bewegung"
+   ],
+   "cast": [
+    {
+     "who": "robert",
+     "at": "stuhl",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 38,
+      "beuge": 7,
+      "kopf": {
+       "dreh": 24,
+       "nick": 10,
+       "neig": 8
+      },
+      "blick": {
+       "an": "telefon.scheibe"
+      },
+      "miene": "angestrengt",
+      "links": {
+       "zu": [
+        196,
+        380
+       ],
+       "griff": "henkel",
+       "finger": -90
+      },
+      "rechts": {
+       "an": "telefon.scheibe",
+       "griff": "zeig",
+       "finger": 40
+      }
+     },
+     "on": [
+      {
+       "word": "@haelt",
+       "haltung": {
+        "links": {
+         "an": "funkgeraet.messer",
+         "griff": "henkel",
+         "finger": 0,
+         "vor": 0.1
+        },
+        "rechts": {
+         "zu": [
+          420,
+          660
+         ],
+         "griff": "locker",
+         "finger": 90
+        },
+        "beuge": 16,
+        "kopf": {
+         "dreh": 40,
+         "nick": 6,
+         "neig": 4
+        },
+        "blick": {
+         "an": "funkgeraet.skala"
+        },
+        "miene": "vorfreude"
+       },
+       "dauer": 10,
+       "hol": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 5,
+    "wort": "Die",
+    "nr": 2
+   },
+   "place": "wache",
+   "light": "night",
+   "mood": "deadpan",
+   "ambience": "wache",
+   "zweck": "auf der Wache tunkt jemand Kekse",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.1,
+       1.5,
+       2.15
+      ],
+      "look": [
+       0.06,
+       1.4,
+       -0.6
+      ],
+      "fov": 45,
+      "focus": [
+       0,
+       1.5,
+       -0.6
+      ],
+      "blur": 2
+     }
+    },
+    {
+     "vor": 0.32,
+     "dauer": 72,
+     "kurve": "weich"
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "requisiten": [
+    {
+     "was": "telefon",
+     "bei": [
+      -0.38,
+      1.02,
+      0.05
+     ],
+     "dreh": [
+      0,
+      24,
+      0
+     ],
+     "groesse": 1.1
+    },
+    {
+     "was": "bluemchentasse",
+     "name": "tee",
+     "bei": [
+      0.3,
+      1.02,
+      0.0
+     ],
+     "dreh": [
+      0,
+      -20,
+      0
+     ],
+     "groesse": 1.35
+    },
+    {
+     "was": "keksdose",
+     "bei": [
+      0.62,
+      1.02,
+      -0.08
+     ],
+     "groesse": 1.1
+    },
+    {
+     "was": "hoerer",
+     "hand": "beamter.links",
+     "dreh": [
+      0,
+      0,
+      165
+     ]
+    },
+    {
+     "was": "keks",
+     "hand": "beamter.rechts",
+     "groesse": 1.25,
+     "lauf": [
+      {
+       "was": "weich",
+       "ab": "@bricht",
+       "auf": 1,
+       "dauer": 1
+      }
+     ]
+    }
+   ],
+   "motive": [
+    "beamter.kopf"
+   ],
+   "cast": [
+    {
+     "who": "beamter",
+     "at": "hinter",
+     "haltung": {
+      "kopf": {
+       "dreh": -4,
+       "nick": 4,
+       "neig": -14
+      },
+      "schulter": 10,
+      "miene": "genervt",
+      "blick": [
+       -0.2,
+       0.2
+      ],
+      "links": {
+       "zu": [
+        196,
+        372
+       ],
+       "griff": "henkel",
+       "finger": -90
+      },
+      "rechts": {
+       "zu": [
+        420,
+        560
+       ],
+       "griff": "spitz",
+       "finger": 110
+      }
+     },
+     "on": [
+      {
+       "word": "@tunkt",
+       "haltung": {
+        "rechts": {
+         "an": [
+          0.3,
+          1.2,
+          0.0
+         ],
+         "griff": "spitz",
+         "finger": 100
+        },
+        "blick": {
+         "an": "tee.rand"
+        },
+        "kopf": {
+         "dreh": 12,
+         "nick": 12,
+         "neig": -8
+        }
+       },
+       "dauer": 12
+      },
+      {
+       "word": "@hebt",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          395,
+          470
+         ],
+         "griff": "spitz",
+         "finger": 110
+        }
+       },
+       "dauer": 11
+      },
+      {
+       "word": "@sieht_keks",
+       "haltung": {
+        "blick": [
+         0.5,
+         0.5
+        ],
+        "kopf": {
+         "dreh": 14,
+         "nick": 8,
+         "neig": -8
+        },
+        "miene": "erstaunt"
+       },
+       "dauer": 6,
+       "still": true
+      },
+      {
+       "word": "@schaut_weg",
+       "haltung": {
+        "blick": [
+         0,
+         0
+        ],
+        "kopf": {
+         "dreh": 0,
+         "nick": 2,
+         "neig": -10
+        },
+        "miene": "genervt"
+       },
+       "dauer": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 6,
+    "wort": "Macht",
+    "nr": 1
+   },
+   "place": "funkwohnung",
+   "light": "night",
+   "mood": "night",
+   "ambience": "zimmer_nacht",
+   "zweck": "Band läuft, die Nacht vergeht in einer Einstellung",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.14,
+       1.24,
+       2.3
+      ],
+      "look": [
+       -0.24,
+       0.96,
+       -0.12
+      ],
+      "fov": 52,
+      "focus": [
+       0.3,
+       0.8,
+       0.1
+      ],
+      "blur": 1.5
+     }
+    },
+    {
+     "zu": {
+      "pos": [
+       0.12,
+       1.36,
+       3.05
+      ],
+      "look": [
+       0.04,
+       1.05,
+       -0.4
+      ],
+      "fov": 53,
+      "focus": [
+       0,
+       1.1,
+       0
+      ],
+      "blur": 1
+     },
+     "ab": {
+      "zeile": 6,
+      "wort": "Und",
+      "nr": 1
+     },
+     "dauer": 60
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 0.85,
+     "lampen": 1.0
+    },
+    "wechsel": [
+     {
+      "ab": "hell",
+      "dauer": 34,
+      "auf": "day",
+      "figur": {
+       "hell": 1.0,
+       "lampen": 0.6
+      },
+      "lampen": 1.0
+     }
+    ]
+   },
+   "requisiten": [
+    {
+     "was": "funkgeraet",
+     "bei": [
+      0.06,
+      0.66,
+      -0.14
+     ],
+     "dreh": [
+      0,
+      -8,
+      0
+     ],
+     "groesse": 1.16,
+     "stand": {
+      "suchen": 0.1
+     }
+    },
+    {
+     "was": "tonband",
+     "bei": [
+      0.6,
+      0.66,
+      0.16
+     ],
+     "dreh": [
+      0,
+      10,
+      0
+     ],
+     "stand": {
+      "umdrehung": 0
+     },
+     "lauf": [
+      {
+       "was": "umdrehung",
+       "ab": "@laeuft",
+       "auf": 9,
+       "dauer": 90,
+       "kurve": "linear"
+      }
+     ]
+    },
+    {
+     "was": "mikrofon",
+     "bei": [
+      0.32,
+      0.72,
+      -0.02
+     ],
+     "dreh": [
+      0,
+      30,
+      0
+     ]
+    },
+    {
+     "was": "kalenderblatt",
+     "name": "buch",
+     "bei": [
+      0.32,
+      0.66,
+      -0.02
+     ],
+     "dreh": [
+      0,
+      20,
+      0
+     ],
+     "groesse": 0.6
+    },
+    {
+     "was": "bluemchentasse",
+     "name": "t1",
+     "bei": [
+      0.02,
+      0.66,
+      0.24
+     ],
+     "dreh": [
+      0,
+      40,
+      0
+     ],
+     "ab": "@muede"
+    },
+    {
+     "was": "bluemchentasse",
+     "name": "t2",
+     "bei": [
+      0.14,
+      0.66,
+      0.29
+     ],
+     "dreh": [
+      0,
+      200,
+      0
+     ],
+     "ab": "@hell"
+    }
+   ],
+   "motive": [
+    "robert.kopf"
+   ],
+   "bewusst": [
+    "licht"
+   ],
+   "cast": [
+    {
+     "who": "kommissar",
+     "at": "rechts",
+     "haltung": {
+      "dreh": -24,
+      "beuge": -3,
+      "kopf": {
+       "dreh": -32,
+       "nick": 4,
+       "neig": -3
+      },
+      "blick": {
+       "an": "robert.kopf"
+      },
+      "miene": "skeptisch",
+      "links": {
+       "zu": [
+        200,
+        640
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        330,
+        620
+       ],
+       "griff": "locker",
+       "finger": 160
+      },
+      "fuesse": [
+       {
+        "x": 262,
+        "zeh": -1
+       },
+       {
+        "x": 352,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@kommt",
+       "show": true
+      },
+      {
+       "word": "@beugt",
+       "haltung": {
+        "beuge": -20,
+        "kopf": {
+         "dreh": -40,
+         "nick": 14,
+         "neig": -8
+        },
+        "blick": {
+         "an": "robert.kopf"
+        },
+        "miene": "fragt"
+       },
+       "dauer": 10
+      }
+     ],
+     "hidden": true
+    },
+    {
+     "who": "robert",
+     "at": "stuhl",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 38,
+      "beuge": 7,
+      "kopf": {
+       "dreh": 38,
+       "nick": 14,
+       "neig": 6
+      },
+      "blick": {
+       "an": "tonband.taste"
+      },
+      "miene": "angestrengt",
+      "links": {
+       "zu": [
+        345,
+        610
+       ],
+       "griff": "flach",
+       "finger": 20,
+       "hinten": true
+      },
+      "rechts": {
+       "an": "tonband.taste",
+       "griff": "zeig",
+       "finger": 40
+      }
+     },
+     "on": [
+      {
+       "word": "@druckt",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          445,
+          560
+         ],
+         "griff": "locker",
+         "finger": 20
+        },
+        "miene": "vorfreude"
+       },
+       "dauer": 5
+      },
+      {
+       "word": "@muede",
+       "haltung": {
+        "zu": 0.6,
+        "kopf": {
+         "dreh": 26,
+         "nick": 14,
+         "neig": 10
+        },
+        "beuge": 12,
+        "miene": "ruhig"
+       },
+       "dauer": 14
+      },
+      {
+       "word": "@schlaeft",
+       "haltung": {
+        "zu": 1,
+        "kopf": {
+         "dreh": 20,
+         "nick": 26,
+         "neig": 18
+        },
+        "beuge": 20,
+        "schulter": -6,
+        "rechts": {
+         "zu": [
+          420,
+          640
+         ],
+         "griff": "locker",
+         "finger": 90
+        }
+       },
+       "dauer": 14
+      },
+      {
+       "word": "@wacht",
+       "haltung": {
+        "zu": 0,
+        "beuge": -4,
+        "kopf": {
+         "dreh": 24,
+         "nick": -6,
+         "neig": -4
+        },
+        "blick": {
+         "an": "kommissar.kopf"
+        },
+        "miene": "schreck",
+        "schulter": 16,
+        "rechts": {
+         "zu": [
+          440,
+          500
+         ],
+         "griff": "offen",
+         "finger": -60
+        },
+        "links": {
+         "zu": [
+          190,
+          560
+         ],
+         "griff": "offen",
+         "finger": 210
+        }
+       },
+       "dauer": 5,
+       "hol": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 6,
+    "wort": "Yard",
+    "nr": 1,
+    "plus": 14
+   },
+   "place": "funkwohnung",
+   "light": "day",
+   "mood": "groove",
+   "ambience": "zimmer",
+   "zweck": "das Bild vom Anfang: jetzt wissen wir, warum",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -0.95,
+       1.4,
+       2.9
+      ],
+      "look": [
+       0.03,
+       1.0,
+       -0.4
+      ],
+      "fov": 52,
+      "focus": [
+       0.05,
+       1.1,
+       -0.2
+      ],
+      "blur": 1.2
+     }
+    },
+    {
+     "kreis": 12,
+     "vor": 0.1,
+     "dauer": 68,
+     "kurve": "weich"
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 1.0,
+     "lampen": 0.6
+    },
+    "lampen": 1.0
+   },
+   "requisiten": [
+    {
+     "was": "funkgeraet",
+     "bei": [
+      0.06,
+      0.66,
+      -0.14
+     ],
+     "dreh": [
+      0,
+      -8,
+      0
+     ],
+     "groesse": 1.16,
+     "stand": {
+      "suchen": 0.1
+     }
+    },
+    {
+     "was": "tonband",
+     "bei": [
+      0.6,
+      0.66,
+      0.16
+     ],
+     "dreh": [
+      0,
+      10,
+      0
+     ]
+    },
+    {
+     "was": "block",
+     "hand": "kommissar.links",
+     "dreh": [
+      -8,
+      0,
+      26
+     ],
+     "groesse": 1.2
+    },
+    {
+     "was": "bleistift",
+     "hand": "kommissar.rechts"
+    },
+    {
+     "was": "bluemchentasse",
+     "hand": "langer.rechts"
+    }
+   ],
+   "motive": [
+    "robert.kopf",
+    "langer.kopf"
+   ],
+   "cast": [
+    {
+     "who": "langer",
+     "at": "hocker",
+     "haltung": {
+      "sitz": 1,
+      "dreh": -12,
+      "kopf": {
+       "dreh": -20,
+       "nick": 10,
+       "neig": -4
+      },
+      "blick": {
+       "an": "funkgeraet.oben"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        225,
+        640
+       ],
+       "griff": "flach",
+       "finger": 90,
+       "hinten": true
+      },
+      "rechts": {
+       "zu": [
+        405,
+        520
+       ],
+       "griff": "henkel",
+       "finger": 180
+      }
+     },
+     "on": [
+      {
+       "word": "@alle",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          376,
+          455
+         ],
+         "griff": "henkel",
+         "finger": 180
+        },
+        "kopf": {
+         "dreh": -8,
+         "nick": 4,
+         "neig": -2
+        },
+        "miene": "ruhig"
+       },
+       "dauer": 12
+      },
+      {
+       "word": "@naeher",
+       "haltung": {
+        "kopf": {
+         "dreh": -20,
+         "nick": 12,
+         "neig": -6
+        },
+        "blick": {
+         "an": "funkgeraet.oben"
+        },
+        "miene": "lauscht",
+        "beuge": 5
+       },
+       "dauer": 14
+      }
+     ]
+    },
+    {
+     "who": "kommissar",
+     "at": "rechts",
+     "haltung": {
+      "dreh": -26,
+      "beuge": -9,
+      "rund": -8,
+      "kopf": {
+       "dreh": -34,
+       "nick": 9,
+       "neig": -3
+      },
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "miene": "skeptisch",
+      "links": {
+       "zu": [
+        206,
+        610
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "rechts": {
+       "zu": [
+        312,
+        590
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "fuesse": [
+       {
+        "x": 262,
+        "zeh": -1
+       },
+       {
+        "x": 352,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@naeher",
+       "haltung": {
+        "beuge": -14,
+        "miene": "lauscht",
+        "kopf": {
+         "dreh": -34,
+         "nick": 12,
+         "neig": -6
+        }
+       },
+       "dauer": 11
+      }
+     ]
+    },
+    {
+     "who": "robert",
+     "at": "stuhl",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 38,
+      "beuge": 7,
+      "kopf": {
+       "dreh": 38,
+       "nick": 6,
+       "neig": 5
+      },
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        345,
+        610
+       ],
+       "griff": "flach",
+       "finger": 20,
+       "hinten": true
+      },
+      "rechts": {
+       "an": "funkgeraet.knopf",
+       "griff": "spitz",
+       "finger": 0
+      }
+     },
+     "on": [
+      {
+       "word": "@alle",
+       "haltung": {
+        "blick": {
+         "an": "langer.kopf"
+        },
+        "kopf": {
+         "dreh": 30,
+         "nick": 0,
+         "neig": 2
+        },
+        "miene": "vorfreude"
+       },
+       "dauer": 10
+      },
+      {
+       "word": "@naeher",
+       "haltung": {
+        "blick": {
+         "an": "funkgeraet.skala"
+        },
+        "kopf": {
+         "dreh": 40,
+         "nick": 8,
+         "neig": 8
+        },
+        "miene": "lauscht"
+       },
+       "dauer": 9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 7,
+    "wort": "Da",
+    "nr": 1
+   },
+   "place": "daecher",
+   "light": "golden",
+   "mood": "groove",
+   "ambience": "stadt_morgen",
+   "zweck": "Morgenrot: Er steht steif auf und tippt an die Mütze, die Taube ist wieder da",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -0.9,
+       1.35,
+       3.7
+      ],
+      "look": [
+       -0.15,
+       1.2,
+       -1.5
+      ],
+      "fov": 50,
+      "focus": [
+       -0.2,
+       1.2,
+       0
+      ],
+      "blur": 0.6
+     }
+    },
+    {
+     "hoch": 0.35,
+     "vor": 0.3,
+     "dauer": 81,
+     "kurve": "weich"
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 1.0,
+     "lampen": 0.4
+    }
+   },
+   "fx": {
+    "morgen": "",
+    "taube_da": "@taube"
+   },
+   "requisiten": [
+    {
+     "was": "walkie",
+     "hand": "dachmann.rechts",
+     "dreh": [
+      0,
+      -18,
+      -262
+     ]
+    }
+   ],
+   "motive": [
+    "dachmann.kopf"
+   ],
+   "cast": [
+    {
+     "who": "dachmann",
+     "at": "kiste",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 30,
+      "rund": 8,
+      "schulter": 6,
+      "kopf": {
+       "dreh": 34,
+       "nick": -2,
+       "neig": 6
+      },
+      "blick": [
+       0.7,
+       0.1
+      ],
+      "miene": "friert",
+      "links": {
+       "zu": [
+        315,
+        730
+       ],
+       "griff": "locker",
+       "finger": 20
+      },
+      "rechts": {
+       "zu": [
+        430,
+        520
+       ],
+       "griff": "henkel",
+       "finger": -90
+      },
+      "zu": 0.4
+     },
+     "on": [
+      {
+       "word": "@steht_auf",
+       "haltung": {
+        "sitz": 0,
+        "beuge": 4,
+        "kopf": {
+         "dreh": 20,
+         "nick": 4,
+         "neig": 2
+        },
+        "miene": "angestrengt",
+        "links": {
+         "zu": [
+          200,
+          690
+         ],
+         "griff": "locker",
+         "finger": 90
+        },
+        "rechts": {
+         "zu": [
+          440,
+          600
+         ],
+         "griff": "henkel",
+         "finger": -90
+        }
+       },
+       "dauer": 22
+      },
+      {
+       "word": "@streckt",
+       "haltung": {
+        "beuge": -8,
+        "schulter": 12,
+        "kopf": {
+         "dreh": 8,
+         "nick": -12,
+         "neig": 6
+        },
+        "miene": "ruhig",
+        "zu": 0.5
+       },
+       "dauer": 11
+      },
+      {
+       "word": "@muetze",
+       "haltung": {
+        "beuge": 3,
+        "schulter": 2,
+        "zu": 0,
+        "links": {
+         "zu": [
+          196,
+          285
+         ],
+         "griff": "flach",
+         "finger": -50
+        },
+        "kopf": {
+         "dreh": 24,
+         "nick": 4,
+         "neig": 4
+        },
+        "blick": [
+         0.5,
+         0.2
+        ],
+        "miene": "strahlt"
+       },
+       "dauer": 8,
+       "hol": 0.4
+      },
+      {
+       "word": "@nickt",
+       "haltung": {
+        "kopf": {
+         "dreh": 24,
+         "nick": 14,
+         "neig": 4
+        }
+       },
+       "dauer": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 7,
+    "wort": "am",
+    "nr": 2
+   },
+   "place": "funkwohnung",
+   "light": "day",
+   "mood": "groove",
+   "ambience": "zimmer",
+   "zweck": "drei Gesichter: endlich eine Uhrzeit",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.55,
+       1.45,
+       2.25
+      ],
+      "look": [
+       0.42,
+       1.2,
+       -0.5
+      ],
+      "fov": 46,
+      "focus": [
+       0.3,
+       1.3,
+       -0.5
+      ],
+      "blur": 1.6
+     }
+    },
+    {
+     "vor": 0.2,
+     "dauer": 43
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 1.0,
+     "lampen": 0.6
+    },
+    "lampen": 1.0
+   },
+   "requisiten": [
+    {
+     "was": "funkgeraet",
+     "bei": [
+      0.06,
+      0.66,
+      -0.14
+     ],
+     "dreh": [
+      0,
+      -8,
+      0
+     ],
+     "groesse": 1.16,
+     "stand": {
+      "suchen": 0.1
+     }
+    },
+    {
+     "was": "block",
+     "hand": "kommissar.links",
+     "dreh": [
+      -8,
+      0,
+      26
+     ],
+     "groesse": 1.2
+    },
+    {
+     "was": "bleistift",
+     "hand": "kommissar.rechts"
+    },
+    {
+     "was": "bluemchentasse",
+     "hand": "langer.rechts"
+    }
+   ],
+   "motive": [
+    "kommissar.kopf",
+    "langer.kopf"
+   ],
+   "cast": [
+    {
+     "who": "langer",
+     "at": "hocker",
+     "haltung": {
+      "sitz": 1,
+      "dreh": -12,
+      "kopf": {
+       "dreh": -20,
+       "nick": 10,
+       "neig": -4
+      },
+      "blick": {
+       "an": "funkgeraet.oben"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        225,
+        640
+       ],
+       "griff": "flach",
+       "finger": 90,
+       "hinten": true
+      },
+      "rechts": {
+       "zu": [
+        405,
+        520
+       ],
+       "griff": "henkel",
+       "finger": 180
+      }
+     },
+     "on": [
+      {
+       "word": "@staunt",
+       "haltung": {
+        "miene": "strahlt",
+        "kopf": {
+         "dreh": 12,
+         "nick": -2,
+         "neig": 5
+        },
+        "blick": {
+         "an": "kommissar.kopf"
+        }
+       },
+       "dauer": 8
+      }
+     ]
+    },
+    {
+     "who": "kommissar",
+     "at": "rechts",
+     "haltung": {
+      "dreh": -26,
+      "beuge": -9,
+      "rund": -8,
+      "kopf": {
+       "dreh": -34,
+       "nick": 9,
+       "neig": -3
+      },
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "miene": "skeptisch",
+      "links": {
+       "zu": [
+        206,
+        610
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "rechts": {
+       "zu": [
+        312,
+        590
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "fuesse": [
+       {
+        "x": 262,
+        "zeh": -1
+       },
+       {
+        "x": 352,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@freut",
+       "haltung": {
+        "miene": "erstaunt",
+        "kopf": {
+         "dreh": -20,
+         "nick": -3,
+         "neig": 0
+        },
+        "beuge": -3
+       },
+       "dauer": 7
+      },
+      {
+       "word": "@stolz",
+       "haltung": {
+        "miene": "vorfreude",
+        "kopf": {
+         "dreh": -20,
+         "nick": 12,
+         "neig": -4
+        },
+        "blick": [
+         -0.55,
+         0.85
+        ],
+        "rechts": {
+         "zu": [
+          262,
+          575
+         ],
+         "griff": "spitz",
+         "finger": 200
+        }
+       },
+       "dauer": 9
+      }
+     ]
+    },
+    {
+     "who": "robert",
+     "at": "stuhl",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 38,
+      "beuge": 7,
+      "kopf": {
+       "dreh": 38,
+       "nick": 6,
+       "neig": 5
+      },
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        345,
+        610
+       ],
+       "griff": "flach",
+       "finger": 20,
+       "hinten": true
+      },
+      "rechts": {
+       "an": "funkgeraet.knopf",
+       "griff": "spitz",
+       "finger": 0
+      }
+     },
+     "on": [
+      {
+       "word": "@staunt",
+       "haltung": {
+        "miene": "vorfreude",
+        "kopf": {
+         "dreh": 28,
+         "nick": -2,
+         "neig": 6
+        },
+        "blick": {
+         "an": "kommissar.kopf"
+        }
+       },
+       "dauer": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 8,
+    "wort": "Jetzt",
+    "nr": 1
+   },
+   "place": "funkwohnung",
+   "light": "day",
+   "mood": "deadpan",
+   "ambience": "zimmer",
+   "zweck": "FERTIG: Nachmittag, doppelt unterstrichen. Dann wartet der Stift bei ADRESSE",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.44,
+       1.22,
+       0.36
+      ],
+      "look": [
+       0.445,
+       0.67,
+       0.1
+      ],
+      "fov": 41,
+      "focus": [
+       0.42,
+       0.67,
+       0.12
+      ],
+      "blur": 1.5
+     }
+    },
+    {
+     "seit": 0.03,
+     "dauer": 60
+    },
+    {
+     "zu": {
+      "pos": [
+       0.44,
+       1.06,
+       0.44
+      ],
+      "look": [
+       0.41,
+       0.67,
+       0.18
+      ],
+      "fov": 38,
+      "focus": [
+       0.41,
+       0.67,
+       0.18
+      ],
+      "blur": 2
+     },
+     "ab": "rutscht",
+     "dauer": 26
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 1.0,
+     "lampen": 0.6
+    },
+    "lampen": 1.0
+   },
+   "requisiten": [
+    {
+     "was": "block_liegt",
+     "bei": [
+      0.42,
+      0.664,
+      0.12
+     ],
+     "dreh": [
+      0,
+      6,
+      0
+     ],
+     "groesse": 1.2,
+     "stand": {
+      "schrift": 0,
+      "zeigt": 0,
+      "tippt": 0
+     },
+     "lauf": [
+      {
+       "was": "schrift",
+       "ab": "@schreibt",
+       "auf": 1,
+       "dauer": 60,
+       "kurve": "linear"
+      },
+      {
+       "was": "zeigt",
+       "ab": "@rutscht",
+       "auf": 1,
+       "dauer": 14
+      },
+      {
+       "was": "tippt",
+       "ab": "@tippt3",
+       "auf": 1,
+       "dauer": 5
+      },
+      {
+       "was": "tippt",
+       "ab": "@tippt4",
+       "auf": 0,
+       "dauer": 3
+      }
+     ]
+    }
+   ],
+   "motive": []
+  },
+  {
+   "ab": {
+    "zeile": 8,
+    "wort": "Adresse",
+    "nr": 1,
+    "plus": 7
+   },
+   "place": "funkwohnung",
+   "light": "day",
+   "mood": "deadpan",
+   "ambience": "zimmer",
+   "zweck": "alle rücken näher ans Gerät, mucksmäuschenstill",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -0.7,
+       1.08,
+       2.15
+      ],
+      "look": [
+       -0.06,
+       1.1,
+       -0.35
+      ],
+      "fov": 53,
+      "focus": [
+       0.1,
+       1.2,
+       -0.3
+      ],
+      "blur": 1.5
+     }
+    },
+    {
+     "vor": 0.14,
+     "dauer": 28,
+     "kurve": "linear"
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 1.0,
+     "lampen": 0.6
+    },
+    "lampen": 1.0
+   },
+   "requisiten": [
+    {
+     "was": "funkgeraet",
+     "bei": [
+      0.06,
+      0.66,
+      -0.14
+     ],
+     "dreh": [
+      0,
+      -8,
+      0
+     ],
+     "groesse": 1.16,
+     "stand": {
+      "suchen": 0.1
+     }
+    },
+    {
+     "was": "block",
+     "hand": "kommissar.links",
+     "dreh": [
+      -8,
+      0,
+      26
+     ],
+     "groesse": 1.2
+    },
+    {
+     "was": "bleistift",
+     "hand": "kommissar.rechts"
+    },
+    {
+     "was": "bluemchentasse",
+     "hand": "langer.rechts"
+    }
+   ],
+   "motive": [
+    "robert.kopf",
+    "kommissar.kopf"
+   ],
+   "cast": [
+    {
+     "who": "langer",
+     "at": "hocker",
+     "haltung": {
+      "sitz": 1,
+      "dreh": -12,
+      "kopf": {
+       "dreh": -20,
+       "nick": 10,
+       "neig": -4
+      },
+      "blick": {
+       "an": "funkgeraet.oben"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        225,
+        640
+       ],
+       "griff": "flach",
+       "finger": 90,
+       "hinten": true
+      },
+      "rechts": {
+       "zu": [
+        405,
+        520
+       ],
+       "griff": "henkel",
+       "finger": 180
+      }
+     },
+     "on": [
+      {
+       "word": "@beugen",
+       "haltung": {
+        "beuge": 8,
+        "kopf": {
+         "dreh": -20,
+         "nick": 16,
+         "neig": -8
+        },
+        "miene": "angestrengt"
+       },
+       "dauer": 14
+      }
+     ]
+    },
+    {
+     "who": "kommissar",
+     "at": "rechts",
+     "haltung": {
+      "dreh": -26,
+      "beuge": -9,
+      "rund": -8,
+      "kopf": {
+       "dreh": -34,
+       "nick": 9,
+       "neig": -3
+      },
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "miene": "skeptisch",
+      "links": {
+       "zu": [
+        206,
+        610
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "rechts": {
+       "zu": [
+        312,
+        590
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "fuesse": [
+       {
+        "x": 262,
+        "zeh": -1
+       },
+       {
+        "x": 352,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@beugen",
+       "haltung": {
+        "beuge": -16,
+        "kopf": {
+         "dreh": -36,
+         "nick": 14,
+         "neig": -8
+        },
+        "miene": "angestrengt"
+       },
+       "dauer": 11
+      }
+     ]
+    },
+    {
+     "who": "robert",
+     "at": "stuhl",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 38,
+      "beuge": 7,
+      "kopf": {
+       "dreh": 38,
+       "nick": 6,
+       "neig": 5
+      },
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        345,
+        610
+       ],
+       "griff": "flach",
+       "finger": 20,
+       "hinten": true
+      },
+      "rechts": {
+       "an": "funkgeraet.knopf",
+       "griff": "spitz",
+       "finger": 0
+      }
+     },
+     "on": [
+      {
+       "word": "@beugen",
+       "haltung": {
+        "beuge": 15,
+        "kopf": {
+         "dreh": 42,
+         "nick": 11,
+         "neig": 12
+        },
+        "miene": "angestrengt"
+       },
+       "dauer": 9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 9,
+    "wort": "Dann",
+    "nr": 1
+   },
+   "place": "pausenkiste",
+   "light": "night",
+   "mood": "suspense",
+   "ambience": "zimmer_nacht",
+   "zweck": "ein Handschuh dreht am Kanal",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.04,
+       1.3,
+       0.4
+      ],
+      "look": [
+       0.02,
+       0.5,
+       0.0
+      ],
+      "fov": 38,
+      "focus": [
+       0,
+       0.55,
+       0
+      ],
+      "blur": 1
+     }
+    },
+    {
+     "vor": 0.16,
+     "rolle": -3,
+     "dauer": 65
+    }
+   ],
+   "requisiten": [
+    {
+     "was": "walkie",
+     "bei": [
+      0.0,
+      0.535,
+      -0.02
+     ],
+     "dreh": [
+      -90,
+      0,
+      8
+     ],
+     "groesse": 1.35,
+     "weg": [
+      {
+       "ab": "@knopf",
+       "dauer": 6,
+       "bei": [
+        0.0,
+        0.535,
+        -0.02
+       ],
+       "dreh": [
+        -90,
+        0,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "was": "taschenlampe",
+     "bei": [
+      0.34,
+      0.5,
+      0.05
+     ],
+     "dreh": [
+      0,
+      62,
+      0
+     ]
+    },
+    {
+     "was": "brotpapier",
+     "bei": [
+      -0.26,
+      0.503,
+      -0.18
+     ],
+     "dreh": [
+      0,
+      40,
+      0
+     ]
+    },
+    {
+     "was": "butterbrot",
+     "bei": [
+      -0.26,
+      0.512,
+      -0.2
+     ],
+     "dreh": [
+      0,
+      60,
+      0
+     ],
+     "groesse": 1.2,
+     "stand": {
+      "biss": 1
+     }
+    },
+    {
+     "was": "handschuh_l",
+     "bei": [
+      -0.22,
+      0.54,
+      0.2
+     ],
+     "dreh": [
+      0,
+      -38,
+      0
+     ],
+     "groesse": 1.25,
+     "stand": {
+      "greift": 0.5
+     },
+     "weg": [
+      {
+       "ab": "@fragt",
+       "dauer": 12,
+       "bei": [
+        -0.1,
+        0.55,
+        0.08
+       ],
+       "dreh": [
+        0,
+        -40,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "was": "handschuh_r",
+     "bei": [
+      0.36,
+      0.54,
+      0.4
+     ],
+     "dreh": [
+      0,
+      30,
+      0
+     ],
+     "groesse": 1.25,
+     "stand": {
+      "greift": 0.45
+     },
+     "weg": [
+      {
+       "ab": "@nimmt",
+       "dauer": 14,
+       "bei": [
+        0.06,
+        0.6,
+        0.12
+       ],
+       "dreh": [
+        0,
+        24,
+        0
+       ],
+       "bogen": 0.04
+      },
+      {
+       "ab": "@knopf",
+       "dauer": 8,
+       "bei": [
+        0.055,
+        0.6,
+        0.115
+       ],
+       "dreh": [
+        0,
+        52,
+        0
+       ]
+      },
+      {
+       "ab": "@los",
+       "dauer": 8,
+       "bei": [
+        0.2,
+        0.62,
+        0.24
+       ],
+       "dreh": [
+        0,
+        30,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "motive": []
+  },
+  {
+   "ab": {
+    "zeile": 9,
+    "wort": "und",
+    "nr": 1
+   },
+   "place": "funkwohnung",
+   "light": "day",
+   "mood": "silent",
+   "ambience": "zimmer",
+   "zweck": "die Nadel fällt auf null",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.02,
+       1.2,
+       2.75
+      ],
+      "look": [
+       0.04,
+       1.04,
+       -0.3
+      ],
+      "fov": 50,
+      "focus": [
+       0.05,
+       0.95,
+       0
+      ],
+      "blur": 1.6
+     }
+    },
+    {
+     "zu": {
+      "pos": [
+       -0.2,
+       0.915,
+       0.44
+      ],
+      "look": [
+       -0.185,
+       0.885,
+       -0.05
+      ],
+      "fov": 34,
+      "focus": [
+       -0.18,
+       0.89,
+       0
+      ],
+      "blur": 5
+     },
+     "ab": {
+      "zeile": 9,
+      "wort": "und",
+      "nr": 1,
+      "plus": 20
+     },
+     "dauer": 30,
+     "kurve": "weich"
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 1.0,
+     "lampen": 0.6
+    },
+    "lampen": 1.0
+   },
+   "requisiten": [
+    {
+     "was": "funkgeraet",
+     "bei": [
+      0.06,
+      0.66,
+      -0.14
+     ],
+     "dreh": [
+      0,
+      -8,
+      0
+     ],
+     "groesse": 1.16,
+     "stand": {
+      "stille": 0,
+      "suchen": 0.1
+     },
+     "lauf": [
+      {
+       "was": "stille",
+       "ab": "@weg_ist",
+       "auf": 1,
+       "dauer": 12,
+       "kurve": "feder"
+      }
+     ]
+    },
+    {
+     "was": "block",
+     "hand": "kommissar.links",
+     "dreh": [
+      -8,
+      0,
+      26
+     ],
+     "groesse": 1.2
+    },
+    {
+     "was": "bleistift",
+     "hand": "kommissar.rechts"
+    },
+    {
+     "was": "bluemchentasse",
+     "hand": "langer.rechts"
+    }
+   ],
+   "motive": [],
+   "bewusst": [
+    "naehe",
+    "bewegung"
+   ],
+   "cast": [
+    {
+     "who": "langer",
+     "at": "hocker",
+     "haltung": {
+      "sitz": 1,
+      "dreh": -12,
+      "kopf": {
+       "dreh": -20,
+       "nick": 16,
+       "neig": -8
+      },
+      "blick": {
+       "an": "funkgeraet.oben"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        225,
+        640
+       ],
+       "griff": "flach",
+       "finger": 90,
+       "hinten": true
+      },
+      "rechts": {
+       "zu": [
+        405,
+        520
+       ],
+       "griff": "henkel",
+       "finger": 180
+      },
+      "beuge": 8
+     },
+     "on": [
+      {
+       "word": "@leer",
+       "haltung": {
+        "miene": "erstaunt",
+        "kopf": {
+         "dreh": -14,
+         "nick": 6,
+         "neig": 0
+        }
+       },
+       "dauer": 9
+      }
+     ]
+    },
+    {
+     "who": "kommissar",
+     "at": "rechts",
+     "haltung": {
+      "dreh": -26,
+      "beuge": -14,
+      "rund": -8,
+      "kopf": {
+       "dreh": -36,
+       "nick": 12,
+       "neig": -6
+      },
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        206,
+        610
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "rechts": {
+       "zu": [
+        312,
+        590
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "fuesse": [
+       {
+        "x": 262,
+        "zeh": -1
+       },
+       {
+        "x": 352,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@weg_ist",
+       "haltung": {
+        "miene": "erstaunt",
+        "kopf": {
+         "dreh": -34,
+         "nick": 8,
+         "neig": 0
+        }
+       },
+       "dauer": 7
+      },
+      {
+       "word": "@zurueck_hand",
+       "haltung": {
+        "miene": "ertappt",
+        "beuge": -6
+       },
+       "dauer": 9
+      }
+     ]
+    },
+    {
+     "who": "robert",
+     "at": "stuhl",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 38,
+      "beuge": 13,
+      "kopf": {
+       "dreh": 42,
+       "nick": 10,
+       "neig": 10
+      },
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "miene": "lauscht",
+      "links": {
+       "zu": [
+        345,
+        610
+       ],
+       "griff": "flach",
+       "finger": 20,
+       "hinten": true
+      },
+      "rechts": {
+       "an": "funkgeraet.knopf",
+       "griff": "spitz",
+       "finger": 0
+      }
+     },
+     "on": [
+      {
+       "word": "@weg_ist",
+       "haltung": {
+        "miene": "erstaunt",
+        "kopf": {
+         "dreh": 40,
+         "nick": 4,
+         "neig": 0
+        }
+       },
+       "dauer": 5
+      },
+      {
+       "word": "@klopft",
+       "haltung": {
+        "rechts": {
+         "an": "funkgeraet.oben",
+         "griff": "locker",
+         "finger": 60
+        },
+        "miene": "fragt"
+       },
+       "dauer": 5,
+       "fuehrt": "kraft"
+      },
+      {
+       "word": "@zurueck_hand",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          430,
+          520
+         ],
+         "griff": "offen",
+         "finger": -40
+        },
+        "miene": "peinlich"
+       },
+       "dauer": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 9,
+    "wort": "und",
+    "nr": 1,
+    "plus": 51
+   },
+   "place": "stadtmodell",
+   "light": "golden",
+   "mood": "groove",
+   "ambience": "stadt_tag",
+   "zweck": "aus der Skala wird die Stadt, 750 Fähnchen",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -1.6,
+       2.2,
+       3.4
+      ],
+      "look": [
+       -0.9,
+       0.3,
+       -0.6
+      ],
+      "fov": 48
+     }
+    },
+    {
+     "zu": {
+      "pos": [
+       0.5,
+       6.8,
+       8.4
+      ],
+      "look": [
+       0.1,
+       -0.2,
+       -0.7
+      ],
+      "fov": 50
+     },
+     "ab": {
+      "zeile": 10,
+      "wort": "Also",
+      "nr": 1
+     },
+     "dauer": 62,
+     "kurve": "weich"
+    },
+    {
+     "kreis": -7,
+     "ab": {
+      "zeile": 10,
+      "wort": "die",
+      "nr": 1,
+      "plus": 54
+     },
+     "dauer": 38,
+     "kurve": "linear"
+    }
+   ],
+   "fx": {
+    "faehnchen": "@fahnen"
+   },
+   "motive": []
+  },
+  {
+   "ab": {
+    "zeile": 10,
+    "wort": "Sonntag",
+    "nr": 1
+   },
+   "place": "banktueren",
+   "light": "golden",
+   "mood": "groove",
+   "ambience": "stadt_tag",
+   "zweck": "Bank 1: Bademantel",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.05,
+       1.42,
+       4.3
+      ],
+      "look": [
+       0,
+       1.5,
+       0
+      ],
+      "fov": 52,
+      "focus": [
+       0,
+       1.4,
+       0.7
+      ],
+      "blur": 0.6
+     }
+    },
+    {
+     "vor": 0.3,
+     "dauer": 20,
+     "kurve": "linear"
+    }
+   ],
+   "bewusst": [
+    "kurz",
+    "sprung",
+    "zustand"
+   ],
+   "fx": {
+    "auf1": "@auf1"
+   },
+   "licht": {
+    "figur": {
+     "hell": 1.0,
+     "lampen": 0.3
+    }
+   },
+   "motive": [
+    "leiter1.kopf",
+    "kommissar.kopf"
+   ],
+   "requisiten": [
+    {
+     "was": "liste",
+     "hand": "kommissar.links",
+     "dreh": [
+      0,
+      0,
+      10
+     ]
+    },
+    {
+     "was": "bleistift",
+     "hand": "kommissar.rechts"
+    },
+    {
+     "was": "schluesselbund",
+     "hand": "leiter1.links",
+     "dreh": [
+      0,
+      0,
+      -90
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "leiter1",
+     "at": "leiter1",
+     "haltung": {
+      "dreh": 22,
+      "beuge": -2,
+      "kopf": {
+       "dreh": 14,
+       "nick": 0,
+       "neig": 2
+      },
+      "miene": "genervt",
+      "links": {
+       "zu": [
+        205,
+        600
+       ],
+       "griff": "henkel",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        405,
+        560
+       ],
+       "griff": "spitz",
+       "finger": 0
+      }
+     },
+     "on": [
+      {
+       "word": "@auf1",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          400,
+          470
+         ],
+         "griff": "flach",
+         "finger": -40
+        },
+        "beuge": 5,
+        "blick": [
+         0.6,
+         0
+        ],
+        "kopf": {
+         "dreh": 24,
+         "nick": 2,
+         "neig": 4
+        }
+       },
+       "dauer": 7
+      }
+     ]
+    },
+    {
+     "who": "kommissar",
+     "at": "polizei1",
+     "haltung": {
+      "dreh": -28,
+      "kopf": {
+       "dreh": -34,
+       "nick": 0,
+       "neig": -2
+      },
+      "blick": [
+       -0.6,
+       0
+      ],
+      "miene": "fragt",
+      "links": {
+       "zu": [
+        212,
+        590
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "rechts": {
+       "zu": [
+        330,
+        560
+       ],
+       "griff": "spitz",
+       "finger": 220
+      }
+     },
+     "on": [
+      {
+       "word": "@hak1",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          238,
+          585
+         ],
+         "griff": "spitz",
+         "finger": 200
+        },
+        "kopf": {
+         "dreh": -10,
+         "nick": 14,
+         "neig": -3
+        },
+        "blick": [
+         -0.55,
+         0.85
+        ],
+        "miene": "ruhig"
+       },
+       "dauer": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 10,
+    "wort": "muss",
+    "nr": 2,
+    "plus": 10
+   },
+   "place": "banktueren",
+   "light": "golden",
+   "mood": "groove",
+   "ambience": "stadt_tag",
+   "zweck": "Bank 2: Angelhut",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       8.05,
+       1.42,
+       4.3
+      ],
+      "look": [
+       8,
+       1.5,
+       0
+      ],
+      "fov": 52,
+      "focus": [
+       8,
+       1.4,
+       0.7
+      ],
+      "blur": 0.6
+     }
+    },
+    {
+     "vor": 0.3,
+     "dauer": 20,
+     "kurve": "linear"
+    }
+   ],
+   "bewusst": [
+    "kurz",
+    "sprung",
+    "zustand"
+   ],
+   "fx": {
+    "auf2": "@auf2"
+   },
+   "licht": {
+    "figur": {
+     "hell": 1.0,
+     "lampen": 0.3
+    }
+   },
+   "motive": [
+    "leiter2.kopf",
+    "kommissar.kopf"
+   ],
+   "requisiten": [
+    {
+     "was": "liste",
+     "hand": "kommissar.links",
+     "dreh": [
+      0,
+      0,
+      10
+     ]
+    },
+    {
+     "was": "bleistift",
+     "hand": "kommissar.rechts"
+    },
+    {
+     "was": "angel",
+     "hand": "leiter2.links",
+     "dreh": [
+      0,
+      0,
+      -96
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "leiter2",
+     "at": "leiter2",
+     "haltung": {
+      "dreh": 22,
+      "beuge": -2,
+      "kopf": {
+       "dreh": 14,
+       "nick": 0,
+       "neig": 2
+      },
+      "miene": "ruhig",
+      "links": {
+       "zu": [
+        205,
+        600
+       ],
+       "griff": "henkel",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        405,
+        560
+       ],
+       "griff": "spitz",
+       "finger": 0
+      }
+     },
+     "on": [
+      {
+       "word": "@auf2",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          400,
+          470
+         ],
+         "griff": "flach",
+         "finger": -40
+        },
+        "beuge": 5,
+        "blick": [
+         0.6,
+         0
+        ],
+        "kopf": {
+         "dreh": 24,
+         "nick": 2,
+         "neig": 4
+        }
+       },
+       "dauer": 7
+      }
+     ]
+    },
+    {
+     "who": "kommissar",
+     "at": "polizei2",
+     "haltung": {
+      "dreh": -28,
+      "kopf": {
+       "dreh": -34,
+       "nick": 0,
+       "neig": -2
+      },
+      "blick": [
+       -0.6,
+       0
+      ],
+      "miene": "fragt",
+      "links": {
+       "zu": [
+        212,
+        590
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "rechts": {
+       "zu": [
+        330,
+        560
+       ],
+       "griff": "spitz",
+       "finger": 220
+      }
+     },
+     "on": [
+      {
+       "word": "@hak2",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          238,
+          585
+         ],
+         "griff": "spitz",
+         "finger": 200
+        },
+        "kopf": {
+         "dreh": -10,
+         "nick": 14,
+         "neig": -3
+        },
+        "blick": [
+         -0.55,
+         0.85
+        ],
+        "miene": "skeptisch"
+       },
+       "dauer": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 10,
+    "wort": "jemand",
+    "nr": 1,
+    "plus": 4
+   },
+   "place": "banktueren",
+   "light": "golden",
+   "mood": "groove",
+   "ambience": "stadt_tag",
+   "zweck": "Bank 3: Gartenschere",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       16.05,
+       1.42,
+       4.3
+      ],
+      "look": [
+       16,
+       1.5,
+       0
+      ],
+      "fov": 52,
+      "focus": [
+       16,
+       1.4,
+       0.7
+      ],
+      "blur": 0.6
+     }
+    },
+    {
+     "vor": 0.3,
+     "dauer": 20,
+     "kurve": "linear"
+    }
+   ],
+   "bewusst": [
+    "kurz",
+    "sprung",
+    "zustand"
+   ],
+   "fx": {
+    "auf3": "@auf3"
+   },
+   "licht": {
+    "figur": {
+     "hell": 1.0,
+     "lampen": 0.3
+    }
+   },
+   "motive": [
+    "leiter3.kopf",
+    "kommissar.kopf"
+   ],
+   "requisiten": [
+    {
+     "was": "liste",
+     "hand": "kommissar.links",
+     "dreh": [
+      0,
+      0,
+      10
+     ]
+    },
+    {
+     "was": "bleistift",
+     "hand": "kommissar.rechts"
+    },
+    {
+     "was": "gartenschere",
+     "hand": "leiter3.links",
+     "dreh": [
+      0,
+      0,
+      -90
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "leiter3",
+     "at": "leiter3",
+     "haltung": {
+      "dreh": 22,
+      "beuge": -2,
+      "kopf": {
+       "dreh": 14,
+       "nick": 0,
+       "neig": 2
+      },
+      "miene": "vorfreude",
+      "links": {
+       "zu": [
+        205,
+        600
+       ],
+       "griff": "henkel",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        405,
+        560
+       ],
+       "griff": "spitz",
+       "finger": 0
+      }
+     },
+     "on": [
+      {
+       "word": "@auf3",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          400,
+          470
+         ],
+         "griff": "flach",
+         "finger": -40
+        },
+        "beuge": 5,
+        "blick": [
+         0.6,
+         0
+        ],
+        "kopf": {
+         "dreh": 24,
+         "nick": 2,
+         "neig": 4
+        }
+       },
+       "dauer": 7
+      }
+     ]
+    },
+    {
+     "who": "kommissar",
+     "at": "polizei3",
+     "haltung": {
+      "dreh": -28,
+      "kopf": {
+       "dreh": -34,
+       "nick": 0,
+       "neig": -2
+      },
+      "blick": [
+       -0.6,
+       0
+      ],
+      "miene": "fragt",
+      "links": {
+       "zu": [
+        212,
+        590
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "rechts": {
+       "zu": [
+        330,
+        560
+       ],
+       "griff": "spitz",
+       "finger": 220
+      }
+     },
+     "on": [
+      {
+       "word": "@hak3",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          238,
+          585
+         ],
+         "griff": "spitz",
+         "finger": 200
+        },
+        "kopf": {
+         "dreh": -10,
+         "nick": 14,
+         "neig": -3
+        },
+        "blick": [
+         -0.55,
+         0.85
+        ],
+        "miene": "genervt"
+       },
+       "dauer": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 11,
+    "wort": "Um",
+    "nr": 1
+   },
+   "place": "bakerstrasse",
+   "light": "day",
+   "mood": "groove",
+   "ambience": "stadt_tag",
+   "zweck": "der Bus gibt Bank, Lokal und Laden frei",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -2.2,
+       1.7,
+       13.0
+      ],
+      "look": [
+       0.8,
+       2.75,
+       0
+      ],
+      "fov": 57
+     }
+    },
+    {
+     "schwenk": 2.5,
+     "seit": 0.7,
+     "ab": {
+      "zeile": 11,
+      "wort": "vier",
+      "nr": 1
+     },
+     "dauer": 56,
+     "kurve": "weich"
+    }
+   ],
+   "fx": {
+    "bus": "@bus"
+   },
+   "requisiten": [
+    {
+     "was": "liste",
+     "hand": "kommissar.links",
+     "dreh": [
+      0,
+      0,
+      10
+     ]
+    }
+   ],
+   "motive": [],
+   "cast": [
+    {
+     "who": "kommissar",
+     "at": "tuer_l",
+     "haltung": {
+      "dreh": 20,
+      "kopf": {
+       "dreh": 10,
+       "nick": 8,
+       "neig": 0
+      },
+      "blick": [
+       0,
+       0.4
+      ],
+      "miene": "skeptisch",
+      "links": {
+       "zu": [
+        230,
+        590
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ],
+       "griff": "locker",
+       "finger": 90
+      }
+     },
+     "on": [
+      {
+       "word": "@sehen",
+       "haltung": {
+        "kopf": {
+         "dreh": 30,
+         "nick": -10,
+         "neig": 3
+        },
+        "blick": [
+         0.5,
+         -0.5
+        ]
+       },
+       "dauer": 9
+      }
+     ]
+    },
+    {
+     "who": "wachtmeister",
+     "at": "tuer_r",
+     "haltung": {
+      "dreh": -20,
+      "kopf": {
+       "dreh": 10,
+       "nick": 0,
+       "neig": 0
+      },
+      "miene": "ruhig",
+      "links": {
+       "zu": [
+        205,
+        735
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        395,
+        735
+       ],
+       "griff": "locker",
+       "finger": 90
+      }
+     },
+     "on": [
+      {
+       "word": "@sehen",
+       "haltung": {
+        "kopf": {
+         "dreh": -34,
+         "nick": -4,
+         "neig": 0
+        },
+        "blick": [
+         -0.6,
+         0
+        ]
+       },
+       "dauer": 13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 11,
+    "wort": "keinen",
+    "nr": 1
+   },
+   "place": "stadtmodell",
+   "light": "golden",
+   "mood": "suspense",
+   "ambience": "stadt_tag",
+   "zweck": "von Roberts Haus zur Bank: weniger als ein Kilometer",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -2.15,
+       1.95,
+       3.2
+      ],
+      "look": [
+       -1.75,
+       0.95,
+       -0.9
+      ],
+      "fov": 49,
+      "focus": [
+       -1.5,
+       0.8,
+       -0.9
+      ],
+      "blur": 0.6
+     }
+    },
+    {
+     "seit": 0.35,
+     "vor": 0.3,
+     "dauer": 48,
+     "kurve": "weich"
+    }
+   ],
+   "fx": {
+    "banken": "",
+    "weg": "@weg"
+   },
+   "motive": []
+  },
+  {
+   "ab": {
+    "zeile": 11,
+    "wort": "vor",
+    "nr": 1
+   },
+   "place": "unterwelt",
+   "light": "night",
+   "mood": "suspense",
+   "ambience": "gang",
+   "zweck": "Menschen klein vor Stahl. Der Kommissar streicht über den Rand: kein Kratzer",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -0.3,
+       0.55,
+       4.1
+      ],
+      "look": [
+       -0.05,
+       0.98,
+       0
+      ],
+      "fov": 54
+     }
+    },
+    {
+     "zu": {
+      "pos": [
+       -0.04,
+       1.4,
+       4.9
+      ],
+      "look": [
+       -0.1,
+       1.42,
+       0
+      ],
+      "fov": 53,
+      "focus": [
+       0,
+       1.5,
+       0.3
+      ],
+      "blur": 1
+     },
+     "dauer": 44,
+     "kurve": "weich"
+    },
+    {
+     "vor": 0.25,
+     "ab": {
+      "zeile": 12,
+      "wort": "ist",
+      "nr": 1,
+      "plus": 13
+     },
+     "dauer": 19
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "requisiten": [
+    {
+     "was": "schluesselbund",
+     "hand": "filialleiter.links",
+     "dreh": [
+      0,
+      0,
+      -90
+     ]
+    },
+    {
+     "was": "bluemchentasse",
+     "hand": "wachtmeister.rechts"
+    }
+   ],
+   "motive": [
+    "kommissar.kopf"
+   ],
+   "cast": [
+    {
+     "who": "kommissar",
+     "at": "tuer_links",
+     "haltung": {
+      "dreh": -34,
+      "beuge": -5,
+      "kopf": {
+       "dreh": -36,
+       "nick": -6,
+       "neig": -4
+      },
+      "blick": [
+       -0.5,
+       -0.5
+      ],
+      "miene": "skeptisch",
+      "links": {
+       "zu": [
+        205,
+        640
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        372,
+        660
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "fuesse": [
+       {
+        "x": 250,
+        "zeh": -1
+       },
+       {
+        "x": 345,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@streicht",
+       "haltung": {
+        "links": {
+         "an": [
+          -1.13,
+          1.08,
+          0.12
+         ],
+         "griff": "flach",
+         "finger": 200
+        },
+        "blick": [
+         -0.8,
+         0.1
+        ],
+        "kopf": {
+         "dreh": -38,
+         "nick": 2,
+         "neig": -5
+        },
+        "beuge": -9
+       },
+       "dauer": 10
+      },
+      {
+       "word": "@sauber",
+       "haltung": {
+        "links": {
+         "zu": [
+          190,
+          520
+         ],
+         "griff": "offen",
+         "finger": 200
+        },
+        "blick": [
+         -0.55,
+         0.85
+        ],
+        "kopf": {
+         "dreh": -30,
+         "nick": 8,
+         "neig": -2
+        },
+        "miene": "fragt"
+       },
+       "dauer": 7
+      }
+     ]
+    },
+    {
+     "who": "wachtmeister",
+     "at": "tuer_rechts",
+     "haltung": {
+      "dreh": -30,
+      "kopf": {
+       "dreh": -28,
+       "nick": -6,
+       "neig": -3
+      },
+      "blick": [
+       -0.5,
+       -0.4
+      ],
+      "miene": "erstaunt",
+      "links": {
+       "zu": [
+        215,
+        700
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        385,
+        575
+       ],
+       "griff": "henkel",
+       "finger": 180
+      },
+      "fuesse": [
+       {
+        "x": 250,
+        "zeh": -1
+       },
+       {
+        "x": 350,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@sauber",
+       "haltung": {
+        "kopf": {
+         "dreh": -30,
+         "nick": 2,
+         "neig": -5
+        },
+        "blick": {
+         "an": "kommissar.kopf"
+        },
+        "miene": "fragt"
+       },
+       "dauer": 12
+      }
+     ]
+    },
+    {
+     "who": "filialleiter",
+     "at": "tuer_mitte",
+     "haltung": {
+      "dreh": 14,
+      "kopf": {
+       "dreh": 8,
+       "nick": -2,
+       "neig": 3
+      },
+      "blick": [
+       0.3,
+       -0.2
+      ],
+      "miene": "vorfreude",
+      "links": {
+       "zu": [
+        205,
+        600
+       ],
+       "griff": "henkel",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        400,
+        690
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "fuesse": [
+       {
+        "x": 255,
+        "zeh": -1
+       },
+       {
+        "x": 350,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@sauber",
+       "haltung": {
+        "miene": "strahlt",
+        "kopf": {
+         "dreh": -6,
+         "nick": -4,
+         "neig": 5
+        },
+        "blick": [
+         0,
+         0
+        ]
+       },
+       "dauer": 9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 12,
+    "wort": "Reinschauen",
+    "nr": 1
+   },
+   "place": "unterwelt",
+   "light": "night",
+   "mood": "deadpan",
+   "ambience": "gang",
+   "zweck": "der Schlüssel dreht sich, die Tür nicht",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.4,
+       1.52,
+       3.15
+      ],
+      "look": [
+       0.1,
+       1.5,
+       0.4
+      ],
+      "fov": 43,
+      "focus": [
+       0.1,
+       1.55,
+       0.9
+      ],
+      "blur": 2.5
+     }
+    },
+    {
+     "vor": 0.14,
+     "dauer": 33
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "requisiten": [
+    {
+     "was": "schluesselbund",
+     "hand": "filialleiter.links",
+     "dreh": [
+      0,
+      0,
+      -90
+     ]
+    },
+    {
+     "was": "bluemchentasse",
+     "hand": "wachtmeister.rechts"
+    }
+   ],
+   "motive": [
+    "filialleiter.kopf"
+   ],
+   "bewusst": [
+    "sprung"
+   ],
+   "cast": [
+    {
+     "who": "kommissar",
+     "at": "tuer_links",
+     "haltung": {
+      "dreh": 10,
+      "beuge": -5,
+      "kopf": {
+       "dreh": 20,
+       "nick": 2,
+       "neig": 2
+      },
+      "blick": {
+       "an": "filialleiter.kopf"
+      },
+      "miene": "skeptisch",
+      "links": {
+       "zu": [
+        205,
+        640
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        372,
+        660
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "fuesse": [
+       {
+        "x": 250,
+        "zeh": -1
+       },
+       {
+        "x": 345,
+        "zeh": 1
+       }
+      ]
+     }
+    },
+    {
+     "who": "wachtmeister",
+     "at": "tuer_rechts",
+     "haltung": {
+      "dreh": -30,
+      "kopf": {
+       "dreh": -32,
+       "nick": 2,
+       "neig": -4
+      },
+      "blick": {
+       "an": "filialleiter.kopf"
+      },
+      "miene": "ruhig",
+      "links": {
+       "zu": [
+        215,
+        700
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        385,
+        575
+       ],
+       "griff": "henkel",
+       "finger": 180
+      },
+      "fuesse": [
+       {
+        "x": 250,
+        "zeh": -1
+       },
+       {
+        "x": 350,
+        "zeh": 1
+       }
+      ]
+     }
+    },
+    {
+     "who": "filialleiter",
+     "at": "tuer_mitte",
+     "haltung": {
+      "dreh": 14,
+      "kopf": {
+       "dreh": 8,
+       "nick": -2,
+       "neig": 3
+      },
+      "blick": [
+       0.3,
+       -0.2
+      ],
+      "miene": "vorfreude",
+      "links": {
+       "zu": [
+        205,
+        600
+       ],
+       "griff": "henkel",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        400,
+        690
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "fuesse": [
+       {
+        "x": 255,
+        "zeh": -1
+       },
+       {
+        "x": 350,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@dreht",
+       "haltung": {
+        "rechts": {
+         "an": [
+          0.34,
+          1.66,
+          0.24
+         ],
+         "griff": "spitz",
+         "finger": -40
+        },
+        "beuge": 7,
+        "blick": [
+         0.6,
+         0
+        ],
+        "miene": "angestrengt",
+        "kopf": {
+         "dreh": 30,
+         "nick": 2,
+         "neig": 6
+        }
+       },
+       "dauer": 7
+      },
+      {
+       "word": "@nochmal",
+       "haltung": {
+        "beuge": 12,
+        "schulter": 14,
+        "miene": "angestrengt",
+        "rechts": {
+         "an": [
+          0.35,
+          1.63,
+          0.24
+         ],
+         "griff": "spitz",
+         "finger": -10
+        }
+       },
+       "dauer": 4
+      },
+      {
+       "word": "@nichts",
+       "haltung": {
+        "beuge": -2,
+        "schulter": 16,
+        "kopf": {
+         "dreh": -4,
+         "nick": 2,
+         "neig": 10
+        },
+        "blick": [
+         0,
+         0
+        ],
+        "miene": "peinlich",
+        "rechts": {
+         "zu": [
+          440,
+          600
+         ],
+         "griff": "offen",
+         "finger": -20
+        }
+       },
+       "dauer": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 12,
+    "wort": "Das",
+    "nr": 1
+   },
+   "place": "unterwelt",
+   "light": "night",
+   "mood": "deadpan",
+   "ambience": "gang",
+   "zweck": "er zeigt auf MONTAG. Dahinter klopft jemand höflich an",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.12,
+       1.86,
+       1.62
+      ],
+      "look": [
+       0.02,
+       1.98,
+       0.1
+      ],
+      "fov": 37,
+      "focus": [
+       0,
+       2,
+       0.15
+      ],
+      "blur": 4
+     }
+    },
+    {
+     "zu": {
+      "pos": [
+       0.42,
+       1.5,
+       3.7
+      ],
+      "look": [
+       0.36,
+       1.48,
+       0.2
+      ],
+      "fov": 49,
+      "focus": [
+       0.3,
+       1.5,
+       0.4
+      ],
+      "blur": 1.5
+     },
+     "ab": {
+      "zeile": 12,
+      "wort": "Das",
+      "nr": 1,
+      "plus": 27
+     },
+     "dauer": 26,
+     "kurve": "weich"
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "requisiten": [
+    {
+     "was": "schluesselbund",
+     "hand": "filialleiter.links",
+     "dreh": [
+      0,
+      0,
+      -90
+     ]
+    },
+    {
+     "was": "bluemchentasse",
+     "hand": "wachtmeister.rechts"
+    }
+   ],
+   "motive": [],
+   "bewusst": [
+    "anschnitt"
+   ],
+   "cast": [
+    {
+     "who": "kommissar",
+     "at": "tuer_links",
+     "haltung": {
+      "dreh": 6,
+      "beuge": -5,
+      "kopf": {
+       "dreh": -4,
+       "nick": -10,
+       "neig": 0
+      },
+      "blick": [
+       0.4,
+       -0.6
+      ],
+      "miene": "genervt",
+      "links": {
+       "zu": [
+        205,
+        640
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        372,
+        660
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "fuesse": [
+       {
+        "x": 250,
+        "zeh": -1
+       },
+       {
+        "x": 345,
+        "zeh": 1
+       }
+      ]
+     }
+    },
+    {
+     "who": "filialleiter",
+     "at": "tuer_mitte",
+     "haltung": {
+      "dreh": 14,
+      "kopf": {
+       "dreh": 8,
+       "nick": -2,
+       "neig": 3
+      },
+      "blick": [
+       0.3,
+       -0.2
+      ],
+      "miene": "peinlich",
+      "links": {
+       "zu": [
+        205,
+        600
+       ],
+       "griff": "henkel",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        430,
+        520
+       ],
+       "griff": "zeig",
+       "finger": -90
+      },
+      "fuesse": [
+       {
+        "x": 255,
+        "zeh": -1
+       },
+       {
+        "x": 350,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@zeigt",
+       "haltung": {
+        "rechts": {
+         "an": [
+          0.13,
+          1.8,
+          0.24
+         ],
+         "griff": "zeig",
+         "finger": -120,
+         "knick": 1
+        },
+        "kopf": {
+         "dreh": -6,
+         "nick": -6,
+         "neig": 5
+        },
+        "miene": "peinlich"
+       },
+       "dauer": 8
+      },
+      {
+       "word": "@lauscht",
+       "haltung": {
+        "blick": {
+         "an": "wachtmeister.kopf"
+        },
+        "kopf": {
+         "dreh": 34,
+         "nick": 2,
+         "neig": 6
+        },
+        "miene": "genervt"
+       },
+       "dauer": 8
+      }
+     ]
+    },
+    {
+     "who": "wachtmeister",
+     "at": "tuer_rechts",
+     "haltung": {
+      "dreh": -30,
+      "kopf": {
+       "dreh": -28,
+       "nick": -6,
+       "neig": -3
+      },
+      "blick": [
+       -0.5,
+       -0.4
+      ],
+      "miene": "ruhig",
+      "links": {
+       "zu": [
+        215,
+        700
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        385,
+        575
+       ],
+       "griff": "henkel",
+       "finger": 180
+      },
+      "fuesse": [
+       {
+        "x": 250,
+        "zeh": -1
+       },
+       {
+        "x": 350,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@holt",
+       "haltung": {
+        "links": {
+         "an": [
+          0.74,
+          1.3,
+          0.38
+         ],
+         "griff": "locker",
+         "finger": 200
+        },
+        "beuge": -4
+       },
+       "dauer": 8
+      },
+      {
+       "word": "@klopf1",
+       "haltung": {
+        "links": {
+         "an": [
+          0.52,
+          1.22,
+          0.16
+         ],
+         "griff": "locker",
+         "finger": 200
+        }
+       },
+       "dauer": 2
+      },
+      {
+       "word": "@ab1",
+       "haltung": {
+        "links": {
+         "an": [
+          0.68,
+          1.28,
+          0.32
+         ],
+         "griff": "locker",
+         "finger": 200
+        }
+       },
+       "dauer": 3
+      },
+      {
+       "word": "@klopf2",
+       "haltung": {
+        "links": {
+         "an": [
+          0.52,
+          1.22,
+          0.16
+         ],
+         "griff": "locker",
+         "finger": 200
+        }
+       },
+       "dauer": 2
+      },
+      {
+       "word": "@lauscht",
+       "haltung": {
+        "kopf": {
+         "dreh": -36,
+         "nick": 6,
+         "neig": -14
+        },
+        "miene": "lauscht",
+        "links": {
+         "an": [
+          0.52,
+          1.2,
+          0.3
+         ],
+         "griff": "locker",
+         "finger": 200
+        }
+       },
+       "dauer": 7,
+       "still": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 13,
+    "wort": "Sieht",
+    "nr": 1
+   },
+   "place": "unterwelt",
+   "light": "night",
+   "mood": "groove",
+   "ambience": "gang",
+   "zweck": "Haken auf der Liste, alle sind zufrieden",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -0.5,
+       1.5,
+       2.7
+      ],
+      "look": [
+       -0.52,
+       1.38,
+       0.4
+      ],
+      "fov": 47,
+      "focus": [
+       -0.6,
+       1.4,
+       0.7
+      ],
+      "blur": 2
+     }
+    },
+    {
+     "vor": 0.12,
+     "dauer": 30
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "requisiten": [
+    {
+     "was": "liste",
+     "hand": "kommissar.links",
+     "dreh": [
+      0,
+      0,
+      8
+     ],
+     "groesse": 1.1
+    },
+    {
+     "was": "bleistift",
+     "hand": "kommissar.rechts"
+    }
+   ],
+   "motive": [
+    "kommissar.kopf"
+   ],
+   "cast": [
+    {
+     "who": "kommissar",
+     "at": "tuer_links",
+     "haltung": {
+      "dreh": -10,
+      "beuge": 0,
+      "kopf": {
+       "dreh": -14,
+       "nick": 14,
+       "neig": -3
+      },
+      "blick": [
+       -0.55,
+       0.85
+      ],
+      "miene": "skeptisch",
+      "links": {
+       "zu": [
+        215,
+        585
+       ],
+       "griff": "spitz",
+       "finger": 200
+      },
+      "rechts": {
+       "zu": [
+        330,
+        545
+       ],
+       "griff": "spitz",
+       "finger": 210
+      },
+      "fuesse": [
+       {
+        "x": 250,
+        "zeh": -1
+       },
+       {
+        "x": 345,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@hak",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          262,
+          575
+         ],
+         "griff": "spitz",
+         "finger": 200
+        }
+       },
+       "dauer": 5,
+       "hol": 0.5
+      },
+      {
+       "word": "@zufrieden",
+       "haltung": {
+        "miene": "vorfreude",
+        "kopf": {
+         "dreh": 6,
+         "nick": 0,
+         "neig": 3
+        },
+        "blick": [
+         0.4,
+         0
+        ],
+        "rechts": {
+         "zu": [
+          350,
+          560
+         ],
+         "griff": "spitz",
+         "finger": 220
+        }
+       },
+       "dauer": 7
+      },
+      {
+       "word": "@klappt",
+       "haltung": {
+        "kopf": {
+         "dreh": 30,
+         "nick": 0,
+         "neig": 0
+        },
+        "dreh": 20,
+        "blick": [
+         0.8,
+         0
+        ]
+       },
+       "dauer": 7
+      }
+     ]
+    },
+    {
+     "who": "filialleiter",
+     "at": "tuer_mitte",
+     "haltung": {
+      "dreh": 14,
+      "kopf": {
+       "dreh": -22,
+       "nick": 2,
+       "neig": 4
+      },
+      "blick": {
+       "an": "kommissar.kopf"
+      },
+      "miene": "ruhig",
+      "links": {
+       "zu": [
+        205,
+        600
+       ],
+       "griff": "henkel",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        400,
+        690
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "fuesse": [
+       {
+        "x": 255,
+        "zeh": -1
+       },
+       {
+        "x": 350,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@zufrieden",
+       "haltung": {
+        "miene": "strahlt",
+        "kopf": {
+         "dreh": -20,
+         "nick": 6,
+         "neig": 4
+        },
+        "blick": {
+         "an": "kommissar.kopf"
+        }
+       },
+       "dauer": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 13,
+    "wort": "Weiter",
+    "nr": 1
+   },
+   "place": "unterwelt",
+   "light": "night",
+   "mood": "silent",
+   "ambience": "gang",
+   "zweck": "die Tür allein. Licht aus, die Uhr läuft von Sonntag auf Montag, Licht an, die Tür schwingt auf, hinein",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.1,
+       1.42,
+       4.75
+      ],
+      "look": [
+       0.02,
+       1.45,
+       0
+      ],
+      "fov": 52,
+      "focus": [
+       0,
+       1.5,
+       0.2
+      ],
+      "blur": 0.8
+     }
+    },
+    {
+     "vor": 0.2,
+     "dauer": 92,
+     "kurve": "linear"
+    },
+    {
+     "zu": {
+      "pos": [
+       0.08,
+       1.55,
+       1.3
+      ],
+      "look": [
+       0.0,
+       0.85,
+       -3.0
+      ],
+      "fov": 52,
+      "focus": [
+       0,
+       0.8,
+       -3
+      ],
+      "blur": 1
+     },
+     "ab": {
+      "zeile": 14,
+      "wort": "die",
+      "nr": 1,
+      "plus": 24
+     },
+     "dauer": 40,
+     "kurve": "weich"
+    },
+    {
+     "zu": {
+      "pos": [
+       0.1,
+       1.62,
+       -0.35
+      ],
+      "look": [
+       0,
+       0.35,
+       -2.9
+      ],
+      "fov": 56,
+      "focus": [
+       0,
+       0.4,
+       -2.8
+      ],
+      "blur": 0.6
+     },
+     "ab": {
+      "zeile": 14,
+      "wort": "über",
+      "nr": 1,
+      "plus": 23
+     },
+     "dauer": 40,
+     "kurve": "weich"
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    },
+    "wechsel": [
+     {
+      "ab": "licht_aus",
+      "dauer": 2,
+      "lampen": 0.16
+     },
+     {
+      "ab": "licht_an",
+      "dauer": 2,
+      "lampen": 0.8
+     }
+    ]
+   },
+   "fx": {
+    "uhr": "@uhr",
+    "offen": "@oeffnet"
+   },
+   "motive": [],
+   "bewusst": [
+    "bewegung",
+    "licht"
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 14,
+    "wort": "im",
+    "nr": 1
+   },
+   "place": "unterwelt",
+   "light": "night",
+   "mood": "silent",
+   "ambience": "gang",
+   "zweck": "alle starren ins Loch, der Schlüsselbund fällt hinein",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.18,
+       1.45,
+       1.75
+      ],
+      "look": [
+       0.03,
+       0.8,
+       -2.8
+      ],
+      "fov": 53,
+      "focus": [
+       0,
+       0.8,
+       -2.7
+      ],
+      "blur": 0.6
+     }
+    },
+    {
+     "vor": 0.18,
+     "dauer": 40
+    },
+    {
+     "zu": {
+      "pos": [
+       0.25,
+       0.8,
+       2.0
+      ],
+      "look": [
+       0.05,
+       0.2,
+       -2.6
+      ],
+      "fov": 54,
+      "focus": [
+       0,
+       0.2,
+       -2.6
+      ],
+      "blur": 0.4
+     },
+     "ab": {
+      "zeile": 15,
+      "wort": "Durch",
+      "nr": 1,
+      "plus": 2
+     },
+     "dauer": 34,
+     "kurve": "weich"
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "fx": {
+    "schnitt": ""
+   },
+   "requisiten": [
+    {
+     "was": "schluesselbund",
+     "bei": [
+      0.44,
+      0.95,
+      -2.35
+     ],
+     "dreh": [
+      0,
+      20,
+      0
+     ],
+     "groesse": 1.15,
+     "weg": [
+      {
+       "ab": "@faellt",
+       "dauer": 5,
+       "bei": [
+        0.24,
+        0.35,
+        -2.2
+       ],
+       "dreh": [
+        40,
+        90,
+        30
+       ],
+       "kurve": "anlauf"
+      },
+      {
+       "ab": "@faellt2",
+       "dauer": 9,
+       "bei": [
+        0.3,
+        -2.12,
+        -2.25
+       ],
+       "dreh": [
+        80,
+        200,
+        60
+       ],
+       "kurve": "linear"
+      }
+     ]
+    }
+   ],
+   "motive": [
+    "kommissar.kopf",
+    "filialleiter.kopf"
+   ],
+   "bewusst": [
+    "sprung"
+   ],
+   "cast": [
+    {
+     "who": "wachtmeister",
+     "at": "loch_hinten",
+     "haltung": {
+      "kopf": {
+       "dreh": -10,
+       "nick": 2,
+       "neig": 0
+      },
+      "miene": "erstaunt",
+      "blick": [
+       -0.3,
+       0
+      ],
+      "links": {
+       "zu": [
+        215,
+        650
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        400,
+        700
+       ],
+       "griff": "locker",
+       "finger": 90
+      }
+     },
+     "on": [
+      {
+       "word": "@sehen_loch",
+       "haltung": {
+        "blick": [
+         0,
+         1
+        ],
+        "kopf": {
+         "dreh": 0,
+         "nick": 20,
+         "neig": 6
+        },
+        "beuge": 6,
+        "rechts": {
+         "zu": [
+          420,
+          540
+         ],
+         "griff": "offen",
+         "finger": -60
+        }
+       },
+       "dauer": 14
+      },
+      {
+       "word": "@zuckt_alle",
+       "haltung": {
+        "schulter": 14,
+        "miene": "schreck",
+        "kopf": {
+         "dreh": 0,
+         "nick": 12,
+         "neig": 0
+        }
+       },
+       "dauer": 5
+      },
+      {
+       "word": "@blick_hoch",
+       "haltung": {
+        "blick": {
+         "an": "kommissar.kopf"
+        },
+        "kopf": {
+         "dreh": -30,
+         "nick": 4,
+         "neig": 4
+        },
+        "miene": "erstaunt",
+        "schulter": 4
+       },
+       "dauer": 9
+      }
+     ]
+    },
+    {
+     "who": "kommissar",
+     "at": "loch_links",
+     "haltung": {
+      "dreh": 32,
+      "kopf": {
+       "dreh": 24,
+       "nick": 4,
+       "neig": 2
+      },
+      "miene": "erstaunt",
+      "links": {
+       "zu": [
+        215,
+        700
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        400,
+        690
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "fuesse": [
+       {
+        "x": 245,
+        "zeh": -1
+       },
+       {
+        "x": 340,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@sehen_loch",
+       "haltung": {
+        "blick": [
+         0.6,
+         1
+        ],
+        "kopf": {
+         "dreh": 34,
+         "nick": 22,
+         "neig": 4
+        },
+        "beuge": 15,
+        "rund": 10,
+        "links": {
+         "zu": [
+          300,
+          690
+         ],
+         "griff": "flach",
+         "finger": 90
+        },
+        "rechts": {
+         "zu": [
+          400,
+          640
+         ],
+         "griff": "flach",
+         "finger": 80
+        }
+       },
+       "dauer": 9
+      },
+      {
+       "word": "@schreck",
+       "haltung": {
+        "miene": "schreck"
+       },
+       "dauer": 7
+      },
+      {
+       "word": "@zuckt_alle",
+       "haltung": {
+        "beuge": 4,
+        "schulter": 12
+       },
+       "dauer": 5
+      },
+      {
+       "word": "@blick_hoch",
+       "haltung": {
+        "blick": {
+         "an": "filialleiter.kopf"
+        },
+        "kopf": {
+         "dreh": 38,
+         "nick": 2,
+         "neig": 0
+        },
+        "miene": "genervt",
+        "schulter": 0
+       },
+       "dauer": 10
+      }
+     ]
+    },
+    {
+     "who": "filialleiter",
+     "at": "loch_rechts",
+     "haltung": {
+      "dreh": -26,
+      "kopf": {
+       "dreh": -20,
+       "nick": 2,
+       "neig": 0
+      },
+      "miene": "erstaunt",
+      "links": {
+       "an": "schluesselbund.mitte",
+       "griff": "henkel",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        420,
+        640
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "fuesse": [
+       {
+        "x": 255,
+        "zeh": -1
+       },
+       {
+        "x": 350,
+        "zeh": 1
+       }
+      ]
+     },
+     "on": [
+      {
+       "word": "@sehen_loch",
+       "haltung": {
+        "blick": [
+         -0.6,
+         1
+        ],
+        "kopf": {
+         "dreh": -32,
+         "nick": 18,
+         "neig": -5
+        }
+       },
+       "dauer": 7
+      },
+      {
+       "word": "@schreck",
+       "haltung": {
+        "miene": "schreck",
+        "beuge": -6,
+        "links": {
+         "zu": [
+          160,
+          500
+         ],
+         "griff": "offen",
+         "finger": -120
+        },
+        "rechts": {
+         "zu": [
+          440,
+          480
+         ],
+         "griff": "offen",
+         "finger": -70
+        }
+       },
+       "dauer": 6,
+       "hol": 0.3
+      },
+      {
+       "word": "@zuckt_alle",
+       "haltung": {
+        "zu": 1,
+        "schulter": 20
+       },
+       "dauer": 5
+      },
+      {
+       "word": "@blick_hoch",
+       "haltung": {
+        "zu": 0,
+        "miene": "peinlich",
+        "schulter": 14,
+        "kopf": {
+         "dreh": -34,
+         "nick": 4,
+         "neig": 8
+        },
+        "blick": {
+         "an": "kommissar.kopf"
+        }
+       },
+       "dauer": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 15,
+    "wort": "die",
+    "nr": 1,
+    "plus": 35
+   },
+   "place": "unterwelt",
+   "light": "night",
+   "mood": "escalate",
+   "ambience": "tunnel",
+   "zweck": "aufgeschnittene Häuserzeile: Bank, Lokal, Laden",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.6,
+       2.6,
+       9.5
+      ],
+      "look": [
+       0.6,
+       2.4,
+       -2.5
+      ],
+      "fov": 50
+     }
+    },
+    {
+     "zu": {
+      "pos": [
+       4.6,
+       4.9,
+       9.0
+      ],
+      "look": [
+       4.6,
+       4.4,
+       -2.5
+      ],
+      "fov": 50
+     },
+     "ab": {
+      "zeile": 15,
+      "wort": "Zwei",
+      "nr": 1
+     },
+     "dauer": 26,
+     "kurve": "weich"
+    },
+    {
+     "zu": {
+      "pos": [
+       7.7,
+       5.2,
+       5.4
+      ],
+      "look": [
+       7.8,
+       5.15,
+       -2.8
+      ],
+      "fov": 46
+     },
+     "ab": {
+      "zeile": 15,
+      "wort": "Zwei",
+      "nr": 1,
+      "plus": 30
+     },
+     "dauer": 34,
+     "kurve": "weich"
+    }
+   ],
+   "licht": {
+    "staerke": 1.6,
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "fx": {
+    "schnitt": ""
+   },
+   "cast": [
+    {
+     "who": "gast1",
+     "at": "lokal_links",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 30,
+      "kopf": {
+       "dreh": 34,
+       "nick": 10,
+       "neig": 0
+      },
+      "blick": [
+       0.5,
+       0.4
+      ],
+      "miene": "vorfreude",
+      "links": {
+       "zu": [
+        300,
+        620
+       ],
+       "griff": "locker",
+       "finger": 20
+      },
+      "rechts": {
+       "zu": [
+        400,
+        560
+       ],
+       "griff": "spitz",
+       "finger": 0
+      }
+     }
+    },
+    {
+     "who": "gast2",
+     "at": "lokal_rechts",
+     "haltung": {
+      "sitz": 1,
+      "dreh": -30,
+      "kopf": {
+       "dreh": -34,
+       "nick": 6,
+       "neig": 0
+      },
+      "blick": [
+       -0.5,
+       0.2
+      ],
+      "miene": "strahlt",
+      "links": {
+       "zu": [
+        200,
+        560
+       ],
+       "griff": "spitz",
+       "finger": 180
+      },
+      "rechts": {
+       "zu": [
+        320,
+        620
+       ],
+       "griff": "locker",
+       "finger": 160
+      }
+     }
+    }
+   ],
+   "motive": []
+  },
+  {
+   "ab": {
+    "zeile": 15,
+    "wort": "Zwei",
+    "nr": 1,
+    "plus": 72
+   },
+   "place": "unterwelt",
+   "light": "night",
+   "mood": "escalate",
+   "ambience": "tunnel",
+   "zweck": "vom Ladenkeller durch den Tunnel, unter dem Lokal hindurch, bis unter den Tresorraum",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       8.2,
+       0.4,
+       4.3
+      ],
+      "look": [
+       8.0,
+       -0.3,
+       -2.6
+      ],
+      "fov": 52
+     }
+    },
+    {
+     "zu": {
+      "pos": [
+       4.3,
+       0.5,
+       5.2
+      ],
+      "look": [
+       4.2,
+       0.45,
+       -2.6
+      ],
+      "fov": 58
+     },
+     "ab": {
+      "zeile": 15,
+      "wort": "und",
+      "nr": 1,
+      "plus": 4
+     },
+     "dauer": 22,
+     "kurve": "weich"
+    },
+    {
+     "zu": {
+      "pos": [
+       0.35,
+       -0.15,
+       3.4
+      ],
+      "look": [
+       0.15,
+       -0.3,
+       -2.6
+      ],
+      "fov": 54
+     },
+     "ab": {
+      "zeile": 15,
+      "wort": "und",
+      "nr": 1,
+      "plus": 22
+     },
+     "dauer": 24,
+     "kurve": "weich"
+    }
+   ],
+   "licht": {
+    "staerke": 1.3,
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "fx": {
+    "schnitt": ""
+   },
+   "cast": [
+    {
+     "who": "gast1",
+     "at": "lokal_links",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 30,
+      "kopf": {
+       "dreh": 34,
+       "nick": 10,
+       "neig": 0
+      },
+      "blick": [
+       0.5,
+       0.4
+      ],
+      "miene": "vorfreude",
+      "links": {
+       "zu": [
+        300,
+        620
+       ],
+       "griff": "locker",
+       "finger": 20
+      },
+      "rechts": {
+       "zu": [
+        400,
+        560
+       ],
+       "griff": "spitz",
+       "finger": 0
+      }
+     }
+    },
+    {
+     "who": "gast2",
+     "at": "lokal_rechts",
+     "haltung": {
+      "sitz": 1,
+      "dreh": -30,
+      "kopf": {
+       "dreh": -34,
+       "nick": 6,
+       "neig": 0
+      },
+      "blick": [
+       -0.5,
+       0.2
+      ],
+      "miene": "strahlt",
+      "links": {
+       "zu": [
+        200,
+        560
+       ],
+       "griff": "spitz",
+       "finger": 180
+      },
+      "rechts": {
+       "zu": [
+        320,
+        620
+       ],
+       "griff": "locker",
+       "finger": 160
+      }
+     }
+    }
+   ],
+   "motive": [],
+   "bewusst": [
+    "bewegung"
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 16,
+    "wort": "Vielleicht",
+    "nr": 1
+   },
+   "place": "tuerschnitt",
+   "light": "night",
+   "mood": "silent",
+   "ambience": "gang",
+   "zweck": "links vielleicht die Einbrecher als gestrichelte Umrisse, rechts die Polizei",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -0.75,
+       1.3,
+       3.5
+      ],
+      "look": [
+       -0.7,
+       1.15,
+       0
+      ],
+      "fov": 50,
+      "focus": [
+       -0.7,
+       1.2,
+       0.1
+      ],
+      "blur": 0.6
+     }
+    },
+    {
+     "zu": {
+      "pos": [
+       0.06,
+       1.34,
+       5.8
+      ],
+      "look": [
+       0.06,
+       1.2,
+       0
+      ],
+      "fov": 50,
+      "focus": [
+       0,
+       1.2,
+       0.1
+      ],
+      "blur": 0.4
+     },
+     "ab": {
+      "zeile": 16,
+      "wort": "Tresorraum",
+      "nr": 1,
+      "plus": 2
+     },
+     "dauer": 34,
+     "kurve": "weich"
+    },
+    {
+     "vor": 0.2,
+     "ab": {
+      "zeile": 16,
+      "wort": "Tresorraum",
+      "nr": 1,
+      "plus": 38
+     },
+     "dauer": 26
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "fx": {
+    "umrisse": "@umriss"
+   },
+   "requisiten": [
+    {
+     "was": "bluemchentasse",
+     "hand": "wachtmeister.rechts"
+    }
+   ],
+   "motive": [],
+   "cast": [
+    {
+     "who": "wachtmeister",
+     "at": "aussen",
+     "haltung": {
+      "dreh": -30,
+      "kopf": {
+       "dreh": -26,
+       "nick": 0,
+       "neig": 0
+      },
+      "miene": "ruhig",
+      "links": {
+       "zu": [
+        210,
+        700
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        390,
+        570
+       ],
+       "griff": "henkel",
+       "finger": 180
+      }
+     },
+     "on": [
+      {
+       "word": "@horcht",
+       "haltung": {
+        "dreh": -34,
+        "beuge": -10,
+        "kopf": {
+         "dreh": -34,
+         "nick": 4,
+         "neig": -14
+        },
+        "blick": [
+         -0.9,
+         0
+        ],
+        "miene": "lauscht",
+        "links": {
+         "an": [
+          0.44,
+          1.35,
+          0.1
+         ],
+         "griff": "flach",
+         "finger": 200
+        }
+       },
+       "dauer": 9
+      },
+      {
+       "word": "@zweifel",
+       "haltung": {
+        "miene": "skeptisch",
+        "kopf": {
+         "dreh": -34,
+         "nick": 8,
+         "neig": -4
+        }
+       },
+       "dauer": 9
+      }
+     ]
+    },
+    {
+     "who": "kommissar",
+     "at": "aussen2",
+     "haltung": {
+      "dreh": -24,
+      "kopf": {
+       "dreh": -30,
+       "nick": 4,
+       "neig": 0
+      },
+      "miene": "skeptisch",
+      "links": {
+       "zu": [
+        215,
+        690
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        400,
+        700
+       ],
+       "griff": "locker",
+       "finger": 90
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 16,
+    "wort": "Tresorraum",
+    "nr": 1,
+    "plus": 63
+   },
+   "place": "wache",
+   "light": "night",
+   "mood": "groove",
+   "ambience": "wache",
+   "zweck": "vier leere Umrisse, vier Stempel",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.02,
+       1.98,
+       0.42
+      ],
+      "look": [
+       0,
+       1.02,
+       -0.02
+      ],
+      "fov": 46,
+      "focus": [
+       0,
+       1.02,
+       0
+      ],
+      "blur": 0.4
+     }
+    },
+    {
+     "vor": 0.14,
+     "dauer": 58,
+     "kurve": "linear"
+    },
+    {
+     "stoss": 0.35,
+     "ab": "stempel0"
+    }
+   ],
+   "requisiten": [
+    {
+     "was": "akte",
+     "name": "akte_0",
+     "bei": [
+      0.0049999999999999906,
+      1.3,
+      0.75
+     ],
+     "dreh": [
+      0,
+      55,
+      0
+     ],
+     "ab": "@akte0",
+     "lauf": [
+      {
+       "was": "stempel",
+       "ab": "@stempel0",
+       "auf": 1,
+       "dauer": 1
+      }
+     ],
+     "weg": [
+      {
+       "ab": "@akte0",
+       "dauer": 6,
+       "bei": [
+        -0.115,
+        1.022,
+        -0.17
+       ],
+       "dreh": [
+        0,
+        5,
+        0
+       ],
+       "kurve": "ausklang"
+      }
+     ]
+    },
+    {
+     "was": "akte",
+     "name": "akte_1",
+     "bei": [
+      0.235,
+      1.3,
+      0.75
+     ],
+     "dreh": [
+      0,
+      46,
+      0
+     ],
+     "ab": "@akte1",
+     "lauf": [
+      {
+       "was": "stempel",
+       "ab": "@stempel1",
+       "auf": 1,
+       "dauer": 1
+      }
+     ],
+     "weg": [
+      {
+       "ab": "@akte1",
+       "dauer": 6,
+       "bei": [
+        0.115,
+        1.022,
+        -0.16
+       ],
+       "dreh": [
+        0,
+        -4,
+        0
+       ],
+       "kurve": "ausklang"
+      }
+     ]
+    },
+    {
+     "was": "akte",
+     "name": "akte_2",
+     "bei": [
+      0.009999999999999995,
+      1.3,
+      0.75
+     ],
+     "dreh": [
+      0,
+      47,
+      0
+     ],
+     "ab": "@akte2",
+     "lauf": [
+      {
+       "was": "stempel",
+       "ab": "@stempel2",
+       "auf": 1,
+       "dauer": 1
+      }
+     ],
+     "weg": [
+      {
+       "ab": "@akte2",
+       "dauer": 6,
+       "bei": [
+        -0.11,
+        1.022,
+        0.11
+       ],
+       "dreh": [
+        0,
+        -3,
+        0
+       ],
+       "kurve": "ausklang"
+      }
+     ]
+    },
+    {
+     "was": "akte",
+     "name": "akte_3",
+     "bei": [
+      0.24,
+      1.3,
+      0.75
+     ],
+     "dreh": [
+      0,
+      55,
+      0
+     ],
+     "ab": "@akte3",
+     "lauf": [
+      {
+       "was": "stempel",
+       "ab": "@stempel3",
+       "auf": 1,
+       "dauer": 1
+      }
+     ],
+     "weg": [
+      {
+       "ab": "@akte3",
+       "dauer": 6,
+       "bei": [
+        0.12,
+        1.022,
+        0.1
+       ],
+       "dreh": [
+        0,
+        5,
+        0
+       ],
+       "kurve": "ausklang"
+      }
+     ]
+    }
+   ],
+   "motive": []
+  },
+  {
+   "ab": {
+    "zeile": 17,
+    "wort": "gefasst",
+    "nr": 1,
+    "plus": 18
+   },
+   "place": "ladentisch",
+   "light": "night",
+   "mood": "groove",
+   "ambience": "zimmer",
+   "zweck": "Tunnel, Wache, Wochenende: jedes Beweisstück landet genau am Platz",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.0,
+       2.1,
+       0.75
+      ],
+      "look": [
+       0,
+       0.9,
+       -0.02
+      ],
+      "fov": 50,
+      "focus": [
+       0,
+       0.9,
+       0
+      ],
+      "blur": 0.4
+     }
+    },
+    {
+     "zu": {
+      "pos": [
+       0.0,
+       2.12,
+       0.42
+      ],
+      "look": [
+       0,
+       0.9,
+       0.0
+      ],
+      "fov": 48,
+      "focus": [
+       0,
+       0.9,
+       0
+      ],
+      "blur": 0.3
+     },
+     "ab": {
+      "zeile": 17,
+      "wort": "gefasst",
+      "nr": 1,
+      "plus": 19
+     },
+     "dauer": 70,
+     "kurve": "weich"
+    },
+    {
+     "stoss": 0.3,
+     "ab": "schlag1"
+    },
+    {
+     "stoss": 0.22,
+     "ab": "schlag2"
+    },
+    {
+     "stoss": 0.3,
+     "ab": "schlag4"
+    },
+    {
+     "vor": 0.09,
+     "ab": {
+      "zeile": 17,
+      "wort": "Wache",
+      "nr": 1,
+      "plus": 3
+     },
+     "dauer": 65,
+     "kurve": "linear"
+    }
+   ],
+   "requisiten": [
+    {
+     "was": "schaufel",
+     "bei": [
+      -0.3,
+      1.5,
+      0.5
+     ],
+     "dreh": [
+      30,
+      40,
+      10
+     ],
+     "ab": "@flug1",
+     "weg": [
+      {
+       "ab": "@flug1",
+       "dauer": 7,
+       "bei": [
+        -0.225,
+        0.906,
+        0.0
+       ],
+       "dreh": [
+        0,
+        0,
+        0
+       ],
+       "kurve": "anlauf"
+      }
+     ],
+     "groesse": 1.15
+    },
+    {
+     "was": "walkie",
+     "bei": [
+      0.2,
+      1.6,
+      0.4
+     ],
+     "dreh": [
+      -60,
+      30,
+      40
+     ],
+     "ab": "@flug2",
+     "weg": [
+      {
+       "ab": "@flug2",
+       "dauer": 7,
+       "bei": [
+        -0.095,
+        0.936,
+        0.05
+       ],
+       "dreh": [
+        -90,
+        0,
+        0
+       ],
+       "kurve": "anlauf"
+      }
+     ],
+     "groesse": 1.3
+    },
+    {
+     "was": "taschenlampe",
+     "bei": [
+      0.3,
+      1.6,
+      0.4
+     ],
+     "dreh": [
+      0,
+      60,
+      20
+     ],
+     "ab": "@flug3",
+     "weg": [
+      {
+       "ab": "@flug3",
+       "dauer": 7,
+       "bei": [
+        0.0,
+        0.906,
+        0.05
+       ],
+       "dreh": [
+        0,
+        0,
+        0
+       ],
+       "kurve": "anlauf"
+      }
+     ],
+     "groesse": 1.2
+    },
+    {
+     "was": "kalenderblatt",
+     "bei": [
+      0.5,
+      1.6,
+      0.3
+     ],
+     "dreh": [
+      20,
+      -50,
+      0
+     ],
+     "ab": "@flug4",
+     "weg": [
+      {
+       "ab": "@flug4",
+       "dauer": 7,
+       "bei": [
+        0.155,
+        0.906,
+        0.0
+       ],
+       "dreh": [
+        0,
+        0,
+        0
+       ],
+       "kurve": "anlauf"
+      }
+     ],
+     "groesse": 1.0,
+     "stand": {
+      "kreuz": 0
+     },
+     "lauf": [
+      {
+       "was": "kreuz",
+       "ab": "@schlag4",
+       "auf": 1,
+       "dauer": 14,
+       "kurve": "linear"
+      }
+     ]
+    },
+    {
+     "was": "handschuh_r",
+     "bei": [
+      0.36,
+      0.936,
+      0.16
+     ],
+     "dreh": [
+      0,
+      24,
+      0
+     ],
+     "groesse": 1.3,
+     "stand": {
+      "greift": 0.05
+     },
+     "weg": [
+      {
+       "ab": "@streicht_tisch",
+       "dauer": 24,
+       "bei": [
+        -0.3,
+        0.936,
+        0.12
+       ],
+       "dreh": [
+        0,
+        40,
+        0
+       ]
+      },
+      {
+       "ab": "@hand_weg",
+       "dauer": 10,
+       "bei": [
+        0.3,
+        1.006,
+        0.95
+       ],
+       "dreh": [
+        0,
+        20,
+        0
+       ]
+      },
+      {
+       "ab": "@rueckt",
+       "dauer": 8,
+       "bei": [
+        -0.02,
+        0.976,
+        0.17
+       ],
+       "dreh": [
+        0,
+        12,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "motive": [],
+   "bewusst": [
+    "bewegung"
+   ]
+  },
+  {
+   "ab": {
+    "zeile": 17,
+    "wort": "Zeit",
+    "nr": 1,
+    "plus": 11
+   },
+   "place": "ladentisch",
+   "light": "night",
+   "mood": "deadpan",
+   "ambience": "zimmer",
+   "zweck": "Mietvertrag, schwungvolle Unterschrift, sorgfältiger i-Punkt",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.06,
+       1.62,
+       0.5
+      ],
+      "look": [
+       0,
+       0.9,
+       0.03
+      ],
+      "fov": 46,
+      "focus": [
+       0,
+       0.9,
+       0.05
+      ],
+      "blur": 0.8
+     }
+    },
+    {
+     "zu": {
+      "pos": [
+       0.07,
+       1.47,
+       0.44
+      ],
+      "look": [
+       0.035,
+       0.9,
+       0.12
+      ],
+      "fov": 43,
+      "focus": [
+       0,
+       0.9,
+       0.14
+      ],
+      "blur": 1.2
+     },
+     "ab": {
+      "zeile": 17,
+      "wort": "Zeit",
+      "nr": 1,
+      "plus": 12
+     },
+     "dauer": 66,
+     "kurve": "weich"
+    }
+   ],
+   "requisiten": [
+    {
+     "was": "vertrag",
+     "bei": [
+      0,
+      0.905,
+      0.02
+     ],
+     "dreh": [
+      0,
+      4,
+      0
+     ],
+     "groesse": 1.1,
+     "stand": {
+      "zug": 0,
+      "punkt": 0,
+      "hand": 0
+     },
+     "lauf": [
+      {
+       "was": "hand",
+       "ab": "@kommt_hand",
+       "auf": 1,
+       "dauer": 14,
+       "kurve": "ausklang"
+      },
+      {
+       "was": "zug",
+       "ab": "@feder",
+       "auf": 1,
+       "dauer": 42,
+       "kurve": "linear"
+      },
+      {
+       "was": "punkt",
+       "ab": "@ipunkt",
+       "auf": 1,
+       "dauer": 12,
+       "kurve": "linear"
+      }
+     ]
+    }
+   ],
+   "motive": []
+  },
+  {
+   "ab": "schnitt_ende",
+   "place": "funkwohnung",
+   "light": "day",
+   "mood": "deadpan",
+   "ambience": "zimmer",
+   "zweck": "der Block vom Anfang: Endlich steht etwas unter ADRESSE. Block zu",
+   "licht": {
+    "figur": {
+     "hell": 1.0,
+     "lampen": 0.6
+    },
+    "lampen": 1.0
+   },
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.45,
+       1.14,
+       0.42
+      ],
+      "look": [
+       0.42,
+       0.67,
+       0.16
+      ],
+      "fov": 40,
+      "focus": [
+       0.42,
+       0.67,
+       0.16
+      ],
+      "blur": 1.5
+     }
+    },
+    {
+     "vor": -0.12,
+     "dauer": 70,
+     "kurve": "linear"
+    }
+   ],
+   "motive": [],
+   "requisiten": [
+    {
+     "was": "block_liegt",
+     "bei": [
+      0.42,
+      0.664,
+      0.12
+     ],
+     "dreh": [
+      0,
+      6,
+      0
+     ],
+     "groesse": 1.2,
+     "stand": {
+      "schrift": 1,
+      "zeigt": 1,
+      "ort": 0,
+      "zu": 0,
+      "hand": 1
+     },
+     "lauf": [
+      {
+       "was": "ort",
+       "ab": "@adresse",
+       "auf": 1,
+       "dauer": 23,
+       "kurve": "linear"
+      },
+      {
+       "was": "hand",
+       "ab": "@zieht",
+       "auf": 0,
+       "dauer": 9
+      },
+      {
+       "was": "zu",
+       "ab": "@zuklappt",
+       "auf": 1,
+       "dauer": 7,
+       "kurve": "anlauf"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

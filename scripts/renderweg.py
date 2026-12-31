@@ -127,7 +127,7 @@ def film(name: str, version: str, comp: str, out: Path, tmp: Path, shots: Path, 
     plan = teile(bilder, laenge or TEIL); offen = [(a, b) for a, b in plan if not (ordner / f"{a:06d}-{b:06d}.mp4").exists()]
     print(f"{bilder} Bilder in {len(plan)} Teilen, {len(offen)} offen. Stand {stand}", flush=True)
     if offen and not (paket / "index.html").exists():
-        run("Paket", ["npx", "remotion", "bundle", f"src/videos/{name}/index.tsx", f"--out-dir={paket}", "--log=error"], zeiten)
+        run("Paket", ["npx", "remotion", "bundle", f"src/videos/{name}/index.tsx", f"--out-dir={paket}", "--bundle-cache=false", "--log=error"], zeiten)
     for k, (a, b) in enumerate(offen):
         t, stueck = time.time(), ordner / f"{a:06d}-{b:06d}.mp4"
         render = lambda ziel: run(f"Render {a}-{b}", ["npx", "remotion", "render", str(paket), comp, str(ziel), f"--frames={a}-{b}", "--muted", "--codec=h264", "--crf=14", "--pixel-format=yuv420p", "--gl=angle",

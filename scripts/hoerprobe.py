@@ -111,10 +111,10 @@ def woerter_dtw(j: dict, dauer: float) -> list[words.Gehoert]:
     return [(w, s, max(s, n)) for (w, s), n in zip(out, [s for _, s in out[1:]] + [dauer])]
 
 
-MESSARTEN = {"bisher": words.transcribe, "dtw": dtw}
+MESSARTEN = {"bisher": lambda *a: [x[:3] for x in words.transcribe(*a)], "dtw": dtw}
 
 
-def streuung(ton: np.ndarray, rate: int, zeilen: list[tuple[int, str]], say: dict, sprache: str, model: Path, messen=words.transcribe) -> list[dict]:
+def streuung(ton: np.ndarray, rate: int, zeilen: list[tuple[int, str]], say: dict, sprache: str, model: Path, messen=lambda *a: [x[:3] for x in words.transcribe(*a)]) -> list[dict]:
     """Gruppe mehrmals erkennen, jedes Mal etwas verschoben. Je Wort: Mitte der Anfänge, Spanne, ob es einmal unsicher war.
     Eine kleine Spanne heißt wiederholbar, nicht richtig. Ob die Zeit stimmt, hört man in der Klickspur."""
     laeufe = []

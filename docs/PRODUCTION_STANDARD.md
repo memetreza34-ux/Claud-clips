@@ -74,6 +74,10 @@ Sprachtest bankraub verbraucht: 119709c84aa1, Arman, 2026-12-31 (eine Aufnahme, 
 
 Kontrollbilder bankraub verbraucht: 2026-12-31. Vier Bilder abgegeben. Gerechnet wurden neun, A dreimal, B bis D je zweimal, weil erst das echte Bild fehlende Schuhe, zu dunkle Gesichter und eine Lampe hinter Roberts Kopf gezeigt hat. Weitere Bilder brauchen eine neue Freigabe.
 
+Freigabe für den ganzen Bankraub-Short, Armans Auftrag vom 2026-12-31: **genau ein vollständiger Entwurfsrender in halber Größe** mit allen Animationen, Untertiteln, Geräuschen und Musik. Dazu höchstens vier einzelne Kontrollbilder bei technischem Bedarf. Keine neue Sprache, keine volle Größe, keine Veröffentlichung.
+
+Renderfreigabe verbraucht: bankraub, Arman, 2026-12-31 (ein voller Entwurf, 2568 Bilder in halber Größe, 22 Minuten; dazu vier Einzelbilder: 1505, 1450, 2180 und 1505 noch einmal nach der Lichtkorrektur)
+
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
 ## 1. Rangfolge der Dokumente

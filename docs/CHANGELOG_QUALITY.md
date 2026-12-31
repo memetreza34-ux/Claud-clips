@@ -1,5 +1,16 @@
 # Änderungen im Qualitätsprojekt
 
+## Bankraub: ganzer Entwurf (2026-12-31, REVIEW_REQUIRED)
+
+- **Film:** 38 Einstellungen, 2568 Bilder, 85,6 s, halbe Größe. Der Plan entsteht aus `projects/bankraub/plan_bauen.py`.
+- **Wortzeiten:** neu gemessen aus Stille und Abgleich, Unsicheres bleibt markiert (Q-68). Die Aufnahme ist unverändert.
+- **Orte neu:** `stadtmodell` (750 Fähnchen), `banktueren`, `bakerstrasse`, `wache`, `pausenkiste`, `ladentisch`, `tuerschnitt`. Requisiten in `requisiten_tat.ts`, mit Zuständen (`stand`, `lauf`).
+- **Ton:** 41 neue Klänge, acht neue Betten, Tunnelhall. Alles berechnet oder aus den vorhandenen CC0-Aufnahmen.
+- **Ergebnis:** gerendert, QA **nicht bestanden** wegen eines stehenden Bildes bei 82,6 s. Alles andere bestanden. Schwächen in [RESULTS.md](../projects/bankraub/RESULTS.md).
+- **Prüfen:** `bahnen_pruefen.mjs`, `kontakte_pruefen.mjs`, `stillstand_pruefen.mjs`. Skizzen laden jetzt den echten Clip mit Licht und Dingen.
+- **Fehler gefunden:** fehlende Deckflächen in three r175 (Q-69). Im Stadtmodell schien die Sonne von hinten, alle Fähnchen waren lila; erst das echte Bild hat es gezeigt.
+- **Renderweg:** Das Paket legt keinen Zwischenspeicher mehr an (`--bundle-cache=false`), der belegte mit jedem Lauf mehr Platz.
+
 ## Bankraub: Stimme, Figuren, Orte, vier Kontrollbilder (2026-12-31, REVIEW_REQUIRED)
 
 - **Stimme:** ganze Aufnahme mit F, 83,1 s, 309 Wörter, `aufnahme.py` PASS. Zwei Zahlwörter schrieb die Erkennung als Ziffern, ihre Zeiten sind an der Tonspur nachgesehen.

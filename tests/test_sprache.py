@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import shot_timing as T  # noqa: E402
 import sprachplan  # noqa: E402
 from sprechtext import sprechfassung, zuordnung  # noqa: E402
+import words  # noqa: E402
 from words import gruppe  # noqa: E402
 
 try:
@@ -204,6 +205,29 @@ class Pausen(unittest.TestCase):
     def test_misslungene_aufnahme_wird_erkannt(self):
         for a, wort in ((np.zeros(0), "stumm"), (np.zeros(9999), "stumm"), (np.full(9999, np.nan), "stumm"), (self.ton(.1), "zu kurz"), (self.ton(3), "")):
             m = tts.mangel(tts.als_16bit(a), self.R, 10); self.assertTrue(wort in m if wort else m == "", m)
+
+
+class Messen(unittest.TestCase):
+    """Wortbeginn aus Stille und Abgleich (words.messen, Q-68)"""
+    RATE = 1000
+
+    def ton(self, *laut):
+        return array.array("h", [8000 if any(a <= i / self.RATE < b for a, b in laut) and i % 2 else (-8000 if any(a <= i / self.RATE < b for a, b in laut) else 0) for i in range(2 * self.RATE)])
+
+    def test_nach_stille_gilt_das_ende_der_stille(self):
+        x = words.messen([("eins", 0.0, 0.7, 0.14), ("zwei", 0.55, 1.2, 1.12)], self.ton((0, 0.5), (1.0, 1.4)), self.RATE)
+        self.assertAlmostEqual(x[1][1], 1.0, delta=0.02); self.assertIsNone(x[1][3]); self.assertAlmostEqual(x[0][2], 0.5, delta=0.02)
+
+    def test_uneinige_messungen_sind_unsicher(self):
+        x = words.messen([("eins", 0.0, 0.3, 0.14), ("zwei", 0.3, 1.0, 0.9)], self.ton((0, 1.4)), self.RATE)
+        self.assertEqual(x[1][3]["grund"], "Messungen uneins")
+
+    def test_ein_wort_ohne_dauer_und_sein_nachbar_sind_unsicher(self):
+        x = words.messen([("eins", 0.0, 0.4, 0.14), ("es", 0.4, 0.4, 0.54), ("drei", 0.4, 1.0, 0.55)], self.ton((0, 1.4)), self.RATE)
+        self.assertTrue(x[1][3] and x[2][3])
+
+    def test_ohne_abgleich_bleibt_alles_wie_es_war(self):
+        self.assertEqual(words.messen([("eins", 0.0, 0.4, None)], self.ton((0, 1)), self.RATE), [("eins", 0.0, 0.4, None)])
 
 
 if __name__ == "__main__":

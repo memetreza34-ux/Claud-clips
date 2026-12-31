@@ -6,7 +6,7 @@ verglichen, was wirklich gesprochen wurde. Schreibt
   words.json: [{"w": geschriebenes Wort, "s": Beginn, "e": Ende}, ...]
   lines.json: [{"id", "text", "start", "end"}, ...], Grenzen innerhalb einer Gruppe aus den Wortzeiten
 Wo die Zeit nicht belegt ist, steht zusätzlich "unsicher": {"grund", "von", "bis"} = darin liegt der Beginn. Gründe: „geschätzt“ (nicht erkannt),
-„mehrdeutig“ (passt an mehreren Stellen), „geteilt“ (nur zusammen mit dem Nachbarwort erkannt), bei Zeilen auch „ohne Pause“ (keine messbare Stille an der Grenze, nur Worterkennung).
+„mehrdeutig“ (passt an mehreren Stellen), „geteilt“ (nur zusammen mit dem Nachbarwort erkannt), „Messungen uneins“ und „zu kurz“ (siehe messen), bei Zeilen auch „ohne Pause“ (keine messbare Stille an der Grenze, nur Worterkennung).
 Ist zu wenig wiedererkannt, hält es an, und die bisherige Aufnahme bleibt.
 """
 from __future__ import annotations
@@ -29,22 +29,60 @@ import aufnahme
 from sprechtext import zuordnung
 
 GENAU, AEHNLICH, WORT_FEHLT, ZUVIEL = 10, 5, -2, -1  # Punkte der Zuordnung
+DTW_MODELL = {"large-v3-turbo": "large.v3.turbo", "large-v3": "large.v3", "medium": "medium", "small": "small", "base": "base"}
+VERSATZ = 0.14  # DTW trifft das Wort im Kern, nicht am Beginn: Mitte über 31 Wörter nach gemessener Stille, Streuung 0,05 s (Q-68)
+EINIG = 0.12  # so weit dürfen beide Messungen auseinanderliegen, damit ein Beginn ohne Stille davor als sicher gilt
+KURZ = 0.07  # kürzer spricht niemand ein Wort: Dann stimmt eine der beiden Grenzen nicht
 LUECKE = 0.02  # so viel liegt das erste Wort einer Zeile mindestens nach dem letzten der vorigen (Q-31)
-Gehoert = tuple[str, float, float]
+Gehoert = tuple  # (Wort, Beginn, Ende), nach messen() dazu die Unsicherheit oder None
 
 
 def norm(word: str) -> str:
     return re.sub(r"[^a-z0-9'äöüß]", "", word.lower().replace("’", "'"))
 
 
-def transcribe(wav: Path, start: float, dur: float, model: Path, tmp: Path, lang: str) -> list[tuple[str, float, float]]:
+def transcribe(wav: Path, start: float, dur: float, model: Path, tmp: Path, lang: str) -> list[tuple[str, float, float, float | None]]:
+    """(Wort, Beginn, Ende, Kern). Kern kommt aus dem Abgleich Ton gegen Text (DTW), None ohne Voreinstellung für das Modell"""
     clip, base = tmp / "clip.wav", tmp / "clip"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-ss", str(start), "-t", str(dur),
                     "-ar", "16000", "-ac", "1", str(clip)], check=True)
-    subprocess.run(["whisper-cli", "-m", str(model), "-f", str(clip), "-l", lang, "-ml", "1", "-sow", "-oj",
+    dtw = DTW_MODELL.get(model.stem.removeprefix("ggml-"))
+    subprocess.run(["whisper-cli", "-m", str(model), "-f", str(clip), "-l", lang, "-ml", "1", "-sow", "-ojf", *(["-dtw", dtw, "-nfa"] if dtw else []),
                     "-of", str(base), "-np"], check=True, capture_output=True)
-    segs = json.loads(base.with_suffix(".json").read_text(encoding="utf-8"))["transcription"]
-    return [(s["text"].strip(), s["offsets"]["from"] / 1000, s["offsets"]["to"] / 1000) for s in segs if norm(s["text"])]
+    segs = json.loads(base.with_suffix(".json").read_text(encoding="utf-8", errors="replace"))["transcription"]
+    kern = lambda s: next((t["t_dtw"] / 100 for t in s.get("tokens", []) if t.get("t_dtw", -1) >= 0), None)
+    return [(s["text"].strip(), s["offsets"]["from"] / 1000, s["offsets"]["to"] / 1000, kern(s)) for s in segs if norm(s["text"])]
+
+
+def messen(roh: list[tuple[str, float, float, float | None]], ton: array.array, rate: int) -> list[Gehoert]:
+    """Beginn und Ende jedes gehörten Wortes aus drei Quellen (Q-68). Die Zeitmarken von whisper verteilen kurze Wörter nach Schriftlänge und
+    schieben Pausen in das nächste Wort: bis 0,33 s daneben, Wörter ohne jede Dauer. Deshalb gilt: Stille davor = Ende der Stille, sicher.
+    Sonst der Kern aus dem Abgleich minus VERSATZ, sicher nur, wenn die Zeitmarke dasselbe sagt."""
+    if not roh or any(len(x) < 4 or x[3] is None for x in roh):
+        return [(*x[:3], None) for x in roh]
+    h = int(0.01 * rate); pegel = [sum(x * x for x in ton[k * h:(k + 1) * h]) / h for k in range(len(ton) // h)]
+    grenze, still, lauf = max(pegel, default=0) * 10 ** -3.8, [], None
+    for k, p in enumerate(pegel + [float("inf")]):
+        if p < grenze:
+            lauf = k if lauf is None else lauf
+        elif lauf is not None:
+            still += [(lauf / 100, k / 100)] * (k - lauf >= 8); lauf = None
+    out, ende = [], []
+    for i, (w, s, _, kern) in enumerate(roh):
+        vor = roh[i - 1][3] if i else -1.0
+        pause = next((x for x in reversed(still) if vor < x[1] and x[0] > vor - VERSATZ and kern - 0.3 <= x[1] <= kern), None)
+        a = pause[1] if pause else max(0.0, kern - VERSATZ)
+        u = None if pause or abs(a - s) <= EINIG else {"grund": "Messungen uneins", "von": min(a, s), "bis": max(a, s)}
+        out.append([w, max(a, out[-1][1] if out else 0.0), 0.0, u]); ende.append(pause[0] if pause else None)
+    dauer = len(ton) / rate
+    for i, x in enumerate(out):
+        nach = out[i + 1][1] if i + 1 < len(out) else dauer
+        x[2] = max(x[1], ende[i + 1] if i + 1 < len(out) and ende[i + 1] is not None and ende[i + 1] > x[1] else next((q[0] for q in still if x[1] < q[0] < nach and q[1] >= nach - 0.02), nach))
+    for i, x in enumerate(out):  # eine der Grenzen stimmt nicht, also auch der Beginn des nächsten Wortes nicht
+        if x[2] - x[1] < KURZ - 1e-9:
+            for y in out[i:i + 2]:
+                y[3] = y[3] or {"grund": "zu kurz", "von": out[i - 1][1] if i else 0.0, "bis": y[2]}
+    return [tuple(x) for x in out]
 
 
 @lru_cache(maxsize=None)
@@ -117,6 +155,7 @@ def zeiten(einheiten: list[tuple[list[str], list[str]]], gehoert: list[Gehoert],
         j, k, von, bis = treffer[0]
         belegt |= set(range(j, k))
         s, e, geschrieben, unsicher = gehoert[j][1], max(h[2] for h in gehoert[j:k]), da[0], None
+        uneins = [h[3] if len(h) > 3 else None for h in gehoert[j:k]]
         if len(moeglich) > 1:
             unsicher = {"grund": "mehrdeutig", "von": min(gehoert[x[0]][1] for x in treffer), "bis": max(gehoert[x[1] - 1][2] for x in treffer)}
         if bis - von > 1:  # zwei Einheiten als ein Wort gehört
@@ -124,12 +163,12 @@ def zeiten(einheiten: list[tuple[list[str], list[str]]], gehoert: list[Gehoert],
             s, e = teile[u - von]
             unsicher = unsicher or {"grund": "geteilt", "von": teile[0][0], "bis": teile[-1][1]}
         if len(geschrieben) == k - j:
-            paare = [[h[1], h[2]] for h in gehoert[j:k]]
+            paare, je = [[h[1], h[2]] for h in gehoert[j:k]], uneins
         else:
-            paare = verteilen(geschrieben, s, e)
+            paare, je = verteilen(geschrieben, s, e), [uneins[0]] * len(geschrieben)
             if len(geschrieben) > 1:
                 unsicher = unsicher or {"grund": "geteilt", "von": s, "bis": e}
-        roh.append([{"w": w, "s": a, "e": b, **({"unsicher": dict(unsicher)} if unsicher else {})} for w, (a, b) in zip(geschrieben, paare)])
+        roh.append([{"w": w, "s": a, "e": b, **({"unsicher": dict(unsicher or x)} if unsicher or x else {})} for w, (a, b), x in zip(geschrieben, paare, je)])
 
     fehlt = [" ".join(einheiten[u][0]) for u, x in enumerate(roh) if x is None]
     i = 0
@@ -220,9 +259,10 @@ def ausrichten(d: Path, model: Path) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         for nr, g in enumerate(t["gruppen"], 1):
             a, b = g["start"], g["ende"]
-            gehoert = transcribe(d / "voice.wav", a, b - a, model, Path(tmp), sprache)
+            stueck = ton[int(a * rate):int(b * rate)]
+            gehoert = messen(transcribe(d / "voice.wav", a, b - a, model, Path(tmp), sprache), stueck, rate)
             try:
-                l, w, bericht = gruppe(list(zip(g["zeilen"], g["geschrieben"])), say, sprache, gehoert, b - a, ton[int(a * rate):int(b * rate)], rate)
+                l, w, bericht = gruppe(list(zip(g["zeilen"], g["geschrieben"])), say, sprache, gehoert, b - a, stueck, rate)
             except ValueError as e:
                 schlecht.append(f"Gruppe {nr}: {e}")
                 continue

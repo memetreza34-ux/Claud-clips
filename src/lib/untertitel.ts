@@ -2,7 +2,7 @@
 import { FPS } from "./timing";
 import MASSE from "./schriftmasse.json";
 
-type Word = { w: string; s: number; e: number };
+type Word = { w: string; s: number; e: number; unsicher?: { grund: string } };
 export type Spanne = { w: string; a: number; b: number };
 const clean = (w: string) => w.replace(/["„“”]/g, "");
 
@@ -41,6 +41,8 @@ export const groesse = (t: string) => Math.max(SATZ.klein, Math.min(SATZ.groesse
 /** steht ungern am Ende einer Gruppe: gehört zum nächsten Wort */
 const VORN = new Set("der die das den dem des ein eine einen einem einer und oder aber denn dass weil wenn als wie in im an am auf aus bei mit von vom zu zum zur für um über unter vor nach durch ihr ihre sein seine kein keine rund fast sehr so".split(" "));
 
+/** Beginn nicht sicher gemessen (scripts/words.py, messen). Nur diese Gründe, sonst änderten sich fertige Clips */
+const WACKELT = new Set(["Messungen uneins", "zu kurz"]);
 /** Fasst schnelle Wörter zusammen und lässt langsame allein. Sucht je Satzstück die günstigste Aufteilung: jede Gruppe lange genug zu
  *  lesen (mindest Bilder), möglichst wenige Wörter, kein Artikel am Ende, kein Komma mittendrin, nie breiter als SATZ.breite. */
 export const gruppen = (roh: Word[], halten = 0.4, schreibweise: Record<string, string> = {}): Spanne[] => {
@@ -55,12 +57,18 @@ export const gruppen = (roh: Word[], halten = 0.4, schreibweise: Record<string, 
     for (let j = 1; j <= n; j++) for (let i = Math.max(0, j - SATZ.hoechstens); i < j; i++) {
       const t = text(i, j), k = j - i; if (k > 1 && breite(t) > SATZ.breite) continue;
       const fehlt = Math.max(0, SATZ.mindest - (ende(j) - bild(W[i].s)));
-      const kosten = best[i] + 0.5 * fehlt * fehlt + [0, 0, 0.6, 1.6][k] + (j < n && VORN.has(W[j - 1].w.toLowerCase()) ? 1.5 : 0) + 3 * W.slice(i, j - 1).filter((x) => /[,;–]$/.test(x.w)).length;
+      const kosten = best[i] + 0.5 * fehlt * fehlt + [0, 0, 0.6, 1.6][k] + (i > 0 && WACKELT.has(W[i].unsicher?.grund ?? "") ? 1 : 0) + (j < n && VORN.has(W[j - 1].w.toLowerCase()) ? 1.5 : 0) + 3 * W.slice(i, j - 1).filter((x) => /[,;–]$/.test(x.w)).length;
       if (kosten < best[j]) { best[j] = kosten; woher[j] = i; }
     }
     const teil: Spanne[] = [];
     for (let j = n; j > 0; j = woher[j]) teil.unshift({ w: text(woher[j], j), a: bild(W[woher[j]].s), b: ende(j) });
     out.push(...teil); von = bis;
   }
-  return out.filter((s) => s.b > s.a);
+  // Kein Wort darf still verschwinden: Eine Gruppe ohne eigenes Bild geht im Nachbarn auf
+  for (let i = 0; i < out.length;) {
+    if (out[i].b > out[i].a) { i++; continue; }
+    const j = i + 1 < out.length ? i + 1 : i - 1; if (j < 0) { out[i].b = out[i].a + 1; break; }
+    const [l, r] = i < j ? [i, j] : [j, i]; out.splice(l, 2, { w: `${out[l].w} ${out[r].w}`, a: out[l].a, b: Math.max(out[l].b, out[r].b) }); i = Math.max(0, l);
+  }
+  return out;
 };

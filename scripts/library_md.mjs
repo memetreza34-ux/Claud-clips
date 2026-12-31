@@ -16,7 +16,9 @@ globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext:
 const { LIBRARY } = await import(out + "?" + Date.now());
 
 const src = (f) => fs.readFileSync(f, "utf8");
-const boards = (key) => [...src(`src/sets/${key}.ts`).matchAll(/w\.board\("([^"]+)"[^"]*"([^"]*)"/g)].map((m) => `${m[1]} (sonst "${m[2]}")`);
+/** eigene Datei, sonst teilen sich mehrere Orte eine (tische.ts) */
+const datei = (key) => (fs.existsSync(`src/sets/${key}.ts`) ? `src/sets/${key}.ts` : "src/sets/tische.ts");
+const boards = (key) => [...src(datei(key)).matchAll(/w\.board\("([^"]+)"[^"]*"([^"]*)"/g)].map((m) => `${m[1]} (sonst "${m[2]}")`);
 const castNames = [...src("src/sets/place.ts").matchAll(/^  ([a-z]+): \{ \.\.\.base/gm)].map((m) => m[1]);
 
 let md = `# Set-Bibliothek

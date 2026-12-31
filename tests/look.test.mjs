@@ -107,7 +107,7 @@ test("alle Orte der Bibliothek nehmen jedes Profil an, Sonne des Orts gilt vor d
   for (const [ort, def] of Object.entries(M.LIBRARY)) for (const look of ALLE) {
     const p = machPlan([{ place: ort, light: "warm", kamera: [{ von: Object.keys(def.angles)[0] }] }], look), T = M.regie(Z, W, p), { SETS, LOOK } = M.librarySets(p, T, T.SHOTS.map((s, i) => ({ ...s, light: T.LICHT[i] }))), w = SETS[1].make({}), satz = M.eigenesLicht({}), c = new THREE.PerspectiveCamera(40, 9 / 16);
     w.beleuchten(satz, LOOK); w.update(1, 10, c, new THREE.Scene()); nah(satz.TONE.uLitCol.value.toArray(), L.PROFILE[look].stimmungen.warm.licht.lit, `${ort} ${look}`);
-    const s = w.root.children.find((x) => x.isDirectionalLight), d = s.position.clone().sub(s.target.position).normalize(); if (def.sun) nah(d.toArray(), w.shotSun(1).toArray(), `Sonne ${ort}`); else nah(d.y, Math.sin((L.PROFILE[look].stimmungen.warm.sonne[1] * Math.PI) / 180), `Sonne ${ort}`);
+    const s = w.root.children.find((x) => x.isDirectionalLight), d = s.position.clone().sub(s.target.position).normalize(); if (def.sun) nah(d.toArray(), w.shotSun(1).toArray(), `Sonne ${ort}`); else if (def.sonne) nah(d.toArray(), new THREE.Vector3(...def.sonne).normalize().toArray(), `Sonne ${ort}`); else nah(d.y, Math.sin((L.PROFILE[look].stimmungen.warm.sonne[1] * Math.PI) / 180), `Sonne ${ort}`);
     assert.equal(T.hinweise.some((h) => /gerechnet wird wie bisher mit 105/.test(h)), Math.abs(def.sun?.[0] ?? 0) > 105);
   }
 });

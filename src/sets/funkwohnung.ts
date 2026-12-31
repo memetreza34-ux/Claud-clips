@@ -1,4 +1,4 @@
-// Ort „funkwohnung“: Wohnzimmer eines Funkamateurs, London 1971, nachts. Tisch mit Platz für das Funkgerät, Stuhl und Hocker zum Sitzen,
+// Ort „funkwohnung“: Wohnzimmer eines Funkamateurs, London 1971, nachts und morgens. Tisch mit Platz für das Funkgerät, Stuhl und Hocker zum Sitzen,
 // Schiebefenster zu den Dächern, Regal, Postkarten anderer Funker, Stehlampe, Tischlampe, Gasofen. Gebaut für den Bankraub, Look „lampen“.
 // Alles gehört zu Robert: Die Antenne läuft vom Gerät zum Fenster, an der Wand hängen Funkkarten, auf dem Regal steht altes Gerät.
 import * as THREE from "three";
@@ -38,6 +38,13 @@ const nacht = () => ctex("fwNacht", 1024, 1024, (g) => {
   reihe(560, "#27407c", "#1c2f64", 150, 0.25); reihe(700, "#1d2f66", "#131f4c", 210, 0.35);
   g.fillStyle = "#0b1233"; g.beginPath(); g.ellipse(330, 482, 17, 24, 0, 0, 7); g.fill(); g.beginPath(); g.arc(330, 448, 14, 0, 7); g.fill(); g.fillStyle = "#c4502e"; g.beginPath(); g.arc(330, 443, 14, Math.PI, 0); g.fill();
 });
+/** derselbe Blick am Morgen: Dunst, Sonne tief hinter den Dächern, Rauch */
+const morgen = () => ctex("fwMorgen", 1024, 1024, (g) => {
+  const v = g.createLinearGradient(0, 0, 0, 700); v.addColorStop(0, "#7fb4e6"); v.addColorStop(0.6, "#f6d9b4"); v.addColorStop(1, "#ffc98a"); g.fillStyle = v; g.fillRect(0, 0, 1024, 1024); const r = rng(5);
+  g.fillStyle = "#fff6dc"; g.beginPath(); g.arc(300, 440, 60, 0, 7); g.fill(); g.fillStyle = "rgba(255,255,255,0.75)"; for (const [x, y, b] of [[650, 170, 130], [760, 200, 110], [240, 250, 100]]) { g.beginPath(); g.ellipse(x, y, b, 24, 0, 0, 7); g.fill(); }
+  const reihe = (y0: number, farben: string[], dach: string, breit: number) => { for (let x = -20, i = 0; x < 1040; i++) { const b = breit * (0.8 + r() * 0.5), y = y0 + r() * 50; g.fillStyle = dach; g.beginPath(); g.moveTo(x - 6, y); g.lineTo(x + b * 0.2, y - 66); g.lineTo(x + b * 0.8, y - 66); g.lineTo(x + b + 6, y); g.fill(); g.fillStyle = "#a8604a"; g.fillRect(x + b * 0.62, y - 128, b * 0.2, 72); g.fillStyle = "#d07a50"; for (const q of [0.64, 0.74]) g.fillRect(x + b * q, y - 150, b * 0.06, 24); g.fillStyle = farben[i % farben.length]; g.fillRect(x, y, b, 1024 - y); for (let k = 0; k < 8; k++) { g.fillStyle = "#fff3dc"; g.fillRect(x + b * 0.14 + (k % 2) * b * 0.42 - 5, y + 29 + Math.floor(k / 2) * 96, b * 0.24 + 10, 68); g.fillStyle = "#6f94b8"; g.fillRect(x + b * 0.14 + (k % 2) * b * 0.42, y + 34 + Math.floor(k / 2) * 96, b * 0.24, 58); } x += b + 3; } };
+  reihe(560, ["#c69a80", "#b98a78", "#d0ac8c"], "#8c8fa8", 150); reihe(700, ["#a8604c", "#c99a6c", "#8f6a6a"], "#6a6f8c", 210);
+});
 const karte = (i: number) => ctex(`fwQsl${i}`, 256, 168, (g) => {
   const F = [["#f2e2b8", "#c8483c"], ["#cfe3ea", "#2f5f9e"], ["#f6d3a8", "#2f7a5c"], ["#fff4dc", "#8a3f6a"], ["#d6e8c8", "#b8641e"]][i % 5]; g.fillStyle = F[0]; g.fillRect(0, 0, 256, 168); g.fillStyle = F[1]; g.font = '900 62px "Arial Rounded MT Bold", Arial'; g.fillText(["G3KX", "W2LO", "DL7A", "VK3Z", "OH1N", "F8PQ", "EI5M", "JA1C", "LA2B", "PY4S"][i % 10], 18, 74, 220); g.fillRect(18, 96, 220, 8); g.fillRect(18, 120, 150, 8); g.beginPath(); g.arc(214, 132, 20, 0, 7); g.fill();
 });
@@ -52,7 +59,13 @@ const build = (w: PlaceWorld) => {
   k(weiss, [L, 0, HINTEN], [R, 0.16, HINTEN + 0.03]); k(weiss, [L, H - 0.1, HINTEN], [R, H, HINTEN + 0.06]); k(dunkelholz, [L, 2.3, HINTEN], [FENSTER.x0 - 0.24, 2.34, HINTEN + 0.03]); // Bilderleiste
   const tp = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 2.2).rotateX(-Math.PI / 2).translate(0.15, 0.006, 0.05), bildmat(teppich())); tp.receiveShadow = true; G.add(tp);
   // Schiebefenster mit Nacht dahinter
-  const aus = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: nacht() })); aus.position.set(0.7, 1.72, HINTEN - 0.7); aus.layers.set(NOINK); G.add(aus);
+  const aus = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: nacht() })); aus.position.set(0.7, 1.72, HINTEN - 0.7); aus.layers.set(NOINK); aus.material.transparent = true; aus.renderOrder = -0.2; aus.userData.fenster = "nacht"; G.add(aus);
+  const hell = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: morgen() })); hell.position.set(0.7, 1.72, HINTEN - 0.72); hell.layers.set(NOINK); G.add(hell); // der Morgen liegt hinter der Nacht, das Licht blendet sie aus
+  const sonne = addLamp(G, [0.66, 1.7, HINTEN + 0.45], { color: "#cfe4ff", power: 2.6, reach: 4.6, bulb: 0, halo: 0, fenster: true }); sonne.castShadow = false;
+  // Deckenbalken und Hängelampe: Der obere Bildrand gehört zum Raum
+  for (const z of [-1.7, -0.7, 0.3, 1.3]) k(dunkelholz, [L, H - 0.15, z - 0.07], [R, H, z + 0.07]); stab(b, [0.95, 2.3, -0.75], [0.95, H, -0.75], 0.008, schwarz, 6); b.add(new THREE.LatheGeometry([[0.02, 0.2], [0.05, 0.19], [0.2, 0.05], [0.24, 0]].map(([x, y]) => new THREE.Vector2(x, y)), 30).translate(0.95, 2.12, -0.75), bildmat(ctex("fwSchirm", 32, 32, (g) => { g.fillStyle = "#3f7a68"; g.fillRect(0, 0, 32, 32); }), true));
+  // Funkerwimpel an einer Schnur über die ganze Wand
+  for (let i = 0; i < 13; i++) { const u = i / 12, x = L + 0.25 + u * 2.35, y = 2.52 - 0.13 * Math.sin(Math.PI * u), s = new THREE.Shape(); s.moveTo(-0.075, 0); s.lineTo(0.075, 0); s.lineTo(0, -0.15); b.add(new THREE.ShapeGeometry(s).translate(x, y, HINTEN + 0.08), matt(["#c8483c", "#f0c65a", "#3f6f86", "#f0e2c4"][i % 4])); }
   const { x0, x1, y0, y1 } = FENSTER, ym = (y0 + y1) / 2; for (const [a, c] of [[x0 - 0.07, x0 + 0.02], [x1 - 0.02, x1 + 0.07]]) k(weiss, [a, y0 - 0.05, HINTEN - 0.1], [c, y1 + 0.07, HINTEN + 0.05]); k(weiss, [x0 - 0.07, y1 - 0.02, HINTEN - 0.1], [x1 + 0.07, y1 + 0.07, HINTEN + 0.05]); k(weiss, [x0 - 0.1, y0 - 0.07, HINTEN - 0.1], [x1 + 0.1, y0, HINTEN + 0.17]); k(weiss, [x0, ym - 0.025, HINTEN - 0.08], [x1, ym + 0.025, HINTEN]); for (const q of [1 / 3, 2 / 3]) k(weiss, [x0 + (x1 - x0) * q - 0.011, y0, HINTEN - 0.07], [x0 + (x1 - x0) * q + 0.011, y1, HINTEN - 0.03]);
   // Vorhänge in Falten, Stange mit Kugeln
   const vor = bildmat(ctex("fwVorhang", 128, 128, (g) => { g.fillStyle = "#c9672f"; g.fillRect(0, 0, 128, 128); for (const [x, y] of [[32, 32], [96, 96]]) { g.fillStyle = "#f0b85a"; g.beginPath(); g.arc(x, y, 25, 0, 7); g.fill(); g.fillStyle = "#8f3a26"; g.beginPath(); g.arc(x, y, 12, 0, 7); g.fill(); } }));
@@ -97,7 +110,7 @@ const build = (w: PlaceWorld) => {
 };
 
 export const funkwohnung: PlaceDef = {
-  key: "funkwohnung", about: "Wohnzimmer eines Funkamateurs, London 1971, nachts: Tisch für das Funkgerät, Sitzplätze, Schiebefenster zu den Dächern, Funkkarten, Stehlampe, Tischlampe, Gasofen. Look „lampen“.",
+  key: "funkwohnung", about: "Wohnzimmer eines Funkamateurs, London 1971, nachts oder am Morgen (light day): Tisch für das Funkgerät, Sitzplätze, Schiebefenster zu den Dächern, Funkkarten, Stehlampe, Tischlampe, Gasofen. Look „lampen“.",
   build, sun: [60, 45], cam: { box: false, beats: false },
   angles: {
     runde: { pos: [0.3, 1.38, 3.05], look: [0.08, 1.02, -0.5], fov: 43, focus: [0.05, 1.1, -0.2], blur: 1.5, note: "alle um das Funkgerät, Fenster dahinter" },

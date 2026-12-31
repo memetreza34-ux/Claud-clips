@@ -133,3 +133,13 @@ Je Wechsel möglich: `"fuehrt": "blick"` oder `"kraft"`, `"hol": 0` bis `1`, `"s
 - **Reihenfolge vor jedem Bild:** `figurenblatt.mjs`, dann `skizze.mjs`, dann erst rendern.
 
 Grenzen: keine Rückenansicht, kein Blick steiler als 38 Grad auf Figuren, keine Sprechbewegung, der Rumpf bleibt eine Fläche. Gehaltene Dinge drehen sich nicht mit dem Körper.
+
+## 8. Dinge mit Zustand (2026-12-31, REVIEW_REQUIRED)
+
+Ein Requisit kann sich verändern, ohne dass dafür ein neues gebaut wird: `stand` nennt den Anfang, `lauf` die Änderungen.
+
+```json
+{"was": "block_liegt", "stand": {"zu": 0}, "lauf": [{"was": "zu", "ab": "@zuklappt", "auf": 1, "dauer": 7, "kurve": "anlauf"}]}
+```
+
+Beispiele: Schrift entsteht unter der Feder, der Block klappt zu, der Handschuh greift. Welche Zustände ein Ding kennt, steht bei ihm in `requisiten_tat.ts`.

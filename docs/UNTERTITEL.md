@@ -9,6 +9,7 @@ Code: `src/lib/untertitel.ts` (Aufteilung, Größe), `src/lib/Schrift.tsx` (Anze
 - **1 bis 3 Wörter.** Schnelle Wörter stehen zusammen, langsame allein. Ziel: jede Gruppe mindestens 9 Bilder (0,3 s).
 - Getrennt wird an Satzende und Pause, ungern nach einem Komma mittendrin oder hinter Artikel und Verhältniswort. Lesezeit geht vor: „Wer hat den | Stöpsel“ kommt bei sehr schnellen Stellen vor.
 - Beginn genau mit dem ersten Wort. Nach dem Wort höchstens 0,4 s stehen lassen.
+- Kein Wort verschwindet: Hat eine Gruppe kein eigenes Bild, geht sie im Nachbarn auf. An unsicheren Wortzeiten beginnt ungern eine neue Gruppe (Q-68).
 - Satzzeichen bleiben, Anführungszeichen fallen weg.
 - **Schrift:** Poppins ExtraBold, 84 px, weiß mit dunklem Rand und weichem Schatten, damit sie auch auf Schaum und hellem Himmel lesbar bleibt. Nur zu breite Wörter werden kleiner, nie unter 56 px.
 - **Platz:** Mitte bei 77,5 % der Höhe, höchstens 840 px breit. Damit frei von den Knöpfen der App. `kamera_pruefen.mjs` hält dasselbe Band frei.

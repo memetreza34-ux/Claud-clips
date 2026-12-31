@@ -10,6 +10,7 @@ import { Fluessigkeit, type Strang } from "../lib/fluessig";
 import type { V3 } from "../lib/room";
 import { KURVEN, type Kurve } from "../lib/kamera";
 import { LONDON } from "./requisiten_london";
+import { TAT } from "./requisiten_tat";
 
 /** Nächster Platz eines Dings: eine Stelle im Raum oder eine Figur, die es trägt. `ab`: Wort oder "@ereignis" */
 export type Station = { ab: string; dauer?: number; kurve?: Kurve; bei?: V3; dreh?: V3; traegt?: string; /** Umweg nach oben auf halbem Weg, Meter */ bogen?: number };
@@ -24,7 +25,9 @@ export type RequisitPlan = {
   /** nur für „fluessig“: Größe der Fläche in Metern und ihre Stränge je Bild */ flaeche?: [number, number]; liegt?: boolean; straenge?: (f: number) => Strang[];
   /** Figur, die es am Anfang trägt, und wohin es danach wandert (docs/FIGUREN.md) */ traegt?: string; weg?: Station[]; /** 0 leicht bis 1 kaum zu halten: wirkt auf Haltung und Schritte des Trägers */ schwer?: number;
   /** sichtbar ab oder bis zu diesem Wort oder "@ereignis" */ ab?: string; bis?: string;
+  /** was sich im Ding selbst ändert, z. B. Schrift, Zeiger, Spulen: Stände am Anfang und wohin sie laufen. Namen stehen in der Notiz des Dings */ stand?: Record<string, number>; lauf?: Lauf[];
 };
+export type Lauf = { was: string; ab: string; dauer?: number; auf: number; kurve?: Kurve };
 export type Bau = { note: string; punkte: Record<string, V3>; bau: (g: THREE.Group, r?: RequisitPlan) => void };
 
 const TASSE = "#2f62cf", TON = "#f3ead8", KAFFEE = "#5b2f17";
@@ -116,6 +119,7 @@ export const REQUISITEN = {
       const m = new THREE.Mesh(new THREE.TubeGeometry(c, 24, 0.009, 8), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.75, depthWrite: false })); m.layers.set(NOINK); g.add(m); }
   } },
   ...LONDON,
+  ...TAT,
 } as const satisfies Record<string, Bau>;
 
 const drehung = (r: { dreh?: V3 }) => new THREE.Euler(...((r.dreh ?? [0, 0, 0]).map((d) => (d * Math.PI) / 180) as V3));
@@ -140,6 +144,12 @@ export const requisitPunkt = (liste: RequisitPlan[] | undefined, name: string, f
   const P = (REQUISITEN[r.was] as Bau).punkte, p = Object.hasOwn(P, teil ?? "mitte") ? P[teil ?? "mitte"] : null; if (!p) throw new Error(`„${name}“: ${teil} gibt es nicht (${Object.keys(P).join(", ")})`);
   const v = new THREE.Vector3(...p).multiplyScalar(r.groesse ?? 1).applyQuaternion(L?.q ?? qVon(ort.dreh)); return [bei[0] + v.x, bei[1] + v.y, bei[2] + v.z];
 };
+/** Stände eines Dings auf Bild f. Jeder Lauf beginnt beim Stand, der dann gilt */
+export const standAuf = (r: RequisitPlan, f: number, zeit: (w: string) => number): Record<string, number> => {
+  const o = { ...r.stand };
+  for (const { l, at } of (r.lauf ?? []).map((l) => ({ l, at: zeit(l.ab) })).sort((a, b) => a.at - b.at)) if (f >= at) o[l.was] = (o[l.was] ?? 0) + (l.auf - (o[l.was] ?? 0)) * KURVEN[l.kurve ?? "weich"](Math.min(1, (f - at) / (l.dauer ?? STATION_DAUER)));
+  return o;
+};
 export const baueRequisit = (r: RequisitPlan) => { const g = new THREE.Group(); (REQUISITEN[r.was] as Bau).bau(g, r); g.rotation.copy(drehung(r)); g.scale.setScalar(r.groesse ?? 1); if (r.bei) g.position.set(...r.bei); g.visible = false; return g; };
 /** Lage und Eigenleben eines Dings auf Bild f */
 export const bewege = (g: THREE.Group, r: RequisitPlan, f: number) => {
@@ -147,7 +157,7 @@ export const bewege = (g: THREE.Group, r: RequisitPlan, f: number) => {
   if (r.straenge) (g.children[0] as Fluessigkeit).zeige(r.straenge(f));
   r.tu?.(g, f);
 };
-const FELDER = ["was", "name", "bei", "hand", "dreh", "groesse", "bahn", "tu", "flaeche", "liegt", "straenge", "traegt", "weg", "schwer", "ab", "bis"], STATION = ["ab", "dauer", "kurve", "bei", "dreh", "traegt", "bogen"];
+const FELDER = ["was", "name", "bei", "hand", "dreh", "groesse", "bahn", "tu", "flaeche", "liegt", "straenge", "traegt", "weg", "schwer", "ab", "bis", "stand", "lauf"], STATION = ["ab", "dauer", "kurve", "bei", "dreh", "traegt", "bogen"];
 /** Prüfung beim Laden, damit Fehler im Plan nicht erst beim Rendern auffallen. `figuren`: alle mit haltung in dieser Einstellung */
 export const requisitFehler = (r: RequisitPlan, figuren: string[], zeit: (w: string) => number): string[] => {
   const e: string[] = [], tripel = (x: unknown) => Array.isArray(x) && x.length === 3 && x.every(Number.isFinite), o = r as unknown as Record<string, unknown>;
@@ -157,6 +167,8 @@ export const requisitFehler = (r: RequisitPlan, figuren: string[], zeit: (w: str
   for (const k of ["bei", "dreh"]) if (o[k] !== undefined && !tripel(o[k])) e.push(`„${k}“ braucht drei Zahlen`);
   if (r.groesse !== undefined && !(Number.isFinite(r.groesse) && r.groesse > 0)) e.push("„groesse“ muss eine Zahl über 0 sein");
   if (r.schwer !== undefined && !(Number.isFinite(r.schwer) && r.schwer >= 0 && r.schwer <= 1)) e.push("„schwer“ muss zwischen 0 und 1 liegen");
+  for (const [n, v] of Object.entries(r.stand ?? {})) if (!Number.isFinite(v)) e.push(`„stand“: ${n} ist keine Zahl`);
+  for (const l of r.lauf ?? []) { if (typeof l?.was !== "string" || !Number.isFinite(l.auf)) e.push("„lauf“ braucht was und auf"); if (l.dauer !== undefined && (!Number.isInteger(l.dauer) || l.dauer < 1)) e.push(`lauf ${l.was}: dauer muss eine ganze Zahl ab 1 sein`); if (l.kurve !== undefined && (!Object.hasOwn(KURVEN, l.kurve) || l.kurve === "impuls")) e.push(`lauf ${l.was}: Kurve „${l.kurve}“ geht hier nicht`); try { zeit(l.ab); } catch { e.push(`lauf ${l.was}: Zeitpunkt „${l.ab}“ gibt es nicht`); } }
   if (r.was === "fluessig" && r.straenge === undefined) e.push("„fluessig“ braucht straenge und geht nur aus Code");
   if ([r.bei, r.hand, r.bahn, r.traegt].filter((x) => x !== undefined).length !== 1) e.push("braucht genau eins von bei, hand, traegt (oder bahn aus Code)");
   if (r.hand !== undefined && !figuren.some((w) => r.hand === `${w}.links` || r.hand === `${w}.rechts`)) e.push(`Hand "${r.hand}" gehört zu keiner Figur mit haltung (wer.links oder wer.rechts)`);

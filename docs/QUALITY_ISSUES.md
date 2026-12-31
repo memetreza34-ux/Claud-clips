@@ -61,6 +61,9 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-49 | Gas im Querschnitt wirkt wie ein fester Block, Richtung fehlt | P1 | S | mittel | 09 | Bild 260 V3 + Test | VERIFIED (ChatGPT, Bild) |
 | Q-50 | Labor-Totale ohne Handlung, Figur steif | P2 | S | niedrig | 09 | Bild 60 V2 + Test | VERIFIED (ChatGPT, Bild) |
 | Q-51 | Wortzeiten mitten im Satz schwanken um mehrere Bilder | P1 | M | mittel | 14b | Messung an alten Aufnahmen | OPEN (Messart wartet auf Hörprüfung) |
+| Q-68 | Kurze Wörter ohne Dauer in den Wortzeiten | P1 | M | mittel | Bankraub | Messung + Test | REVIEW_REQUIRED |
+| Q-69 | three r175: ausgestanzte Formen ohne Vorder- und Rückseite | P1 | S | niedrig | Bankraub | Bild | REVIEW_REQUIRED |
+| Q-70 | Kamerabahnen und Handkontakte fertiger Pläne ungeprüft | P1 | S | niedrig | Bankraub | Test | REVIEW_REQUIRED |
 
 ## Details
 
@@ -403,3 +406,18 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Ort:** [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) Abschnitt 0, „keine neue Geschichte“
 - **Auswirkung:** Texte entstehen nur, wenn schon produziert werden soll. Dann wird das erstbeste Thema genommen
 - **Lösung:** Arman hat reine Textarbeit am 2026-12-31 dauerhaft erlaubt, `new_short.py --text`. Stimme, Bild und Video bleiben gesperrt. **Erledigt**
+
+### Q-68 Wortzeiten: kurze Wörter ohne Dauer
+- **Ort:** `scripts/words.py`
+- **Auswirkung:** Am Bankraub hatten 26 von 309 Wörtern unter 70 ms, vier gar keine Dauer, sieben kein eigenes Bild. Sie konnten aus den Untertiteln verschwinden, Ereignisse daran lagen daneben
+- **Ursache:** whisper verteilt die Zeitmarken kurzer Wörter nach Schriftlänge und schiebt Pausen in das nächste Wort, bis 0,33 s
+- **Lösung:** `messen()` nimmt drei Quellen: Ende einer Stille (sicher), Abgleich mit der Tonspur (DTW) und die alte Zeitmarke. Sind sich die letzten beiden nicht einig, bleibt das Wort `unsicher`. Ein Plan darf daran nichts Bildkritisches hängen. In den Untertiteln geht eine Gruppe ohne eigenes Bild im Nachbarn auf. Nur neue Aufnahmen, alte Dateien bleiben. **REVIEW_REQUIRED**
+
+### Q-69 Flächen fehlen bei ausgestanzten Formen
+- **Ort:** three r175, `ExtrudeGeometry` mit `bevelEnabled: false`
+- **Auswirkung:** Vorder- und Rückseite fehlen, übrig bleibt nur der Rand. Schilder, Fähnchen und Papier waren durchsichtig
+- **Lösung:** immer winzige Fase: `bevelEnabled: true, bevelSize: 0.0006, bevelThickness: 0.0006, bevelSegments: 1`. In allen neuen Dateien so. `see.ts`, `whale*`, `bats3d` bleiben unverändert (fertige Clips)
+
+### Q-70 Kamerabahnen fertiger Pläne ungeprüft
+- **Ort:** `fahrt_pruefen.mjs` kennt nur einzelne Testfahrten
+- **Lösung:** `bahnen_pruefen.mjs <name>` rechnet jedes Bild jeder Einstellung gegen die gebaute Welt, `kontakte_pruefen.mjs <name>` prüft, ob jede Hand ihr Ziel erreicht. Beides in Sekunden, ohne Render

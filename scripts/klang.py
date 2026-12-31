@@ -169,7 +169,130 @@ BETTEN = {
     "stroemung": lambda d, r: norm(mono(G.water_bed(d, r, close=0.9, slosh_rate=1.2))),
     "leer": lambda d, r: norm(mono(G.breeze(d, r, level=0.8, gust=0.35, bright=480))),
 }
-HALL = {"halle": (1.5, 0.30, 5), "bergwerk": (2.1, 0.36, 6), "zimmer": (0.4, 0.14, 7), "aussen": (0.7, 0.05, 8)}
+HALL = {"halle": (1.5, 0.30, 5), "bergwerk": (2.1, 0.36, 6), "zimmer": (0.4, 0.14, 7), "aussen": (0.7, 0.05, 8), "tunnel": (1.1, 0.34, 9)}
+
+
+# ---------------------------------------------------------------- Stadt, Büro, Funk, Tresor (seit Bankraub)
+def folge(dauer, zeiten, bau, db=lambda i: 0.0):
+    """derselbe Vorgang mehrmals, jedes Mal neu berechnet; zu späte Teile fallen weg"""
+    L = [(bau(i), db(i), t) for i, t in enumerate(zeiten) if t < dauer]
+    return lagen(*L)[:int((dauer + 0.6) * SR)] if L else np.zeros(int(dauer * SR))
+
+
+def funk(x, r, rausch=0.10, lo=420, hi=2700):
+    """durch ein kleines Funkgerät gehört: enges Band, leicht übersteuert, Rauschen darunter"""
+    x = norm(dsp.bp(mono(x), lo, hi, 3)); n = len(x)
+    return dsp.bp(np.tanh(2.6 * x), lo, hi, 2) + rausch * norm(dsp.bp(dsp.colored(n, r, 0.2), 700, 3400, 1)) * (0.75 + 0.25 * dsp.smooth_noise(n, r, 9))
+
+
+def funkstimme(d, r):
+    """jemand spricht im Funkgerät, absichtlich ohne verstehbare Wörter (nichts erfinden, was niemand belegt hat)"""
+    x = funk(G.babble(d, r, r.uniform(105, 150), 1.0, rate=5.0, active=0.9), r); k = norm(dsp.bp(dsp.colored(int(0.07 * SR), r, 0.0), 900, 3600, 1))
+    return dsp.fades(lagen((x, 0, 0.05), (k, -9, 0), (k[::-1], -10, 0.05 + len(x) / SR)), 0.004, 0.03)
+
+
+def funksuche(d, r):
+    """Drehen über die Kanäle: Rauschen atmet, dazwischen pfeift eine Trägerwelle durch"""
+    n = int(d * SR); t = np.arange(n) / SR; m = dsp.smooth_noise(n, r, 3)
+    y = 0.55 * norm(dsp.bp(dsp.colored(n, r, 0.3), 600, 3200, 1)) * (0.55 + 0.45 * m)
+    for t0 in np.arange(0.35, d - 0.2, 0.85):
+        f = 1500 * np.abs(t - t0 - 0.12) / 0.3 + 260; y += 0.22 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-((t - t0) / 0.13) ** 2)
+    return dsp.fades(y, 0.05, 0.12)
+
+
+def bohrer(d, r):
+    """Schlagen und Mahlen hinter dickem Stein: tief und ohne Höhen, dazu Rieseln"""
+    n = int(d * SR); z = np.cumsum(r.uniform(0.045, 0.062, int(d / 0.045))); z = z[z < d - 0.05]
+    x = dsp.impulse_train(z, d, r.uniform(0.6, 1.0, len(z)))[:n]; x = np.pad(x, (0, n - len(x)))
+    k = norm(dsp.resbank(x, [(88, 7, 1.0), (171, 9, 0.7), (334, 10, 0.4), (610, 9, 0.18)]))
+    return dsp.fades(k + 0.35 * norm(rauschen(d, r, 120, 700, 9)), 0.12, 0.25)
+
+
+def reiben(d, r, lo, hi, zuege):
+    """Stift oder Hand zieht über eine Fläche: ein Zug je Strich, dazwischen fast still"""
+    n = int(d * SR); t = np.arange(n) / SR; e = np.abs(np.sin(np.pi * zuege * t / d)) ** 0.7 * (0.65 + 0.35 * dsp.smooth_noise(n, r, 14))
+    return dsp.fades(norm(dsp.bp(dsp.colored(n, r, 0.4), lo, hi, 2)) * e, 0.01, 0.04)
+
+
+def ticken(d, r, takt, hell=1.0):
+    z = np.arange(0.0, d - 0.03, takt)
+    return folge(d, z, lambda i: dsp.modal(0.07, [((2350 if i % 2 else 1900) * hell, 0.008, 1.0), (4100 * hell, 0.004, 0.5), (720, 0.012, 0.5)], r), lambda i: -1.5 * (i % 2))
+
+
+def motor(d, r, f=31.0):
+    n = int(d * SR); t = np.arange(n) / SR; ph = 2 * np.pi * np.cumsum(f * (1 + 0.03 * dsp.smooth_noise(n, r, 2))) / SR
+    return norm(dsp.lp(sum(np.sin(k * ph + k) / k ** 0.8 for k in (1, 2, 3, 4, 6, 8)), 420, 1)) + 0.5 * norm(rauschen(d, r, 70, 900, 4))
+
+
+def tresor(d, r):
+    """tonnenschwere Tür: Luft geht, Angel singt tief, der Boden brummt mit"""
+    n = int(d * SR); e = huelle(d, (0, 0.2), (d * 0.3, 1), (d * 0.75, 0.8), (d, 0))
+    return dsp.fades(lagen((stahl(d, r, 2.0), 0, 0), (dsp.lp(dsp.colored(n, r, 2.0), 95, 2) * e, -4, 0), (rauschen(d, r, 160, 900) * e, -13, 0)), 0.03, 0.3)
+
+
+def stadtbett(d, r, voegel=0.0, naehe=1.0):
+    n = int(d * SR); y = norm(dsp.lp(dsp.colored(n, r, 1.7), 380, 1)) * (0.7 + 0.3 * dsp.smooth_noise(n, r, 0.4)) + 0.25 * naehe * norm(rauschen(d, r, 200, 1300, 0.6))
+    if voegel:
+        v = mono(G.bird_chirps(d, r, 0.6))[:n]; y += voegel * norm(np.pad(v, (0, n - len(v))))
+    return y
+
+
+def wehen(d, r):
+    n = int(d * SR); x = mono(G.breeze(d, r, level=0.7, gust=0.3, bright=600))[:n]
+    return norm(np.pad(x, (0, n - len(x))))
+
+
+def raumbett(d, r, brumm=0.0, hell=500):
+    """leiser Innenraum. brumm: Netzbrummen von Geräten und Röhren (London: 50 Hertz)"""
+    n = int(d * SR); t = np.arange(n) / SR
+    return norm(dsp.lp(dsp.colored(n, r, 1.5), hell, 1)) + brumm * sum(np.sin(2 * np.pi * f * t) * g for f, g in ((100, 1), (200, 0.5), (300, 0.3)))
+
+
+KLAENGE |= {
+    "bohren": (lambda r, d: bohrer(d, r), 2.0, "anfang"), "funk_suche": (lambda r, d: funksuche(d, r), 3.0, "anfang"), "funk_stimme": (lambda r, d: funkstimme(d, r), 1.0, "anfang"),
+    "klick": (lambda r, d: lagen((aufnahme(f"switch_00{1 + int(r.integers(7))}"), 0, 0), (A("impactMetal_light", r), -14, 0.004)), 0.2, "spitze"),
+    "porzellan": (lambda r, d: lagen((G.clink(r, 2100, 0.16, 0.8), 0, 0), (G.clink(r, 3150, 0.1, 0.7), -8, 0.045), (A("impactWood_light", r), -7, 0)), 0.3, "spitze"),
+    "stift_tipp": (lambda r, d: lagen((tempo(A("impactWood_light", r), 1.5), 0, 0), (dsp.modal(0.06, [(1450, 0.01, 1.0), (2900, 0.005, 0.4)], r), -6, 0)), 0.15, "spitze"),
+    "wind": (lambda r, d: dsp.fades(norm(mono(G.breeze(d, r, level=1.0, gust=0.5, bright=800))), 0.3, 0.6), 2.4, "anfang"),
+    "biss": (lambda r, d: lagen((norm(dsp.bp(dsp.colored(int(0.11 * SR), r, 0.3), 500, 3200, 1)) * huelle(0.11, (0, 0.2), (0.02, 1), (0.11, 0)), 0, 0), (A("impactSoft_medium", r), -5, 0.01), (tempo(aufnahme("cloth2"), 1.5), -12, 0.12)), 0.35, "spitze"),
+    "flattern": (lambda r, d: folge(0.75, np.cumsum(r.uniform(0.065, 0.09, 9)), lambda i: norm(dsp.bp(dsp.colored(int(0.055 * SR), r, 0.7), 260, 1900, 1)) * huelle(0.055, (0, 0), (0.018, 1), (0.055, 0)), lambda i: -1.3 * i), 0.75, "anfang"),
+    "waehlscheibe": (lambda r, d: lagen((reiben(0.3, r, 900, 3200, 1), -9, 0), (folge(d - 0.3, np.arange(0, d - 0.34, 0.066), lambda i: dsp.modal(0.05, [(1750, 0.007, 1.0), (3300, 0.004, 0.5), (640, 0.01, 0.6)], r)), 0, 0.3)), 0.9, "anfang"),
+    "hoerer": (lambda r, d: lagen((A("impactPlate_light", r), 0, 0), (A("impactWood_light", r), -4, 0.03), (dsp.modal(0.5, [(1320, 0.12, 1.0), (1980, 0.09, 0.5)], r), -15, 0.01)), 0.5, "spitze"),
+    "keks": (lambda r, d: lagen((G.wood_crack(r), -5, 0), (norm(dsp.bp(dsp.colored(int(0.06 * SR), r, 0.0), 1200, 6000, 1)) * huelle(0.06, (0, 1), (0.06, 0)), 0, 0), (reiben(0.2, r, 2000, 7000, 3), -16, 0.05)), 0.4, "spitze"),
+    "taste": (lambda r, d: lagen((aufnahme("metalLatch"), -4, 0), (A("impactPlank_medium", r), 0, 0.004), (A("impactMetal_light", r), -9, 0.05)), 0.35, "spitze"),
+    "bandlauf": (lambda r, d: dsp.fades(norm(motor(d, r, 47)) * 0.7 + 0.5 * norm(rauschen(d, r, 1800, 5200, 7)) + 0.4 * norm(np.pad(ticken(d, r, 0.29, 0.6), (0, int(d * SR)))[:int(d * SR)]), 0.15, 0.3), 2.8, "anfang"),
+    "stift": (lambda r, d: reiben(d, r, 1500, 6500, max(1, round(d * 5))), 1.0, "anfang"),
+    "klopf_blech": (lambda r, d: folge(0.4, (0, 0.16), lambda i: lagen((A("impactTin_medium", r), 0, 0), (dsp.modal(0.16, [(410, 0.03, 1.0), (930, 0.02, 0.5)], r), -3, 0)), lambda i: -2.0 * i), 0.4, "spitze"),
+    "plopps": (lambda r, d: folge(d, np.sort(d * r.uniform(0, 1, 34) ** 0.75), lambda i: tempo(KLAENGE["plopp"][0](r, 0.3), 1.0 + 0.022 * i), lambda i: -8 * r.uniform()), 1.6, "anfang"),
+    "schluessel": (lambda r, d: lagen((folge(d, np.sort(r.uniform(0, d * 0.7, max(3, int(9 * d)))), lambda i: G.clink(r, r.uniform(2600, 5200), 0.12, 1.0), lambda i: -7 * r.uniform()), 0, 0), (aufnahme("handleCoins"), -8, 0)), 0.6, "anfang"),
+    "schluessel_klemmt": (lambda r, d: folge(d, (0, 0.13, 0.24), lambda i: lagen((A("impactMetal_light", r), 0, 0), (A("impactMetal_medium", r), -6, 0.005)), lambda i: -2.0 * (i % 2)), 0.4, "anfang"),
+    "schluessel_tuer": (lambda r, d: lagen((aufnahme("metalLatch"), 0, 0), (G.clink(r, 3600, 0.1), -9, 0.03), (aufnahme(f"doorOpen_{1 + int(r.integers(2))}"), -3, 0.07)), 0.5, "spitze"),
+    "haken": (lambda r, d: lagen((reiben(0.09, r, 1600, 6000, 1), -4, 0), (reiben(0.15, r, 1300, 5600, 1), 0, 0.1)), 0.3, "spitze"),
+    "bus": (lambda r, d: dsp.fades((norm(motor(d, r, 41)) + 0.7 * norm(rauschen(d, r, 350, 1900, 5))) * huelle(d, (0, 0.1), (d * 0.45, 1), (d, 0.05)), 0.1, 0.4), 2.0, "anfang"),
+    "strichel": (lambda r, d: folge(d, np.arange(0, d, d / 14), lambda i: dsp.modal(0.07, [(520 * 2 ** (i / 12), 0.018, 1.0), (1040 * 2 ** (i / 12), 0.01, 0.4)], r)), 0.8, "anfang"),
+    "tief": (lambda r, d: dsp.fades(dsp.modal(d, [(49, 0.55, 1.0), (73.4, 0.45, 0.6), (147, 0.3, 0.6), (220, 0.25, 0.4), (294, 0.2, 0.25)], r) + 0.12 * norm(rauschen(d, r, 60, 300)), 0.03, 0.3), 1.6, "anfang"),
+    "streicht": (lambda r, d: reiben(d, r, 350, 2400, max(1, round(d * 2))), 0.7, "anfang"),
+    "uhrwerk": (lambda r, d: ticken(d, r, 0.5), 2.0, "anfang"), "uhr_schnell": (lambda r, d: ticken(d, r, 0.071, 1.15), 1.0, "anfang"),
+    "klopf_stahl": (lambda r, d: lagen((A("impactPlate_heavy", r), 0, 0), (dsp.modal(1.1, [(96, 0.32, 1.0), (163, 0.24, 0.7), (287, 0.16, 0.4)], r), -2, 0)), 1.1, "spitze"),
+    "schritte_fern": (lambda r, d: folge(d, np.arange(0, d, 0.3) + r.uniform(0, 0.05, len(np.arange(0, d, 0.3))), lambda i: dsp.lp(A("footstep_concrete", r), 2600 / (1 + 0.25 * i), 1), lambda i: -2.2 * i), 1.4, "anfang"),
+    "riegel": (lambda r, d: folge(d, (0, 0.17, 0.33, 0.58), lambda i: lagen((A("impactMetal_heavy", r), 0, 0), (dsp.modal(0.6, [(74, 0.16, 1.0), (139, 0.11, 0.6)], r), -2, 0), (aufnahme("metalLatch"), -7, 0)), lambda i: (-7, -6, -5, 0)[i]), 1.0, "anfang"),
+    "tresortuer": (lambda r, d: tresor(d, r), 2.0, "anfang"),
+    "schluessel_unten": (lambda r, d: folge(0.7, (0, 0.13, 0.22, 0.29), lambda i: lagen((G.clink(r, r.uniform(2400, 4200), 0.2, 1.0), 0, 0), (A("impactMetal_light", r), -6, 0)), lambda i: -4.0 * i), 0.8, "spitze"),
+    "stein": (lambda r, d: lagen((tempo(A("impactMining", r), 0.8), 0, 0), (dsp.modal(0.4, [(82, 0.1, 1.0), (150, 0.06, 0.5)], r), -3, 0)), 0.5, "spitze"),
+    "graben": (lambda r, d: folge(d, np.arange(0.02, d, 0.46), lambda i: lagen((reiben(0.2, r, 500, 3800, 1), 0, 0), (A("impactMining", r), -5, 0.05), (reiben(0.3, r, 250, 1800, 2), -9, 0.2))), 1.6, "anfang"),
+    "zeichnet": (lambda r, d: reiben(d, r, 1100, 5200, 4), 1.0, "anfang"),
+    "karte": (lambda r, d: lagen((aufnahme(f"bookFlip{1 + int(r.integers(3))}")[:int(0.22 * SR)], -5, 0), (A("impactSoft_medium", r), 0, 0.1)), 0.35, "spitze"),
+    "schlag_holz": (lambda r, d: lagen((A("impactWood_heavy", r), 0, 0), (dsp.modal(0.35, [(105, 0.08, 1.0), (196, 0.05, 0.5)], r), -2, 0), (A("impactPlate_light", r), -9, 0.03)), 0.5, "spitze"),
+    "schlag_metall": (lambda r, d: lagen((A("impactMetal_medium", r), -2, 0), (A("impactWood_medium", r), 0, 0)), 0.4, "spitze"),
+    "schlag_papier": (lambda r, d: lagen((aufnahme("bookPlace1"), 0, 0), (A("impactWood_medium", r), -6, 0), (aufnahme("bookFlip2"), -14, 0.03)), 0.4, "spitze"),
+    "block_zu": (lambda r, d: lagen((aufnahme("bookClose"), 0, 0), (A("impactWood_heavy", r), -4, spitze(norm(aufnahme("bookClose"))))), 0.5, "spitze"),
+    "funk_aus": (lambda r, d: dsp.fades(norm(dsp.bp(dsp.colored(int(d * SR), r, 0.2), 700, 3600, 1)) * huelle(d, (0, 1), (d * 0.45, 0.9), (d * 0.5, 0.0), (d, 0)), 0.003, 0.01), 0.4, "anfang"),
+}
+BETTEN |= {
+    "zimmer": lambda d, r: raumbett(d, r, 0.04), "zimmer_nacht": lambda d, r: raumbett(d, r, 0.07, 320), "wache": lambda d, r: raumbett(d, r, 0.10, 800), "gang": lambda d, r: raumbett(d, r, 0.14, 260),
+    "stadt": lambda d, r: stadtbett(d, r, 0.0, 0.4) + 0.4 * wehen(d, r), "stadt_morgen": lambda d, r: stadtbett(d, r, 0.45, 0.6), "stadt_tag": lambda d, r: stadtbett(d, r, 0.0, 1.6),
+    "tunnel": lambda d, r: norm(dsp.lp(dsp.colored(int(d * SR), r, 1.7), 170, 2)) + 0.18 * norm(rauschen(d, r, 200, 700, 0.5)),
+}
 
 
 def spitze(x) -> float:

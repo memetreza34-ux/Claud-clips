@@ -27,7 +27,7 @@ const block = (key: string, zeilen: [string, boolean][]) => (wurzel: THREE.Group
 
 const GRUEN = "#51705f", CREME = "#efe0bd";
 export const LONDON = {
-  funkgeraet: { note: "Kurzwellenempfänger mit warm leuchtender Skala, Zeiger zittert; Front zeigt nach +z", punkte: { knopf: [0.07, 0.085, 0.165], skala: [0, 0.2, 0.14], messer: [-0.19, 0.2, 0.14], mitte: [0, 0.15, 0], oben: [0, 0.31, 0] }, bau: (g) => {
+  funkgeraet: { note: "Kurzwellenempfänger mit warm leuchtender Skala, Zeiger zittert; Front zeigt nach +z. lauf: stille 0 bis 1, suchen −1 bis 1", punkte: { knopf: [0.07, 0.085, 0.165], skala: [0, 0.2, 0.14], messer: [-0.19, 0.2, 0.14], mitte: [0, 0.15, 0], oben: [0, 0.31, 0] }, bau: (g) => {
     const geh = stoff("Funk", GRUEN), vorn = stoff("FunkV", "#39503f"), hell = stoff("FunkH", CREME), dunkel = stoff("FunkD", "#2c2c3a"), silber = stoff("FunkS", "#c9ccd6");
     dazu(g, box(0.58, 0.3, 0.26, 0, 0.165, 0), geh); dazu(g, box(0.54, 0.262, 0.012, 0, 0.165, 0.133), vorn, 0.004); for (const s of [-1, 1]) { dazu(g, box(0.05, 0.018, 0.22, s * 0.22, 0.008, 0), dunkel, 0.004); dazu(g, new THREE.TorusGeometry(0.05, 0.009, 10, 20, Math.PI).rotateY(Math.PI / 2).rotateZ(s > 0 ? -Math.PI / 2 : Math.PI / 2).translate(s * 0.292, 0.17, 0), dunkel, 0.004); }
     for (let i = 0; i < 6; i++) dazu(g, box(0.34, 0.004, 0.012, 0, 0.3165, -0.08 + i * 0.03), dunkel, 0);
@@ -43,23 +43,24 @@ export const LONDON = {
     flach(g, new THREE.PlaneGeometry(0.104, 0.112).translate(-0.2, 0.218, 0.1485), leuchtbild("Messer", 256, 276, 0.95, (c) => { c.fillStyle = "#ffe3a0"; c.fillRect(0, 0, 256, 276); c.strokeStyle = "#4a1f12"; c.lineWidth = 7; c.beginPath(); c.arc(128, 230, 150, Math.PI * 1.2, Math.PI * 1.8); c.stroke(); c.strokeStyle = "#c8101c"; c.lineWidth = 15; c.beginPath(); c.arc(128, 230, 164, Math.PI * 1.62, Math.PI * 1.8); c.stroke(); }));
     const n = new THREE.Group(); flach(n, new THREE.PlaneGeometry(0.0055, 0.082).translate(0, 0.041, 0), new THREE.MeshBasicMaterial({ color: "#241726" })); n.position.set(-0.2, 0.172, 0.15); g.add(n);
     // Knöpfe
-    dazu(g, knopf(0.05, 0.034, 0.07, 0.085, 0.153), dunkel, 0.006); dazu(g, knopf(0.034, 0.012, 0.07, 0.085, 0.175), silber, 0); dazu(g, box(0.006, 0.026, 0.004, 0.07, 0.1, 0.182), dunkel, 0);
+    dazu(g, knopf(0.05, 0.034, 0.07, 0.085, 0.153), dunkel, 0.006); dazu(g, knopf(0.034, 0.012, 0.07, 0.085, 0.175), silber, 0); const dreh = new THREE.Group(); dreh.position.set(0.07, 0.085, 0.182); dazu(dreh, box(0.006, 0.026, 0.004, 0, 0.015, 0), dunkel, 0); g.add(dreh);
     for (const [x, r] of [[-0.02, 0.022], [0.155, 0.022], [0.212, 0.022]]) { dazu(g, knopf(r, 0.026, x, 0.08, 0.15), stoff("FunkK", "#c8483c"), 0.005); dazu(g, box(0.005, 0.02, 0.004, x, 0.088, 0.165), hell, 0); }
     // Lautsprechergitter unten links
     dazu(g, box(0.15, 0.09, 0.01, -0.185, 0.082, 0.14), dunkel, 0.004); for (let i = 0; i < 5; i++) dazu(g, box(0.138, 0.006, 0.008, -0.185, 0.05 + i * 0.016, 0.146), silber, 0);
-    g.userData.leben = (t: number) => { n.rotation.z = -0.32 + 0.24 * Math.sin(t * 0.71) * Math.sin(t * 0.23 + 1) + 0.12 * Math.sin(t * 1.9); };
+    // stille 1: niemand spricht, die Nadel liegt links am Anschlag. suchen −1 bis 1: Frequenzzeiger und Knopf
+    g.userData.leben = (t: number) => { const w = (g.userData.werte ?? {}) as Record<string, number>, s = w.stille ?? 0, q = w.suchen ?? 0, a = -0.32 + 0.24 * Math.sin(t * 0.71) * Math.sin(t * 0.23 + 1) + 0.12 * Math.sin(t * 1.9); n.rotation.z = a + (0.82 - a) * s; z.position.x = 0.075 + 0.1 * q; dreh.rotation.z = -2.4 * q; };
   } },
   lautsprecher: { note: "kleine Lautsprecherbox mit Stoffbespannung, Front +z", punkte: { mitte: [0, 0.11, 0], vorn: [0, 0.11, 0.1] }, bau: (g) => {
     dazu(g, box(0.22, 0.2, 0.16, 0, 0.1, 0), stoff("LautH", "#9a5f35")); dazu(g, box(0.186, 0.166, 0.008, 0, 0.1, 0.082), bild("Laut", 128, 128, (c) => { c.fillStyle = "#d8b878"; c.fillRect(0, 0, 128, 128); c.strokeStyle = "#a87c44"; c.lineWidth = 3; for (let i = 0; i < 128; i += 10) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, 128); c.moveTo(0, i); c.lineTo(128, i); c.stroke(); } }), 0);
     dazu(g, new THREE.TorusGeometry(0.06, 0.005, 8, 32).translate(0, 0.1, 0.087), stoff("FunkD", "#2c2c3a"), 0);
   } },
-  tonband: { note: "tragbares Tonbandgerät, flach liegend, zwei Spulen drehen sich, Tasten vorn (+z)", punkte: { taste: [-0.09, 0.105, 0.14], mitte: [0, 0.09, 0], spule: [-0.1, 0.12, -0.03] }, bau: (g) => {
+  tonband: { note: "tragbares Tonbandgerät, flach liegend, zwei Spulen drehen sich, Tasten vorn (+z). lauf: umdrehung (sonst dreht es von selbst)", punkte: { taste: [-0.09, 0.105, 0.14], mitte: [0, 0.09, 0], spule: [-0.1, 0.12, -0.03] }, bau: (g) => {
     const geh = stoff("Band", "#b5432f"), deck = stoff("BandD", CREME), dunkel = stoff("FunkD", "#2c2c3a"), silber = stoff("FunkS", "#c9ccd6");
     dazu(g, box(0.44, 0.085, 0.32, 0, 0.0425, 0), geh); dazu(g, box(0.41, 0.012, 0.29, 0, 0.089, 0), deck, 0.003); const spulen: THREE.Group[] = [];
     for (const [x, voll] of [[-0.105, 0.068], [0.105, 0.046]]) { const s = new THREE.Group(); dazu(s, new THREE.CylinderGeometry(voll, voll, 0.012, 36), stoff("BandB", "#5a3626"), 0); const f = new THREE.Shape(); f.absarc(0, 0, 0.086, 0, Math.PI * 2, false); for (let i = 0; i < 3; i++) { const w = (i * Math.PI * 2) / 3, l = new THREE.Path(); l.absellipse(0.052 * Math.cos(w), 0.052 * Math.sin(w), 0.026, 0.021, 0, Math.PI * 2, true, w); f.holes.push(l); }
-      dazu(s, new THREE.ExtrudeGeometry(f, { depth: 0.004, bevelEnabled: false, curveSegments: 28 }).rotateX(-Math.PI / 2).translate(0, 0.008, 0), silber, 0.0035); dazu(s, new THREE.CylinderGeometry(0.013, 0.013, 0.026, 16).translate(0, 0.012, 0), dunkel, 0); s.position.set(x, 0.102, -0.045); g.add(s); spulen.push(s); }
+      dazu(s, new THREE.ExtrudeGeometry(f, { depth: 0.004, bevelEnabled: true, bevelSize: 0.0006, bevelThickness: 0.0006, bevelSegments: 1, curveSegments: 28 }).rotateX(-Math.PI / 2).translate(0, 0.008, 0), silber, 0.0035); dazu(s, new THREE.CylinderGeometry(0.013, 0.013, 0.026, 16).translate(0, 0.012, 0), dunkel, 0); s.position.set(x, 0.102, -0.045); g.add(s); spulen.push(s); }
     for (let i = 0; i < 5; i++) dazu(g, box(0.036, i === 1 ? 0.012 : 0.022, 0.034, -0.13 + i * 0.044, 0.104, 0.112), i === 1 ? stoff("FunkK", "#c8483c") : dunkel, 0.004); dazu(g, box(0.07, 0.006, 0.04, 0.135, 0.097, 0.112), leuchtbild("Pegel", 64, 32, 1.5, (c) => { c.fillStyle = "#ffe3a0"; c.fillRect(0, 0, 64, 32); c.fillStyle = "#c8101c"; c.fillRect(30, 4, 4, 24); }) as never, 0.004);
-    g.userData.leben = (t: number) => { spulen[0].rotation.y = t * 0.05; spulen[1].rotation.y = t * 0.075; };
+    g.userData.leben = (t: number) => { const u = (g.userData.werte as Record<string, number> | undefined)?.umdrehung, w = u === undefined ? t * 0.05 : u * 6.283; spulen[0].rotation.y = w; spulen[1].rotation.y = w * 1.5; };
   } },
   mikrofon: { note: "kleines Mikrofon auf Tischfuß, zeigt nach -z (weg von der Kamera)", punkte: { mitte: [0, 0.12, 0] }, bau: (g) => {
     dazu(g, new THREE.CylinderGeometry(0.045, 0.052, 0.014, 28).translate(0, 0.007, 0), stoff("FunkD", "#2c2c3a"), 0.005); dazu(g, new THREE.CylinderGeometry(0.007, 0.007, 0.1, 10).translate(0, 0.06, 0), stoff("FunkS", "#c9ccd6"), 0.004); dazu(g, new THREE.CapsuleGeometry(0.026, 0.05, 8, 20).rotateX(Math.PI / 2 - 0.25).translate(0, 0.128, -0.01), stoff("FunkS", "#c9ccd6"), 0.007); dazu(g, new THREE.CylinderGeometry(0.0285, 0.0285, 0.014, 24).rotateX(Math.PI / 2 - 0.25).translate(0, 0.127, -0.006), stoff("FunkK", "#c8483c"), 0);

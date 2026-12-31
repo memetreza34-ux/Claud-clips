@@ -2,7 +2,7 @@
 // keine Remotion-Bilder, keine Grafikkarte, kein Video, kein Ton. Zeigt Schritte, Griffe, Übergaben und Ausschnitt, nicht das Aussehen.
 //   node scripts/bewegungsbogen.mjs <shots.json|plan.ts> <ziel.svg> [bild,bild,…|von-bis/schritt] [spalten]
 //   node scripts/bewegungsbogen.mjs <shots.json|plan.ts> <ziel.html>     zum Durchblättern, alle Bilder
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { laden } from "./ts_bundle.mjs";
@@ -13,7 +13,9 @@ const KULISSE = { buehne: { boden: [-3.6, 3.6, -3, -0.8, 0.6], kisten: [[[0.65, 
 
 export const buehneVon = async (planDatei) => {
   // shots.json braucht keinen Code; ein Plan aus Code exportiert plan, T, SHOTS, SETS
-  const plan_ = planDatei.endsWith(".json") ? `import json from "./${planDatei}"; import { regie } from "./src/lib/regie.ts"; import { librarySets } from "./src/sets/clip.ts";
+  // ein ganzer Clip bringt seine Stimme mit: projects/<name>/shots.json mit src/videos/<name>/{shots,sets}.ts
+  const clip = planDatei.match(/^projects\/([^/]+)\/shots\.json$/)?.[1];
+  const plan_ = clip && existsSync(`src/videos/${clip}/shots.ts`) ? `export { default as plan } from "./${planDatei}"; export { T, PSHOTS as SHOTS } from "./src/videos/${clip}/shots.ts"; export { SETS, LOOK } from "./src/videos/${clip}/sets.ts";` : planDatei.endsWith(".json") ? `import json from "./${planDatei}"; import { regie } from "./src/lib/regie.ts"; import { librarySets } from "./src/sets/clip.ts";
     export const plan = json, T = regie([{ id: 0, text: "Probe.", start: 0, end: 0.5 }], [{ w: "Probe.", s: 0, e: 0.5 }], plan), SHOTS = T.SHOTS.map((s, i) => ({ ...s, light: T.LICHT[i] })), { SETS } = librarySets(plan, T, SHOTS);` : `export * from "./${planDatei}";`;
   const M = await laden(`${plan_} export * as A from "./src/sets/auftritt.ts"; export * as R from "./src/sets/requisiten.ts"; export { gelenke, zeichneFigur } from "./src/lib/figur.ts"; export { imRaum } from "./src/lib/spiel.ts"; export * as THREE from "three";`);
   const { SETS, SHOTS, plan, THREE } = M, welten = new Map(), cam = new THREE.PerspectiveCamera(40, 9 / 16, 0.12, 1500), szene = new THREE.Scene();

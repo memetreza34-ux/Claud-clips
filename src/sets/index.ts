@@ -12,5 +12,10 @@ import { schnitt } from "./schnitt";
 import { funkwohnung } from "./funkwohnung";
 import { daecher } from "./daecher";
 import { unterwelt } from "./unterwelt";
+import { stadtmodell } from "./stadtmodell";
+import { banktueren } from "./banktueren";
+import { bakerstrasse } from "./bakerstrasse";
+import { wache, pausenkiste, ladentisch } from "./tische";
+import { tuerschnitt } from "./tuerschnitt";
 
-export const LIBRARY: Record<string, PlaceDef> = { labor, bruecke, kueche, schwimmbad, buehne, see, bohrsee, salzbergwerk, schnitt, funkwohnung, daecher, unterwelt };
+export const LIBRARY: Record<string, PlaceDef> = { labor, bruecke, kueche, schwimmbad, buehne, see, bohrsee, salzbergwerk, schnitt, funkwohnung, daecher, unterwelt, stadtmodell, banktueren, bakerstrasse, wache, pausenkiste, ladentisch, tuerschnitt };
