@@ -69,7 +69,7 @@ class Aufbau(unittest.TestCase):
             ({"text": TEXT + "\n\n## Notizen\nNicht sprechen"}, "letzte Abschnitt"), ({"text": TEXT + "\n| Satz | Bild |"}, "letzte Abschnitt"),
             ({"posting": "Title: [Titel]"}, "Posting"), ({"kopf": kopf.replace("Deutsch", "German-ish").replace("German-ish", "Kinofilm")}, "keine Sprache"), ({"kopf": kopf.replace("Deutsch", "Deutsch und Englisch")}, "nur eine Sprache"),
             ({"kopf": kopf.replace("Deutsch", "Englisch")}, "sieht nach Deutsch aus"),
-            ({"kopf": kopf.replace("Vorlage: 2", "Vorlage: 9")}, "unbekannt"), ({"kopf": kopf.replace("Vorlage: 2\n", "")}, "Vorlage: 2"),
+            ({"kopf": kopf.replace("Vorlage: 2", "Vorlage: 9")}, "unbekannt"), ({"kopf": kopf.replace("Vorlage: 2\n", "")}, "Vorlage: 3"),
             ({"kopf": kopf.replace("erklärt", "irgendwie")}, "Wahrheit"), ({"kopf": kopf + "\nLänge: kurz"}, "nicht lesbar"),
             ({"thema": "- Frage: [Satz]"}, "Thema"), ({"weg": "- Form: C"}, "Warum hier"), ({"einstiege": "- A (Gefahr): Eins."}, "1 von 3"),
             ({"szenen": ""}, "keine Szene"), ({"szenen": szene(1, "Zeile 1-6")}, "ohne Szene: 7, 8, 9, 10, 11"), ({"szenen": szene(1, "Zeile 1-99")}, "vorhandene Zeilen"),
@@ -95,8 +95,79 @@ class Aufbau(unittest.TestCase):
         for t in ("_template", "_template_long"):
             text = (ROOT / "projects" / t / "SCRIPT.md").read_text()
             f = " ".join(von(S.pruefen(text), S.FAIL))
-            for wort in ("Thema", "Erzählweg", "Einstiege", "Szenen", "Welt", "Platzhalter"): self.assertIn(wort, f)
+            for wort in ("Thema", "Kern", "0 von 5", "Faden", "Fakten", "Platzhalter"): self.assertIn(wort, f)
+            s = " ".join(von(S.pruefen(text, streng=True), S.FAIL))
+            for wort in ("Szenen", "Welt", "Redaktion"): self.assertIn(wort, s)
             self.assertNotIn("Vorlage", f); self.assertEqual(S.is_long(text), t.endswith("long")); self.assertEqual(S.language(text), "de")
+
+
+def skript3(**k):
+    z = k.get("text", TEXT).splitlines()
+    fp = S.fingerabdruck(z)
+    red = {**{x: "Notiz" for x in S.REDAKTION}, "Gelesen von": "neuer Chat", "Gelesener Text": fp, "Schwächster Satz": f"„{z[0]}“, zu lang", "Urteil": "vorlegen", **k.get("red", {})}
+    t = {"kopf": "Format: Short 9:16, Deutsch\nVorlage: 3\nWahrheit: erklärt\n" + frei(k.get("text", TEXT)),
+         "einstiege": "- A (Gefahr): Eins brennt.\n- B (Frage): Wer lacht?\n- C (Bild): Drei Hüte.\n- D (Tat): Vier graben.\n- E (Rätsel): Fünf fehlen.\n- Gewählt: B, weil die Frage trägt\n",
+         "faden": f"| 1-5 | Hook | Kiste klemmt | Anfang | Passt sie? |\n| 6-{len(z)} | Höhepunkt, Schluss | Sie passt | Deshalb zieht er | – |\n",
+         "bild": f"## Szenen\n{szene(1, f'Zeile 1-{len(z)}', Funktion='', Anschluss='', Frage='')}\n## Welt\n" + "".join(f"- {x}: gesetzt\n" for x in S.FELDER["Welt"]), "text": TEXT, **k}
+    return (f"# x\n\n{t['kopf']}\n\n" + "".join(f"## {n}\n" + "".join(f"- {x}: {k.get(x, 'gesetzt')}\n" for x in f) for n, f in S.FELDER3.items())
+            + f"## Einstiege\n{t['einstiege']}\n## Faden\n| Zeilen | Funktion | Was | Durch | Offen |\n|---|---|---|---|---|\n{t['faden']}\n## Fakten\n| Zeile | Aussage | Art | Quelle | Typ | Geprüft |\n|---|---|---|---|---|---|\n"
+              "| 1 | Kisten klemmen | Tatsache | Studie S. 4 | Hauptquelle | ja |\n\n## Redaktion\n" + "".join(f"- {a}: {b}\n" for a, b in red.items())
+            + f"\n{t['bild']}\n## Posting\nTitle: Kiste\n## Voice-over\n{t['text']}\n")
+
+
+class Vorlage3(unittest.TestCase):
+    def f(self, stufe=S.FAIL, streng=False, **k): return " | ".join(von(S.pruefen(skript3(**k), streng=streng), stufe))
+
+    def test_vollstaendig_ist_fehlerfrei_und_bleibt_offen_fuer_menschen(self):
+        for streng in (False, True): self.assertEqual(self.f(streng=streng), "")
+        self.assertEqual({b for s, b, _ in S.pruefen(skript3()) if s == S.REVIEW}, set(S.REDAKTION))
+
+    def test_kern_und_fuenf_einstiege_sind_pflicht(self):
+        self.assertIn("Geschichte in einem Satz", self.f(**{"Geschichte in einem Satz": ""}))
+        self.assertIn("mehrere Sätze", self.f(S.WARN, **{"Geschichte in einem Satz": "Er zieht. Sie lacht."}))
+        self.assertIn("3 von 5", self.f(einstiege="- A (x): Eins.\n- B (y): Zwei.\n- C (z): Drei.\n- Gewählt: A, weil sie trägt\n"))
+        gleich = "".join(f"- {b} (x): {w} rostige Kiste klemmt zwischen zwei Mauern\n" for b, w in zip("ABCDE", ("Eine", "Diese", "Jene", "Seine", "Ihre"))) + "- Gewählt: A, weil sie trägt\n"
+        self.assertIn("Umformulierung", self.f(S.WARN, einstiege=gleich))
+
+    def test_faden_muss_lueckenlos_sein_und_reihung_faellt_auf(self):
+        n, zeile = len(TEXT.splitlines()), "| {} | Hook, Höhepunkt, Schluss | x | {} | y |\n"
+        for faden, wort in (("", "keine Zeile"), (zeile.format("1-3", "Anfang"), "ab 4"), (zeile.format("1-3", "Anfang") + zeile.format(f"5-{n}", "Deshalb"), "Anschluss an Zeile 4"),
+                            (zeile.format(f"1-{n + 5}", "Anfang"), "passen nicht"), (f"| 1-{n} | Hook | x |\n", "fünf")):
+            with self.subTest(wort): self.assertIn(wort, self.f(faden=faden))
+        self.assertIn("reiht nur an", self.f(S.WARN, faden=zeile.format("1-3", "Anfang") + zeile.format(f"4-{n}", "Und dann kommt noch")))
+
+    def test_redaktion_gehoert_zum_text_und_nennt_eine_schwaeche(self):
+        for red, wort in (({"Gelesener Text": "000000000000"}, "gilt nicht für diesen Text"), ({"Schwächster Satz": "keiner"}, "wörtlich"), ({"Schwächster Satz": "„Steht nirgends im Skript“"}, "wörtlich"),
+                          ({"Urteil": "überarbeiten"}, "erst bei „vorlegen“"), ({"Nacherzählt": ""}, "noch offen: Nacherzählt")):
+            with self.subTest(wort): self.assertEqual(self.f(red=red), ""); self.assertIn(wort, self.f(streng=True, red=red))
+        self.assertIn("keine unabhängige", self.f(S.REVIEW, red={"Gelesen von": "gleicher Chat"}))
+
+    def test_bild_kommt_nach_dem_text_aber_vor_der_stimme(self):
+        self.assertEqual(self.f(bild=""), ""); self.assertIn("nach Armans Ja", self.f(S.INFO, bild=""))
+        s = self.f(streng=True, bild=""); self.assertIn("Szenen", s); self.assertIn("Welt", s)
+
+    def test_laenge_folgt_der_geschichte(self):
+        self.assertIn("Nicht strecken", " ".join(m for _, _, m in S.laenge3(skript3(), ["wort " * 120], None)))
+        self.assertEqual([s for s, _, _ in S.laenge3(skript3(), ["wort " * 120], None)], [S.WARN]); self.assertEqual(S.laenge3(skript3(), ["wort " * 600], None)[0][0], S.FAIL)
+
+    def test_erzaehlfluss_warnt_und_blockiert_nie(self):
+        for z, wort in ((["Er geht.", "Sie lacht.", "Es regnet.", "Alle warten."], "sehr kurze Sätze"), (["Doch niemand ahnte, was kommt."], "Baukastensatz"),
+                        (["Es sind 12 Kisten."] * 7, "enthalten eine Zahl"), (["Er zieht an der Kiste."] * 6 + ["Und wer hat sie gebaut?"], "Frage kurz vor Schluss")):
+            f = S.erzaehlfluss(z)
+            with self.subTest(wort): self.assertIn(wort, " ".join(von(f, S.WARN))); self.assertEqual(von(f, S.FAIL), [])
+        self.assertEqual(S.erzaehlfluss(["Er wartet, bis die Tür zufällt, und zieht den Schein aus dem Müll."]), [])
+
+    def test_beispiel_ist_brauchbar_aber_nie_freigegeben(self):
+        ordner = ROOT / "docs/beispiel-skript"
+        self.assertEqual(von(S.datei_pruefen(ordner / "SCRIPT.md", False)[0], S.FAIL), [])
+        self.assertIn("Freigabe", " ".join(von(S.datei_pruefen(ordner / "SCRIPT.md", True)[0], S.FAIL))); self.assertFalse((ROOT / "projects/beispiel-skript").exists())
+        r = subprocess.run([sys.executable, str(ROOT / "scripts/script_check.py"), str(ordner), "--lesen"], capture_output=True, text=True)
+        self.assertTrue(r.stdout.startswith("Jeden Abend um acht")); self.assertNotIn("Redaktion", r.stdout); self.assertNotIn("|", r.stdout)
+
+    def test_jede_anleitung_fuehrt_zum_redakteur(self):
+        for d in (".agents/skills/neuer-clip/SKILL.md", ".agents/skills/neuer-clip/roles/story-writer.md", ".agents/workflows/neuer-clip.md", ".claude/agents/script-editor.md", "docs/SKRIPT_HANDBUCH.md", "projects/_template/SCRIPT.md"):
+            with self.subTest(d): self.assertIn("script-editor.md", (ROOT / d).read_text())
+        for d in ("AGENTS.md", "docs/SKRIPT_HANDBUCH.md", ".agents/skills/neuer-clip/roles/script-editor.md"): self.assertIn("--lesen", (ROOT / d).read_text())
 
 
 class Auffaelligkeiten(unittest.TestCase):
@@ -184,7 +255,7 @@ class Freigabe(unittest.TestCase):
         self.assertIn("noch offen", " ".join(f(True, alt=True)))
         self.assertEqual(f(True, alt=True, zusatz=frei(TEXT)), [])
         self.assertIn("mehrere", " ".join(von(S.pruefen(self.ALT.replace("\n\n## Facts", "\n" + frei(TEXT) + "\n\n## Facts"), streng=True, alt=True, zusatz=frei(TEXT)), S.FAIL)))
-        for streng in (False, True): self.assertIn("Vorlage: 2", " ".join(f(streng, zusatz=frei(TEXT))))  # neu, ohne Kennzeichnung
+        for streng in (False, True): self.assertIn("Vorlage: 3", " ".join(f(streng, zusatz=frei(TEXT))))  # neu, ohne Kennzeichnung
 
     def test_altbestand_ist_vollstaendig_und_abgeschlossen(self):
         ohne = {p.parent.name for p in (ROOT / "projects").glob("*/SCRIPT.md") if not S.kopf(p.read_text(), "Vorlage")}

@@ -1,5 +1,15 @@
 # Änderungen im Qualitätsprojekt
 
+## Skriptqualität und Themenrecherche (2026-12-31, REVIEW_REQUIRED)
+
+- Anlass: Arman findet den Film Peigneur gut, Hook und Geschichte zu schwach. Nur Text geändert: keine Stimme, kein Bild, Peigneur unverändert
+- [SKRIPT_ANALYSE.md](SKRIPT_ANALYSE.md) neu: Ursachen, Fallstudie, drei alte Skripte, 26 fremde Kurzvideos aus Untertiteln, Vorher-Nachher
+- [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md) und [THEMEN.md](THEMEN.md) neu gefasst: Kern in einem Satz, fünf Einstiege, Faden, getrennte Redaktion, Bild nach dem Text, zehn Kandidaten und zwölf Fragen
+- Neue Rolle `script-editor`. Beide Vorlagen auf „Vorlage: 3“, Vorlage 2 wird unverändert weiter geprüft
+- `script_check.py`: `--lesen`, Prüfung von Kern, Faden und Redaktion, Hinweise auf Baukastensätze, viele Zahlen, abgehackte Sätze und späte neue Fragen. Neun alte Skripte vorher und nachher gleich
+- Beispielskript [beispiel-skript](beispiel-skript/SCRIPT.md) und drei Themenkarten in `IDEAS.md`, kein Projekt, keine Freigabe
+- Renderfreigabe für Peigneur als verbraucht eingetragen. Nichts installiert. Sperre aktiv
+
 ## Lake Peigneur, Entwurf v1 (2026-12-30, REVIEW_REQUIRED)
 
 - Freigabe von Arman nur für diesen Clip, Entwurf in halber Größe. Volle Größe erst nach seiner Abnahme

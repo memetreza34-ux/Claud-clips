@@ -1,5 +1,6 @@
 # Themenliste
 
+Neueste Auswahl: [2026-12-31](#auswahl-2026-12-31).
 Geführt nach [docs/THEMEN.md](docs/THEMEN.md). Keine Punkte. Arman wählt.
 **Fakten hier sind ungeprüft**, wenn kein Clip mit Quellen existiert. Vor „weiter“ den Kern an einer Quelle prüfen.
 
@@ -85,10 +86,106 @@ Skript, Quellen und Widersprüche: [projects/peigneur/SCRIPT.md](projects/peigne
 
 **Geprüft und nicht genommen:** Tanzwut 1518 (Zahl der Toten nicht belegt), Timothy Dexter (vieles nur Anekdote), Gimli Glider 1983 (gut belegt, aber Umrechnungsfehler schwer zu spielen).
 
+## Auswahl 2026-12-31
+
+Redaktionelle Übung zum neuen Ablauf, **keine Produktionsfreigabe**. Alle Karten warten auf Armans Wahl.
+
+| Kandidat | Bereich | Urteil |
+|---|---|---|
+| Das Hochhaus, das umfallen konnte | menschliche Entscheidung | **weiter**, Karte A |
+| Das Kilo, das leichter wurde | Wissenschaft | **weiter**, Karte B, Hauptquelle vor dem Skript lesen |
+| Ein ganzes Land wechselt die Straßenseite | Verhalten | **weiter**, Karte C |
+| Das echte Falschgeld (oben, Nr. 1) | Betrug | **weiter**, bleibt starker Kandidat |
+| Die Insel, die nachts weiterfuhr (oben, Nr. 4) | Krieg, Einfall | weiter, Ende noch zu brav |
+| Unsichtbar durch Zitronensaft (oben, Nr. 5) | Psychologie | parken, sehr oft erzählt |
+| Flughafen verlängert den Weg zum Gepäck | Alltag | **nein:** Ort, Jahr und Zahlen ließen sich nicht belegen, alle schreiben voneinander ab |
+| Arzt trinkt Bakterien und bekommt den Nobelpreis | Medizin | parken, sehr oft erzählt |
+| Falsches Paris gegen Bomber | Geschichte | umbauen, es wurde kaum benutzt, also fehlt die Folge |
+| Eine Million, wenn es Bielefeld nicht gibt | Humor | umbauen, guter Witz, keine Steigerung |
+| Melasseflut in Boston | Unfall | parken, viele Tote, nur ernst erzählbar |
+| Emu-Krieg (oben) | Tiere | umbauen, zu bekannt |
+
+### A. Das Hochhaus, das umfallen konnte (New York, 1978) · stärkster Kandidat
+
+**Kern:** Ein Ingenieur merkt, dass sein neuer Turm im Sturm umfallen kann, und muss entscheiden, ob er redet, während die Hurrikane kommen.
+
+1. Fremde: Jeder kennt Hochhäuser und jeder kennt das Gefühl, einen schlimmen Fehler gemacht zu haben, den noch keiner bemerkt hat.
+2. Frage: Redet er, und reicht die Zeit?
+3. Überraschung: Repariert wurde nachts, während tagsüber Leute darin arbeiteten und öffentlich keine Gefahr bestand.
+4. Erkenntnis: Ein kleiner Tausch, Schrauben statt Nähte, kann alles kippen. Und Zugeben ist eine Handlung.
+5. Gefühl: Enge, dann Erleichterung mit Stachel.
+6. Bild: Schweißfunken hinter dunklen Bürofenstern, morgens sitzt alles wieder am Platz.
+7. Steigerung: Rechnung, Entscheidung, Reporter, Hurrikan.
+8. Auflösung: Es hält. Jahrzehnte später könnte er am Telefon recht gehabt haben.
+9. Weitererzählen: „Die haben einen Wolkenkratzer heimlich nachts repariert, und keiner wusste es.“
+10. Figurenwelt: sehr gut, zwei Welten im selben Raum, Tag und Nacht.
+11. Belege: gut. [The New Yorker, 1995](https://people.duke.edu/~hpgavin/cee421/citicorp1.htm), [NIST](https://www.nist.gov/blogs/taking-measure/blown-away-revisiting-famous-engineering-case). Wer damals anrief, ist strittig.
+12. Schon erzählt: oft, meist als Ingenieurslektion mit Prozentzahlen. Wir erzählen die Nächte und die Neuberechnung.
+
+**Dagegen:** Statik ist unsichtbar. **Aufwand:** ein Büro in zwei Zuständen, Turm von außen, Schweißlicht.
+**Einstiege und ganzes Beispielskript:** [docs/beispiel-skript](docs/beispiel-skript/SCRIPT.md).
+
+### B. Das Kilo, das leichter wurde (Paris)
+
+**Kern:** Ein Metallklotz bestimmt für die ganze Welt, was ein Kilo ist, aber beim Nachwiegen passt er nicht mehr zu seinen Kopien, und keiner kann sagen, wer sich verändert hat.
+
+1. Fremde: Jeder hat eine Waage. Niemand fragt, woher sie es weiß.
+2. Frage: Was machst du, wenn das Maß selbst nicht mehr stimmt?
+3. Überraschung: Der Klotz konnte per Definition gar nicht falsch sein. Dann wären alle anderen schwerer geworden.
+4. Erkenntnis: Ein Maß ist eine Abmachung.
+5. Gefühl: Kopfkitzel, trockener Humor.
+6. Bild: Drei Leute mit drei Schlüsseln öffnen feierlich einen Tresor für einen kleinen Klotz.
+7. Steigerung: abschließen, putzen, wiegen, streiten, abschaffen.
+8. Auflösung: Seit 2019 gilt eine Naturkonstante, der Klotz ist nur noch ein Klotz.
+9. Weitererzählen: „Das Kilo hat abgenommen, und keiner durfte es sagen.“
+10. Figurenwelt: sehr gut, Beamte mit Handschuhen.
+11. Belege: rund 50 Mikrogramm Abstand zu den Kopien in etwa hundert Jahren. Spätere Messungen bestätigen den Trend bei den offiziellen Kopien nicht ([Studie](https://pmc.ncbi.nlm.nih.gov/articles/PMC4487295)). Drei Schlüssel bisher nur Wikipedia. **Offen:** Veröffentlichung des BIPM selbst.
+12. Schon erzählt: ja, meist als Physikstunde.
+
+**Einstiege**
+- Laufende Handlung: „Drei Leute, drei Schlüssel, ein Tresor. Und drin liegt: ein Kilo.“
+- Scheinbarer Widerspruch: „Dieser Klotz wiegt genau ein Kilo. Auch dann noch, wenn man ein Stück abfeilt.“
+- Du bist dran: „Du stehst auf der Waage und hast zugenommen. Vielleicht warst es gar nicht du.“
+- Absurde Entscheidung: „Sie putzen ihn nur mit einem weichen Lappen und ganz viel Angst.“ *(Angst wäre unsere Farbe)*
+- Rätsel: „Alle Kopien sind schwerer geworden. Oder das Original leichter. Wie findet man das raus, wenn man nichts zum Vergleichen hat?“
+
+**Dagegen:** Es steht wenig auf dem Spiel. Braucht eine Figur, für die das Kilo alles ist, dann `Wahrheit: erklärt`. **Aufwand:** ein Tresorraum, eine Waage.
+
+### C. Ein ganzes Land wechselt die Straßenseite (Schweden, 1967)
+
+**Kern:** Schweden will vom Links- auf den Rechtsverkehr wechseln, aber fast alle sind dagegen, also müssen in einer Nacht alle gleichzeitig mitmachen, und dann passiert viel weniger als befürchtet.
+
+1. Fremde: Jeder stellt sich sofort das Chaos vor.
+2. Frage: Wie bringt man Millionen Leute dazu, im selben Moment die Seite zu wechseln?
+3. Überraschung: Am ersten Tag wurde nicht mehr, sondern auffallend wenig Schlimmes gemeldet.
+4. Erkenntnis: Wer unsicher ist, passt auf. Mit der Gewohnheit kommt die Sorglosigkeit zurück.
+5. Gefühl: Vorfreude auf die Katastrophe, dann Lachen über uns selbst.
+6. Bild: Um zehn vor fünf bleibt alles stehen, rollt vorsichtig auf die andere Seite und wartet auf den Glockenschlag.
+7. Steigerung: Nein der Leute, Umbau, Kampagne, die eine Nacht.
+8. Auflösung: Die gefährlichste Nacht war sicherer als ein normaler Tag.
+9. Weitererzählen: „Die haben ein ganzes Land angehalten und auf die andere Seite geschoben.“
+10. Figurenwelt: sehr gut, viele kleine Figuren, ein Bild.
+11. Belege: 82,9 Prozent dagegen (1955), 3. September 1967 um 5 Uhr, 157 gemeldete Unfälle am ersten Tag, 32 mit Verletzten (Pressemitteilung bei via.tt.se). Dass die Vorsicht später nachließ, ist bisher schwach belegt. **Offen:** amtliche Unfallstatistik.
+12. Schon erzählt: ja, meist nur als Foto mit Datum.
+
+**Einstiege**
+- Laufende Handlung: „Um zehn vor fünf bleibt in Schweden jedes Auto stehen. Dann rollen alle auf die falsche Seite.“
+- Du bist dran: „Du fährst seit zwanzig Jahren links. Morgen früh um fünf fährst du rechts. Alle anderen auch, hoffentlich.“
+- Widerspruch: „Die Nacht, vor der ganz Schweden Angst hatte, war eine der sichersten.“ *(verrät die Auflösung)*
+- Absurde Entscheidung: „Acht von zehn stimmen dagegen. Die Regierung macht es trotzdem.“
+- Unmögliches Problem: „Man kann den Verkehr nicht langsam umstellen. Erst die Lastwagen und nächste Woche die Autos geht nicht.“
+
+**Dagegen:** Kein einzelner Mensch im Zentrum. Braucht eine Figur, etwa jemanden am Steuer. **Aufwand:** Straße mit vielen Autos, hoch.
+
 ## Neue Karte
 
 ```
-| Thema | Bild und Frage | Stärkster Grund dagegen | Denkbare Formen | Urteil: weiter / umbauen / parken / nein, weil ... |
+### Titel (Ort, Jahr)
+**Kern:** Jemand will ..., aber ..., deshalb ..., und am Ende ...
+1. bis 12. Antworten auf die zwölf Fragen (docs/THEMEN.md 3)
+**Einstiege:** mindestens drei verschiedene Ideen
+**Dagegen:** ... **Aufwand:** ...
+Urteil: weiter / umbauen / parken / nein, weil ...
 ```
 
 ## Archiv: alte Bewertung bis 2026-12-22 (nicht mehr anwenden)

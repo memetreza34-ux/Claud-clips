@@ -8,9 +8,9 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 |---|---|---|---|
 | 01 | Projektstruktur und widersprüchliche Regeln | VERIFIED (ChatGPT, Commit `f3e3747`) | Q-25, Q-26; Schutz aus Q-01 in Phase 14 |
 | 02 | Referenzanalyse und Qualitätsstandards | VERIFIED (ChatGPT, Commit `684fb88`) | [Referenz](REFERENCE_ANALYSIS.md), [Maßstab](QUALITY_STANDARD.md), [Lücken](QUALITY_GAP_ANALYSIS.md); Q-27 bis Q-29 |
-| 03 | Themenauswahl und Ideenfindung | VERIFIED (ChatGPT, Commit `0d70b73`) | [THEMEN.md](THEMEN.md), `IDEAS.md` neu geführt |
-| 04 | Skriptsystem und Storytelling | VERIFIED (ChatGPT, mit 04b, Commit `b57688d`) | Q-02, [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md), [Analyse](SKRIPT_ANALYSE.md) |
-| 05 | Humor, Spannung und Zuschauerbindung | VERIFIED (ChatGPT, Commit `0d70b73`) | Handbuch Abschnitte 5 bis 8 |
+| 03 | Themenauswahl und Ideenfindung | REVIEW_REQUIRED (zweite Fassung 2026-12-31; die erste war VERIFIED, `0d70b73`) | Q-52, [THEMEN.md](THEMEN.md), `IDEAS.md` |
+| 04 | Skriptsystem und Storytelling | REVIEW_REQUIRED (zweite Fassung 2026-12-31; die erste war VERIFIED, `b57688d`, und reichte bei Peigneur nicht) | Q-02, Q-52 bis Q-54, [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md), [Analyse](SKRIPT_ANALYSE.md) |
+| 05 | Humor, Spannung und Zuschauerbindung | REVIEW_REQUIRED (zweite Fassung 2026-12-31) | Handbuch Abschnitte 3 bis 8 |
 | 06 | Storyboard und visuelle Regie | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-11, Q-34, Q-38, [REGIE.md](REGIE.md) |
 | 07 | Charakterdesign | REVIEW_REQUIRED, visuelle Arbeitsgrundlage angenommen (ChatGPT, `252a637`); eine Figur, weitere offen | Q-17, [FIGUREN.md](FIGUREN.md) |
 | 08 | Mimik, Gestik und Körperanimation | REVIEW_REQUIRED, visuelle Arbeitsgrundlage angenommen (ChatGPT, `252a637`); Klang, Gehen und mehrere Figuren offen | Q-12, Q-13, [FIGUREN.md](FIGUREN.md) |

@@ -32,12 +32,14 @@ Claude writes only the IDEAS.md card, SCRIPT.md and shots.json. The detailed ste
 ## Steps (short and long)
 1. **Scaffold**: `python3 scripts/new_short.py <name> --title "..."` (short) or `... --long` (16:9 long video).
    It creates the project, timeline, set registry, a placeholder set, the composition and registers it; it renders at once.
-2. **Story** (role `roles/story-writer.md`): topic from `IDEAS.md`, judged with `docs/THEMEN.md`; then fill
-   `projects/<name>/SCRIPT.md` in the order of `docs/SKRIPT_HANDBUCH.md` section 1: action first, a narrative form chosen for this
-   topic (with one rejected), three different openings, then the text. No fixed formula, no required phrases.
+2. **Story** (role `roles/story-writer.md`): ten candidates, at most three cards in `IDEAS.md`
+   (`docs/THEMEN.md`), Arman picks; then fill `projects/<name>/SCRIPT.md` in the order of `docs/SKRIPT_HANDBUCH.md` section 1: research,
+   story core in one sentence, thread, five different openings, text. Then switch roles: `roles/script-editor.md` reads only
+   `script_check.py projects/<name> --lesen`, you rebuild what it names, it reads again. No fixed formula, no required phrases,
+   no thoughts about sets or cost while writing.
    `python3 scripts/script_check.py projects/<name>`: fix every FAIL; WARN are places to look at; REVIEW is answered by reading
-   (`## Gegenlesen`). Arman approves the script; only after his explicit yes in chat to exactly this text
-   set `Freigabe:` and `Freigabe-Text:` (fingerprint from the check). Any later change of the spoken text needs a new yes.
+   (`## Redaktion`). A clean check is no proof of a good script. Show Arman the bare text first; only after his explicit yes in chat
+   to exactly this text set `Freigabe:` and `Freigabe-Text:` (fingerprint from the check), then write `## Szenen` and `## Welt`. Any later change of the spoken text needs a new yes.
 3. **Voice** (only after `script_check.py projects/<name> --vor-stimme` passes): `$CLIPS_HOME/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, then
    `python3 scripts/words.py projects/<name>/voice` (takes the recording over; without it the old one stays), then `python3 scripts/new_short.py <name> --shots`.
    Speech groups and pauses: table `## Sprachregie` in SCRIPT.md, never inside the spoken text. After any change: `tts.py ... --redo`, then `words.py` (`docs/STIMME.md`).

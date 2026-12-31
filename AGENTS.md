@@ -8,6 +8,9 @@ Animated story clips for YouTube, TikTok and Instagram, built entirely in code: 
 0. Handover between ChatGPT and Claude: `START-HERE.md` lives on `main` only. At every start run `git fetch origin` and
    `git show origin/main:START-HERE.md`. ChatGPT maintains it; do not copy it into this branch.
 1. `docs/PRODUCTION_STANDARD.md` is the single source of truth. If any other file disagrees, it wins.
+   **Scripts are our weakest point** (Arman, 2026-12-31: picture good, hook and story too weak). Any work on a topic or a text
+   follows `docs/THEMEN.md` and `docs/SKRIPT_HANDBUCH.md` section 1: story core in one sentence, five different openings, a separate
+   editor pass, a real rewrite, then Arman reads the bare text. Pictures come after his yes. A passed check proves nothing about quality.
 2. **Production lock:** its section 0 is currently AKTIV: no new clip, no story, no voice, no render (drafts, previews
    and Blender included), no stills unless Arman asks for them one by one, no subagents, no paid or external services.
    Only Arman lifts it.
@@ -26,7 +29,7 @@ Animated story clips for YouTube, TikTok and Instagram, built entirely in code: 
 - Ask before deleting files, pushing, posting or spending money.
 
 ## How to make a clip (only when the production lock is lifted)
-Topic: `docs/THEMEN.md` and `IDEAS.md`. Script: `docs/SKRIPT_HANDBUCH.md`. Directing, camera, cuts: `docs/REGIE.md`. Light and look: `docs/LICHT.md`. Sound and music: `docs/KLANG.md`. Captions: `docs/UNTERTITEL.md`. Rendering and QA: `docs/RENDERN.md`. Picture: `docs/WAL_REZEPT.md`. Steps: follow the skill `.agents/skills/neuer-clip/SKILL.md` (Claude: `/neuer-clip`, Codex: `$neuer-clip`, Antigravity:
+Topic: `docs/THEMEN.md` and `IDEAS.md`. Script: `docs/SKRIPT_HANDBUCH.md`, worked example `docs/beispiel-skript/SCRIPT.md`. Directing, camera, cuts: `docs/REGIE.md`. Light and look: `docs/LICHT.md`. Sound and music: `docs/KLANG.md`. Captions: `docs/UNTERTITEL.md`. Rendering and QA: `docs/RENDERN.md`. Picture: `docs/WAL_REZEPT.md`. Steps: follow the skill `.agents/skills/neuer-clip/SKILL.md` (Claude: `/neuer-clip`, Codex: `$neuer-clip`, Antigravity:
 the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles/`. Reusable places:
 `.agents/skills/neuer-clip/SETS.md`. Lessons from every clip: `CHECKLIST.md` (archive, not binding).
 
@@ -34,6 +37,7 @@ the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles
 | What | Command |
 |---|---|
 | New clip | `python3 scripts/new_short.py <name> --title "..."` (`--long` for 16:9) |
+| Read only the spoken text (editor, Arman) | `python3 scripts/script_check.py projects/<name> --lesen` |
 | Check the script | `python3 scripts/script_check.py projects/<name>` (FAIL blocks, WARN = look, REVIEW = a human decides; `--vor-stimme` before the voice) |
 | Voice, word timings, shots | `~/claud-clips-work/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, `python3 scripts/words.py projects/<name>/voice`, `python3 scripts/new_short.py <name> --shots` (details: `docs/STIMME.md`) |
 | Look check (numbers vs. Ricks Clips) | `python3 scripts/look_check.py <bild.jpg> --light warm` |

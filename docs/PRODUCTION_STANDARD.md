@@ -1,6 +1,6 @@
 # Produktionsstandard
 
-Stand 2026-12-22. **Einzige verbindliche Quelle für neue Clips.** Steht woanders etwas anderes, gilt diese Datei.
+Stand 2026-12-31. **Einzige verbindliche Quelle für neue Clips.** Steht woanders etwas anderes, gilt diese Datei.
 Aufbau des Codes: [ARCHITECTURE.md](ARCHITECTURE.md). Bekannte Mängel: [QUALITY_ISSUES.md](QUALITY_ISSUES.md).
 
 ## 0. Produktionssperre
@@ -61,7 +61,9 @@ Hörprobe Ton verbraucht: Arman, 2026-12-30 (`out/klang/peigneur_hoerprobe`, 65,
 
 Freigabe für einen ganzen Clip, Armans Ansage vom 2026-12-30 („Ja, Peigneur bauen“): Orte, Regieplan, Ton, Standbilder zur Kontrolle und ein Entwurf in halber Größe. Die volle Größe erst, wenn Arman den Entwurf abgenommen hat. Keine neue Sprache, keine Veröffentlichung.
 
-Renderfreigabe: peigneur, Arman, 2026-12-30
+Renderfreigabe verbraucht: peigneur, Arman, 2026-12-30 (Entwurf in halber Größe fertig. Auftrag vom 2026-12-31: kein Render, keine Aufnahme, das Video bleibt, wie es ist)
+
+Auftrag vom 2026-12-31, nur Text: Skriptsystem und Themenwahl überarbeiten, drei Themenkarten, ein gekennzeichnetes Beispielskript. Kein Projekt, keine Stimme, kein Bild.
 
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
@@ -95,13 +97,14 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
 
 ## 4. Ablauf (nach Aufhebung der Sperre)
 
-1. Thema: Karte in `IDEAS.md` nach [THEMEN.md](THEMEN.md). Arman gibt es frei.
+1. Thema: mindestens zehn Kandidaten, höchstens drei Karten in `IDEAS.md` nach [THEMEN.md](THEMEN.md). Arman wählt.
 2. `python3 scripts/new_short.py <name> --title "..."`. Vorlagen: `projects/_template` (Short), `projects/_template_long`.
-3. `SCRIPT.md` ausfüllen nach [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md) Abschnitt 1. Fakten gegen eine Hauptquelle prüfen. **Arman gibt das Skript frei.**
+3. `SCRIPT.md` nach [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md) Abschnitt 1: Recherche, Kern, fünf Einstiege, Text, **getrennter Redakteur**, mindestens eine echte Überarbeitung.
+   Erst dann liest Arman den reinen Text (`--lesen`) und **gibt ihn frei**. Szenen und Welt entstehen danach. Fakten gegen eine Hauptquelle prüfen.
    Eine Freigabe des Textes sagt nichts über den fertigen Film.
 4. `scripts/script_check.py`: **FAIL** blockiert, **WARN** ansehen, **REVIEW** beurteilt ein Mensch. Vor der Stimme `--vor-stimme`:
-   offene Fakten, offenes Gegenlesen, fehlende oder veraltete Freigabe und die Produktionssperre sind dann FAIL. `tts.py` prüft das
-   bei jedem Aufruf selbst. Die Freigabe gilt nur für genau den Text, dem Arman zugestimmt hat, samt wirksamer Aussprache (`Freigabe-Text:`), und wird nie
+   offene Fakten, offene Redaktion, fehlende Szenen, fehlende oder veraltete Freigabe und die Produktionssperre sind dann FAIL. `tts.py` prüft das
+   bei jedem Aufruf selbst. **Kein FAIL ist kein Beweis für ein gutes Skript.** Die Freigabe gilt nur für genau den Text, dem Arman zugestimmt hat, samt wirksamer Aussprache (`Freigabe-Text:`), und wird nie
    ohne sein Ja eingetragen. Alte Projekte: dieselben zwei Zeilen in `projects/<name>/FREIGABE.txt`. Ein freigegebenes Skript wird nicht für eine WARN umgeschrieben.
 5. Sprachregie ausfüllen ([STIMME.md](STIMME.md)). Hörproben, Arman gibt die Stimme frei, dann `tts.py` und immer direkt danach `words.py`.
 6. Handlung, Kamera und Schnitt planen (`shots.json`, [REGIE.md](REGIE.md)), Licht wählen ([LICHT.md](LICHT.md)), Code prüfen (`code_check.py`), ein Standbild pro Einstellung.
@@ -122,7 +125,7 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
 | | Short | Langvideo |
 |---|---|---|
 | Bild | 1080x1920, 30 fps | 1920x1080, 30 fps |
-| Länge | 51–70 s, andere nur mit Armans Ja (`Länge:` im Skript) | 6–12 min |
+| Länge | meist 51–70 s, die Geschichte entscheidet, andere mit Armans Ja (`Länge:` im Skript) | 6–12 min |
 | Untertitel ([UNTERTITEL.md](UNTERTITEL.md)) | 1 bis 3 Wörter, Mitte bei 77,5 % der Höhe | Zeile bis 7 Wörter, Mitte bei 89 % der Höhe |
 | Orte | Richtwert 2–4 dichte Orte, die Geschichte entscheidet | Orte über Kapitel wiederverwenden |
 

@@ -80,7 +80,7 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Gegenprobe (Phase 02):** Toastrick (Text freigegeben, fertiger Film von Arman abgelehnt) erfüllt alle 12 Regeln. Der Prüfer trennt gute und schlechte Clips nicht.
 - **Lösung:** harte Fehler (Fakten, Platzhalter, Länge) von Hinweisen trennen, Aufbau an das Rezept anpassen. Bis dahin gilt PRODUCTION_STANDARD 4.4.
 - **Erledigt in 03–05:** Der Prüfer kennt nur noch FAIL, WARN und REVIEW. Hook-Länge, Formeln, Zitate, Satzlängen, Orte und Lage der Erklärung sind keine Pflicht mehr. Wiederkehrende Formeln sind jetzt eine WARN. Rezept, Skill, Rolle, Workflow und Vorlagen sind umgestellt.
-- **Beleg:** [SKRIPT_ANALYSE.md](SKRIPT_ANALYSE.md) Abschnitt 2, `tests/test_skript.py`. Offen: Das neue Format wurde noch an keinem echten Clip benutzt.
+- **Beleg:** [SKRIPT_ANALYSE.md](SKRIPT_ANALYSE.md) Abschnitt 8.2, `tests/test_skript.py`. Offen: Vorlage 2 wurde nur bei Peigneur benutzt und reichte nicht, siehe Q-52.
 
 ### Q-03 Sprechtempo-Schalter wirkt nicht
 - **Ort:** `scripts/tts.py` `speak()` (`speed=args.speed or 1.15`)
@@ -386,3 +386,20 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Beleg:** Dieselbe alte Aufnahme mit etwas Stille davor ergibt andere Zeiten: 51 von 56 Wörtern weichen um mehr als 2 Bilder ab, Mitte 0,17 s. [Plan](PHASE_14B_PLAN.md) Abschnitt 4.
 - **Auswirkung:** Kleine Versätze zwischen Wort und Bild. Hörbarkeit und Sichtbarkeit in fertigen Clips nicht geprüft.
 - **Lösung:** Die zweite Messart von `whisper-cli` ist wiederholbar, meldet Wörter nach Pausen aber 0,05 bis 0,39 s zu spät. Ein fester Abzug heilt das nicht (36 von 52 auf 2 Bilder). Vorschlag: nach Pausen der gemessene Toneinsatz, sonst die zweite Messart ([Plan](PHASE_14B_PLAN.md) 8). Erst per Klickspur anhören, dann entscheiden. Alte Clips nicht ändern.
+
+### Q-52 Skript trägt nicht, obwohl alle Prüfungen bestehen
+- **Ort:** `projects/peigneur/SCRIPT.md`, Armans Urteil vom 2026-12-31: Film gut, Hook und roter Faden zu schwach
+- **Ursache:** kein Kern verlangt, Fakten gereiht, Autor bewertet sich selbst ([Analyse](SKRIPT_ANALYSE.md) 1 und 2)
+- **Lösung:** Vorlage 3 mit Kern, Faden, fünf Einstiegen, getrennter Redaktion, Bild erst nach dem Text. Peigneur bleibt unverändert
+- **Stand:** an einem Beispieltext erprobt, noch an keinem echten Clip. Offen bis Arman ein so entstandenes Skript gut findet
+
+### Q-53 Redakteur ist nicht wirklich unabhängig
+- **Ort:** `.agents/skills/neuer-clip/roles/script-editor.md`
+- **Ursache:** Dasselbe Modell schreibt und kritisiert. Subagenten sind im Qualitätsprojekt gesperrt
+- **Lösung:** neuer Chat mit nur dem Fließtext, oder ChatGPT, oder Arman. Sonst steht „gleicher Chat“ da, und der Prüfer meldet es
+- **Grenze:** Ob ehrlich gelesen wurde, kann kein Werkzeug feststellen
+
+### Q-54 Sperre verbietet auch das Üben von Skripten
+- **Ort:** [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) Abschnitt 0, „keine neue Geschichte“
+- **Auswirkung:** Texte entstehen nur, wenn schon produziert werden soll. Dann wird das erstbeste Thema genommen
+- **Vorschlag:** reine Textarbeit dauerhaft erlauben, Stimme und Bild gesperrt lassen. **Entscheidet Arman**, nicht geändert
