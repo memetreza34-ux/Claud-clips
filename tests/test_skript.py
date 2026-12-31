@@ -178,6 +178,14 @@ class Vorlage3(unittest.TestCase):
             aus = subprocess.run([sys.executable, str(r / "scripts/new_short.py"), "probe", "--text", "--title", "Probe"], capture_output=True, text=True); self.assertEqual(aus.returncode, 0, aus.stderr)
             self.assertEqual([p.name for p in (r / "projects/probe").rglob("*")], ["SCRIPT.md"]); self.assertFalse((r / "src").exists())
 
+    def test_text_und_shots_schliessen_sich_aus(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = Path(d); (r / "scripts").mkdir()
+            for f in ROOT.glob("scripts/*.py"): shutil.copy(f, r / "scripts")
+            for arg in (("--text", "--shots"), ("--shots", "--text")):
+                aus = subprocess.run([sys.executable, str(r / "scripts/new_short.py"), "probe", *arg], capture_output=True, text=True)
+                with self.subTest(arg): self.assertEqual(aus.returncode, 2); self.assertIn("not allowed with", aus.stderr); self.assertFalse((r / "projects").exists())
+
     def test_textarbeit_ist_frei_stimme_und_bild_nicht(self):
         s = (ROOT / "docs/PRODUCTION_STANDARD.md").read_text().split("\n## 0", 1)[1].split("\n## 1", 1)[0]
         self.assertIn("Dauerhaft erlaubt, ohne Freigabe", s); self.assertNotIn("keine neue Geschichte", s); self.assertIn("keine neue Sprachaufnahme", s); self.assertTrue(S.sperre())

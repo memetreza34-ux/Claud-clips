@@ -1,6 +1,6 @@
 # Themenliste
 
-Neueste Auswahl: [2026-12-31](#auswahl-2026-12-31).
+Neueste Auswahl: [2026-12-31, zweite Runde](#auswahl-2026-12-31-zweite-runde-nächstes-richtiges-video).
 Geführt nach [docs/THEMEN.md](docs/THEMEN.md). Keine Punkte. Arman wählt.
 **Fakten hier sind ungeprüft**, wenn kein Clip mit Quellen existiert. Vor „weiter“ den Kern an einer Quelle prüfen.
 
@@ -176,6 +176,84 @@ Redaktionelle Übung zum neuen Ablauf, **keine Produktionsfreigabe**. Alle Karte
 - Unmögliches Problem: „Man kann den Verkehr nicht langsam umstellen. Erst die Lastwagen und nächste Woche die Autos geht nicht.“
 
 **Dagegen:** Kein einzelner Mensch im Zentrum. Braucht eine Figur, etwa jemanden am Steuer. **Aufwand:** Straße mit vielen Autos, hoch.
+
+## Auswahl 2026-12-31, zweite Runde: nächstes richtiges Video
+
+24 neue Kandidaten, Arman wollte fünf Karten. **Noch nichts gewählt.** Gelesen heißt: die genannte Seite selbst geöffnet. Originalakten noch nicht.
+
+| Kandidat | Bereich | Urteil |
+|---|---|---|
+| Der Bankraub im Radio (London, 1971) | Verbrechen, Zufall | **weiter**, Karte 1, Empfehlung |
+| Die Frau an 40 Tatorten (Deutschland, 2009) | Wissenschaft, Irrtum | **weiter**, Karte 2 |
+| Der Fälscher, dem keiner glaubt (Amsterdam, 1945) | Kunst, Gericht | **weiter**, Karte 3 |
+| Das Flugzeug im Dachboden (Colditz, 1945) | Erfindung, Flucht | **weiter**, Karte 4 |
+| Das U-Boot, das keins war (Schweden, 1996) | Natur, Humor | **weiter**, Karte 5 |
+| Zwei Familien nähen einen Ballon (DDR, 1979) | Flucht | parken: sehr stark, aber mehrfach verfilmt und in Deutschland bekannt |
+| Kosmonaut oben, sein Land verschwindet (1991) | Weltraum | umbauen: starker Satz, aber er wartet fast nur |
+| Mona Lisa weg, alle kommen die leere Wand ansehen (1911) | Kunst, Verhalten | umbauen: zu nah an Karte 3, sehr bekannt |
+| Flugzeugträger aus Eis (1943) | Erfindung | umbauen: großes Bild, Ende verläuft im Sand, Schuss-Anekdote unsicher |
+| Telegrafen laufen ohne Batterie (1859) | Wissenschaft | umbauen: wunderbarer Moment, aber kein Problem und keine Folge |
+| Chicago wird hochgeschraubt (um 1860) | Technik | umbauen: Bild stark, niemand scheitert |
+| Haus dreht sich, drinnen wird telefoniert (Indianapolis, 1930) | Technik | parken: ein Bild, keine Wendung |
+| Kirche fährt durch die Stadt (Kiruna, 2025) | Technik | parken: wie oben |
+| Pavian stellt Weichen (Südafrika, 1880er) | Tiere | parken: „nie ein Fehler“ nicht belegbar, viele Ausschmückungen |
+| Teertropfen, und keiner sieht ihn fallen (Brisbane) | Wissenschaft, Humor | umbauen: guter trockener Witz, nur ein Ort |
+| Marathon in 54 Jahren (Stockholm, 1912) | Sport | parken: schöne Pointe, Mitte leer |
+| Staubsauger kaufen, Flug geschenkt (1992) | Wirtschaft | umbauen: Zahlen statt Bilder, Rattenprämien-Muster |
+| Falsch geflogen, bis nach Irland (1938) | Luftfahrt | weiter möglich: witzig, aber seine Absicht ist nicht bewiesen |
+| Biber am Fallschirm (Idaho, 1948) | Tiere | parken: wieder Behörde mit Tier |
+| Gartenstuhl mit Ballons (1982) | Abenteuer | parken: sehr bekannt, trauriges späteres Leben |
+| Zwei Schweine fliehen vor dem Schlachter (1998) | Tiere | parken: nett, keine Erkenntnis |
+| Hauptmann von Köpenick (1906) | Betrug | parken: in Deutschland Schulstoff |
+| Krieg mit Whisky und Schnaps (Hans-Insel) | Politik, Humor | umbauen: ein Witz, der sich wiederholt |
+| Panzer zum Aufblasen (1944) | Krieg | parken: oft erzählt, viele Einsätze statt einer Geschichte |
+
+### 1. Der Bankraub im Radio (London, 1971) · Empfehlung
+
+**Kern:** Ein Mann hört live im Radio, wie eine Bank ausgeraubt wird, aber niemand weiß, welche, deshalb sucht die Polizei 750 Banken ab, und am Ende steht sie vor der richtigen und geht wieder.
+
+- **Verlauf:** Eine Bande gräbt sich an Wochenenden aus einem gemieteten Lederladen zur Bank. Idee aus einer Sherlock-Holmes-Geschichte, die Bank liegt in der Baker Street. Der Funkamateur ruft an, die Polizei hält es für einen Scherz: Er solle es aufnehmen. Das tut er. Dann hören Polizisten mit.
+- **Auflösung:** Am Sonntag um 15:30 Uhr stehen sie vor dem Tresor. Zeitschloss, Tür heil, weiter. Gefasst wird die Bande, weil einer den Laden auf seinen echten Namen gemietet hat. Danach prüft Scotland Yard, ob man den Funkamateur belangen kann, weil er zugehört hat.
+- **Bild:** Schnitt durch die Straße: oben Polizisten vor der heilen Tür, dahinter der Raum voller Staub und offener Fächer, darunter der Tunnel.
+- **Dagegen:** Ob die Bande um 15:30 Uhr noch drin war, ist **nicht sicher**, die Polizei vermutet es. Beute zwischen 150.000 und fast 4 Millionen Pfund genannt, also keine Zahl. Gerüchte über königliche Fotos bleiben draußen. Wandspruch „Let Sherlock Holmes try to solve this“ nur mit besserer Quelle. Viele Dialogzeilen sind echt aufgenommen, vor Gebrauch am Mitschnitt prüfen.
+- **Aufwand:** mittel bis hoch. Wohnung, Tunnel, Tresorraum, Dach, Straße.
+- **Quellen:** [Wikipedia, mit Einzelnachweisen](https://en.wikipedia.org/wiki/Baker_Street_robbery), [Camden New Journal, Polizist erinnert sich](https://www.camdennewjournal.co.uk/article/policeman-tells-memories-of-the-1971-baker-street-bank-burglary), [History Channel UK](https://www.history.co.uk/articles/the-baker-street-robbery) (alle gelesen). Offen: [Gerichtsakte im Nationalarchiv](https://discovery.nationalarchives.gov.uk/details/r/C12737947).
+
+### 2. Die Frau an 40 Tatorten (Deutschland, 2009)
+
+**Kern:** Die Polizei jagt jahrelang eine Frau, deren Spur an 40 Tatorten klebt, aber nichts passt zusammen, bis dieselbe Spur bei einem Mann auftaucht, und dann liegt der Fehler im Werkzeug.
+
+- **Auflösung:** Die Spur war schon auf den Wattestäbchen, bevor die Polizei kam. Sie stammt von einer Arbeiterin in der Fabrik. Steril heißt nur keimfrei.
+- **Bild:** Ein Ermittler zieht rote Fäden zwischen 40 Orten. Alle Fäden laufen am Ende in das Stäbchen in seiner eigenen Hand.
+- **Dagegen:** Echte Morde, darunter an einer jungen Polizistin. Nur mit Respekt, kein Witz über Opfer, keine Namen. In Deutschland bekannt. BBC nennt eine Fabrik in Bayern, der Tagesspiegel ein norddeutsches Unternehmen: Ort weglassen.
+- **Quellen:** [BBC](http://news.bbc.co.uk/2/hi/europe/7966641.stm), [Spiegel International](https://www.spiegel.de/international/germany/q-tip-off-police-fear-serial-killer-was-just-dna-contamination-a-615608.html), [Tagesspiegel](https://www.tagesspiegel.de/gesellschaft/panorama/phantom-von-heilbronn-gab-es-womoglich-nie-3791794.html) (alle gelesen).
+
+### 3. Der Fälscher, dem keiner glaubt (Amsterdam, 1945)
+
+**Kern:** Ein Maler soll wegen Landesverrats bestraft werden, weil er den Nazis ein altes Meisterwerk verkauft hat, aber es ist gefälscht, deshalb muss er unter Bewachung noch eins malen.
+
+- **Auflösung:** Aus dem Verräter wird ein Volksheld. Verurteilt wird er trotzdem, wegen Fälschung, ein Jahr. Er stirbt, bevor er es antritt.
+- **Bild:** Ein Mann malt, um ihn herum Zeugen, die auf jeden Pinselstrich starren. Davor: Gemälde im Backofen.
+- **Dagegen:** Er war kein netter Held, sondern sehr reich geworden. Ein Historiker hält seine Rache-Geschichte für erfunden. Viel Vorgeschichte. Todesstrafe war möglich, nicht verhängt.
+- **Quellen:** [Wikipedia](https://en.wikipedia.org/wiki/Han_van_Meegeren) (gelesen), [Time, 1947](https://time.com/archive/6773737/art-the-price-of-forgery/) und [Essential Vermeer](https://www.essentialvermeer.com/misc/van_meegeren.html) (nur gefunden, Seiten ließen sich nicht laden).
+
+### 4. Das Flugzeug im Dachboden (Colditz, 1945)
+
+**Kern:** Gefangene in einer Burg wollen fliehen, aber jeder Tunnel wird gesucht, deshalb bauen sie unterm Dach heimlich ein Flugzeug, und kurz vor dem Start ist der Krieg vorbei.
+
+- **Auflösung:** 2012 baut ein Team es im selben Dachboden nach und startet es unbemannt vom selben Dach.
+- **Bild:** Eine Badewanne voller Beton fällt fünf Stockwerke tief und reißt ein Flugzeug aus Bettlaken übers Dach.
+- **Dagegen:** Das Original flog nie. Beim Nachbau widersprechen sich die Quellen: sicher über den Fluss gelandet oder gleich abgestürzt. Vor dem Skript klären, davon hängt das Ende ab. Kriegsgefangene, ernster Hintergrund.
+- **Quellen:** [PBS NOVA](https://www.pbs.org/wgbh/nova/naziprison/glid_building.html), [Universität Cambridge](https://www.eng.cam.ac.uk/node/233), [Wikipedia](https://en.wikipedia.org/wiki/Colditz_Cock) (alle gelesen).
+
+### 5. Das U-Boot, das keins war (Schweden, 1996)
+
+**Kern:** Schwedens Marine jagt jahrelang ein Geräusch im Meer, aber findet nie ein U-Boot, deshalb lässt sie zwei Forscher in den geheimen Raum, und die gehen Fisch kaufen.
+
+- **Auflösung:** Heringe lassen Gas ab. Ein ganzer Schwarm klingt wie brutzelnder Speck.
+- **Bild:** Kriegsschiffe und Hubschrauber über dem Meer, Kamera taucht ab, unten ein riesiger Schwarm, der völlig unbeteiligt pupst.
+- **Dagegen:** Nicht alle U-Boot-Meldungen waren Fische: 1981 lief wirklich eins auf Grund. Nie behaupten, es habe nie U-Boote gegeben. Pupswitz trägt nur einmal. Der Laborablauf wird verschieden erzählt. NATO-Alarm nur eine Kurzmeldung, weglassen.
+- **Quellen:** [Fachaufsatz Wahlberg und Westerberg, 2003](https://www.alr-journal.org/10.1016/S0990-7440(03)00017-2) (nur Zusammenfassung über die Suche), [Russia Beyond mit Zitaten aus Wahlbergs Vortrag](https://www.rbth.com/science-and-tech/326583-stinky-mystery-russia-sweden) (gelesen, russisches Staatsmedium). Offen: Vortrag selbst ansehen.
 
 ## Neue Karte
 

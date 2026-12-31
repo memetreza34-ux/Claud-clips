@@ -142,8 +142,9 @@ def main() -> None:
     ap.add_argument("name", help="folder name, lower case with underscores")
     ap.add_argument("--long", action="store_true", help="16:9 long video instead of a vertical short")
     ap.add_argument("--title", default="")
-    ap.add_argument("--text", action="store_true", help="only projects/<name>/SCRIPT.md; run again without --text once Arman releases the clip")
-    ap.add_argument("--shots", action="store_true", help="only rebuild shots.json from the voice")
+    art = ap.add_mutually_exclusive_group()
+    art.add_argument("--text", action="store_true", help="only projects/<name>/SCRIPT.md; run again without --text once Arman releases the clip")
+    art.add_argument("--shots", action="store_true", help="only rebuild shots.json from the voice")
     a = ap.parse_args()
     name = a.name
     if not re.fullmatch(r"[a-z][a-z0-9_]*", name):

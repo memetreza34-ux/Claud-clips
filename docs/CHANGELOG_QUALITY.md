@@ -9,6 +9,7 @@
 - Zwang statt Hinweis: Vorlage 2 ist für neue Skripte FAIL, ein Test prüft alle Projekte
 - Künftige Referenzanalysen nennen je Bestandteil, was wirklich untersucht wurde ([REFERENCE_ANALYSIS.md](REFERENCE_ANALYSIS.md) 0)
 - Peigneur und das Beispielskript unverändert. Kein Render, keine Aufnahme
+- Nachtrag: `new_short.py` nimmt `--text` und `--shots` nicht mehr zusammen an, mit Test. Themenrunde mit 24 Kandidaten in `IDEAS.md`
 
 ## Skriptqualität und Themenrecherche (2026-12-31, REVIEW_REQUIRED)
 
