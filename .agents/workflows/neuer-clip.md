@@ -1,9 +1,9 @@
 ---
 description: Make a new animated story clip (short or long video) in the Ricks Clips look, entirely in code
 ---
-1. Read `docs/PRODUCTION_STANDARD.md`. If section 0 says AKTIV, stop here and tell Arman. Then read `AGENTS.md` and `.agents/skills/neuer-clip/SKILL.md`.
-2. Ask Arman for the topic, or collect at least ten candidates and pitch at most three from different fields (`docs/THEMEN.md`), and the format: short (9:16, ~60 s) or long video (16:9, 6-12 min).
-3. Run `python3 scripts/new_short.py <name> --title "<title>"` (add `--long` for a long video).
+1. Read `docs/PRODUCTION_STANDARD.md`. If section 0 says AKTIV, only steps 2 to 4 are allowed (text): stop after step 4 and tell Arman. Then read `AGENTS.md` and `.agents/skills/neuer-clip/SKILL.md`.
+2. Ask Arman for the topic, or pitch at most three from the pool in `IDEAS.md` (`docs/THEMEN.md`), and the format: short (9:16, 45-90 s) or long video (16:9, 6-12 min).
+3. Run `python3 scripts/new_short.py <name> --text --title "<title>"` (add `--long` for a long video): only the script. Run it again without `--text` before step 5.
 4. Fill `projects/<name>/SCRIPT.md` following `.agents/skills/neuer-clip/roles/story-writer.md` and `docs/SKRIPT_HANDBUCH.md`; run `python3 scripts/script_check.py projects/<name>` until there is no FAIL, look at WARN, then take the role `.agents/skills/neuer-clip/roles/script-editor.md` (best in a new chat, input only `--lesen`), rewrite, read again. Show Arman the bare text. He approves the script; only after his yes to exactly this text add `Freigabe: Arman, YYYY-MM-DD` and `Freigabe-Text:` (fingerprint from the check); `--vor-stimme` must pass.
 5. Make the voice and timings: `~/claud-clips-work/venv-qwen/bin/python scripts/tts.py projects/<name>/SCRIPT.md projects/<name>/voice`, `python3 scripts/words.py projects/<name>/voice`, `python3 scripts/new_short.py <name> --shots` (details: `docs/STIMME.md`).
 6. `## Szenen` and `## Welt` were filled after his yes and before the voice. From them plan events, shots, camera and cuts in `projects/<name>/shots.json` following `docs/REGIE.md`. Check with `node scripts/kamera_pruefen.mjs <name>` and `python3 scripts/code_check.py <name>`.

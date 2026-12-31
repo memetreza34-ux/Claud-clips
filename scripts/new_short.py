@@ -2,6 +2,7 @@
 
 usage:
   python3 scripts/new_short.py lighthouse --title "Der Leuchtturm, der zu hell war"          # short
+  python3 scripts/new_short.py lighthouse --text --title "..."                                # nur das Skript, ohne Clip (braucht keine Freigabe)
   python3 scripts/new_short.py roman_roads --long --title "Warum Rom Straßen baute"          # long video
 
 Creates (and never overwrites an existing file):
@@ -141,6 +142,7 @@ def main() -> None:
     ap.add_argument("name", help="folder name, lower case with underscores")
     ap.add_argument("--long", action="store_true", help="16:9 long video instead of a vertical short")
     ap.add_argument("--title", default="")
+    ap.add_argument("--text", action="store_true", help="only projects/<name>/SCRIPT.md; run again without --text once Arman releases the clip")
     ap.add_argument("--shots", action="store_true", help="only rebuild shots.json from the voice")
     a = ap.parse_args()
     name = a.name
@@ -151,6 +153,11 @@ def main() -> None:
     if a.shots:
         meta = json.loads(meta_path.read_text())
         make_shots(name, meta["format"] == "long")
+        return
+
+    if a.text:
+        write(proj / "SCRIPT.md", (ROOT / "projects" / ("_template_long" if a.long else "_template") / "SCRIPT.md").read_text(encoding="utf-8").replace("[Title]", a.title or name))
+        print(f"\nnext: docs/SKRIPT_HANDBUCH.md section 1, then python3 scripts/script_check.py projects/{name}")
         return
 
     comp = pascal(name) + ("Long" if a.long else "Short")

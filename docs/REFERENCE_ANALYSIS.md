@@ -5,6 +5,22 @@ Stand 2026-12-22. Keine Regeln, nur Befunde. Der Maßstab daraus steht in [QUALI
 **Kennzeichnung:** **A** selbst gemessen oder an vorhandenen Bildern selbst gesehen · **B** aus vorhandener Dokumentation übernommen, nicht nachgeprüft · **C** kreative Empfehlung · **D** unbestätigte Hypothese.
 Bei „A, gesehen“ handelt es sich um Sichtbefunde, nicht um Zählungen.
 
+## 0. Regel für künftige Referenzanalysen (2026-12-31)
+
+Ein gutes Video wirkt als Ganzes. Deshalb gehört an den Anfang jeder neuen Analyse diese Tabelle, ehrlich ausgefüllt:
+
+| Bestandteil | Untersucht? | Womit |
+|---|---|---|
+| Sprache (Wortlaut) | ja / teilweise / nein | Transkript, automatische Untertitel, selbst gehört |
+| Stimme und Ton | | Tonspur |
+| Handlung im Bild | | ganzer Film oder Einzelbilder, wie viele |
+| Animation und Kamera | | nur aus bewegtem Bild, nie aus Einzelbildern |
+| Humor | | Text, Bild, Timing getrennt nennen |
+| Zusammenspiel | | nur „ja“, wenn Ton und bewegtes Bild gemeinsam vorlagen |
+
+Bei „Zusammenspiel“ je Schlüsselstelle eine Zeile: Was sagt die Stimme, was tut das Bild **gleichzeitig**, wer hat den Witz, was erfährt man nur aus dem Bild?
+Was nicht untersucht wurde, bekommt „nein“, und es wird nichts daraus gefolgert. Neue Analysen kommen in ein vorhandenes Dokument, nicht in ein neues.
+
 ## 1. Material
 
 | Quelle | Was wirklich da ist | Trägt | Trägt nicht |

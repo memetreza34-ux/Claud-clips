@@ -7,25 +7,18 @@ Freigabe: offen
 
 Handbuch: `docs/SKRIPT_HANDBUCH.md`, Abschnitt 1. Von oben nach unten ausfüllen, **erst der Text, dann das Bild**. Beispiel: `docs/beispiel-skript/SCRIPT.md`.
 Prüfen: `python3 scripts/script_check.py projects/<name>`. Nur den Text lesen: dasselbe mit `--lesen`. `Format:` muss "Deutsch" nennen.
-Die Geschichte bestimmt die Länge. Außerhalb von 51-70 s entscheidet Arman, dann zum Beispiel `Länge: 40-50 s` in den Kopf.
+Die Geschichte bestimmt die Länge: meist 45-75 s, bis 90 s, wenn jeder Abschnitt nötig ist.
 Erst nach Armans Ja zu genau diesem Text: `Freigabe: Arman, JJJJ-MM-TT`, darunter `Freigabe-Text:` mit der Kennung aus der Prüfung.
-
-## Thema
-- Karte: [Titel der Karte in IDEAS.md, dort stehen die zwölf Antworten]
-- Stärkster Grund dagegen: [ehrlich]
-- Nähe zu früheren Clips: [ähnlich zu ... / neu, weil ...]
 
 ## Kern
 - Geschichte in einem Satz: [Jemand will ..., aber ..., deshalb ..., und am Ende ...]
 - Frage des Zuschauers: [was er bis zum Höhepunkt wissen will]
-- Problem: [was im Weg steht und was es kostet]
-- Nötig zu wissen: [nur, ohne was man die Geschichte nicht versteht]
-- Veränderung: [vorher → nachher]
+- Nötig zu wissen: [jeder Zusammenhang so, wie du ihn einem Kind erklärst: Weil ..., passiert ...]
 - Stärkster Moment: [ein Augenblick, kein Thema]
 - Bleibt hängen: [was man morgen weitererzählt]
 
 ## Einstiege
-Fünf Ideen, nicht fünf Wortlaute.
+Fünf Ideen, nicht fünf Wortlaute. Ein Satz genügt je Idee.
 - A ([Art]): [Text]
 - B ([Art]): [Text]
 - C ([Art]): [Text]
@@ -49,20 +42,14 @@ Arten: Tatsache, Zahl, Zitat, umstritten, vereinfacht, hypothetisch, Spielszene,
 
 ## Redaktion
 Füllt der kritische Redakteur aus (`.agents/skills/neuer-clip/roles/script-editor.md`), nicht der Autor. Er liest zuerst nur `--lesen`.
+Die übrigen Fragen druckt der Prüfer. Dazu nur etwas aufschreiben, wenn es ein Problem gibt.
 - Gelesen von: [neuer Chat | ChatGPT | Arman | gleicher Chat]
 - Gelesener Text: [Kennung aus --lesen]
 - Nacherzählt:
-- Nach drei Sekunden:
-- Worum es geht:
-- Versprochen und eingelöst:
 - Interesse sinkt bei:
-- Überflüssig:
 - Missverständlich:
 - Schwächster Satz:
 - Schluss:
-- Gesprochenes Deutsch:
-- Weitererzählen:
-- Kein KI-Text, weil:
 - Geändert:
 - Urteil: [neu anfangen | überarbeiten | vorlegen]
 

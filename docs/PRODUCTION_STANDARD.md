@@ -8,11 +8,14 @@ Aufbau des Codes: [ARCHITECTURE.md](ARCHITECTURE.md). Bekannte Mängel: [QUALITY
 **Status: AKTIV** (Qualitätsprojekt, Phasen 01–19, siehe [QUALITY_ROADMAP.md](QUALITY_ROADMAP.md))
 
 Solange hier AKTIV steht:
-- kein neuer Clip, keine neue Geschichte, kein Video-Render (auch kein Draft, keine Vorschau, kein Blender-Render)
+- kein neuer Clip, kein Video-Render (auch kein Draft, keine Vorschau, kein Blender-Render)
 - keine neue Sprachaufnahme
 - keine Standbilder, außer sie werden einzeln ausdrücklich angefordert
 - keine Subagenten, keine externen oder kostenpflichtigen Dienste
 - nur die freigegebene Phase bearbeiten
+
+**Dauerhaft erlaubt, ohne Freigabe** (Arman, 2026-12-31): Themen recherchieren, Skripte entwickeln, schreiben, kritisieren und überarbeiten, auch als neues Projekt mit `new_short.py <name> --text`. Dabei entsteht nur Text.
+Ein fertiger Text ist noch keine Erlaubnis für Stimme, Bild oder Video. Die gibt nur Arman, je Schritt.
 
 Erlaubt: lesen, Code und Doku der laufenden Phase ändern, Typprüfung, Syntaxprüfung, Unit-Tests, statische Prüfungen.
 Einmalige Ausnahme für den Hörvergleich ([PHASE_14B_PLAN.md](PHASE_14B_PLAN.md) 5): nur dieser Text, nur `tts.py --variante`, nur `out/stimme`, je Variante ein Lauf. Eintragen darf sie nur Arman oder jemand auf seine ausdrückliche Ansage.
@@ -95,10 +98,10 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
 | CC0-Modelle und -Texturen: Kenney, Poly Haven (Lizenzdatei daneben legen) | KI-Restyle über eigene Renders (Lockerung vom 2026-12-20 ist für dieses Projekt aufgehoben) |
 | eigene Aufnahme als Stimmvorlage, CC0-Geräusche, programmierte Musik | Ricks Figuren, Bilder, Geschichten; kostenpflichtige Dienste |
 
-## 4. Ablauf (nach Aufhebung der Sperre)
+## 4. Ablauf (Schritte 1 bis 4 immer, ab Schritt 5 nur mit Freigabe)
 
-1. Thema: mindestens zehn Kandidaten, höchstens drei Karten in `IDEAS.md` nach [THEMEN.md](THEMEN.md). Arman wählt.
-2. `python3 scripts/new_short.py <name> --title "..."`. Vorlagen: `projects/_template` (Short), `projects/_template_long`.
+1. Thema: aus dem Vorrat in `IDEAS.md` nach [THEMEN.md](THEMEN.md), höchstens drei Karten. Arman wählt.
+2. `python3 scripts/new_short.py <name> --text --title "..."` legt nur das Skript an. Nach der Freigabe des Clips dasselbe ohne `--text`, das Skript bleibt. Vorlagen: `projects/_template` (Short), `projects/_template_long`.
 3. `SCRIPT.md` nach [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md) Abschnitt 1: Recherche, Kern, fünf Einstiege, Text, **getrennter Redakteur**, mindestens eine echte Überarbeitung.
    Erst dann liest Arman den reinen Text (`--lesen`) und **gibt ihn frei**. Szenen und Welt entstehen danach. Fakten gegen eine Hauptquelle prüfen.
    Eine Freigabe des Textes sagt nichts über den fertigen Film.
@@ -125,7 +128,7 @@ Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (D
 | | Short | Langvideo |
 |---|---|---|
 | Bild | 1080x1920, 30 fps | 1920x1080, 30 fps |
-| Länge | meist 51–70 s, die Geschichte entscheidet, andere mit Armans Ja (`Länge:` im Skript) | 6–12 min |
+| Länge | meist 45–75 s, bis 90 s, wenn die Geschichte es braucht. Keine feste Grenze, darüber oder darunter entscheidet Arman beim Lesen | 6–12 min |
 | Untertitel ([UNTERTITEL.md](UNTERTITEL.md)) | 1 bis 3 Wörter, Mitte bei 77,5 % der Höhe | Zeile bis 7 Wörter, Mitte bei 89 % der Höhe |
 | Orte | Richtwert 2–4 dichte Orte, die Geschichte entscheidet | Orte über Kapitel wiederverwenden |
 

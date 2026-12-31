@@ -1,6 +1,6 @@
 ---
 name: neuer-clip
-description: Make a new animated story clip in the Ricks Clips look, built entirely in code (three.js sets in Remotion, flat 2D Pen characters, our own voice, captions and mix). Covers vertical shorts (60 s, 9:16) and long videos (6-12 min, 16:9). Use when Arman asks for a new clip, short, long video, test animation or a new set, or to fix the look of one. Never use AI image or video generators.
+description: Make a new animated story clip in the Ricks Clips look, built entirely in code (three.js sets in Remotion, flat 2D Pen characters, our own voice, captions and mix). Covers vertical shorts (45-90 s, 9:16) and long videos (6-12 min, 16:9). Use when Arman asks for topics, video ideas, a hook, a story or a script (text only, always allowed), a new clip, short, long video, test animation or a new set, or to fix the look of one. Never use AI image or video generators.
 ---
 
 # Neuer Clip: short or long video, all in code
@@ -9,8 +9,8 @@ Works the same in Claude Code, Codex and Antigravity: every step is a script or 
 Answer Arman in German, short and direct.
 
 ## Before anything else
-Read `docs/PRODUCTION_STANDARD.md`. It overrules this file. **If its section 0 says AKTIV, stop: do not scaffold, write,
-voice or render a clip.** Tell Arman the lock is on.
+Read `docs/PRODUCTION_STANDARD.md`. It overrules this file. **If its section 0 says AKTIV,
+only text is allowed:** topics and scripts (step 2, started with `new_short.py <name> --text`). Do not scaffold a clip, voice or render, and tell Arman the lock is on.
 
 ## The look (never change without being asked)
 Flat 2D cartoon people (round WHITE heads #fbf8f2, deadpan lidded eyes default, thin plum-ink outlines weighted down/shadow-side, bean bodies, thin stick limbs) standing and moving in a RICH, atmospheric 3D toy world (`whalefull`/Rick level): `this.addSkyDome()` + distance `fog` on exteriors (5-stop gradient dome, 3-tone clouds, HDR glowing sun halo), multi-depth 3D architecture/props (frames, sills, cornices, cutaways, pipes so `InkPass` draws crisp 2-3 px geometry lines), soft light pools, golden backlit long shadows, strong `LensBlur` (`cInf 10-15` in close/medium shots with blurred foreground edge props, `0` on wides). Max **2-4 deeply detailed sets** reused across diverse camera angles (`>= 20%` close-up/insert shots, diagonal/high/low/OTS) rather than 7-9 empty boxes. **Zero floating comic text badges** over heads (`"1858!"`, `"ALARM!"`) — only diegetic text (signs, headlines, dials, blackboards) and props in hands. No AI pictures, no photos, no Google Flow.
@@ -30,9 +30,9 @@ use them only when Arman asks.
 Claude writes only the IDEAS.md card, SCRIPT.md and shots.json. The detailed steps below are what make_clip.py runs.
 
 ## Steps (short and long)
-1. **Scaffold**: `python3 scripts/new_short.py <name> --title "..."` (short) or `... --long` (16:9 long video).
+1. **Scaffold** (needs the release; for the script alone use `--text` and start with step 2, later run it again without `--text`, SCRIPT.md stays): `python3 scripts/new_short.py <name> --title "..."` (short) or `... --long` (16:9 long video).
    It creates the project, timeline, set registry, a placeholder set, the composition and registers it; it renders at once.
-2. **Story** (role `roles/story-writer.md`): ten candidates, at most three cards in `IDEAS.md`
+2. **Story** (role `roles/story-writer.md`): at most three cards from the pool in `IDEAS.md`
    (`docs/THEMEN.md`), Arman picks; then fill `projects/<name>/SCRIPT.md` in the order of `docs/SKRIPT_HANDBUCH.md` section 1: research,
    story core in one sentence, thread, five different openings, text. Then switch roles: `roles/script-editor.md` reads only
    `script_check.py projects/<name> --lesen`, you rebuild what it names, it reads again. No fixed formula, no required phrases,

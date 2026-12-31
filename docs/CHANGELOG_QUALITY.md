@@ -1,5 +1,15 @@
 # Änderungen im Qualitätsprojekt
 
+## Skriptsystem, Abschluss (2026-12-31, REVIEW_REQUIRED)
+
+- Themen und Skripte brauchen keine Freigabe mehr, Stimme, Bild und Video weiterhin. `new_short.py <name> --text` legt nur das Skript an
+- Länge für neue Shorts meist 45 bis 75 s, bis 90 s ohne Warnung. Zahlen und späte Fragen sind nur noch Hinweise
+- Handbuch: Technik für Zuschauer ohne Vorwissen, gesprochen statt geschrieben. Prüfer meldet Amtsdeutsch, abstrakte Sätze und lange Wörter
+- Weniger Formular: Abschnitt Thema entfällt, Kern 5 statt 7 Felder, Redaktion 6 statt 13 schriftliche Antworten, Themenvorrat wird nur aufgefüllt
+- Zwang statt Hinweis: Vorlage 2 ist für neue Skripte FAIL, ein Test prüft alle Projekte
+- Künftige Referenzanalysen nennen je Bestandteil, was wirklich untersucht wurde ([REFERENCE_ANALYSIS.md](REFERENCE_ANALYSIS.md) 0)
+- Peigneur und das Beispielskript unverändert. Kein Render, keine Aufnahme
+
 ## Skriptqualität und Themenrecherche (2026-12-31, REVIEW_REQUIRED)
 
 - Anlass: Arman findet den Film Peigneur gut, Hook und Geschichte zu schwach. Nur Text geändert: keine Stimme, kein Bild, Peigneur unverändert

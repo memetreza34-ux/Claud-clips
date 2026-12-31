@@ -8,7 +8,9 @@ Verbindlich ist der Arbeitsweg. Pflichtwörter, Pflichtstellen und feste Zeiten 
 
 ## 1. Arbeitsweg
 
-Erst der Text, dann das Bild. Eine Rolle nach der anderen, jede macht nur ihre Sache. Alles steht in `projects/<name>/SCRIPT.md` (Vorlage 3).
+Erst der Text, dann das Bild. Eine Rolle nach der anderen, jede macht nur ihre Sache.
+**Pro Skript genau eine Datei:** `projects/<name>/SCRIPT.md` (Vorlage 3), angelegt mit `new_short.py <name> --text`. Keine Zusatzdokumente, keine Berichte. Verworfene Fassungen löschen, Git kennt sie.
+**Schritte A bis J brauchen keine Freigabe.** Stimme, Bild und Video schon.
 
 | | Rolle | Ergebnis | Weiter erst, wenn |
 |---|---|---|---|
@@ -26,6 +28,7 @@ Erst der Text, dann das Bild. Eine Rolle nach der anderen, jede macht nur ihre S
 - **Über Machbarkeit redet bis H niemand.** Der Autor schreibt das Bild mit, das er braucht. Ob es teuer wird, entscheidet Arman danach.
 - **Arman kommt vor der Regie** (J vor I). Szenen zu einem Text, den er ablehnt, wären verlorene Arbeit. Braucht das Bild später andere Worte, liest er noch einmal.
 - **Der Autor bewertet sich nicht selbst.** Am besten liest F ein neuer Chat, der nur den Fließtext bekommt. Geht das nicht, steht in `Gelesen von:` ehrlich „gleicher Chat“. Der Prüfer weist dann darauf hin.
+- **Nicht endlos polieren.** Meist reichen zwei Fassungen. Nach der dritten ohne „vorlegen“ liegt es am Kern oder am Thema.
 - **Zurückgehen ist normal.** Fällt der Redakteur beim Kern durch, wird nicht poliert, sondern bei C neu angefangen. Trägt das Thema nicht, zurück zu A.
 
 ## 2. Erzählformen
@@ -67,7 +70,7 @@ Jede Idee an sieben Fragen messen, mit Worten, ohne Punkte: beim ersten Hören v
 - **Erst wer, dann was.** Ein Gegenstand, der verschwindet, ist seltsam. Ein Mensch, dem dabei etwas passieren kann, ist spannend.
 - **Die Frage öffnen, nicht beantworten.** Verrät der erste Satz den Trick, bleibt danach nur die Erklärung.
 - **Weder nebelig noch fertig.** „Du glaubst nicht, was dann geschah“ sagt nichts. Der ganze Ausgang im ersten Satz sagt zu viel.
-- Eine Frage ist erlaubt, aber nie der Normalfall.
+- Eine Frage ist ein guter Einstieg, wenn der Zuschauer sie wirklich haben will. Nur nicht aus Gewohnheit bei jedem Clip.
 - Findet sich kein guter Einstieg, ist meistens das Thema oder der Kern schwach. Dann zurück zu C.
 
 ## 4. Sprache
@@ -78,14 +81,25 @@ Erzähl es einem Freund, der nebenbei Kaffee macht. Mit Haltung, trocken, ohne V
 > Bericht: „Louisiana, 1980: Die Arbeiter haben sich gerade noch gerettet. Ihr Bohrer steckte fest, fast vierhundert Meter tief.“
 > Szene: „Der Bohrer steckt fest. Sie ziehen, und statt dass der Bohrer hochkommt, kippt der Turm.“
 
-- **Ort, Jahr, Name, Zahl nur, wenn die Geschichte ohne sie kaputtgeht.** Sonst in die Beschreibung. Ein Mensch heißt „ein Ingenieur“, solange kein zweiter vorkommt.
+- **Ort, Jahr, Name, Zahl, Fachwort: rein, wenn sie helfen.** Ein Jahr macht glaubhaft oder erklärt, warum niemand anrufen konnte. Ein Name hilft, wenn zwei Leute vorkommen oder er selbst komisch ist. Ein Fachwort darf fallen, wenn man es gerade gesehen hat. Was nur vollständig klingt, kommt in die Beschreibung.
 - **Maße zum Anfassen:** „eine Münze passt durch“, „so lange wie eine Schulstunde“.
 - **Sätze dürfen lang sein**, wenn sie eine Bewegung erzählen: „Er wartet, bis die Tür zufällt, zieht den Schein aus dem Müll und steckt ihn ein, als wäre es immer seiner gewesen.“ Kurz ist der Aufprall. Fünf kurze Sätze am Stück klingen nach Schlagzeilen.
 - **Zusammenhang hörbar machen:** weil, also, nur, trotzdem, bis, während. Nicht jeder Satz braucht so ein Wort, aber jeder Schritt einen Grund.
-- **Erklärung spät und kurz.** Erst wenn man es wissen will, dann in zwei bis drei Sätzen, mit etwas aus der Küche oder vom Schulweg.
+- **Erklärung, wenn man sie wissen will**, dann kurz und mit etwas aus der Küche oder vom Schulweg.
 - **Wörtliche Rede** ist stark, wenn sie Haltung zeigt. Echte Menschen bekommen kein erfundenes Zitat als Tatsache.
 - **Bezüge:** Bei „er“, „sie“, „das“ gibt es genau einen Kandidaten.
 - **Eine Zeitform** durchhalten, meistens Gegenwart.
+
+**Technik für jemanden ohne Vorwissen.** So lange umbauen, bis alle vier Punkte stimmen:
+1. Erst zeigen, was passiert. Dann, warum. Dann, was daraus folgt.
+2. Pro Satz nur ein neuer Gedanke. Ein Fachwort kommt nach der Sache, nie davor.
+3. Jeden Zwischenschritt aussprechen. „Das weiß man doch“ ist fast immer falsch.
+4. Danach die Probe: Kann jemand mit „weil … also …“ wiederholen, was los ist?
+
+> Schwer: „Süßwasser löst Salz, dadurch vergrößert sich die Öffnung.“ Woraus ist das Bergwerk? Was für ein Wasser? Wer vergrößert was?
+> Leicht: „Das ganze Bergwerk ist aus Salz. Und jetzt läuft da Seewasser rein. Du weißt, was mit Salz im Nudelwasser passiert. Hier sind es die Wände.“
+
+**Gesprochen statt geschrieben:** „weil“ statt „aufgrund“, „hat gemerkt“ statt „bemerkte“, „da kommt keiner mehr raus“ statt „eine Rettung war unmöglich“. Kleine Wörter wie „halt“, „eben“, „mal“ sparsam, dort, wo man sie wirklich sagen würde. Liest sich ein Satz gut, aber du würdest ihn nie sagen, sag ihn laut und schreib auf, was herauskam.
 
 | Weg damit | Weil |
 |---|---|
@@ -100,7 +114,7 @@ Erzähl es einem Freund, der nebenbei Kaffee macht. Mit Haltung, trocken, ohne V
 
 **Für Stimme F:** Sie erzählt gut am Stück und trocken. Also Gruppen aus zwei bis vier Zeilen, Wechsel im Satzbau, keine Zungenbrecher, keine Klammern, keine Abkürzungen, Zahlen so, wie man sie spricht. Ausrufe und gespielte Aufregung sind nicht belegt gut. Pausen stehen in `## Sprachregie` ([STIMME.md](STIMME.md)) und haben einen Grund: jemand begreift etwas, oder ein Bild braucht Platz.
 
-**Länge folgt der Geschichte.** Ist sie nach 45 Sekunden fertig, ist sie fertig. Fehlt etwas zum Verstehen, kommt es hinein. Außerhalb von 51 bis 70 Sekunden entscheidet Arman.
+**Länge folgt der Geschichte.** Ist sie nach 45 Sekunden fertig, ist sie fertig. Fehlt etwas zum Verstehen, kommt es hinein. Meist sind es 45 bis 75 Sekunden. **Bis 90 ist in Ordnung, wenn jeder Abschnitt die Streichprobe besteht** (7). Nie kürzen, bis die Erklärung unklar wird.
 
 ## 5. Visuelles Schreiben
 
@@ -164,7 +178,7 @@ Plane pro Clip höchstens einen Gegenstand, der wiederkehrt, und gib ihm beim le
 
 ## 7. Der rote Faden
 
-**Vor dem Schreiben steht `## Kern`:** Geschichte in einem Satz, Frage des Zuschauers, Problem, Nötig zu wissen, Veränderung, stärkster Moment, was hängen bleibt.
+**Vor dem Schreiben steht `## Kern`:** Geschichte in einem Satz, Frage des Zuschauers, Nötig zu wissen, stärkster Moment, was hängen bleibt.
 Der eine Satz hat diese Bauart: **Jemand will etwas, aber etwas steht im Weg, deshalb tut er etwas, und am Ende ist etwas anders.** Steht da nur „Ein See läuft aus“, fehlt die Geschichte.
 
 **Dann `## Faden`:** eine Zeile je Abschnitt, mit Funktion, Ereignis, Auslöser und offener Frage.
@@ -186,7 +200,7 @@ Das sind Funktionen, keine Reihenfolge und keine Dauer. Ein Abschnitt darf zwei 
 2. **Vertauschen.** Kannst du zwei Abschnitte tauschen, ohne dass etwas kaputtgeht? Dann ist es eine Faktenkette.
 3. **Streichen.** Lass einen Abschnitt weg. Fehlt nichts? Dann bleibt er weg, auch wenn der Fakt schön ist.
 4. **Nie ohne offene Frage.** Wird eine beantwortet, ist die nächste schon da. Die größte bleibt bis zum Höhepunkt.
-5. **Kein neues Thema am Ende.** Eine Schlussfrage ist nur erlaubt, wenn sie seit dem Anfang mitläuft.
+5. **Kein neues Thema am Ende.** Eine Frage am Schluss ist gut, wenn sie aus der Geschichte wächst. Sie schadet, wenn sie eine neue aufmacht.
 6. **Der letzte Satz** löst ein, dreht etwas um oder zeigt ein Bild. Er fasst nicht zusammen und bettelt nicht um ein Abo.
 
 Sind mehrere Handlungen wahr, erzählen wir **eine**. Der Rest gehört in die Beschreibung oder in einen anderen Clip.
@@ -234,7 +248,9 @@ Unsere Vorbilder erfinden oft mehr und sagen es nicht. Das übernehmen wir nicht
 `script_check.py` trennt drei Dinge:
 - **FAIL:** kaputt oder Pflichtteil fehlt. Blockiert.
 - **WARN:** fällt auf. Darf richtig sein. Kein Skript wird nur wegen einer WARN geändert.
-- **REVIEW:** die dreizehn Fragen des Redakteurs. Die beantwortet nur jemand, der liest.
+- **REVIEW:** die dreizehn Fragen des Redakteurs. Sechs Antworten stehen im Skript, die übrigen liest er mit und notiert nur Probleme.
 
 **Ein Lauf ohne FAIL sagt nichts über die Qualität.** Lake Peigneur hatte keinen FAIL und war trotzdem schwach.
 Der Prüfer sieht, ob die Kritik zu genau diesem Text gehört und einen Satz wörtlich nennt. Er sieht nicht, ob sie ehrlich ist.
+
+**Greift von selbst:** Neue Skripte ohne Vorlage 3 sind FAIL. Vor der Stimme verlangt `tts.py` Kern, fünf Einstiege, Faden, eine Redaktion zu genau diesem Text und Armans Freigabe. `npm test` prüft, dass jedes neue Projekt Vorlage 3 benutzt.

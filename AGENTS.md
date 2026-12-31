@@ -2,7 +2,7 @@
 
 Animated story clips for YouTube, TikTok and Instagram, built entirely in code: three.js sets inside Remotion with flat
 2D cartoon characters, Arman's cloned German voice, short captions (1-3 words), our own music and effects. Vertical shorts
-(~60 s, 1080x1920) and long videos (6-12 min, 1920x1080).
+(45-90 s as the story needs, 1080x1920) and long videos (6-12 min, 1920x1080).
 
 ## Read first (binding)
 0. Handover between ChatGPT and Claude: `START-HERE.md` lives on `main` only. At every start run `git fetch origin` and
@@ -11,9 +11,10 @@ Animated story clips for YouTube, TikTok and Instagram, built entirely in code: 
    **Scripts are our weakest point** (Arman, 2026-12-31: picture good, hook and story too weak). Any work on a topic or a text
    follows `docs/THEMEN.md` and `docs/SKRIPT_HANDBUCH.md` section 1: story core in one sentence, five different openings, a separate
    editor pass, a real rewrite, then Arman reads the bare text. Pictures come after his yes. A passed check proves nothing about quality.
-2. **Production lock:** its section 0 is currently AKTIV: no new clip, no story, no voice, no render (drafts, previews
+2. **Production lock:** its section 0 is currently AKTIV: no new clip, no voice, no render (drafts, previews
    and Blender included), no stills unless Arman asks for them one by one, no subagents, no paid or external services.
-   Only Arman lifts it.
+   Only Arman lifts it. **Always allowed without asking:** topic research, writing and editing scripts (text only,
+   `python3 scripts/new_short.py <name> --text`).
 3. Quality project: `docs/QUALITY_ROADMAP.md` (phases and status), `docs/QUALITY_ISSUES.md`, `docs/ARCHITECTURE.md`,
    `docs/CHANGELOG_QUALITY.md`; what good looks like: `docs/QUALITY_STANDARD.md`. Work only on the phase Arman has released.
 
@@ -28,7 +29,7 @@ Animated story clips for YouTube, TikTok and Instagram, built entirely in code: 
   openly fiction (`Wahrheit:` line in SCRIPT.md).
 - Ask before deleting files, pushing, posting or spending money.
 
-## How to make a clip (only when the production lock is lifted)
+## How to make a clip (topic and script always, everything after that only when the production lock is lifted)
 Topic: `docs/THEMEN.md` and `IDEAS.md`. Script: `docs/SKRIPT_HANDBUCH.md`, worked example `docs/beispiel-skript/SCRIPT.md`. Directing, camera, cuts: `docs/REGIE.md`. Light and look: `docs/LICHT.md`. Sound and music: `docs/KLANG.md`. Captions: `docs/UNTERTITEL.md`. Rendering and QA: `docs/RENDERN.md`. Picture: `docs/WAL_REZEPT.md`. Steps: follow the skill `.agents/skills/neuer-clip/SKILL.md` (Claude: `/neuer-clip`, Codex: `$neuer-clip`, Antigravity:
 the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles/`. Reusable places:
 `.agents/skills/neuer-clip/SETS.md`. Lessons from every clip: `CHECKLIST.md` (archive, not binding).
@@ -36,6 +37,7 @@ the `/neuer-clip` workflow). Roles for helpers: `.agents/skills/neuer-clip/roles
 ## Commands
 | What | Command |
 |---|---|
+| New script, text only (always allowed) | `python3 scripts/new_short.py <name> --text --title "..."` (`--long` for 16:9) |
 | New clip | `python3 scripts/new_short.py <name> --title "..."` (`--long` for 16:9) |
 | Read only the spoken text (editor, Arman) | `python3 scripts/script_check.py projects/<name> --lesen` |
 | Check the script | `python3 scripts/script_check.py projects/<name>` (FAIL blocks, WARN = look, REVIEW = a human decides; `--vor-stimme` before the voice) |

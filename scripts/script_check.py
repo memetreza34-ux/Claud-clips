@@ -47,8 +47,7 @@ FELDER = {
     "Welt": ("Figuren", "Gegenstände", "Orte und Zeit", "Maßstab und Regeln"),
 }
 FELDER3 = {
-    "Thema": ("Karte", "Stärkster Grund dagegen", "Nähe zu früheren Clips"),
-    "Kern": ("Geschichte in einem Satz", "Frage des Zuschauers", "Problem", "Nötig zu wissen", "Veränderung", "Stärkster Moment", "Bleibt hängen"),
+    "Kern": ("Geschichte in einem Satz", "Frage des Zuschauers", "Nötig zu wissen", "Stärkster Moment", "Bleibt hängen"),
 }
 SZENE3 = ("Handlung", "Vorher", "Nachher", "Blick", "Bild zum Ton")  # Funktion, Anschluss und Frage stehen im Faden
 FUNKTIONEN = ("hook", "einleitung", "hauptteil", "steigerung", "höhepunkt", "auflösung", "schluss")
@@ -59,7 +58,7 @@ REDAKTION = {
     "Versprochen und eingelöst": "Welche Frage stellt der Anfang, und in welcher Zeile wird sie beantwortet?",
     "Interesse sinkt bei": "Wo würdest du wegwischen?",
     "Überflüssig": "Welche Auskunft fehlt niemandem, wenn sie weg ist?",
-    "Missverständlich": "Welche Stelle oder welcher Zusammenhang kann falsch verstanden werden?",
+    "Missverständlich": "Was versteht jemand ohne Vorwissen beim ersten Hören nicht oder falsch? Jede Ursache einmal selbst nacherzählen",
     "Schwächster Satz": "Welcher Satz ist der schwächste? Wörtlich, in Anführungszeichen",
     "Schluss": "Ist das ein Ende oder nur das Aufhören?",
     "Gesprochenes Deutsch": "Wo stolpert die Zunge, wo würdest du es anders sagen?",
@@ -81,6 +80,11 @@ FRAGEN = {
     "Bild": "Was passiert in jeder Szene? Versteht man den Kern ohne Ton?",
     "Fakten": "Trägt die Quelle genau diesen Satz? Ist Erfundenes als Spielszene erkennbar?",
 }
+PFLICHT = ("Nacherzählt", "Interesse sinkt bei", "Missverständlich", "Schwächster Satz", "Schluss", "Geändert")  # schriftlich; die übrigen Fragen liest der Redakteur nur
+LAENGE3 = (45, 90)  # Sekunden, Vorlage 3: üblich 45-75, bis 90, wenn die Geschichte es braucht (PRODUCTION_STANDARD 6)
+VORLAGE2 = frozenset({"peigneur"})  # abgeschlossen: neue Skripte brauchen Vorlage 3
+AMTLICH = re.compile(r"\b(aufgrund|mittels|hinsichtlich|bezüglich|infolge|sowie|jedoch|welche[rsmn]|derartig\w*|erfolgt\w*|befindet sich|befanden sich|handelt(e)? es sich|kam es zu|zum Einsatz)\b", re.I)
+ABSTRAKT = re.compile(r"\b\w{4,}(?:ung|ungen|heit|heiten|keit|keiten|tion|tionen|ität|itäten)\b")
 AEHNLICH = 0.25  # gemeinsame Inhaltswörter: vorhandene Fassungen derselben Geschichte 0,28-0,80, verschiedene Geschichten höchstens 0,21
 KI_START = re.compile(r"^(in einer welt|wusstest du|hast du dich (schon|jemals)|tauchen wir|begleite uns|in diesem video|willkommen|heute (geht|schauen|zeig)"
                       r"|es war einmal|did you know|have you ever wondered|in this video|once upon)", re.I)
@@ -199,14 +203,15 @@ def laenge(text: str, lines: list[str], dauer: float | None) -> list[Befund]:
 
 def laenge3(text: str, lines: list[str], dauer: float | None) -> list[Befund]:
     """Short: Die Geschichte bestimmt die Länge. Neben dem Zielbereich nur ein Hinweis, FAIL erst, wenn es kein Short mehr ist."""
-    lo, hi = DAUER["short"]
+    lo, hi = LAENGE3
     n = sum(len(l.split()) for l in lines)
     s = dauer or n / statistics.mean(TEMPO[language(text)])
     info = f"{n} Wörter, {'gesprochen' if dauer else 'geschätzt'} {zahl(s)} s"
-    if not 15 <= s <= 100:
-        return [(FAIL, "Länge", info + ": kein Short mehr (15-100 s)")]
-    return [(INFO, "Länge", info) if lo <= s <= hi else
-            (WARN, "Länge", info + f", üblich sind {lo}-{hi} s. Nicht strecken und nicht hetzen: Arman entscheidet, dann „Länge:“ in den Kopf")]
+    if not 15 <= s <= 180:
+        return [(FAIL, "Länge", info + ": kein Short mehr (15-180 s)")]
+    if lo <= s <= hi:
+        return [(INFO, "Länge", info + (". Über 75 s gut, wenn jeder Abschnitt nötig ist" if s > 75 else ""))]
+    return [(WARN, "Länge", info + f", üblich sind {lo}-{hi} s. Nicht strecken und nicht hetzen, Arman entscheidet beim Lesen")]
 
 
 def fakten_alt(text: str, streng: bool) -> list[Befund]:
@@ -368,7 +373,7 @@ def faden(text: str, lines: list[str]) -> list[Befund]:
 def redaktion(text: str, lines: list[str], streng: bool) -> list[Befund]:
     """Gehört die Kritik zu genau diesem Text, und nennt sie eine echte Schwäche? Ob sie recht hat, prüft niemand außer Menschen."""
     stufe, f, soll = FAIL if streng else REVIEW, felder(section(text, "Redaktion")), fingerabdruck(lines, pronunciation(text), language(text))
-    offen = [k for k in ("Gelesen von", *REDAKTION, "Urteil") if leer(f.get(k, ""))]
+    offen = [k for k in ("Gelesen von", *PFLICHT, "Urteil") if leer(f.get(k, ""))]
     if offen:
         return [(stufe, "Redaktion", f"noch offen: {', '.join(offen)}")]
     out: list[Befund] = []
@@ -502,10 +507,17 @@ def erzaehlfluss(lines: list[str]) -> list[Befund]:
         out.append((WARN, "Rhythmus", f"{laengster} sehr kurze Sätze hintereinander. Gehören sie zusammen?"))
     mit = [x for x in s if ZAHL.search(x) or ZAHLWORT.search(x)]
     if len(mit) >= 6 and len(mit) > 0.3 * len(s):
-        out.append((WARN, "Dichte", f"{len(mit)} von {len(s)} Sätzen enthalten eine Zahl. Welche davon braucht die Geschichte?"))
+        out.append((INFO, "Dichte", f"{len(mit)} von {len(s)} Sätzen enthalten eine Zahl. Welche davon braucht die Geschichte?"))
     spaet = [x for x in s[-max(2, len(s) // 5):] if x.endswith("?")]
     if spaet:
-        out.append((WARN, "Faden", f"Frage kurz vor Schluss: {kurz(spaet[0], 60)} War sie vorher schon offen, oder beginnt hier ein neues Thema?"))
+        out.append((INFO, "Faden", f"Frage kurz vor Schluss: {kurz(spaet[0], 60)} War sie vorher schon offen, oder beginnt hier ein neues Thema?"))
+    for x in s:
+        if m := AMTLICH.search(x):
+            out.append((WARN, "Sprache", f"geschrieben statt gesprochen, „{m[0]}“: {kurz(x, 60)}"))
+        if len(a := ABSTRAKT.findall(x)) >= 2:
+            out.append((WARN, "Verständlichkeit", f"abstrakt ({', '.join(a)}): {kurz(x, 50)} Wer tut hier was?"))
+    if lang := sorted({w for x in s for w in re.findall(r"\b[^\W\d_]{16,}\b", x) if not ZAHL.fullmatch(w)}):
+        out.append((INFO, "Verständlichkeit", f"lange Wörter: {', '.join(lang)}. Beim ersten Hören klar?"))
     return out
 
 
@@ -652,7 +664,9 @@ def datei_pruefen(skript: Path, streng: bool = False, ziel: Path | None = None) 
         zusatz = (p / "FREIGABE.txt").read_text(encoding="utf-8") if (p / "FREIGABE.txt").exists() else ""
     except (OSError, UnicodeDecodeError) as e:
         return [(FAIL, "Datei", f"{skript} nicht lesbar: {e}")], ""
-    return (sprachtest(text, p, ziel) if streng else []) + pruefen(text, fruehere(p, language(text)), gesprochen(p, voice_lines(text)), streng, p.name in ALTBESTAND, zusatz), text
+    alt = [(FAIL, "Vorlage", "„Vorlage: 2“ ist abgeschlossen, neue Skripte brauchen „Vorlage: 3“ (projects/_template)")] \
+        if kopf(text, "Vorlage") == "2" and p.parent == ROOT / "projects" and p.name not in VORLAGE2 else []
+    return alt + (sprachtest(text, p, ziel) if streng else []) + pruefen(text, fruehere(p, language(text)), gesprochen(p, voice_lines(text)), streng, p.name in ALTBESTAND, zusatz), text
 
 
 def ausnahme(name: str, text: str, standard: str) -> list[Befund]:

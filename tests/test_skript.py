@@ -1,6 +1,7 @@
 """Skriptprüfer (Q-02): künstliche Skripte, dazu die Vorlagen und die vorhandenen Clips aus dem Git. Kein Netz, keine Stimme."""
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -95,7 +96,7 @@ class Aufbau(unittest.TestCase):
         for t in ("_template", "_template_long"):
             text = (ROOT / "projects" / t / "SCRIPT.md").read_text()
             f = " ".join(von(S.pruefen(text), S.FAIL))
-            for wort in ("Thema", "Kern", "0 von 5", "Faden", "Fakten", "Platzhalter"): self.assertIn(wort, f)
+            for wort in ("Kern", "0 von 5", "Faden", "Fakten", "Platzhalter"): self.assertIn(wort, f)
             s = " ".join(von(S.pruefen(text, streng=True), S.FAIL))
             for wort in ("Szenen", "Welt", "Redaktion"): self.assertIn(wort, s)
             self.assertNotIn("Vorlage", f); self.assertEqual(S.is_long(text), t.endswith("long")); self.assertEqual(S.language(text), "de")
@@ -147,15 +148,39 @@ class Vorlage3(unittest.TestCase):
         s = self.f(streng=True, bild=""); self.assertIn("Szenen", s); self.assertIn("Welt", s)
 
     def test_laenge_folgt_der_geschichte(self):
-        self.assertIn("Nicht strecken", " ".join(m for _, _, m in S.laenge3(skript3(), ["wort " * 120], None)))
-        self.assertEqual([s for s, _, _ in S.laenge3(skript3(), ["wort " * 120], None)], [S.WARN]); self.assertEqual(S.laenge3(skript3(), ["wort " * 600], None)[0][0], S.FAIL)
+        self.assertIn("Nicht strecken", " ".join(m for _, _, m in S.laenge3(skript3(), ["wort " * 400], None)))
+        self.assertEqual([S.laenge3(skript3(), ["wort"], d)[0][0] for d in (30, 45, 60, 90, 91, 181)], [S.WARN, S.INFO, S.INFO, S.INFO, S.WARN, S.FAIL]); self.assertEqual(S.laenge3(skript3(), ["wort " * 900], None)[0][0], S.FAIL)
 
     def test_erzaehlfluss_warnt_und_blockiert_nie(self):
         for z, wort in ((["Er geht.", "Sie lacht.", "Es regnet.", "Alle warten."], "sehr kurze Sätze"), (["Doch niemand ahnte, was kommt."], "Baukastensatz"),
-                        (["Es sind 12 Kisten."] * 7, "enthalten eine Zahl"), (["Er zieht an der Kiste."] * 6 + ["Und wer hat sie gebaut?"], "Frage kurz vor Schluss")):
+                        (["Aufgrund des Regens blieb er stehen."], "geschrieben statt gesprochen"), (["Die Vergrößerung der Öffnung führt zur Zerstörung."], "Wer tut hier was")):
             f = S.erzaehlfluss(z)
             with self.subTest(wort): self.assertIn(wort, " ".join(von(f, S.WARN))); self.assertEqual(von(f, S.FAIL), [])
         self.assertEqual(S.erzaehlfluss(["Er wartet, bis die Tür zufällt, und zieht den Schein aus dem Müll."]), [])
+
+    def test_zahlen_fragen_und_lange_woerter_sind_nur_hinweise(self):
+        for z, wort in ((["Am Ende stehen da immer noch 12 Kisten."] * 7, "enthalten eine Zahl"), (["Er zieht so lange an der Kiste, bis sie kippt."] * 6 + ["Und wer hat sie gebaut?"], "Frage kurz vor Schluss"), (["Der Schwingungsdämpfer hängt im Dach."], "Schwingungsdämpfer")):
+            f = S.erzaehlfluss(z)
+            with self.subTest(wort): self.assertIn(wort, " ".join(von(f, S.INFO))); self.assertEqual(von(f, S.WARN) + von(f, S.FAIL), [])
+
+    def test_neue_projekte_kommen_an_der_vorlage_nicht_vorbei(self):
+        for p in sorted((ROOT / "projects").glob("*/SCRIPT.md")):
+            if p.parent.name not in S.ALTBESTAND | S.VORLAGE2:
+                with self.subTest(p.parent.name): self.assertEqual(S.kopf(p.read_text(), "Vorlage"), "3")
+        with tempfile.TemporaryDirectory() as d:
+            q = Path(d).resolve() / "projects/neu"; q.mkdir(parents=True); (q / "SCRIPT.md").write_text(skript())
+            with mock.patch.object(S, "ROOT", q.parents[1]): self.assertIn("abgeschlossen", " ".join(von(S.datei_pruefen(q / "SCRIPT.md")[0], S.FAIL)))
+
+    def test_nur_text_legt_nur_das_skript_an(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = Path(d).resolve(); shutil.copytree(ROOT / "projects/_template", r / "projects/_template"); (r / "scripts").mkdir()
+            for f in ROOT.glob("scripts/*.py"): shutil.copy(f, r / "scripts")
+            aus = subprocess.run([sys.executable, str(r / "scripts/new_short.py"), "probe", "--text", "--title", "Probe"], capture_output=True, text=True); self.assertEqual(aus.returncode, 0, aus.stderr)
+            self.assertEqual([p.name for p in (r / "projects/probe").rglob("*")], ["SCRIPT.md"]); self.assertFalse((r / "src").exists())
+
+    def test_textarbeit_ist_frei_stimme_und_bild_nicht(self):
+        s = (ROOT / "docs/PRODUCTION_STANDARD.md").read_text().split("\n## 0", 1)[1].split("\n## 1", 1)[0]
+        self.assertIn("Dauerhaft erlaubt, ohne Freigabe", s); self.assertNotIn("keine neue Geschichte", s); self.assertIn("keine neue Sprachaufnahme", s); self.assertTrue(S.sperre())
 
     def test_beispiel_ist_brauchbar_aber_nie_freigegeben(self):
         ordner = ROOT / "docs/beispiel-skript"

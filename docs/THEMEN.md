@@ -16,7 +16,8 @@ Passt nicht: Rekordlisten, Promiklatsch, aktuelle Politik, Grusel um des Gruseln
 
 ## 2. Ablauf: viele sammeln, wenige nehmen
 
-1. **Mindestens zehn Kandidaten** aus mindestens vier Bereichen, je eine Zeile in `IDEAS.md`. Auch die alten offenen Themen zählen.
+0. **Nennt Arman ein Thema,** entfällt das Sammeln. Dann gleich zu 3.
+1. **Ein gemeinsamer Vorrat** in `IDEAS.md`, eine Zeile je Idee. Er wird nicht für jeden Clip neu gebaut, nur aufgefüllt, wenn weniger als zehn offene Ideen aus vier Bereichen drinstehen.
 2. **Aussieben mit zwei Sätzen:** Wer will was, und was steht im Weg? Was will man danach wissen? Wer das nicht hergibt, fliegt raus oder wartet.
 3. **Kern an einer Quelle prüfen**, bevor Zeit hineinfließt. Schöne Geschichten sind oft zu schön.
 4. **Karten für höchstens drei** mit den zwölf Antworten und mehreren Einstiegen. Sie kommen aus verschiedenen Bereichen.

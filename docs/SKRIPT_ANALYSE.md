@@ -87,6 +87,15 @@ Nur Bruchstücke. Die alten Skripte bleiben, wie sie sind.
 Abgerufen, aber nicht ausgewertet: ein Video von MrBallen. Nicht zugänglich: Kurzgesagt und TED-Ed unter den versuchten Adressen.
 Aufrufe sind öffentliche Zahlen, **keine Zuschauerbindung**. Alter, Werbung und Kanalgröße unterscheiden sich. Keine fremden Texte gespeichert.
 
+| Bestandteil | Untersucht? | Womit |
+|---|---|---|
+| Sprache (Wortlaut) | ja | automatische Untertitel |
+| Stimme und Ton | nein | nur Wörter je Minute gerechnet |
+| Handlung im Bild | nein | |
+| Animation und Kamera | nein | |
+| Humor | teilweise | nur, was im Text steht |
+| Zusammenspiel | nein | |
+
 ### Rick (11)
 
 | Video, Mio. Aufrufe | Erste Sekunden und Frage | Wie es sich entwickelt | Neues und Humor | Auflösung und letzter Satz |

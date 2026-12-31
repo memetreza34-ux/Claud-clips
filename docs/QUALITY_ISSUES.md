@@ -402,4 +402,4 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 ### Q-54 Sperre verbietet auch das Üben von Skripten
 - **Ort:** [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) Abschnitt 0, „keine neue Geschichte“
 - **Auswirkung:** Texte entstehen nur, wenn schon produziert werden soll. Dann wird das erstbeste Thema genommen
-- **Vorschlag:** reine Textarbeit dauerhaft erlauben, Stimme und Bild gesperrt lassen. **Entscheidet Arman**, nicht geändert
+- **Lösung:** Arman hat reine Textarbeit am 2026-12-31 dauerhaft erlaubt, `new_short.py --text`. Stimme, Bild und Video bleiben gesperrt. **Erledigt**
