@@ -183,7 +183,7 @@ Redaktionelle Übung zum neuen Ablauf, **keine Produktionsfreigabe**. Alle Karte
 
 | Kandidat | Bereich | Urteil |
 |---|---|---|
-| Der Bankraub im Radio (London, 1971) | Verbrechen, Zufall | **weiter**, Karte 1, Empfehlung |
+| Der Bankraub im Radio (London, 1971) | Verbrechen, Zufall | **gewählt** (Arman, 2026-12-31), Text in `projects/bankraub/SCRIPT.md` |
 | Die Frau an 40 Tatorten (Deutschland, 2009) | Wissenschaft, Irrtum | **weiter**, Karte 2 |
 | Der Fälscher, dem keiner glaubt (Amsterdam, 1945) | Kunst, Gericht | **weiter**, Karte 3 |
 | Das Flugzeug im Dachboden (Colditz, 1945) | Erfindung, Flucht | **weiter**, Karte 4 |
@@ -214,8 +214,8 @@ Redaktionelle Übung zum neuen Ablauf, **keine Produktionsfreigabe**. Alle Karte
 
 - **Verlauf:** Eine Bande gräbt sich an Wochenenden aus einem gemieteten Lederladen zur Bank. Idee aus einer Sherlock-Holmes-Geschichte, die Bank liegt in der Baker Street. Der Funkamateur ruft an, die Polizei hält es für einen Scherz: Er solle es aufnehmen. Das tut er. Dann hören Polizisten mit.
 - **Auflösung:** Am Sonntag um 15:30 Uhr stehen sie vor dem Tresor. Zeitschloss, Tür heil, weiter. Gefasst wird die Bande, weil einer den Laden auf seinen echten Namen gemietet hat. Danach prüft Scotland Yard, ob man den Funkamateur belangen kann, weil er zugehört hat.
-- **Bild:** Schnitt durch die Straße: oben Polizisten vor der heilen Tür, dahinter der Raum voller Staub und offener Fächer, darunter der Tunnel.
-- **Dagegen:** Ob die Bande um 15:30 Uhr noch drin war, ist **nicht sicher**, die Polizei vermutet es. Beute zwischen 150.000 und fast 4 Millionen Pfund genannt, also keine Zahl. Gerüchte über königliche Fotos bleiben draußen. Wandspruch „Let Sherlock Holmes try to solve this“ nur mit besserer Quelle. Viele Dialogzeilen sind echt aufgenommen, vor Gebrauch am Mitschnitt prüfen.
+- **Bild:** Schnitt durch die Häuser: Polizisten vor der heilen Tür, dahinter der Raum voller Staub und offener Fächer, darunter der Tunnel. Er lief unter dem Nachbarhaus, nicht unter der Straße.
+- **Dagegen:** Ob die Bande um 15:30 Uhr noch drin war, ist **nicht sicher**, die Polizei vermutet es. Beute zwischen 150.000 und fast 4 Millionen Pfund genannt, also keine Zahl. Gerüchte über königliche Fotos bleiben draußen. Wandspruch „Let Sherlock Holmes try to solve this“ laut Camden New Journal ein Märchen. Viele Dialogzeilen sind echt aufgenommen, vor Gebrauch am Mitschnitt prüfen.
 - **Aufwand:** mittel bis hoch. Wohnung, Tunnel, Tresorraum, Dach, Straße.
 - **Quellen:** [Wikipedia, mit Einzelnachweisen](https://en.wikipedia.org/wiki/Baker_Street_robbery), [Camden New Journal, Polizist erinnert sich](https://www.camdennewjournal.co.uk/article/policeman-tells-memories-of-the-1971-baker-street-bank-burglary), [History Channel UK](https://www.history.co.uk/articles/the-baker-street-robbery) (alle gelesen). Offen: [Gerichtsakte im Nationalarchiv](https://discovery.nationalarchives.gov.uk/details/r/C12737947).
 
