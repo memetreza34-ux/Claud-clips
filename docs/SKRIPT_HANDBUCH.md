@@ -34,7 +34,7 @@ Erst der Text, dann das Bild. Eine Rolle nach der anderen, jede macht nur ihre S
 
 ## 2. Videoarten und Erzählformen
 
-Die Videoart steht im Skriptkopf (`Videoart:`). Mischungen sind normal, eingetragen wird, **was am Ende hängen bleiben soll**.
+Die Videoart steht im Skriptkopf (`Videoart:`). Fehlt sie, meldet der Prüfer FAIL. Nur Skripte vor Vorlage 3 kommen ohne aus. Mischungen sind normal, eingetragen wird, **was am Ende hängen bleiben soll**.
 
 | Videoart | Kern in einem Satz | Braucht unbedingt | Nicht erzwingen | Bricht, wenn |
 |---|---|---|---|---|

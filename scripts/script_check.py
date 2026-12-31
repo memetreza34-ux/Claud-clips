@@ -417,7 +417,9 @@ def redaktion(text: str, lines: list[str], streng: bool) -> list[Befund]:
 def aufbau3(text: str, lines: list[str], streng: bool) -> list[Befund]:
     out: list[Befund] = []
     art = videoart(text)
-    if art not in VIDEOART:
+    if not kopf(text, "Videoart"):  # nur Vorlage 3 kommt hierher, ältere Skripte bleiben Geschichten
+        out.append((FAIL, "Videoart", f"Kopfzeile „Videoart:“ fehlt. Eins davon eintragen: {', '.join(x.capitalize() for x in VIDEOART)}"))
+    elif art not in VIDEOART:
         out.append((FAIL, "Videoart", f"Kopfzeile „Videoart:“ muss eins davon sein: {', '.join(x.capitalize() for x in VIDEOART)}"))
     for name, keys in FELDER3.items():
         f = felder(section(text, name))

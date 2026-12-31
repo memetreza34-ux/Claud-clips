@@ -5,6 +5,7 @@ Zeigt Schritt A bis H aus `docs/SKRIPT_HANDBUCH.md`. Szenen und Welt fehlen absi
 
 Format: Short 9:16, Deutsch, Stimme F, ein Erzähler.
 Vorlage: 3
+Videoart: Geschichte
 Wahrheit: wahr
 Freigabe: offen
 

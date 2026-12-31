@@ -1,10 +1,17 @@
 # Änderungen im Qualitätsprojekt
 
+## Bankraub v3 und Regie-Idee (2026-12-31, REVIEW_REQUIRED)
+
+- **Stand:** ChatGPT hat das Skriptsystem mit den sechs Videoarten angenommen (`469e460`).
+- **Prüfer:** Fehlt in einem Skript mit Vorlage 3 die Zeile `Videoart:`, gibt es FAIL. Ältere Skripte bleiben gültig, mit Test.
+- **Bankraub:** Text v3 nach ChatGPTs Rückmeldung. Kanalwechsel nur noch als Frage, 750 Banken als Umfang, Feierabend ohne Adresse, stärkere Schlusszeile. Freigabe offen.
+- **Regie-Idee:** `projects/bankraub/SHOTS.md`. Kein Plan, keine Aufnahme, kein Bild.
+
 ## Kanalidentität und Videoarten (2026-12-31, REVIEW_REQUIRED)
 
 Anlass: Arman stellt klar, dass wir ein Erklär- und Unterhaltungskanal sind, kein reiner Geschichten- und kein True-Crime-Kanal.
 - **Regeln:** `THEMEN.md` 1 bis 5 und `SKRIPT_HANDBUCH.md` 1 bis 10 passten nur auf Geschichten. Jetzt sechs Videoarten mit eigener Probe, eigenem Kernsatz und eigener Bedeutung der Faden-Funktionen. Dazu Regeln fürs Erklären, für Kulturen, Gedankenexperimente und Studien. Rollen, Skill, Workflow, `AGENTS.md`, `README.md` angeglichen.
-- **Vorlagen und Prüfer:** Kopfzeile `Videoart:`, „Geschichte in einem Satz“ heißt „Kern in einem Satz“ (alter Name bleibt gültig), je Art ein Zusatzfeld. Ohne Geschichte verlangt der Prüfer keinen Höhepunkt, dafür die Antwort des Redakteurs aus dem Kopf. Pauschale Sätze über ein Volk geben WARN. Fehlt die Zeile, gilt Geschichte.
+- **Vorlagen und Prüfer:** Kopfzeile `Videoart:`, „Geschichte in einem Satz“ heißt „Kern in einem Satz“ (alter Name bleibt gültig), je Art ein Zusatzfeld. Ohne Geschichte verlangt der Prüfer keinen Höhepunkt, dafür die Antwort des Redakteurs aus dem Kopf. Pauschale Sätze über ein Volk geben WARN. Fehlt die Zeile, gilt Geschichte (seit dem nächsten Eintrag nur noch bei alten Skripten).
 - **Analyse:** `SKRIPT_ANALYSE.md` 4, Runde 3 mit 28 weiteren Videos.
 - **Themen:** 19 neue Kandidaten nach Videoart in `IDEAS.md`.
 - **Bankraub:** Skript v2, Schluss auf dem Mietvertrag, Anzeige gegen Robert gestrichen. Freigabe offen.

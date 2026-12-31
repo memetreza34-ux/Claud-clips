@@ -106,7 +106,7 @@ def skript3(**k):
     z = k.get("text", TEXT).splitlines()
     fp = S.fingerabdruck(z)
     red = {**{x: "Notiz" for x in S.REDAKTION}, "Gelesen von": "neuer Chat", "Gelesener Text": fp, "Schwächster Satz": f"„{z[0]}“, zu lang", "Urteil": "vorlegen", **k.get("red", {})}
-    t = {"kopf": "Format: Short 9:16, Deutsch\nVorlage: 3\nWahrheit: erklärt\n" + frei(k.get("text", TEXT)),
+    t = {"kopf": "Format: Short 9:16, Deutsch\nVorlage: 3\nVideoart: Geschichte\nWahrheit: erklärt\n" + frei(k.get("text", TEXT)),
          "einstiege": "- A (Gefahr): Eins brennt.\n- B (Frage): Wer lacht?\n- C (Bild): Drei Hüte.\n- D (Tat): Vier graben.\n- E (Rätsel): Fünf fehlen.\n- Gewählt: B, weil die Frage trägt\n",
          "faden": f"| 1-5 | Hook | Kiste klemmt | Anfang | Passt sie? |\n| 6-{len(z)} | Höhepunkt, Schluss | Sie passt | Deshalb zieht er | – |\n",
          "bild": f"## Szenen\n{szene(1, f'Zeile 1-{len(z)}', Funktion='', Anschluss='', Frage='')}\n## Welt\n" + "".join(f"- {x}: gesetzt\n" for x in S.FELDER["Welt"]), "text": TEXT, **k}
@@ -151,7 +151,11 @@ class Vorlage3(unittest.TestCase):
 
     def test_videoart_falsch_oder_fehlend(self):
         self.assertIn("muss eins davon sein", " ".join(von(S.pruefen(self.art("Krimi")), S.FAIL)))
-        self.assertEqual(S.videoart(skript3()), "geschichte")
+        ohne = skript3().replace("Videoart: Geschichte\n", "")
+        for streng in (False, True): self.assertIn("„Videoart:“ fehlt", " ".join(von(S.pruefen(ohne, streng=streng), S.FAIL)))
+        self.assertNotIn("Videoart", " ".join(von(S.pruefen(skript3()), S.FAIL)))
+        for alt in ("peigneur", "toast"):  # alte Skripte ohne Kopfzeile bleiben gültig
+            self.assertNotIn("Videoart", " ".join(von(S.datei_pruefen(S.ROOT / "projects" / alt / "SCRIPT.md")[0], S.FAIL)))
         self.assertIn("ein Höhepunkt", self.f(S.WARN, faden=f"| 1-{len(TEXT.splitlines())} | Hook, Schluss | x | Anfang | – |\n"))
         self.assertIn("hypothetisch", " ".join(von(S.pruefen(self.art("Gedankenexperiment")), S.WARN)))
 
