@@ -1,5 +1,19 @@
 # Claud-Clips – Übergabe für ChatGPT und Claude Code
 
+## Aktueller Stand am 31.12.2026 · Skriptsystem und Themenwahl
+
+Arbeitsbranch `feat/look-licht-10a`, zuletzt geprüft bis `9fea54f` (nach `f274bb7`). Auf diesem Branch zuerst `docs/PRODUCTION_STANDARD.md` Abschnitt 0 lesen. Die älteren Aufträge weiter unten sind Historie. Stimme F ist abgenommen. Lake Peigneur v1 bleibt unverändert, seine Renderfreigabe ist verbraucht. Das Hochhaus ist eine reine Textprobe.
+
+**Reine Textarbeit ist dauerhaft frei.** Themen recherchieren, Skripte entwerfen, kritisieren und verbessern. Für ein neues Textprojekt nur `python3 scripts/new_short.py <name> --text` verwenden. Das legt `projects/<name>/SCRIPT.md` mit Vorlage 3 an. Anschließend `python3 scripts/script_check.py projects/<name>`. Keine alten Projekte migrieren.
+
+**Die Produktionssperre bleibt AKTIV.** Stimme, Standbilder und Video einschließlich Vorschauen brauchen jeweils Armans ausdrückliche Freigabe. Ein akzeptierter Text gibt keinen Medienschritt frei. Kein Merge. Lokale Änderungen an `rattenwal`, `room.ts` und `vendor` schützen.
+
+**Nächster sinnvoller Schritt auf Auftrag** ist eine echte neue Geschichte als Text. Themen nach `docs/THEMEN.md` auswählen. Nach `docs/SKRIPT_HANDBUCH.md` mehrere eigenständige Einstiege vergleichen, den roten Faden und die Auflösung beim ersten Hören prüfen. Arman den zusammenhängenden Sprechertext vorlegen. Ob das System bessere Geschichten liefert, bleibt praktisch zu prüfen.
+
+ChatGPT hat den Diff und zentrale Codepfade gelesen. Claude meldet 419 bestandene und drei übersprungene Tests. Bei der nächsten Wartung die Kombination `--text --shots` in `new_short.py` gegenseitig ausschließen, da aktuell `--shots` Vorrang hat.
+
+---
+
 ## Stand am 24.12.2026 · Phase 09 + 10b für das Labor angenommen · Übergang zu 14b
 
 Arbeitsbranch `feat/look-licht-10a`, Commit `dc137f9ce14a077c5e8a192f56d2054dbaea0323`. ChatGPT hat bild_260_v3.jpg in 1080×1920 und Diff/Abschlussvorschlag geprüft. Pfeil klar gefüllt, Gas gleichmäßig, Partikel erkennbar, Schild scharf, Innenwand und sichtbare Deckelseite sauber. Q-49 visuell VERIFIED; Q-48/Q-50 zuvor angenommen. Die geringfügige Überdeckung der unscharfen Hintergrundtafel, ähnliche Farbe von Gewicht/Pfeil und nahe Partikel sind kein weiterer Rendergrund. 09+10b für Labor als visuelle Arbeitsgrundlage abgeschlossen; keineswegs generelle Produktionsfreigabe. 317 Tests und 1 Skip laut Claude, nicht unabhängig ausgeführt. Bewegung, nicht gezeigte Kamerawinkel (gesicht/vergleich, alte Winkel), Deckeloberseite im Bild nicht geprüft. Q-23 bleibt offen; weitere Orte erst bei konkretem Bedarf. Keine weiteren Laborbilder.
