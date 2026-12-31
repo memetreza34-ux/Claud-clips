@@ -31,8 +31,17 @@ export type RegieShot = {
   /** dieselbe Bühne wie die Einstellung davor (Figuren, Effekte, Licht laufen weiter), nur eine andere Kamera */ weiter?: boolean;
   uebergang?: "schnitt" | { blende: number }; /** Zustände, die am Anfang der Einstellung zu sehen sind */ zustand?: Record<string, string>;
   blick?: Record<string, Seite>; richtung?: Record<string, Seite>; /** Hinweise, die hier Absicht sind */ bewusst?: string[];
+  /** gewolltes stehendes Bild, gilt für Vor- und Endprüfung */ ruhe?: RuhePlan[]; /** wichtige Griffe: wer tut womit was (scripts/kontakte_pruefen.mjs) */ handlungen?: HandlungPlan[];
 } & Partial<Record<Notiz, string>>;
 export type Seite = "links" | "rechts";
+export type RuhePlan = { ab: Anker; dauer: number; grund: string };
+/** Eine Handlung, die stimmen muss. Kontakt von `ab` an, `dauer` Bilder lang */
+export type HandlungPlan = {
+  wer: string; hand: Seite; ab: Anker; dauer: number; /** Punkt am gehaltenen Ding, "schluesselbund.bart". Fehlt er, berührt die Hand selbst */ mit?: string;
+  /** Ziel: Ding, Körperteil oder Punkt im Raum */ an: string | [number, number, number]; /** erlaubter Abstand in Metern (0,04) */ weit?: number;
+  /** wohin das Ding zeigen muss, vom Griff zum Kontaktpunkt */ richtung?: [number, number, number]; /** Kontakt darf verdeckt oder außerhalb sein */ unsichtbar?: true;
+  /** Stand eines Dings zu Beginn und am Ende: {"vertrag.zug": 0} */ vorher?: Record<string, number>; nachher?: Record<string, number>;
+};
 /** Punkt im Raum für Kamera und Bildprüfung, in Metern. weg: von Stelle zu Stelle, davor und danach steht er. */
 export type PunktPlan = { pos?: [number, number, number]; weg?: { ab: Anker; pos: [number, number, number] }[]; /** Breite, Höhe, Tiefe um den Punkt */ groesse?: [number, number, number] };
 export type RegiePlan = {
@@ -50,7 +59,7 @@ const ERLAUBT = {
   anker: [...BEZUG, "wort", "nr", "ende", "plus", "ersatz"],
   ereignis: ["ab", "dauer", "bis", "treffer", "was", "setzt", "ton", "grund"], ton: ["sfx", "gain", "pan", "plus", "raum", "trifft", "dauer"], szene: ["zeilen", ...NOTIZEN],
   shot: ["lines", "ab", "szene", "place", "light", "uebergang", "zustand", "blick", "richtung", "bewusst", ...NOTIZEN,
-    "weiter", "mood", "ambience", "kamera", "cast", "requisiten", "crowd", "fx", "text", "motive", "look", "licht"],
+    "ruhe", "handlungen", "weiter", "mood", "ambience", "kamera", "cast", "requisiten", "crowd", "fx", "text", "motive", "look", "licht"],
 };
 /** Kamera-Automatik alter Pläne; in Fassung 2 wird jede Bewegung als Schritt in `kamera` geplant */
 const ALT: Record<string, string> = { cam: "kamera", beats: "kamera", punch: "kamera: zoom", kick: "kamera: stoss" };
@@ -288,6 +297,20 @@ export const regie = (lines: (Line & { gruppe?: number; unsicher?: { grund: stri
     if (len < 8 && !ok("kurz")) h0(`Einstellung ${id}: nur ${len} Bilder lang`);
     if (!s.zweck && !(s.szene && plan.szenen?.[s.szene]?.zweck) && !EREIGNISSE.some((e) => e.a < b(i) && Math.max(e.b, e.a + 1) > st[i])) h0(`Einstellung ${id}: kein Ereignis und kein zweck. Was ändert sich hier?`);
   });
+  // ---------- gewollte Ruhe und wichtige Griffe ----------
+  const spanne = (x: { ab: Anker; dauer: number }, i: number, wo: string) => {
+    const p = punkt(x.ab, wo, false), n = x.dauer; if (!ganz(n) || n < 1) { f0(`${wo}: dauer muss eine ganze Zahl ab 1 sein (Bilder)`); return null; } if (!p) return null;
+    if (p.f < st[i] || p.f + n > b(i)) f0(`${wo}: Bild ${p.f} bis ${p.f + n} liegt nicht ganz in der Einstellung (${st[i]} bis ${b(i)})`);
+    return { id: i + 1, a: p.f, b: p.f + n - 1 };
+  };
+  const RUHE = plan.shots.flatMap((s, i) => (s.ruhe ?? []).flatMap((r, k) => { const wo = `Einstellung ${i + 1}, ruhe ${k + 1}`; felder(wo, r, ["ab", "dauer", "grund"]); if (!r.grund || r.grund.trim().length < 12) f0(`${wo}: grund fehlt. Was soll man in der Ruhe sehen oder begreifen?`); const z = spanne(r, i, wo); return z ? [{ ...z, grund: r.grund }] : []; }));
+  const HANDLUNGEN = plan.shots.flatMap((s, i) => (s.handlungen ?? []).flatMap((h, k) => {
+    const wo = `Einstellung ${i + 1}, handlung ${k + 1}`; felder(wo, h, ["wer", "hand", "ab", "dauer", "mit", "an", "weit", "richtung", "unsichtbar", "vorher", "nachher"]);
+    if (!h.wer || (h.hand !== "links" && h.hand !== "rechts")) f0(`${wo}: braucht wer und hand ("links" oder "rechts")`);
+    if (typeof h.an !== "string" && !drei(h.an)) f0(`${wo}: an ist ein Ding ("telefon.scheibe"), ein Körperteil oder [x, y, z]`);
+    if (h.richtung && !drei(h.richtung)) f0(`${wo}: richtung ist [x, y, z]`); if (h.weit !== undefined && !(h.weit > 0)) f0(`${wo}: weit ist ein Abstand in Metern`);
+    const z = spanne(h, i, wo); return z ? [{ ...h, ...z }] : [];
+  }));
   halt();
 
   // ---------- was der Clip benutzt ----------
@@ -307,7 +330,7 @@ export const regie = (lines: (Line & { gruppe?: number; unsicher?: { grund: stri
     return wf[i];
   };
   return {
-    FPS, TOTAL, SHOTS, SCHREIBWEISE: plan.schreibweise, fassung: 2 as const, VORLAUF: VOR, SPRACHENDE, QUELLE, LICHT: LICHTER, ortVon, groesse: (n: string) => plan.punkte?.[n]?.groesse, BLENDEN, EREIGNISSE, TOENE, hinweise, frame, wortZeit, zustand,
+    FPS, TOTAL, SHOTS, SCHREIBWEISE: plan.schreibweise, fassung: 2 as const, VORLAUF: VOR, SPRACHENDE, QUELLE, LICHT: LICHTER, ortVon, groesse: (n: string) => plan.punkte?.[n]?.groesse, BLENDEN, EREIGNISSE, TOENE, RUHE, HANDLUNGEN, hinweise, frame, wortZeit, zustand,
     /** Wörter in Filmzeit (mit Vorlauf), für die Untertitel */ words: words.map((x) => ({ ...x, s: x.s + VOR / FPS, e: x.e + VOR / FPS })),
     beat: (id: number, w: string, nth?: number) => wortZeit(id, id, w, nth), A: (id: number) => einst(id).a, B: (id: number) => einst(id).b,
     wordStarts: (id: number) => wortIn(einst(id).a, einst(id).b).map((i) => wf[i]),

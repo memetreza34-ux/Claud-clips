@@ -2,6 +2,7 @@
 //
 // usage: node scripts/export_shots.mjs <name> [ziel.json]     (ohne Ziel: Ausgabe auf stdout)
 // Ergebnis: {"clip", "total", "shots": [{"id", "a", "b"}], "xfade": [[a, b], ...] | null}; xfade null = nicht bestimmbar.
+// Gewollte Ruhe aus dem Plan zusätzlich als "ruhe": [[a, b], ...]; short_qa.py lässt dort ein stehendes Bild zu.
 // Clips mit Regieplan (docs/REGIE.md) zusätzlich: "regie": {vorlauf, ende_sprache, ereignisse, toene, hinweise, licht}. Hier wird auch die
 // Kamera jeder Einstellung aufgebaut, ein Fehler im Plan hält also schon den Export an.
 // Fehlt etwas oder passt es nicht zusammen: Meldung, Ende mit 1, und es wird nichts geschrieben.
@@ -39,6 +40,7 @@ export const einstellungen = async (name, o = {}) => {
     if (existsSync(path.join(ROOT, dir, "sets.ts"))) S = await laden(`export * from "./${dir}/shots.ts"; export * as SETZT from "./${dir}/sets.ts";`, o);
     const T = S.T, shots = S.PSHOTS.map(({ id, a, b }) => ({ id, a, b }));
     return { clip: name, total, shots, xfade: shots.filter((s) => T.BLENDEN[s.id]).map((s) => [s.a - T.BLENDEN[s.id], s.a]),
+      ...(T.RUHE?.length ? { ruhe: T.RUHE.map(({ a, b }) => [a, b]) } : {}),
       regie: { vorlauf: T.VORLAUF, ende_sprache: T.SPRACHENDE, ereignisse: T.EREIGNISSE, toene: T.TOENE, hinweise: [...new Set(T.hinweise)], ...(S.SETZT?.LOOK ? { licht: { look: S.SETZT.LOOK.look, einstellungen: S.SETZT.LOOK.protokoll } } : {}) } };
   }
   let XF = S.XF, hinweis;

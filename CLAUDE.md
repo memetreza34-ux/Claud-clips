@@ -1,5 +1,7 @@
 @AGENTS.md
 
+Current state of the project, one page: `docs/STAND.md`. Read it first and update it in the commit that changes it.
+
 Start with the handover: `git fetch origin`, then `git show origin/main:START-HERE.md`.
 
 Binding rules and the production lock: `docs/PRODUCTION_STANDARD.md`. Read it before any work on clips.

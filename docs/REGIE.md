@@ -72,6 +72,16 @@ Mehrere Einstellungen in einem Satz, ein Satz über mehrere Einstellungen und ei
 - Untertitel verschwinden 0,4 s nach dem Wort und bleiben in der Stille nicht stehen.
 - Töne stehen am Ereignis (`ton`). `cues.json` kennt hier nur noch `ereignis` und `frame`.
 
+**Gewollte Ruhe:** `"ruhe": [{"ab": "ereignis", "dauer": 20, "grund": "man soll die Unterschrift lesen"}]` in der Einstellung. Der Grund ist Pflicht. Ohne diese Angabe hält ein stehendes Bild ab 12 Bildern den Render auf. Keine Kamerabewegung einbauen, nur damit die Prüfung schweigt.
+
+**Wichtige Griffe:** `handlungen` in der Einstellung. Eintragen, wenn der Zuschauer sehen muss, **womit** jemand **was** tut (Schlüssel im Schloss, Stift auf Papier, Hörer am Ohr, Hand am Regler).
+
+```json
+"handlungen": [{"wer": "filialleiter", "hand": "rechts", "mit": "schluesselbund.bart", "an": [0.34, 1.66, 0.24], "ab": "dreht", "dauer": 12, "richtung": [1, 0, 0]}]
+```
+
+`mit` ist der Kontaktpunkt am gehaltenen Ding, ohne `mit` berührt die Hand selbst. `an` ist ein Ding, ein Körperteil oder ein Punkt. Freiwillig: `weit` (Meter, sonst 0,04), `richtung` (vom Griff zum Kontaktpunkt), `vorher` und `nachher` (`{"vertrag.zug": 1}`), `unsichtbar: true`.
+
 ## 5. Kamera
 
 Nur was in `kamera` steht, bewegt sich. Es gibt keine Drehtabelle, keinen automatischen Zoom, kein Wackeln und keinen Zufall. Der erste Schritt nennt mit `von` das Ausgangsbild:
@@ -130,9 +140,17 @@ Freiwillige Notizen: `zweck`, `motiv`, `handlung`, `vorher`, `nachher`, `schwerp
 - `node scripts/kamera_pruefen.mjs <name>` rechnet jedes Bild mit der Kamera, die three.js wirklich bekommt: Liegen die `motive` im Bild, frei von Untertitel und Bedienelementen? Dazu Blickraum, Achsensprung, fast gleiche Bilder, zu schnelle Drehung.
 - `python3 scripts/code_check.py <name>` enthält diese Prüfung.
 - Hinweise ändern nichts am Bild. Was Absicht ist, kommt in `bewusst`: `achse`, `anschnitt`, `sprung`, `zustand`, `bewegung`, `kurz`, `blende`, `drehung`, `naehe`, `licht`.
+- `node scripts/plan_pruefen.mjs <name>` prüft Stillstand, Hände und Kamerabahnen und läuft vor jedem Render von selbst.
 - **Nicht prüfbar:** ob etwas davor steht, ob es gut aussieht, ob der Witz sitzt.
 
 ## 8. Welche Darstellung wofür
+
+**Fragen je wichtiger Szene** (nur was passt, keine Liste zum Abhaken): Was will die Person? Was weiß sie, was wissen wir? Was ändert sich sichtbar? Wer reagiert, wie und wie viel später? Was erzählt das Bild, das der Text nicht sagt? Gibt es einen Witz, der aus der Sache kommt? Bei Erklärungen: Ausgangsfrage, Ursache, Vorgang, sichtbare Folge.
+
+- **Erstes Bild:** zeigt den Widerspruch, nicht ein Detail davon. **Letztes Bild:** beantwortet den letzten Satz, nicht einen früheren.
+- **Standpunkt vor Fahrt:** Drei Einstellungen am selben Ort brauchen verschiedene Blickrichtungen, sonst wirkt es wie eine Bühne. Eine Fahrt zeigt etwas Neues, trägt eine Reaktion oder führt den Blick. Sonst steht die Kamera.
+- **Mehrere Personen** reagieren nicht im selben Bild gleich, außer das ist der Witz.
+- **Ein eingeführter Gegenstand** verändert sich und zahlt sich später aus, oder er bleibt weg.
 
 Zuerst: Welche **sichtbare Handlung** erzählt den Satz? Dann erst die Kamera. Alles spielt in derselben Zeichentrickwelt.
 

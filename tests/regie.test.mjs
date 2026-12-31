@@ -229,3 +229,11 @@ test("schreibweise: gesprochenes Wort geht durch, unbekanntes wird gemeldet", ()
   const S = stimme([0, "Es knallt laut."]), los = (k) => regie(...S, plan({ schreibweise: k, shots: [{}] }));
   assert.deepEqual(los({ laut: "LAUT" }).SCHREIBWEISE, { laut: "LAUT" }); assert.throws(() => los({ leise: "x" }), /„leise“ wird nicht gesprochen/);
 });
+
+// ---------- gewollte Ruhe und wichtige Griffe ----------
+test("Ruhe und Handlungen: Zeiten kommen aus dem Plan, Unsinn wird abgelehnt", () => {
+  const bau = (o) => regie(...PARK, plan({ ereignisse: { still: { ab: { zeile: 1 } } }, shots: [{}, { ab: { zeile: 1 }, ...o }] })), H = { wer: "a", hand: "rechts", ab: "still", dauer: 5, an: [0, 1, 0] };
+  const T = bau({ ruhe: [{ ab: "still", dauer: 14, grund: "man soll das Schild lesen" }], handlungen: [H] }), a = T.ereignis("still").a;
+  assert.deepEqual(T.RUHE, [{ id: 2, a, b: a + 13, grund: "man soll das Schild lesen" }]); assert.deepEqual([T.HANDLUNGEN[0].id, T.HANDLUNGEN[0].a, T.HANDLUNGEN[0].b], [2, a, a + 4]); assert.deepEqual(bau({}).RUHE, []);
+  for (const [o, was] of [[{ ruhe: [{ ab: "still", dauer: 14 }] }, /grund fehlt/], [{ ruhe: [{ ab: "still", dauer: 9999, grund: "viel zu lange Ruhe" }] }, /nicht ganz in der Einstellung/], [{ handlungen: [{ ...H, hand: "beide" }] }, /links/], [{ handlungen: [{ ...H, an: [1] }] }, /an ist ein Ding/], [{ handlungen: [{ ...H, womit: "x" }] }, /womit/]]) assert.throws(() => bau(o), was);
+});

@@ -1,6 +1,6 @@
 # Claud-Clips
 
-**Start here:** `docs/PRODUCTION_STANDARD.md` (binding rules and the production lock), then `AGENTS.md` (commands for
+**Start here:** `docs/STAND.md` (where the project stands right now), `docs/PRODUCTION_STANDARD.md` (binding rules and the production lock), then `AGENTS.md` (commands for
 Claude Code, Codex and Antigravity) and the skill `.agents/skills/neuer-clip/SKILL.md`.
 
 Animated explainers and entertainment (shorts and long videos): flat 2D characters in a colourful 3D world, rendered with three.js inside

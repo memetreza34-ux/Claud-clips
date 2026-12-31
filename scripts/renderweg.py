@@ -123,6 +123,7 @@ def film(name: str, version: str, comp: str, out: Path, tmp: Path, shots: Path, 
     if ziel.exists(): sys.exit(f"{ziel} gibt es schon, bitte anderen Versionsnamen wählen")
     bilder = json.loads(shots.read_text())["total"]; mix = vorpruefung(name, bilder, tmp)
     run("Codeprüfung", [py, "scripts/code_check.py", name, "--strict-tex"], zeiten); run("Kameraprüfung", ["node", "scripts/kamera_pruefen.mjs", name], zeiten)
+    run("Planprüfung", ["node", "scripts/plan_pruefen.mjs", name], zeiten)  # Stillstand, Hände, Kamerabahnen: ein Fehler hält den Render auf
     stand = bildstand(name, draft); ordner = out / f"teile_{name}_{stand}"; ordner.mkdir(parents=True, exist_ok=True); paket = tmp / f"paket_{name}_{stand}"
     plan = teile(bilder, laenge or TEIL); offen = [(a, b) for a, b in plan if not (ordner / f"{a:06d}-{b:06d}.mp4").exists()]
     print(f"{bilder} Bilder in {len(plan)} Teilen, {len(offen)} offen. Stand {stand}", flush=True)

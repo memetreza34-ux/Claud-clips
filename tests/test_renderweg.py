@@ -82,6 +82,19 @@ class Ablauf(unittest.TestCase):
         with mock.patch.object(W, "FREI_GB", 1e6): self.assertIn("GB frei", self.film()[0])
         self.assertEqual(self.befehle, [])
 
+    def test_fehler_im_plan_haelt_vor_paket_und_render_an(self):
+        def lauf(titel, befehl, zeiten):
+            self.befehle.append(titel)
+            if titel == "Planprüfung": self.assertEqual(befehl, ["node", "scripts/plan_pruefen.mjs", "mini"]); raise SystemExit("Planprüfung failed (1)")
+        with mock.patch.object(self, "lauf", lauf): self.assertIn("Planprüfung", self.film()[0])
+        self.assertEqual(self.befehle, ["Codeprüfung", "Kameraprüfung", "Planprüfung"])
+
+    def test_geplante_ruhe_entschuldigt_nur_das_stehende_bild(self):
+        v = self.d / "ruhe.mp4"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"mandelbrot=s=540x960:r=30,trim=end_frame={N},loop=20:1:40,setpts=N/30/TB", "-f", "lavfi", "-i", "anoisesrc=r=48000:a=0.1", "-frames:v", str(N), "-shortest", "-c:v", "libx264", "-qp", "0", "-pix_fmt", "yuv420p", "-preset", "ultrafast", str(v)], check=True)
+        def hart(**mehr):
+            s = self.d / "r.json"; s.write_text(json.dumps({**json.loads(self.shots.read_text()), **mehr})); return subprocess.run([sys.executable, str(self.d / "scripts/short_qa.py"), str(v), str(self.d / "qa"), str(s), "--streng"], capture_output=True, text=True).stdout
+        self.assertIn("HART stehendes Bild", hart()); self.assertNotIn("HART stehendes Bild", hart(ruhe=[[40, 60]])); self.assertIn("HART stehendes Bild", hart(ruhe=[[40, 48]]))
+
     def test_zu_leiser_ton_bekommt_nie_den_richtigen_namen(self):
         self.ton(db=-24); r, _ = self.film(); self.assertIn("Lautheit", str(r)); self.assertTrue((self.out / "mini_v1.FEHLER.mp4").exists()); self.assertFalse((self.out / "mini_v1.mp4").exists())
 

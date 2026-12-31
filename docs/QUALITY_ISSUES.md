@@ -64,6 +64,13 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-68 | Kurze Wörter ohne Dauer in den Wortzeiten | P1 | M | mittel | Bankraub | Messung + Test | REVIEW_REQUIRED |
 | Q-69 | three r175: ausgestanzte Formen ohne Vorder- und Rückseite | P1 | S | niedrig | Bankraub | Bild | REVIEW_REQUIRED |
 | Q-70 | Kamerabahnen und Handkontakte fertiger Pläne ungeprüft | P1 | S | niedrig | Bankraub | Test | REVIEW_REQUIRED |
+| Q-71 | Stillstandprüfer verschluckt Fehler, endet immer mit 0, hält Wasser für Stillstand | P1 | S | niedrig | Gegenprüfung | Messung + Test | REVIEW_REQUIRED |
+| Q-72 | Stillstand, Hände und Bahnen nicht im Renderweg | P1 | S | niedrig | Gegenprüfung | Code + Test | REVIEW_REQUIRED |
+| Q-73 | Handprüfung weiß nicht, womit gehandelt wird | P1 | M | niedrig | Gegenprüfung | Film + Test | REVIEW_REQUIRED (Prüfung), OPEN (Werkzeugspitze steuern) |
+| Q-74 | Schrift auf hellem Papier unter Lampen fast unlesbar | P1 | S | niedrig | offen | Messung | OPEN |
+| Q-75 | Figuren reagieren gleichzeitig, klein und ohne Pause | P1 | M | mittel | offen | Messung am Plan | OPEN |
+| Q-76 | Kamera auf Figuren immer frontal, keine Rückenansicht | P1 | M | mittel | offen | Messung | OPEN |
+| Q-77 | Unruhiger Grund hinter Gesichtern | P1 | S | niedrig | offen | Messung | OPEN |
 
 ## Details
 
@@ -421,3 +428,11 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 ### Q-70 Kamerabahnen fertiger Pläne ungeprüft
 - **Ort:** `fahrt_pruefen.mjs` kennt nur einzelne Testfahrten
 - **Lösung:** `bahnen_pruefen.mjs <name>` rechnet jedes Bild jeder Einstellung gegen die gebaute Welt, `kontakte_pruefen.mjs <name>` prüft, ob jede Hand ihr Ziel erreicht. Beides in Sekunden, ohne Render
+
+### Q-71 bis Q-73 Prüfer vor dem Render
+- **Ort:** `stillstand_pruefen.mjs`, `kontakte_pruefen.mjs`, `bahnen_pruefen.mjs`, `renderweg.py`
+- **Auswirkung:** Der Stillstand im Bankraub war gemeldet und wurde trotzdem gerendert. Der Schlüssel in der falschen Hand bestand die Prüfung. Bei Peigneur gab es falsche Meldungen
+- **Lösung:** ein gemeinsamer Aufruf `plan_pruefen.mjs`, fest vor dem Paket. Planfelder `ruhe` und `handlungen`. Tests am echten Plan des Bankraubs: `tests/plan_pruefen.projekt.test.mjs`
+
+### Q-74 bis Q-77 Bildwirkung
+- **Belege und Vorschläge:** [GEGENANALYSE_BANKRAUB.md](GEGENANALYSE_BANKRAUB.md). Kontrast auf dem Block 1,5 bis 1,8 : 1, auf dem Vertrag 11,8 : 1. Kamera in 26 von 26 Figureneinstellungen höchstens 20° seitlich. Unruhe hinter Köpfen 11,5 statt 2,6 im Pokal. Wartet auf Entscheidung

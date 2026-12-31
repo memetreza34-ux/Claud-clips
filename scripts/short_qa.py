@@ -28,6 +28,9 @@ for a, b in (meta.get("xfade") or []) + meta.get("planned", []) + ([meta["flash"
     planned.update(range(a - 1, b + 1))
 for s in shots:
     planned.update((s["a"] - 1, s["a"]))
+ruhig = set(planned)  # gewollte Ruhe aus dem Plan entschuldigt nur ein stehendes Bild, nichts anderes
+for a, b in meta.get("ruhe", []):
+    ruhig.update(range(a - 1, b + 2))
 os.makedirs(out, exist_ok=True)
 run = lambda *a: subprocess.run(a, capture_output=True, text=True)
 R = []
@@ -116,7 +119,7 @@ R.append(f"POPS (unplanned frame-diff spikes > 3x local median): {pops[:40]}")
 R.append(f"MOTION mean diff {diff.mean():.2f}; frames with diff<0.3 (held): {int((diff < 0.3).sum())} ({(diff < 0.3).mean() * 100:.0f}%)")
 
 if black: HART.append(f"schwarze Bilder {black[:8]}")
-if echt := [x for x in frozen if not all(i in planned for i in range(x[0] + 1, x[1]))]: HART.append(f"stehendes Bild {echt[:5]}")
+if echt := [x for x in frozen if not all(i in ruhig for i in range(x[0] + 1, x[1]))]: HART.append(f"stehendes Bild {echt[:5]}")
 if not plan_ok: HART.append("Einstellungen passen nicht zum Video")
 R[:0] = [f"HART {x}" for x in HART]
 

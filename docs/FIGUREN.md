@@ -132,7 +132,7 @@ Je Wechsel möglich: `"fuehrt": "blick"` oder `"kraft"`, `"hol": 0` bis `1`, `"s
 - **Licht in dunklen Räumen:** `licht.figur` {hell 0,85 bis 0,95, lampen 1}. Mit den Standardwerten waren Uniformen und dunkle Haut kaum lesbar.
 - **Reihenfolge vor jedem Bild:** `figurenblatt.mjs`, dann `skizze.mjs`, dann erst rendern.
 
-Grenzen: keine Rückenansicht, kein Blick steiler als 38 Grad auf Figuren, keine Sprechbewegung, der Rumpf bleibt eine Fläche. Gehaltene Dinge drehen sich nicht mit dem Körper.
+Grenzen: keine Rückenansicht, kein Blick steiler als 38 Grad auf Figuren, keine Sprechbewegung, der Rumpf bleibt eine Fläche. Gehaltene Dinge drehen mit dem Fingerwinkel (`finger`), aber nicht mit dem Körper. Gesteuert wird die Hand, nicht die Spitze des Werkzeugs: Die Handposition muss man um die Länge des Dings versetzen, `handlungen` prüft das.
 
 ## 8. Dinge mit Zustand (2026-12-31, REVIEW_REQUIRED)
 

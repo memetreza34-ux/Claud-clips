@@ -6,6 +6,7 @@ thought experiments and humour. Not a story-only and not a true-crime channel (`
 (45-90 s as the story needs, 1080x1920) and long videos (6-12 min, 1920x1080).
 
 ## Read first (binding)
+**Where we stand right now: `docs/STAND.md`** (one page, current; update it in the same commit that changes the state).
 0. Handover between ChatGPT and Claude: `START-HERE.md` lives on `main` only. At every start run `git fetch origin` and
    `git show origin/main:START-HERE.md`. ChatGPT maintains it; do not copy it into this branch.
 1. `docs/PRODUCTION_STANDARD.md` is the single source of truth. If any other file disagrees, it wins.

@@ -1,5 +1,13 @@
 # Änderungen im Qualitätsprojekt
 
+## Gegenprüfung Bankraub v1 (2026-12-31, REVIEW_REQUIRED)
+
+- **Analyse:** [GEGENANALYSE_BANKRAUB.md](GEGENANALYSE_BANKRAUB.md) mit Messungen, allen 38 Einstellungen, Widerspruch und Plan. Stand für neue Sitzungen: [STAND.md](STAND.md).
+- **Renderweg:** `plan_pruefen.mjs` läuft vor jedem Paket. Fehler bei Stillstand, Händen oder Durchfahrten halten auf, Tempo und Drehung bleiben Hinweise.
+- **Stillstand:** erkennt jetzt verformte Flächen, bemalte Blätter, Farben und Licht. Meldet Fehler in der Szene, statt sie zu verschlucken.
+- **Planfelder:** `ruhe` (mit Grund, gilt vorher und nachher) und `handlungen` (wer, welche Hand, womit, woran, wann, wie herum).
+- **Nicht geändert:** Figuren, Look, Pläne und Filme. Kein Render.
+
 ## Bankraub: ganzer Entwurf (2026-12-31, REVIEW_REQUIRED)
 
 - **Film:** 38 Einstellungen, 2568 Bilder, 85,6 s, halbe Größe. Der Plan entsteht aus `projects/bankraub/plan_bauen.py`.

@@ -21,14 +21,18 @@ export const buehneVon = async (planDatei) => {
   const { SETS, SHOTS, plan, THREE } = M, welten = new Map(), cam = new THREE.PerspectiveCamera(40, 9 / 16, 0.12, 1500), szene = new THREE.Scene();
   const zuBild = (f) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
   /** alles, was auf Bild f zu sehen ist: Kamera, Figuren mit fertiger Haltung, Dinge */
-  const stand = (f) => {
+  const kamera = (f) => {
     const id = zuBild(f).id, set = SETS[id]; let w = welten.get(set); if (!w) welten.set(set, (w = set.make({})));
     const c = w.camAt(id, f); cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll ?? 0); cam.fov = c.fov; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    return { id, w, cam };
+  };
+  const stand = (f) => {
+    const { id, w } = kamera(f);
     const q = w.quelle(id), S = M.A.auftritt(w, q, f, (x, z) => w.floorAt(x, z)), auge = cam.position.clone();
     return { id, q, w, S, cam, auge, figuren: S.koerper.map((K) => ({ K, h: M.A.fertig(w, q, f, S, K, auge) })), dinge: (plan.shots[q - 1].requisiten ?? []).map((r) => ({ r, lage: S.lage(r) })) };
   };
   const pix = (p, b = B, h = H) => { const v = new THREE.Vector3(...p).project(cam); return [((v.x + 1) / 2) * b, ((1 - v.y) / 2) * h, v.z]; };
-  return { M, stand, pix, ende: SHOTS[SHOTS.length - 1].b };
+  return { M, stand, kamera, pix, ende: SHOTS[SHOTS.length - 1].b };
 };
 
 const huelle = (P) => { const s = [...P].sort((a, b) => a[0] - b[0] || a[1] - b[1]), k = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), halb = (l) => { const h = []; for (const p of l) { while (h.length > 1 && k(h[h.length - 2], h[h.length - 1], p) <= 0) h.pop(); h.push(p); } h.pop(); return h; }; return [...halb(s), ...halb(s.reverse())]; };

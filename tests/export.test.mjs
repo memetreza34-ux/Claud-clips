@@ -41,3 +41,8 @@ test("7 Fehler beim Export: Ende 1, verständlich, und keine Datei wird übersch
   const p = spawnSync(process.execPath, ["scripts/export_shots.mjs", "gibt_es_nicht", ziel], { cwd: ROOT, encoding: "utf8" });
   assert.equal(p.status, 1); assert.match(p.stderr, /gibt_es_nicht.*shots\.ts fehlt/); assert.equal(readFileSync(ziel, "utf8"), "alt");
 });
+
+test("gewollte Ruhe aus dem Plan kommt bei der Endprüfung an, ohne Ruhe fehlt das Feld", async () => {
+  const S = (ruhe) => `export const PSHOTS = [{ id: 1, a: 0, b: 50 }, { id: 2, a: 50, b: 90 }]; export const TOTAL = 90; export const T = { fassung: 2, BLENDEN: {}, VORLAUF: 0, SPRACHENDE: 80, EREIGNISSE: [], TOENE: [], hinweise: [], RUHE: ${JSON.stringify(ruhe)} };`;
+  assert.deepEqual((await mit(S([{ id: 2, a: 60, b: 75, grund: "x" }]))).ruhe, [[60, 75]]); assert.equal("ruhe" in (await mit(S([]))), false);
+});
