@@ -68,6 +68,12 @@ Renderfreigabe verbraucht: peigneur, Arman, 2026-12-30 (Entwurf in halber Größ
 
 Auftrag vom 2026-12-31, nur Text: Skriptsystem und Themenwahl überarbeiten, drei Themenkarten, ein gekennzeichnetes Beispielskript. Kein Projekt, keine Stimme, kein Bild.
 
+Begrenzte Produktion für den Bankraub, Armans Auftrag vom 2026-12-31: Text angenommen („im Tresorraum“ statt „im Tresor“), dann eine vollständige Sprachaufnahme mit Stimme F, die nötigen Erweiterungen, Figuren und Orte und **genau vier Kontrollbilder** (Wohnung, Dächer, Tresortür, Tresorraum), nur nach `out/bankraub`. Kein Video, auch kein Entwurf, keine Veröffentlichung.
+
+Sprachtest bankraub verbraucht: 119709c84aa1, Arman, 2026-12-31 (eine Aufnahme, 83,1 s, 309 Wörter)
+
+Kontrollbilder bankraub verbraucht: 2026-12-31. Vier Bilder abgegeben. Gerechnet wurden neun, A dreimal, B bis D je zweimal, weil erst das echte Bild fehlende Schuhe, zu dunkle Gesichter und eine Lampe hinter Roberts Kopf gezeigt hat. Weitere Bilder brauchen eine neue Freigabe.
+
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
 ## 1. Rangfolge der Dokumente

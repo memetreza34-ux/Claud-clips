@@ -38,6 +38,7 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
     const spielt = (s.cast ?? []).filter((c) => c.haltung).map((c) => c.who), vorher = errs.length;
     for (const c of s.cast ?? []) {
       if (!Object.hasOwn(plan.people ?? {}, c.who) && !Object.hasOwn(CAST, c.who)) errs.push(`Shot ${id}: Person "${c.who}" fehlt (Stock: ${Object.keys(CAST).join(", ")}, oder unter "people" anlegen)`);
+      if (Object.hasOwn(p.marks, c.at) && p.marks[c.at].sitz === undefined && [c.haltung, ...(c.on ?? []).map((x) => x.haltung)].some((h) => h?.sitz)) errs.push(`Shot ${id}: "${c.who}" soll sitzen, aber die Marke "${c.at}" ist kein Sitzplatz (da: ${Object.keys(p.marks).filter((m) => p.marks[m].sitz !== undefined).join(", ") || "keiner"})`);
       if (!Object.hasOwn(p.marks, c.at)) errs.push(`Shot ${id}: Marke "${c.at}" gibt es in ${p.key} nicht (da: ${Object.keys(p.marks).join(", ")})`);
       for (const ch of c.on ?? []) {
         word(id, ch.word, ch.nth);
@@ -112,6 +113,7 @@ export const librarySets = (plan: Plan, T: Timing, PSHOTS: ShotRow[], opts: Clip
   if (errs.length) throw new Error("shots.json passt nicht zur Set-Bibliothek:\n" + errs.join("\n"));
 
   if (plan.bewegung) for (const s of plan.shots) for (const c of s.cast ?? []) if (c.haltung) c.bewegung ??= plan.bewegung;
+  if (plan.raumfest) for (const s of plan.shots) for (const c of s.cast ?? []) if (c.haltung) c.raumfest ??= true;
   const people = plan.people ?? {};
   const make: Record<string, OwnSet> = { ...own };
   for (const key of new Set(plan.shots.map((s) => s.place))) {

@@ -17,7 +17,9 @@ export type HaltungPlan = Partial<Omit<Haltung, "miene" | "links" | "rechts" | "
 export type FigurPlatz = { name: string; anzug: Anzug; pos: V3; scale: number; haltung: Haltung; seed: number; licht: number; /** Raumpunkte, an denen eine Hand liegt */ anker: { links?: V3; rechts?: V3 }; /** vorderster Fuß: So weit vorn steht die Körperkarte */ vorn?: V3 };
 
 const KARTE = { x: -200, y: -100, w: 1000, h: 1100 };
-const GEO = (() => { const g = new THREE.PlaneGeometry(KARTE.w * SU, KARTE.h * SU); g.translate((KARTE.x + KARTE.w / 2 - 300) * SU, (975 - KARTE.y - KARTE.h / 2) * SU, 0); return g; })();
+/** Sitzende strecken die Füße nach vorn und damit im Bild nach unten: Ihre Karte ist länger, sonst fehlen die Schuhe */
+export const kartenHoehe = (F: Pick<FigurPlatz, "haltung">) => (F.haltung.sitz ? KARTE.h + 180 : KARTE.h);
+const flaeche = (h: number) => { const g = new THREE.PlaneGeometry(KARTE.w * SU, h * SU); g.translate((KARTE.x + KARTE.w / 2 - 300) * SU, (975 - KARTE.y - h / 2) * SU, 0); return g; }, GEO = flaeche(KARTE.h), GEO_SITZ = flaeche(KARTE.h + 180);
 /** Tiefenabstand der Handfläche hinter und der Finger vor dem Griffpunkt, in Metern */
 const HINTER = 0.022, VOR = 0.03;
 
@@ -85,11 +87,11 @@ const naturMischen = (k: keyof HaltungPlan, x: unknown, y: unknown, s: Stufe, st
 };
 /** Leben im Stand: Atem, Standbein, Gleichgewicht, Blinzeln. Im bewussten Stillstand ruht alles */
 const lebe = (H: Haltung, stufen: Stufe[]) => {
-  const { f, seed } = stufen[0].natur!, ruhe = stufen.slice(1).reduce((x, s) => { const n = s.natur!; return n.still ? x * (1 - sanft(n.seit / 6)) : x + (1 - x) * sanft(n.seit / 20); }, stufen[0].natur!.still ? 0 : 1), a = atem(f, seed) * ruhe, b = standbein(f, seed) * ruhe;
+  const { f, seed } = stufen[0].natur!, ruhe = stufen.slice(1).reduce((x, s) => { const n = s.natur!; return n.still ? x * (1 - sanft(n.seit / 6)) : x + (1 - x) * sanft(n.seit / 20); }, stufen[0].natur!.still ? 0 : 1), a = atem(f, seed) * ruhe, b = standbein(f, seed) * ruhe * (1 - 0.8 * H.sitz);
   H.schulter += 1.7 * a; H.rund -= 0.7 * a; H.beuge -= 0.9 * b; H.becken = [H.becken[0] + 8 * b, H.becken[1]]; H.kopf = { ...H.kopf, neig: H.kopf.neig + 0.9 * b, hoch: H.kopf.hoch + 0.8 * a };
   // Schwerpunkt aus Becken, Rumpf und Kopf bleibt über den Füßen; beim Schritt trägt der stehende Fuß
-  const j = gelenke(H), xs = H.fuesse.map((q) => q.x), hoch = H.fuesse.map((q) => eng((q.hoch ?? 0) / 20, 0, 1)), sp = 0.4 * j.becken[0] + 0.38 * j.ruecken(0.6)[0] + 0.22 * j.kopf[0], l = Math.min(...xs) - 8, r = Math.max(...xs) + 8, raus = Math.max(0, sp - r) - Math.max(0, l - sp);
-  H.becken = [H.becken[0] - raus + 0.3 * (hoch[0] * (xs[1] - sp) + hoch[1] * (xs[0] - sp)), H.becken[1]];
+  const j = gelenke(H), xs = H.fuesse.map((q) => q.x), hoch = H.fuesse.map((q) => eng((q.hoch ?? 0) / 20, 0, 1)), sp = 0.4 * j.becken[0] + 0.38 * j.ruecken(0.6)[0] + 0.22 * j.kopf[0], l = Math.min(...xs) - 8, r = Math.max(...xs) + 8, raus = (Math.max(0, sp - r) - Math.max(0, l - sp)) * (1 - H.sitz);
+  H.becken = [H.becken[0] - raus + 0.3 * (1 - H.sitz) * (hoch[0] * (xs[1] - sp) + hoch[1] * (xs[0] - sp)), H.becken[1]];
   let zu = ruhe > 0.6 && stufen.slice(1).every((s) => s.natur!.seit > 12 || s.natur!.seit < 0) ? blinzeln(f, seed) : 0, dreh = stufen[0].neu.kopf?.dreh ?? 0;
   // beim großen Umwenden schließen sich die Lider kurz, bei Schreck nicht
   for (const s of stufen.slice(1)) { const neu = s.neu.kopf?.dreh; if (neu !== undefined) { if (Math.abs(neu - dreh) > 24 && s.natur!.dauer >= REFLEX) zu = Math.max(zu, lidschlag(Math.floor(s.natur!.seit) - 2)); dreh = neu; } }
@@ -143,9 +145,9 @@ export class Figurkarte extends Actor {
     this.r = req(`${lage}|${lagen}|${key}`, k, mal(lage)); this.rs = mitSchatten ? req(`alles|${key}`, Math.min(k, 0.8), mal("alles")) : null;
     // näher zur Kamera und im selben Maß kleiner: Alle Lagen decken sich im Bild
     const q = vorn ? (new THREE.Vector3(...vorn).sub(cam).dot(n) + vor) / P.clone().sub(cam).dot(n) : 1, m = this.mesh;
-    m.visible = true; m.position.copy(cam).addScaledVector(P.sub(cam), q); m.rotation.set(0, w, 0); m.scale.setScalar(F.scale * q); m.castShadow = false;
-    const j = gelenke(F.haltung, F.seed), u = (p: P2): P2 => [(p[0] - KARTE.x) / KARTE.w, 1 - (p[1] - KARTE.y) / KARTE.h], kk = u(j.kopf), rr = u(j.ruecken(0.5));
-    this.zone.uKopf.value.set(...kk, 124 / KARTE.w, 118 / KARTE.h); this.zone.uRumpf.value.set(...rr, 95 / KARTE.w, 125 / KARTE.h);
+    const H = kartenHoehe(F); m.geometry = F.haltung.sitz ? GEO_SITZ : GEO; m.visible = true; m.position.copy(cam).addScaledVector(P.sub(cam), q); m.rotation.set(0, w, 0); m.scale.setScalar(F.scale * q); m.castShadow = false;
+    const j = gelenke(F.haltung, F.seed), u = (p: P2): P2 => [(p[0] - KARTE.x) / KARTE.w, 1 - (p[1] - KARTE.y) / H], kk = u(j.kopf), rr = u(j.ruecken(0.5));
+    this.zone.uKopf.value.set(...kk, 124 / KARTE.w, 118 / H); this.zone.uRumpf.value.set(...rr, 95 / KARTE.w, 125 / H);
   }
   bind() { super.bind(); const t = this.rs?.tex; if (t) this.wurfBild(t); }
 }

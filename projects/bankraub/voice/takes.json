@@ -1,0 +1,229 @@
+{
+ "fassung": 2,
+ "dateien": {
+  "voice.wav": "ab2d3177c84f5554",
+  "roh.wav": "a603c43e18a52499",
+  "lines.json": "1d51fed78925bceb",
+  "words.json": "929b5e523a9e92f7"
+ },
+ "einstellungen": {
+  "sprache": "de",
+  "modell": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+  "stand": "e7dd0585652209fa0d7783659aad4e8a324de11c",
+  "mlx_audio": "0.6.5",
+  "vorlage": "aaba2ea80d278276",
+  "vorlage_text": "cf2b89d92f2674c4"
+ },
+ "tempo": {
+  "ziel": 230,
+  "faktor": 1.1763
+ },
+ "aussprache": {
+  "Baker Street": "Bejker Striet",
+  "Scotland Yard": "Skottländ Jard",
+  "Walkie-Talkies": "Wokie-Tokies"
+ },
+ "gruppen": [
+  {
+   "zeilen": [
+    0,
+    1
+   ],
+   "geschrieben": [
+    "Die Londoner Polizei hört live mit, wie eine Bank ausgeraubt wird.",
+    "Es gibt nur ein Problem: Sie hat keine Ahnung, welche Bank."
+   ],
+   "gesprochen": [
+    "Die Londoner Polizei hört live mit, wie eine Bank ausgeraubt wird.",
+    "Es gibt nur ein Problem: Sie hat keine Ahnung, welche Bank."
+   ],
+   "innen": 0.14,
+   "danach": 0.35,
+   "seed": 2,
+   "hz": 150,
+   "start": 0.0,
+   "ende": 5.26,
+   "roh": [
+    0,
+    168961
+   ]
+  },
+  {
+   "zeilen": [
+    2,
+    3,
+    4
+   ],
+   "geschrieben": [
+    "Angefangen hat es mit Robert. Der sitzt 1971 an einem Samstagabend am Funkgerät und hat auf einmal Einbrecher im Ohr.",
+    "Die reden über Walkie-Talkies, und da hört jeder mit, der in der Nähe denselben Kanal anhat.",
+    "Gerade haben sie Streit: Alle wollen Pause machen, nur der Mann auf dem Dach soll weiter aufpassen."
+   ],
+   "gesprochen": [
+    "Angefangen hat es mit Robert. Der sitzt neunzehnhunderteinundsiebzig an einem Samstagabend am Funkgerät und hat auf einmal Einbrecher im Ohr.",
+    "Die reden über Wokie-Tokies, und da hört jeder mit, der in der Nähe denselben Kanal anhat.",
+    "Gerade haben sie Streit: Alle wollen Pause machen, nur der Mann auf dem Dach soll weiter aufpassen."
+   ],
+   "innen": 0.14,
+   "danach": 0.15,
+   "seed": 2,
+   "hz": 146,
+   "start": 5.57,
+   "ende": 19.45,
+   "roh": [
+    168961,
+    597122
+   ]
+  },
+  {
+   "zeilen": [
+    5,
+    6
+   ],
+   "geschrieben": [
+    "Robert ruft die Polizei an. Die hält das für einen Scherz und sagt, er soll's halt aufnehmen.",
+    "Macht er. Und mit dem Band glaubt ihm noch in derselben Nacht Scotland Yard."
+   ],
+   "gesprochen": [
+    "Robert ruft die Polizei an. Die hält das für einen Scherz und sagt, er soll's halt aufnehmen.",
+    "Macht er. Und mit dem Band glaubt ihm noch in derselben Nacht Skottländ Jard."
+   ],
+   "innen": 0.14,
+   "danach": 0.15,
+   "seed": 2,
+   "hz": 147,
+   "start": 19.56,
+   "ende": 26.46,
+   "roh": [
+    597122,
+    816002
+   ]
+  },
+  {
+   "zeilen": [
+    7,
+    8,
+    9
+   ],
+   "geschrieben": [
+    "Am Morgen sitzen Polizisten neben ihm und hören mit. Da bedanken sich die Einbrecher beim Mann auf dem Dach und sagen, am Nachmittag sind sie fertig.",
+    "Jetzt weiß die Polizei also, wann die Einbrecher Feierabend haben. Nur die Adresse sagt keiner.",
+    "Dann fragt einer noch, ob sie den Kanal wechseln wollen, und danach hört Robert nichts mehr."
+   ],
+   "gesprochen": [
+    "Am Morgen sitzen Polizisten neben ihm und hören mit. Da bedanken sich die Einbrecher beim Mann auf dem Dach und sagen, am Nachmittag sind sie fertig.",
+    "Jetzt weiß die Polizei also, wann die Einbrecher Feierabend haben. Nur die Adresse sagt keiner.",
+    "Dann fragt einer noch, ob sie den Kanal wechseln wollen, und danach hört Robert nichts mehr."
+   ],
+   "innen": 0.14,
+   "danach": 0.35,
+   "seed": 2,
+   "hz": 156,
+   "start": 26.57,
+   "ende": 40.94,
+   "roh": [
+    816002,
+    1267203
+   ]
+  },
+  {
+   "zeilen": [
+    10
+   ],
+   "geschrieben": [
+    "Also muss die Polizei suchen. Siebenhundertfünfzig Banken kommen infrage, und am Sonntag muss überall erst jemand aufschließen."
+   ],
+   "gesprochen": [
+    "Also muss die Polizei suchen. Siebenhundertfünfzig Banken kommen infrage, und am Sonntag muss überall erst jemand aufschließen."
+   ],
+   "innen": 0.14,
+   "danach": 0.15,
+   "seed": 2,
+   "hz": 148,
+   "start": 41.25,
+   "ende": 46.7,
+   "roh": [
+    1267203,
+    1441923
+   ]
+  },
+  {
+   "zeilen": [
+    11,
+    12,
+    13
+   ],
+   "geschrieben": [
+    "Um halb vier stehen Polizisten in der Baker Street, keinen Kilometer von Robert entfernt, vor einer Tresortür.",
+    "Die ist zu und heil. Reinschauen geht nicht: Das Zeitschloss kriegt vor Montag nicht mal die Bank auf.",
+    "Sieht also gut aus. Weiter zur nächsten."
+   ],
+   "gesprochen": [
+    "Um halb vier stehen Polizisten in der Bejker Striet, keinen Kilometer von Robert entfernt, vor einer Tresortür.",
+    "Die ist zu und heil. Reinschauen geht nicht: Das Zeitschloss kriegt vor Montag nicht mal die Bank auf.",
+    "Sieht also gut aus. Weiter zur nächsten."
+   ],
+   "innen": 0.14,
+   "danach": 0.6,
+   "seed": 2,
+   "hz": 162,
+   "start": 46.81,
+   "ende": 58.11,
+   "roh": [
+    1441923,
+    1829763
+   ]
+  },
+  {
+   "zeilen": [
+    14,
+    15,
+    16
+   ],
+   "geschrieben": [
+    "Am Montag geht die Tür auf. Dahinter sind über zweihundert Schließfächer aufgebrochen, und im Boden ist ein Loch.",
+    "Durch die Tür wollte nie jemand. Zwei Häuser weiter hatten die Einbrecher einen Laden gemietet und von da einen Tunnel gegraben.",
+    "Vielleicht saßen sie noch ganz leise im Tresorraum, als draußen die Polizei stand."
+   ],
+   "gesprochen": [
+    "Am Montag geht die Tür auf. Dahinter sind über zweihundert Schließfächer aufgebrochen, und im Boden ist ein Loch.",
+    "Durch die Tür wollte nie jemand. Zwei Häuser weiter hatten die Einbrecher einen Laden gemietet und von da einen Tunnel gegraben.",
+    "Vielleicht saßen sie noch ganz leise im Tresorraum, als draußen die Polizei stand."
+   ],
+   "innen": 0.14,
+   "danach": 0.35,
+   "seed": 2,
+   "hz": 175,
+   "start": 58.67,
+   "ende": 72.93,
+   "roh": [
+    1829763,
+    2273283
+   ]
+  },
+  {
+   "zeilen": [
+    17,
+    18
+   ],
+   "geschrieben": [
+    "Vier von ihnen werden trotzdem gefasst. Dabei hatten sie an fast alles gedacht: Tunnel, Wache auf dem Dach, ein ganzes Wochenende Zeit.",
+    "Nur den Mietvertrag für den Laden hatte einer mit seinem echten Namen unterschrieben."
+   ],
+   "gesprochen": [
+    "Vier von ihnen werden trotzdem gefasst. Dabei hatten sie an fast alles gedacht: Tunnel, Wache auf dem Dach, ein ganzes Wochenende Zeit.",
+    "Nur den Mietvertrag für den Laden hatte einer mit seinem echten Namen unterschrieben."
+   ],
+   "innen": 0.14,
+   "danach": null,
+   "seed": 2,
+   "hz": 149,
+   "start": 73.24,
+   "ende": 83.08,
+   "roh": [
+    2273283,
+    2582403
+   ]
+  }
+ ]
+}

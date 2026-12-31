@@ -273,3 +273,53 @@ Aufgeschnittener Boden: See mit Bohrturm, Erde, Fels, Salzstock mit erleuchteten
 - `geflutet`: alle Kammern stehen voll Wasser
 - `laeuft`: dünner Strahl fließt in die Kammer
 - `waechst`: Loch wächst ruckweise, Salz bricht ab
+
+## funkwohnung
+Wohnzimmer eines Funkamateurs, London 1971, nachts: Tisch für das Funkgerät, Sitzplätze, Schiebefenster zu den Dächern, Funkkarten, Stehlampe, Tischlampe, Gasofen. Look „lampen“.
+
+**Winkel**
+- `runde`: alle um das Funkgerät, Fenster dahinter
+- `skala`: nah auf Skala und Knopf
+- `fenster`: Fenster mit den Dächern, Anfang der Fahrt nach draußen
+
+**Marken**
+- `stuhl`: Roberts Stuhl links am Tisch, sitzen
+- `hocker`: Hocker hinter dem Tisch, sitzen
+- `rechts`: steht rechts hinter dem Tisch
+- `fussbank`: steht auf der Fußbank, reicht bis zur Antenne
+- `tuer`: links vorn, kommt herein
+
+## daecher
+Dächer von London bei Nacht: Dach mit Brüstung, Schornstein, Oberlicht, Sitzkiste und Taube, darunter die Straße, dahinter die Stadt mit Post Office Tower und Kuppel. Look „lampen“.
+
+**Winkel**
+- `wache`: der Mann auf der Kiste, Stadt dahinter
+- `weit`: Dach und Straßenschlucht
+- `ankunft`: von der Stadt her auf das Dach, Ende der Fahrt aus Roberts Fenster
+
+**Marken**
+- `kiste`: sitzt auf der Kiste
+- `bruestung`: steht an der Brüstung
+
+## unterwelt
+Bank von unten: Tresorgang mit Stahltür und Zeitschloss, Tresorraum mit aufgebrochenen Schließfächern, Loch im Beton, Tunnel mit Bahnschwellen, Ladenkeller, Straße. Mit `schnitt` als aufgeschnittenes Modell. Look „lampen“.
+
+**Winkel**
+- `tuer`: Menschen vor der geschlossenen Tür
+- `schloss`: nah auf das Zeitschloss
+- `blick`: durch die offene Tür in den Tresorraum (fx offen)
+- `schnitt`: Raum, Beton, Tunnel übereinander (fx schnitt)
+- `ganz`: Bank, Lokal, Laden und Tunnel (fx schnitt)
+
+**Marken**
+- `tuer_links`: vor der Tür links
+- `tuer_mitte`: vor der Tür, etwas näher
+- `tuer_rechts`: vor der Tür rechts
+- `gang`: im Gang
+- `loch_links`: links am Loch
+- `loch_rechts`: rechts am Loch
+- `loch_hinten`: hinter dem Loch
+
+**Effekte** (`"fx": {"name": "Wort"}`, "" = ab Shot-Start)
+- `offen`: Tresortür schwingt auf
+- `schnitt`: alles vor der Schnittebene verschwindet, Tunnel wird sichtbar

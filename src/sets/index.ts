@@ -9,5 +9,8 @@ import { see } from "./see";
 import { bohrsee } from "./bohrsee";
 import { salzbergwerk } from "./salzbergwerk";
 import { schnitt } from "./schnitt";
+import { funkwohnung } from "./funkwohnung";
+import { daecher } from "./daecher";
+import { unterwelt } from "./unterwelt";
 
-export const LIBRARY: Record<string, PlaceDef> = { labor, bruecke, kueche, schwimmbad, buehne, see, bohrsee, salzbergwerk, schnitt };
+export const LIBRARY: Record<string, PlaceDef> = { labor, bruecke, kueche, schwimmbad, buehne, see, bohrsee, salzbergwerk, schnitt, funkwohnung, daecher, unterwelt };

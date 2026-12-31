@@ -1,0 +1,258 @@
+{
+ "fassung": 2,
+ "look": "lampen",
+ "bewegung": "natuerlich",
+ "raumfest": true,
+ "people": {
+  "robert": {
+   "skin": "#f8d9bd",
+   "jacket": "#d9a02e",
+   "pants": "#6b5a4c",
+   "boots": "#8a3f3a",
+   "hemd": "#cfe0ea",
+   "schnitt": "strickjacke",
+   "pantoffeln": true,
+   "hair": "#6e4526",
+   "haar": "locken",
+   "koteletten": true,
+   "kopfhoerer": "#c8483c",
+   "aufschlag": "#f0dcb8",
+   "leben": {
+    "wange": "#e8836a",
+    "nase": 1.1
+   },
+   "statur": {
+    "breit": 0.9,
+    "rumpf": 0.98,
+    "kopf": [
+     0.98,
+     1.03
+    ]
+   }
+  },
+  "kommissar": {
+   "skin": "#f1c7a4",
+   "jacket": "#4c4a5e",
+   "pants": "#4a4354",
+   "boots": "#3a2723",
+   "mantel": "#b07d47",
+   "aufschlag": "#8f6236",
+   "hemd": "#f4eedf",
+   "tie": "#7d2f3c",
+   "schnitt": "trench",
+   "hair": "#3a2b2c",
+   "haar": "scheitel",
+   "koteletten": true,
+   "bart": "schmal",
+   "leben": {
+    "wange": "#d9795c",
+    "nase": 1.25
+   },
+   "statur": {
+    "breit": 1.12,
+    "bauch": 0.12,
+    "kopf": [
+     0.97,
+     1.08
+    ]
+   }
+  },
+  "langer": {
+   "skin": "#f9d5c0",
+   "jacket": "#2c3d6e",
+   "pants": "#26345c",
+   "boots": "#20202c",
+   "hemd": "#e8eef6",
+   "tie": "#1f2436",
+   "schnitt": "uniform",
+   "hair": "#c06a32",
+   "haar": "lang",
+   "hut": "bobby",
+   "hutfarbe": "#26325a",
+   "leben": {
+    "wange": "#ee7f6c",
+    "nase": 0.9
+   },
+   "statur": {
+    "breit": 0.8,
+    "rumpf": 1.2,
+    "kopf": [
+     0.86,
+     0.98
+    ]
+   }
+  },
+  "dachmann": {
+   "skin": "#f3c9a6",
+   "jacket": "#6a4a3a",
+   "pants": "#4b5470",
+   "boots": "#3a2a2a",
+   "hemd": "#d8c8a8",
+   "schnitt": "pullover",
+   "hair": "#5a3a2c",
+   "haar": "lang",
+   "hut": "wollmuetze",
+   "hutfarbe": "#c4502e",
+   "decke": [
+    "#3f7a68",
+    "#f0c65a"
+   ],
+   "handschuh": "#7a4a5a",
+   "bart": "voll",
+   "leben": {
+    "wange": "#e2604e",
+    "nase": 1.2
+   },
+   "statur": {
+    "breit": 1.05,
+    "kopf": [
+     1.02,
+     0.98
+    ]
+   }
+  },
+  "filialleiter": {
+   "skin": "#fbdcc8",
+   "jacket": "#7a4a5c",
+   "pants": "#5c3a4c",
+   "boots": "#4a2a22",
+   "hemd": "#f7e9c8",
+   "tie": "#e09a2c",
+   "tuch": "#f7e9c8",
+   "hair": "#b9b3b0",
+   "frisur": "glatze",
+   "brille": "#6a3d22",
+   "leben": {
+    "wange": "#ef8f80",
+    "nase": 1.05
+   },
+   "statur": {
+    "breit": 1.16,
+    "bauch": 0.24,
+    "rumpf": 0.94,
+    "kopf": [
+     1.05,
+     0.96
+    ]
+   }
+  },
+  "wachtmeister": {
+   "skin": "#8a5a3c",
+   "jacket": "#2c3d6e",
+   "pants": "#26345c",
+   "boots": "#20202c",
+   "hemd": "#e8eef6",
+   "tie": "#1f2436",
+   "schnitt": "uniform",
+   "hair": "#2a1d1e",
+   "frisur": "glatt",
+   "koteletten": true,
+   "leben": {
+    "wange": "#a8533c",
+    "nase": 1.15
+   },
+   "statur": {
+    "breit": 1.2,
+    "bauch": 0.2,
+    "rumpf": 0.95,
+    "kopf": [
+     1.06,
+     0.98
+    ]
+   },
+   "moustache": "#2a1d1e"
+  }
+ },
+ "shots": [
+  {
+   "place": "daecher",
+   "light": "night",
+   "zweck": "B: der Wachposten über der Stadt, Zeile 4",
+   "motive": [
+    "dachmann.kopf"
+   ],
+   "licht": {
+    "staerke": 1.8,
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -0.75,
+       1.95,
+       3.6
+      ],
+      "look": [
+       0.12,
+       1.0,
+       -2.4
+      ],
+      "fov": 50,
+      "focus": [
+       -0.2,
+       1.05,
+       0
+      ],
+      "blur": 1.0
+     }
+    }
+   ],
+   "requisiten": [
+    {
+     "was": "walkie",
+     "hand": "dachmann.rechts",
+     "dreh": [
+      0,
+      -18,
+      -262
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "dachmann",
+     "at": "kiste",
+     "haltung": {
+      "sitz": 1,
+      "dreh": 30,
+      "rund": 8,
+      "schulter": 6,
+      "kopf": {
+       "dreh": 34,
+       "nick": -2,
+       "neig": 6
+      },
+      "blick": [
+       0.7,
+       0.1
+      ],
+      "miene": "friert",
+      "links": {
+       "zu": [
+        315,
+        730
+       ],
+       "griff": "locker",
+       "finger": 20
+      },
+      "rechts": {
+       "zu": [
+        452,
+        600
+       ],
+       "griff": "henkel",
+       "finger": -90
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "ende": {
+  "bild": 60
+ }
+}

@@ -9,6 +9,7 @@ import { NOINK } from "../videos/pigeon/ink";
 import { Fluessigkeit, type Strang } from "../lib/fluessig";
 import type { V3 } from "../lib/room";
 import { KURVEN, type Kurve } from "../lib/kamera";
+import { LONDON } from "./requisiten_london";
 
 /** Nächster Platz eines Dings: eine Stelle im Raum oder eine Figur, die es trägt. `ab`: Wort oder "@ereignis" */
 export type Station = { ab: string; dauer?: number; kurve?: Kurve; bei?: V3; dreh?: V3; traegt?: string; /** Umweg nach oben auf halbem Weg, Meter */ bogen?: number };
@@ -24,13 +25,13 @@ export type RequisitPlan = {
   /** Figur, die es am Anfang trägt, und wohin es danach wandert (docs/FIGUREN.md) */ traegt?: string; weg?: Station[]; /** 0 leicht bis 1 kaum zu halten: wirkt auf Haltung und Schritte des Trägers */ schwer?: number;
   /** sichtbar ab oder bis zu diesem Wort oder "@ereignis" */ ab?: string; bis?: string;
 };
-type Bau = { note: string; punkte: Record<string, V3>; bau: (g: THREE.Group, r?: RequisitPlan) => void };
+export type Bau = { note: string; punkte: Record<string, V3>; bau: (g: THREE.Group, r?: RequisitPlan) => void };
 
 const TASSE = "#2f62cf", TON = "#f3ead8", KAFFEE = "#5b2f17";
-const stoff = (n: string, col: string, seiten = false) => lam(`rq${n}`, () => ({ color: col, ...(seiten ? { side: THREE.DoubleSide } : {}) }));
+export const stoff = (n: string, col: string, seiten = false) => lam(`rq${n}`, () => ({ color: col, ...(seiten ? { side: THREE.DoubleSide } : {}) }));
 /** kräftiger Umriss für Dinge, die eine Figur anfasst: so dick wie die Linien der Figuren, sonst wirken beide wie aus zwei Filmen */
 const RAND = 0.0105;
-const dazu = (g: THREE.Group, geo: THREE.BufferGeometry, mat: THREE.Material, rand = RAND) => {
+export const dazu = (g: THREE.Group, geo: THREE.BufferGeometry, mat: THREE.Material, rand = RAND) => {
   // Umriss kommt von der Hülle, nicht aus dem Tuschebild
   const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; m.layers.set(NOINK); g.add(m);
   if (!rand) return m;
@@ -114,6 +115,7 @@ export const REQUISITEN = {
     for (const [x, h, s] of [[-0.028, 0.17, 1], [0.03, 0.13, -1]]) { const c = new THREE.CatmullRomCurve3([0, 1, 2, 3, 4].map((i) => new THREE.Vector3(x + s * 0.02 * Math.sin(i * 1.7), (h * i) / 4, 0)));
       const m = new THREE.Mesh(new THREE.TubeGeometry(c, 24, 0.009, 8), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.75, depthWrite: false })); m.layers.set(NOINK); g.add(m); }
   } },
+  ...LONDON,
 } as const satisfies Record<string, Bau>;
 
 const drehung = (r: { dreh?: V3 }) => new THREE.Euler(...((r.dreh ?? [0, 0, 0]).map((d) => (d * Math.PI) / 180) as V3));

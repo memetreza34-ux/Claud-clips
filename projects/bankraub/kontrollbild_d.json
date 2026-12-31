@@ -1,0 +1,333 @@
+{
+ "fassung": 2,
+ "look": "lampen",
+ "bewegung": "natuerlich",
+ "raumfest": true,
+ "people": {
+  "robert": {
+   "skin": "#f8d9bd",
+   "jacket": "#d9a02e",
+   "pants": "#6b5a4c",
+   "boots": "#8a3f3a",
+   "hemd": "#cfe0ea",
+   "schnitt": "strickjacke",
+   "pantoffeln": true,
+   "hair": "#6e4526",
+   "haar": "locken",
+   "koteletten": true,
+   "kopfhoerer": "#c8483c",
+   "aufschlag": "#f0dcb8",
+   "leben": {
+    "wange": "#e8836a",
+    "nase": 1.1
+   },
+   "statur": {
+    "breit": 0.9,
+    "rumpf": 0.98,
+    "kopf": [
+     0.98,
+     1.03
+    ]
+   }
+  },
+  "kommissar": {
+   "skin": "#f1c7a4",
+   "jacket": "#4c4a5e",
+   "pants": "#4a4354",
+   "boots": "#3a2723",
+   "mantel": "#b07d47",
+   "aufschlag": "#8f6236",
+   "hemd": "#f4eedf",
+   "tie": "#7d2f3c",
+   "schnitt": "trench",
+   "hair": "#3a2b2c",
+   "haar": "scheitel",
+   "koteletten": true,
+   "bart": "schmal",
+   "leben": {
+    "wange": "#d9795c",
+    "nase": 1.25
+   },
+   "statur": {
+    "breit": 1.12,
+    "bauch": 0.12,
+    "kopf": [
+     0.97,
+     1.08
+    ]
+   }
+  },
+  "langer": {
+   "skin": "#f9d5c0",
+   "jacket": "#2c3d6e",
+   "pants": "#26345c",
+   "boots": "#20202c",
+   "hemd": "#e8eef6",
+   "tie": "#1f2436",
+   "schnitt": "uniform",
+   "hair": "#c06a32",
+   "haar": "lang",
+   "hut": "bobby",
+   "hutfarbe": "#26325a",
+   "leben": {
+    "wange": "#ee7f6c",
+    "nase": 0.9
+   },
+   "statur": {
+    "breit": 0.8,
+    "rumpf": 1.2,
+    "kopf": [
+     0.86,
+     0.98
+    ]
+   }
+  },
+  "dachmann": {
+   "skin": "#f3c9a6",
+   "jacket": "#6a4a3a",
+   "pants": "#4b5470",
+   "boots": "#3a2a2a",
+   "hemd": "#d8c8a8",
+   "schnitt": "pullover",
+   "hair": "#5a3a2c",
+   "haar": "lang",
+   "hut": "wollmuetze",
+   "hutfarbe": "#c4502e",
+   "decke": [
+    "#3f7a68",
+    "#f0c65a"
+   ],
+   "handschuh": "#7a4a5a",
+   "bart": "voll",
+   "leben": {
+    "wange": "#e2604e",
+    "nase": 1.2
+   },
+   "statur": {
+    "breit": 1.05,
+    "kopf": [
+     1.02,
+     0.98
+    ]
+   }
+  },
+  "filialleiter": {
+   "skin": "#fbdcc8",
+   "jacket": "#7a4a5c",
+   "pants": "#5c3a4c",
+   "boots": "#4a2a22",
+   "hemd": "#f7e9c8",
+   "tie": "#e09a2c",
+   "tuch": "#f7e9c8",
+   "hair": "#b9b3b0",
+   "frisur": "glatze",
+   "brille": "#6a3d22",
+   "leben": {
+    "wange": "#ef8f80",
+    "nase": 1.05
+   },
+   "statur": {
+    "breit": 1.16,
+    "bauch": 0.24,
+    "rumpf": 0.94,
+    "kopf": [
+     1.05,
+     0.96
+    ]
+   }
+  },
+  "wachtmeister": {
+   "skin": "#8a5a3c",
+   "jacket": "#2c3d6e",
+   "pants": "#26345c",
+   "boots": "#20202c",
+   "hemd": "#e8eef6",
+   "tie": "#1f2436",
+   "schnitt": "uniform",
+   "hair": "#2a1d1e",
+   "frisur": "glatt",
+   "koteletten": true,
+   "leben": {
+    "wange": "#a8533c",
+    "nase": 1.15
+   },
+   "statur": {
+    "breit": 1.2,
+    "bauch": 0.2,
+    "rumpf": 0.95,
+    "kopf": [
+     1.06,
+     0.98
+    ]
+   },
+   "moustache": "#2a1d1e"
+  }
+ },
+ "shots": [
+  {
+   "place": "unterwelt",
+   "light": "night",
+   "zweck": "D: Auflösung, Raum über Beton über Tunnel, Zeile 15 und 16",
+   "motive": [
+    "kommissar.kopf",
+    "filialleiter.kopf"
+   ],
+   "fx": {
+    "schnitt": ""
+   },
+   "licht": {
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       0.4,
+       1.0,
+       3.6
+      ],
+      "look": [
+       0.1,
+       0.1,
+       -2.6
+      ],
+      "fov": 50,
+      "focus": [
+       0,
+       0.3,
+       -2.6
+      ],
+      "blur": 0.6
+     }
+    }
+   ],
+   "requisiten": [],
+   "cast": [
+    {
+     "who": "wachtmeister",
+     "at": "loch_hinten",
+     "haltung": {
+      "kopf": {
+       "nick": 16,
+       "neig": 6
+      },
+      "blick": [
+       0,
+       1
+      ],
+      "miene": "erstaunt",
+      "rechts": {
+       "zu": [
+        420,
+        520
+       ],
+       "griff": "offen",
+       "finger": -60
+      },
+      "links": {
+       "zu": [
+        215,
+        650
+       ]
+      }
+     }
+    },
+    {
+     "who": "kommissar",
+     "at": "loch_links",
+     "haltung": {
+      "dreh": 34,
+      "beuge": 14,
+      "rund": 10,
+      "kopf": {
+       "dreh": 34,
+       "nick": 20,
+       "neig": 4
+      },
+      "blick": [
+       0.6,
+       1
+      ],
+      "miene": "erstaunt",
+      "links": {
+       "zu": [
+        300,
+        690
+       ],
+       "griff": "flach",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        400,
+        640
+       ],
+       "griff": "flach",
+       "finger": 80
+      },
+      "fuesse": [
+       {
+        "x": 245,
+        "zeh": -1
+       },
+       {
+        "x": 340,
+        "zeh": 1
+       }
+      ]
+     }
+    },
+    {
+     "who": "filialleiter",
+     "at": "loch_rechts",
+     "haltung": {
+      "dreh": -26,
+      "beuge": -6,
+      "kopf": {
+       "dreh": -30,
+       "nick": 16,
+       "neig": -5
+      },
+      "blick": [
+       -0.6,
+       1
+      ],
+      "miene": "schreck",
+      "links": {
+       "zu": [
+        160,
+        520
+       ],
+       "griff": "offen",
+       "finger": -120
+      },
+      "rechts": {
+       "zu": [
+        440,
+        510
+       ],
+       "griff": "offen",
+       "finger": -70
+      },
+      "fuesse": [
+       {
+        "x": 255,
+        "zeh": -1
+       },
+       {
+        "x": 350,
+        "zeh": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "ende": {
+  "bild": 60
+ }
+}

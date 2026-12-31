@@ -1,5 +1,14 @@
 # Änderungen im Qualitätsprojekt
 
+## Bankraub: Stimme, Figuren, Orte, vier Kontrollbilder (2026-12-31, REVIEW_REQUIRED)
+
+- **Stimme:** ganze Aufnahme mit F, 83,1 s, 309 Wörter, `aufnahme.py` PASS. Zwei Zahlwörter schrieb die Erkennung als Ziffern, ihre Zeiten sind an der Tonspur nachgesehen.
+- **Figuren:** Körperbau (`statur`), Kleidung der 1970er, Frisuren, Bärte, Hüte, Brille, Decke, neue Mienen, echtes Sitzen und Aufstehen mit festen Füßen, `raumfest` gegen Pappaufsteller. Alles nur hinter neuen Feldern. Ein Test vergleicht alte Figuren Strich für Strich mit `516615e`.
+- **Behoben:** Sitzenden fehlten im Bild die Schuhe, ihre Zeichenkarte war unten zu kurz.
+- **Orte:** `funkwohnung`, `daecher`, `unterwelt` (Tresorgang, Tresorraum, Tunnel, Ladenkeller in einem Modell, mit `schnitt` aufgeschnitten). Zehn neue Requisiten in `requisiten_london.ts`.
+- **Prüfen vor dem Render:** `skizze.mjs` rechnet Aufbau, Verdeckung und grobes Licht ohne Browser in Sekunden. `fahrt_pruefen.mjs` prüft Kamerafahrten auf Anstoßen, Drehung, Tempo und zu steilen Blick auf Figuren. `figurenblatt.mjs` zeichnet Figuren als SVG.
+- **Bilder:** `projects/bankraub/bilder/`. Kein Video.
+
 ## Bankraub v3 und Regie-Idee (2026-12-31, REVIEW_REQUIRED)
 
 - **Stand:** ChatGPT hat das Skriptsystem mit den sechs Videoarten angenommen (`469e460`).

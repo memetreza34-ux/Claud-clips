@@ -21,7 +21,7 @@ import {
 /** a tested camera position; blur = lens blur (0 on wides, 8-14 on close-ups), drift = slow move in camera space */
 export type Angle = { pos: V3; look: V3; fov: number; focus?: V3; blur?: number; drift?: V3; note: string; /** nur für Clips mit Look: alte Pläne ohne cam wählen ihn nie von selbst */ neu?: true };
 /** a spot where a person can stand; y = floor height there, scale < 1 for people further back */
-export type Mark = { x: number; z: number; y?: number; scale?: number; facing?: -1 | 0 | 1; note: string };
+export type Mark = { x: number; z: number; y?: number; /** Sitzfläche in Metern über y: Wer hier `haltung.sitz` hat, sitzt darauf. x, z = Mitte der Hüfte */ sitz?: number; scale?: number; facing?: -1 | 0 | 1; note: string };
 /** a surface that shows text from the shot plan ("text": {"<board>": "..."}); draw paints it (t = frames into shot) */
 export type Board = { canvas: LiveCanvas; draw: (g: CanvasRenderingContext2D, text: string, t: number) => void; animated?: boolean; fallback: string };
 
@@ -70,7 +70,7 @@ export type CastPlan = {
   /** something in the right hand: clipboard, mug, paper, phone, book, wrench */
   hold?: Hold;
   /** spielende Figur mit Gelenken statt fertiger Posen (docs/FIGUREN.md). expr, arms, look, facing, mode und hold gelten dann nicht */ haltung?: HaltungPlan;
-  /** versetzte Teile, Ausholen, Nachschwingen, Atem, Standbein (docs/FIGUREN.md 6). Fehlt es, gilt der Plan */ bewegung?: Bewegung; still?: boolean;
+  /** versetzte Teile, Ausholen, Nachschwingen, Atem, Standbein (docs/FIGUREN.md 6). Fehlt es, gilt der Plan */ bewegung?: Bewegung; still?: boolean; /** Körper und Kopf bleiben im Raum gedreht: Fährt die Kamera herum, sieht man die Figur von einer anderen Seite, statt dass sie sich mitdreht */ raumfest?: boolean;
   on?: CastChange[];
 };
 export type ShotPlan = {
@@ -91,7 +91,7 @@ export type ShotPlan = {
   /** text on the place's boards, e.g. {"tafel": "WARUM?"} */
   text?: Record<string, string>;
 };
-export type Plan = { fassung?: number; /** Look-Profil, docs/LICHT.md */ look?: string; /** für alle spielenden Figuren */ bewegung?: Bewegung; people?: Record<string, Outfit>; shots: ShotPlan[] };
+export type Plan = { fassung?: number; /** Look-Profil, docs/LICHT.md */ look?: string; /** für alle spielenden Figuren */ bewegung?: Bewegung; raumfest?: boolean; people?: Record<string, Outfit>; shots: ShotPlan[] };
 export type Timing = {
   beat: (id: number, w: string, nth?: number) => number; A: (id: number) => number; B: (id: number) => number;
   /** phrase / word start frames in a shot (camera beat moves land on them) */
@@ -223,6 +223,7 @@ export class PlaceWorld extends RoomWorld {
     });
     for (const [r, g] of this.dinge) g.visible = false;
     for (const r of plan.requisiten ?? []) if (r.bahn || r.straenge || r.tu) bewege(this.ding(id, r), r, f);
+    for (const r of plan.requisiten ?? []) (this.ding(id, r).userData.leben as ((t: number) => void) | undefined)?.(f - this.beginn(id)); // Zeiger, Spulen
     for (const r of plan.requisiten ?? []) { const o = S?.lage(r); if (o) { const g = this.ding(id, r); g.position.set(...o.bei); g.quaternion.copy(o.q); } }
     for (const r of plan.requisiten ?? []) this.ding(id, r).visible = (!r.hand || gehalten.has(r)) && !(S?.lage(r) && weg.has(besitzer(r, f, zeit) ?? "")) && !(r.ab && f < einsatz(this.T, this.quelle(id), r.ab)) && !(r.bis && f >= einsatz(this.T, this.quelle(id), r.bis));
     if (this.zustand) for (const r of plan.requisiten ?? []) {

@@ -4,15 +4,15 @@
 // 1 bis 3 kennen die laufende Kamera nicht. Erst 4 und 5 rechnen Raumpunkte durch sie auf die Figurkarte. Alles hängt nur von f ab.
 import * as THREE from "three";
 import { SU } from "../videos/pigeon/cast";
-import { BEINLAENGE, HUEFTE, gelenke, knoechel, type Fuss, type Haltung } from "../lib/figur";
+import { BEINLAENGE, HUEFTE, gelenke, knoechel, type Fuss, type Haltung, type Statur } from "../lib/figur";
 import { auslauf } from "../lib/schauspiel";
 import { gangStand, nachgeben, planeGang, type Gang } from "../lib/gang";
 import { aufKarte, spielHaltung, vorKarte, type Karte, type Zusatz, type Ziel } from "../lib/spiel";
 import type { V3 } from "../lib/room";
 import { STATION_DAUER, besitzer, dingLage, requisitPunkt, type DingLage, type RequisitPlan } from "./requisiten";
-import { einsatz, spielstand, type CastPlan, type PlaceDef, type ShotPlan, type Timing } from "./place";
+import { CAST, einsatz, spielstand, type CastPlan, type PlaceDef, type ShotPlan, type Timing } from "./place";
 
-export type Buehne = { def: Pick<PlaceDef, "marks"> & Partial<PlaceDef>; T: Timing; plans?: ShotPlan[] };
+export type Buehne = { def: Pick<PlaceDef, "marks"> & Partial<PlaceDef>; T: Timing; plans?: ShotPlan[]; people?: Record<string, object> };
 const k01 = (x: number) => Math.max(0, Math.min(1, x)), misch = (a: number, b: number, u: number) => a + (b - a) * u, grenze = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 export type Achse = { r: V3; n: V3 };
 /** Bühnenrichtungen einer Einstellung, aus dem geplanten ersten Kamerabild: r = rechts im Bild, n = zur Kamera, beide waagrecht.
@@ -39,10 +39,20 @@ export const lastAuf = (liste: RequisitPlan[] | undefined, wer: string, f: numbe
 }, 0);
 const schwerBei = (liste: RequisitPlan[] | undefined, wer: string, f: number, zeit: (w: string) => number) => k01((liste ?? []).reduce((s, r) => s + (besitzer(r, f, zeit) === wer ? r.schwer ?? 0 : 0), 0));
 
+/** Sitzplatz: Die Füße stehen fest vor dem Stuhl. Beim Aufstehen wandert der Körper über sie, beim Setzen zurück.
+ *  `fest` = Punkt über den Füßen (dort steht die Figur), `sitz` = Stelle auf dem Stuhl, `hoch` = Sitzhöhe in Metern */
+export const sitzplatz = (w: Buehne, id: number, c: CastPlan) => {
+  const m = w.def.marks[c.at]; if (m.sitz === undefined) return null;
+  const A = achse(w, id), k = groesseVon(w, c), g = ((c.haltung?.dreh ?? 0) * Math.PI) / 180, l = VORFUSS * BEINLAENGE * SU * k, d: V3 = [(A.r[0] * Math.sin(g) + A.n[0] * Math.cos(g)) * l, 0, (A.r[2] * Math.sin(g) + A.n[2] * Math.cos(g)) * l], sitz: V3 = [m.x, m.y ?? 0, m.z];
+  return { sitz, fest: [sitz[0] + d[0], sitz[1], sitz[2] + d[2]] as V3, hoch: m.sitz };
+};
+/** Füße stehen 0,44 Beinlängen vor der Hüfte; so liegt das Knie leicht unter ihr */
+const VORFUSS = 0.44;
+
 type Weg = { gang: Gang; von: V3; nach: V3; ab: number };
 /** Alle Gänge einer Figur, in zeitlicher Folge. Schrittlänge und Takt aus Beinlänge, Strecke, Last und gewünschter Dauer */
 export const gaenge = (w: Buehne, id: number, c: CastPlan): Weg[] => {
-  const zeit = zeitVon(w, id), A = achse(w, id), ort = (m: string): V3 => { const p = w.def.marks[m]; return [p.x, p.y ?? 0, p.z]; }; let von = c.at;
+  const zeit = zeitVon(w, id), A = achse(w, id), ort = (m: string): V3 => { const p = w.def.marks[m], S = m === c.at ? sitzplatz(w, id, c) : null; return S ? S.fest : [p.x, p.y ?? 0, p.z]; }; let von = c.at;
   return (c.on ?? []).filter((x) => x.walk).map((x) => ({ x, at: einsatz(w.T, id, x.word, x.nth) })).sort((a, b) => a.at - b.at).flatMap(({ x, at }, i) => {
     const a = ort(von), b = ort(x.walk!), strecke = Math.hypot(b[0] - a[0], b[2] - a[2]); von = x.walk!; if (strecke < 0.02) return [];
     const rechts = (b[0] - a[0]) * A.r[0] + (b[2] - a[2]) * A.r[2] > 0;
@@ -52,12 +62,12 @@ export const gaenge = (w: Buehne, id: number, c: CastPlan): Weg[] => {
 const linie = (a: V3, b: V3, u: number): V3 => [misch(a[0], b[0], u), misch(a[1], b[1], u), misch(a[2], b[2], u)];
 /** Standort des Körpers */
 export const standort = (w: Buehne, id: number, f: number, c: CastPlan): { pos: V3; geht: boolean } => {
-  const m = w.def.marks[c.at]; let pos: V3 = [m.x, m.y ?? 0, m.z], geht = false;
+  const m = w.def.marks[c.at], S = sitzplatz(w, id, c); let pos: V3 = S ? linie(S.fest, S.sitz, k01(spielHaltung(spielstand(w, id, f, c)).sitz)) : [m.x, m.y ?? 0, m.z], geht = false;
   for (const g of gaenge(w, id, c)) if (f >= g.ab) { const s = gangStand(g.gang, f).s; pos = linie(g.von, g.nach, s / g.gang.strecke); geht = f < g.gang.ende; }
   return { pos, geht };
 };
 
-export type Koerper = { wer: string; c: CastPlan; pos: V3; k: number; /** ohne Ziele im Raum: Hände und Blick noch nicht gesetzt */ roh: Haltung; /** `fuesse` = Füße auf der Karte dieser Kamera, sonst ohne Kamera gerechnet */ zusatz: (fuesse?: Fuss[]) => Zusatz; /** Aufstandspunkte am Boden (Knöchel) und Höhe darüber */ fuesse: { bei: V3; hoch: number; ferse: number; zeh: number; steht: boolean }[]; last: number; geht: number };
+export type Koerper = { wer: string; c: CastPlan; pos: V3; k: number; /** ohne Ziele im Raum: Hände und Blick noch nicht gesetzt */ roh: Haltung; /** `fuesse` = Füße auf der Karte dieser Kamera, sonst ohne Kamera gerechnet */ zusatz: (fuesse?: Fuss[], /** nur mit `raumfest`: um so viel Grad steht diese Kamera anders als die erste */ gier?: number) => Zusatz; /** Aufstandspunkte am Boden (Knöchel) und Höhe darüber */ fuesse: { bei: V3; hoch: number; ferse: number; zeh: number; steht: boolean }[]; last: number; geht: number };
 const imKoerper = (A: Achse, pos: V3, k: number, [x, y]: readonly number[], vor = 0): V3 => { const q = (x - 300) * SU * k; return [pos[0] + A.r[0] * q + A.n[0] * vor, pos[1] + (975 - y) * SU * k, pos[2] + A.r[2] * q + A.n[2] * vor]; };
 
 /** Schritte 1 und 2: Körper aus Plan, Gang und Last */
@@ -65,7 +75,8 @@ export const koerperVon = (w: Buehne, id: number, f: number, c: CastPlan, boden:
   const A = achse(w, id), k = groesseVon(w, c), zeit = zeitVon(w, id), liste = w.plans?.[id - 1]?.requisiten, last = lastAuf(liste, c.who, f, zeit);
   const plan = (b: number) => spielHaltung(spielstand(w, id, b, c)), ruhe = (b: number, pos: V3) => plan(b).fuesse.map((x) => ({ bei: imKoerper(A, pos, k, [x.x, 975]), hoch: (x.hoch ?? 0) * SU * k, ferse: x.ferse ?? 0, zeh: x.zeh, steht: !(x.hoch ?? 0) }));
   const alle = gaenge(w, id, c), lauf = alle.filter((g) => f >= g.ab).pop(), m = w.def.marks[c.at];
-  let pos: V3 = [m.x, m.y ?? 0, m.z], fuesse = ruhe(f, pos), G: ReturnType<typeof gangStand> | null = null, seit = 0, zurKamera = 0;
+  const S = sitzplatz(w, id, c), sitzt = S ? k01(plan(f).sitz) : 0, statur = ((w.people?.[c.who] ?? CAST[c.who]) as { statur?: Statur } | undefined)?.statur;
+  let pos: V3 = S ? linie(S.fest, S.sitz, sitzt) : [m.x, m.y ?? 0, m.z], fuesse = ruhe(f, S ? S.fest : pos), G: ReturnType<typeof gangStand> | null = null, seit = 0, zurKamera = 0;
   if (lauf) {
     const { gang, von, nach } = lauf; G = gangStand(gang, f); pos = linie(von, nach, G.s / gang.strecke);
     const d: V3 = [(nach[0] - von[0]) / gang.strecke, 0, (nach[2] - von[2]) / gang.strecke]; seit = d[0] * A.r[0] + d[2] * A.r[2]; zurKamera = d[0] * A.n[0] + d[2] * A.n[2];
@@ -83,9 +94,15 @@ export const koerperVon = (w: Buehne, id: number, f: number, c: CastPlan, boden:
   const g = G && lauf && f < lauf.gang.ende ? G : null, geht = g?.geht ?? 0, lebt = c.bewegung === "natuerlich";
   // Arme pendeln den Beinen zwei Bilder nach; nach dem letzten Tritt schwingt der Körper einmal aus
   const weit = g && lauf && lebt ? gangStand(lauf.gang, f - 2).weit : g?.weit, aus = lebt && lauf ? auslauf(f - lauf.gang.tritte[lauf.gang.tritte.length - 1].auf) : 0;
-  const imKoerperMass = (x: Koerper["fuesse"][number]): Fuss => ({ x: 300 + ((x.bei[0] - pos[0]) * A.r[0] + (x.bei[2] - pos[2]) * A.r[2]) / (SU * k), hoch: x.hoch / (SU * k), ferse: x.ferse, zeh: x.zeh });
-  const zusatz = (karte?: Fuss[]): Zusatz => ({
+  const imKoerperMass = (x: Koerper["fuesse"][number]): Fuss => ({ ...(sitzt > 0 && { vor: ((x.bei[0] - pos[0]) * A.n[0] + (x.bei[2] - pos[2]) * A.n[2]) / (SU * k), tief: 0 }), x: 300 + ((x.bei[0] - pos[0]) * A.r[0] + (x.bei[2] - pos[2]) * A.r[2]) / (SU * k), hoch: x.hoch / (SU * k), ferse: x.ferse, zeh: x.zeh });
+  const zusatz = (karte?: Fuss[], gier = 0): Zusatz => ({
     koerper: (h) => {
+      if (statur) h.statur = statur;
+      if (gier) { h.dreh = grenze(h.dreh - gier, -84, 84); h.kopf = { ...h.kopf, dreh: grenze(h.kopf.dreh - gier, -88, 88) }; }
+      if (S && h.sitz > 0) { // Hüfte auf die Sitzfläche. Auf halbem Weg beugt sich der Oberkörper vor, sonst käme niemand hoch
+        const u = k01(h.sitz), mitte = Math.sin(Math.PI * u) ** 2, q = Math.sin((h.dreh * Math.PI) / 180), auf = S.hoch / (SU * k) + 13;
+        h.becken = [h.becken[0], h.becken[1] + u * (975 - HUEFTE - auf)]; h.beuge += 30 * mitte * q; h.kopf = { ...h.kopf, nick: h.kopf.nick + 16 * mitte, hoch: h.kopf.hoch - 20 * mitte * (1 - Math.abs(q)) };
+      }
       const seite = Math.max(-1, Math.min(1, h.trage.zu[0] / 60));
       if (g && lauf) {
         const l = lauf.gang.schritt / (SU * k) / 2, senk = BEINLAENGE - Math.sqrt(Math.max(1, BEINLAENGE ** 2 - l * l)), s = lauf.gang.schwer, r = Math.sign(seit) || 1, kurs = grenze((Math.atan2(seit, Math.max(0.05, zurKamera)) * 180) / Math.PI, -64, 64), arm = seit * (g.weit[0] - g.weit[1]) * 0.5;
@@ -106,7 +123,7 @@ export const koerperVon = (w: Buehne, id: number, f: number, c: CastPlan, boden:
       }
     },
     // freie Arme pendeln gegen die Beine, im Profil beide dicht am Körper vorbei, und gehen mit der Hüfte auf und ab
-    hand: (h, q, frei) => { if (!g || !frei) return h; const i = q === "links" ? 1 : 0, a = weit![i] * seit * geht * frei; const mitte = 0.92 * geht * frei * Math.abs(seit); return { ...h, zu: [misch(h.zu[0], 300, mitte) + 74 * a, h.zu[1] - 26 * Math.abs(a) - 14 * mitte + geht * frei * 6 * g.tritt] }; },
+    hand: (h, q, frei) => { if (gier && frei) h = { ...h, zu: [300 + (h.zu[0] - 300) * misch(1, Math.max(0.35, Math.cos((gier * Math.PI) / 180)), frei), h.zu[1]] }; if (!g || !frei) return h; const i = q === "links" ? 1 : 0, a = weit![i] * seit * geht * frei; const mitte = 0.92 * geht * frei * Math.abs(seit); return { ...h, zu: [misch(h.zu[0], 300, mitte) + 74 * a, h.zu[1] - 26 * Math.abs(a) - 14 * mitte + geht * frei * 6 * g.tritt] }; },
   });
   pos = [pos[0], pos[1] + boden(pos[0], pos[2]), pos[2]]; fuesse = fuesse.map((x) => ({ ...x, bei: [x.bei[0], x.bei[1] + boden(x.bei[0], x.bei[2]), x.bei[2]] as V3 }));
   const roh = spielHaltung(spielstand(w, id, f, c), undefined, zusatz());
@@ -133,8 +150,9 @@ export const auftritt = (w: Buehne, id: number, f: number, boden?: (x: number, z
 /** Schritte 4 und 5: fertige Haltung für diese Kamera. Füße, Hände und Blick liegen im Bild genau auf ihren Raumpunkten */
 export const fertig = (w: Buehne, id: number, f: number, S: Auftritt, K: Koerper, cam: THREE.Vector3): Haltung => {
   const karte: Karte = (z) => { const X = S.ort(z); return [...aufKarte(K.pos, K.k, cam, X), vorKarte(K.pos, K.k, cam, X)]; };
-  const fuesse = K.fuesse.map((x): Fuss => { const [a, y] = aufKarte(K.pos, K.k, cam, x.bei); return { x: a, hoch: 975 - y + x.hoch / (SU * K.k), zeh: x.zeh, ferse: x.ferse }; });
-  const h = spielHaltung(spielstand(w, id, f, K.c), karte, K.zusatz(fuesse)); h.fuesse = fuesse as Haltung["fuesse"];
+  const zx = cam.x - K.pos[0], zz = cam.z - K.pos[2], l = Math.hypot(zx, zz) || 1, A = achse(w, id), gier = K.c.raumfest ? ((((Math.atan2(zx, zz) - Math.atan2(A.n[0], A.n[2])) * 180) / Math.PI + 540) % 360) - 180 : 0;
+  const fuesse = K.fuesse.map((x): Fuss => { const [a, y] = aufKarte(K.pos, K.k, cam, x.bei); return { ...(K.roh.sitz > 0 && { vor: ((x.bei[0] - K.pos[0]) * zx + (x.bei[2] - K.pos[2]) * zz) / l / (SU * K.k), tief: y - 975 }), x: a, hoch: 975 - y + x.hoch / (SU * K.k), zeh: x.zeh, ferse: x.ferse }; });
+  const h = spielHaltung(spielstand(w, id, f, K.c), karte, K.zusatz(fuesse, gier)); h.fuesse = fuesse as Haltung["fuesse"];
   return h;
 };
 /** Fehler und Zweifel an Gängen einer Figur, beim Laden */

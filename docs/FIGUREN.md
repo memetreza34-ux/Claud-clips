@@ -121,3 +121,15 @@ Je Wechsel möglich: `"fuehrt": "blick"` oder `"kraft"`, `"hol": 0` bis `1`, `"s
 - Gehen bekam nur nachziehende Arme und ein kurzes Ausschwingen am Ende. Das ist gerechnet, nicht gerendert.
 - Kein Sprechmund. Lake Peigneur braucht keinen, dort spricht nur der Erzähler.
 - Vorbild war der Gedanke von Federn je Körperteil aus `shorts-studio-skills` (MIT). Es wurde kein Code übernommen.
+
+## 7. Sitzen, Körperbau, Kleidung (2026-12-31, REVIEW_REQUIRED)
+
+- **Sitzen:** `"sitz": 1` an einer Marke mit Sitzfläche (`sitz` in Metern, siehe `LIBRARY.md`). Aufstehen ist `"sitz": 0` in `on`: Die Füße bleiben stehen, der Körper beugt sich vor und wandert darüber. Hände werden weiter in Zeichenmaßen angegeben, sitzend also rund 100 bis 150 tiefer als im Stehen.
+- **Körperbau:** `statur` {breit, bauch, rumpf, kopf [b, h]} im Eintrag unter `people`.
+- **Kleidung:** `schnitt` strickjacke, uniform, trench, pullover (brauchen `hemd`), `haar` scheitel, lang, locken, `koteletten`, `hut` bobby, wollmuetze, `bart` schmal, voll, `brille`, `kopfhoerer`, `handschuh`, `decke`, `pantoffeln`, `leben` {wange, nase}. Beispiele: `projects/bankraub/figuren.json`.
+- **Mienen neu:** lauscht, fragt, skeptisch, friert, peinlich.
+- **`"raumfest": true`** im Plan: Fährt die Kamera herum, drehen sich die Figuren mit dem Raum.
+- **Licht in dunklen Räumen:** `licht.figur` {hell 0,85 bis 0,95, lampen 1}. Mit den Standardwerten waren Uniformen und dunkle Haut kaum lesbar.
+- **Reihenfolge vor jedem Bild:** `figurenblatt.mjs`, dann `skizze.mjs`, dann erst rendern.
+
+Grenzen: keine Rückenansicht, kein Blick steiler als 38 Grad auf Figuren, keine Sprechbewegung, der Rumpf bleibt eine Fläche. Gehaltene Dinge drehen sich nicht mit dem Körper.

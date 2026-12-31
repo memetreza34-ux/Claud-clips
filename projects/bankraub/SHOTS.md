@@ -108,3 +108,12 @@ Angesehen: Einzelbilder aus Lake Peigneur und dem Pokal-Test.
 4. Übrige Orte, Ton, ganzer Film in halber Größe, dann volle Größe.
 
 **Wenn es zu viel wird,** streiche ich in dieser Reihenfolge: zwei der vier Banken, den Bus, die Wache als vollen Raum (dann nur Tresen und Hörer nah). Nie gestrichen werden die Fahrt in Zeile 16 und die Tür.
+
+## Stand nach den Kontrollbildern (2026-12-31)
+
+- **Bilder:** A Wohnung (Zeile 7), B Dächer (Zeile 4), C Tresortür (Zeile 13), D Auflösung (Zeile 15 und 16). Pläne `kontrollbild_*.json`, erzeugt von `bau_kontrollbilder.py`, sie wandern so in `shots.json`.
+- **Kamera:** `fahrten.json`, geprüft mit `fahrt_pruefen.mjs`. Es gehen: Zimmer bis zum Fenster (1,6 s), von der Stadt auf das Dach (2,4 s), durch die offene Tür zum Loch (3 s), Raum, Tunnel und Laden am Schnittmodell entlang (4,6 s).
+- **Verworfen:** die Kamera wirklich durch das Loch zu fahren. Neben der Leiter bleiben 5 cm. Zeile 16 zeigt deshalb den Schnitt.
+- **Fenster zu Dächern** ist kein durchgehender Raum: Die Fahrt endet am Glas, der Wechsel liegt dort.
+- **Erfunden und nicht belegt:** Form der Tür, Gang, Schilder, Bankname, Einrichtung bei Robert, wer in welcher Reihe stand.
+- **Noch offen:** `shots.json` für alle 19 Zeilen, Bankreihe, Wache und Ladenszene, Ton, ganzer Film.

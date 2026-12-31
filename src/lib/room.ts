@@ -6,7 +6,7 @@
 // from the template's pool. Each set subclasses RoomWorld, builds its room in the constructor and returns who stands
 // where per frame from stage().
 import * as THREE from "three";
-import { Figurkarte, lagenVon } from "./spiel";
+import { Figurkarte, kartenHoehe, lagenVon } from "./spiel";
 import type { AtmosLook } from "./atmos";
 import type { Lampe } from "./kontakt";
 import type { LichtPlan, Zustand } from "./look";
@@ -599,7 +599,7 @@ export abstract class RoomWorld {
     let ki = 0;
     for (const F of st.figuren ?? []) for (const l of lagenVon(F)) {
       const k = this.karten[ki] ?? (this.karten[ki] = new Figurkarte(this.root)); ki++;
-      k.stelle(F, this.kamera, l.lage, l.anker, l.vor, (key, s, draw) => this.pool.req(key, 1000 * s, 1100 * s, s, draw), !l.anker);
+      k.stelle(F, this.kamera, l.lage, l.anker, l.vor, (key, s, draw) => this.pool.req(key, 1000 * s, kartenHoehe(F) * s, s, draw), !l.anker);
       k.schatten(!l.anker && Z?.figurWirft ? sunDir : null); used.push(k);
     }
     for (let i = ki; i < this.karten.length; i++) { this.karten[i].mesh.visible = false; this.karten[i].schatten(null); }
