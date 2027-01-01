@@ -100,7 +100,7 @@ export const koerperVon = (w: Buehne, id: number, f: number, c: CastPlan, boden:
   const W = ausrichtung(w, id, f, c), A = W ? achseAus(W.koerper) : achse(w, id), k = groesseVon(w, c), zeit = zeitVon(w, id), liste = w.plans?.[id - 1]?.requisiten, last = lastAuf(liste, c.who, f, zeit);
   const plan = (b: number) => spielHaltung(spielstand(w, id, b, c)), ruhe = (b: number, pos: V3) => plan(b).fuesse.map((x, i) => ({ bei: imKoerper(W ? achseAus(W.fuesse[i].grad) : A, pos, k, [x.x, 975], (x.schritt ?? 0) * SU * k), ...(W && { grad: W.fuesse[i].grad + 32 * x.zeh }), hoch: ((x.hoch ?? 0) + (W?.fuesse[i].hoch ?? 0)) * SU * k, ferse: x.ferse ?? 0, zeh: x.zeh, steht: !(x.hoch ?? 0) }));
   const alle = gaenge(w, id, c), lauf = alle.filter((g) => f >= g.ab).pop(), m = w.def.marks[c.at];
-  const S = sitzplatz(w, id, c), sitzt = S ? k01(plan(f).sitz) : 0, { statur, stil } = ((w.people?.[c.who] ?? CAST[c.who]) as { statur?: Statur; stil?: string } | undefined) ?? {}, neu = stil === "C";
+  const S = sitzplatz(w, id, c), sitzt = S ? k01(plan(f).sitz) : 0, { statur, stil } = ((w.people?.[c.who] ?? CAST[c.who]) as { statur?: Statur; stil?: string } | undefined) ?? {}, neu = !!stil;
   let pos: V3 = S ? linie(S.fest, S.sitz, sitzt) : [m.x, m.y ?? 0, m.z], fuesse = ruhe(f, S ? S.fest : pos), G: ReturnType<typeof gangStand> | null = null, seit = 0, zurKamera = 0;
   if (lauf) {
     const { gang, von, nach } = lauf; G = gangStand(gang, f); pos = linie(von, nach, G.s / gang.strecke);
@@ -217,7 +217,7 @@ export const fertig = (w: Buehne, id: number, f: number, S: Auftritt, K: Koerper
   const zx = cam.x - K.pos[0], zz = cam.z - K.pos[2], l = Math.hypot(zx, zz) || 1, A = K.A, cam_ = Math.atan2(zx, zz) / RAD, gier = K.c.raumfest || K.c.richtung !== undefined ? ((((Math.atan2(zx, zz) - Math.atan2(A.n[0], A.n[2])) * 180) / Math.PI + 540) % 360) - 180 : 0;
   const fuesse = K.fuesse.map((x): Fuss => { const [a, y] = aufKarte(K.pos, K.k, cam, x.bei); return { ...(K.roh.sitz > 0 && { vor: ((x.bei[0] - K.pos[0]) * zx + (x.bei[2] - K.pos[2]) * zz) / l / (SU * K.k), tief: y - 975 }), x: a, hoch: 975 - y + x.hoch / (SU * K.k), zeh: x.grad === undefined ? x.zeh : grenze(Math.sin((x.grad - cam_) * RAD) / 0.53, -1, 1), ferse: x.ferse }; });
   const stufen = spielstand(w, id, f, K.c), zusatz = K.zusatz(fuesse, gier), spiele = (z: Zusatz) => { const x = spielHaltung(stufen, karte, z); x.fuesse = fuesse as Haltung["fuesse"]; return x; }; let h = spiele(zusatz);
-  if (((w.people?.[K.wer] ?? CAST[K.wer]) as { stil?: string } | undefined)?.stil === "C") { const frei = (q: "links" | "rechts") => k01(feldMischen(stufen, q, (p) => (p[q]?.an === undefined ? 1 : 0))), G = griffHilfe(h, { links: frei("links"), rechts: frei("rechts") }); if (G) h = spiele(mitHilfe(zusatz, G)); for (const q of ["links", "rechts"] as const) if (!h[q].gesicht) h[q] = gesichtFrei(h, h[q], frei(q)); armEnde(h); }
+  if (((w.people?.[K.wer] ?? CAST[K.wer]) as { stil?: string } | undefined)?.stil) { const frei = (q: "links" | "rechts") => k01(feldMischen(stufen, q, (p) => (p[q]?.an === undefined ? 1 : 0))), G = griffHilfe(h, { links: frei("links"), rechts: frei("rechts") }); if (G) h = spiele(mitHilfe(zusatz, G)); for (const q of ["links", "rechts"] as const) if (!h[q].gesicht) h[q] = gesichtFrei(h, h[q], frei(q)); armEnde(h); }
   return h;
 };
 /** Fehler und Zweifel an Gängen einer Figur, beim Laden */

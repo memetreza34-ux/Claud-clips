@@ -1,5 +1,11 @@
 # Änderungen im Qualitätsprojekt
 
+## Variante D, Strichfiguren im Vergleich (2027-01-01, REVIEW_REQUIRED)
+
+- **Neu:** `"figuren": "D"`, `src/lib/figur_d.ts`, `scripts/figurenbogen.mjs`, `tests/variante_d.test.mjs`. Räume, Licht, Gelenke und Prüfungen unverändert.
+- **Render:** drei Standbilder. Auswertung: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), dritter Teil.
+- **Nicht geändert:** Variante C, alte Clips, 1170 alte Haltungen gleich.
+
 ## Variante C und Bewegungstest (2027-01-01, REVIEW_REQUIRED)
 
 - **Neu:** Figuren C, Figurenlicht, begrenzte Reichweite, neun Gefühle, Bildaufbau- und Kontaktprüfung (FIGUREN 12, LICHT 10, REGIE 5a). Regressionstests in `tests/variante_c.test.mjs`.

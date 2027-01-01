@@ -12,11 +12,11 @@ Stand 2027-01-01 · Arbeitsbranch `feat/look-licht-10a` · kein Merge in `main`
 - **Stimme:** F, 230 Wörter je Minute, abgenommen.
 
 ## Zuletzt
-Variante C ist gebaut und Standard neuer Pläne (`"figuren": "C"`), dazu Figurenlicht, begrenzte Reichweite, Gefühle, Kontakt- und Bildprüfung. Drei Kontrollbilder und ein Bewegungstest (9,9 s) sind gerendert, Freigabe verbraucht. Auswertung: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), zweiter Teil.
+**Variante D (Strichfiguren)** ist gebaut und mit C verglichen: Figurenbogen und drei Standbilder, Freigabe verbraucht ([VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), dritter Teil). Davor: Variante C, vorläufig in neuen Plänen (`"figuren": "C"`), dazu Figurenlicht, begrenzte Reichweite, Gefühle, Kontakt- und Bildprüfung. Drei Kontrollbilder und ein Bewegungstest (9,9 s) sind gerendert, Freigabe verbraucht. Auswertung: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), zweiter Teil.
 
 ## Als Nächstes zu entscheiden (Arman und ChatGPT)
-1. Variante C abnehmen?
-2. Zuerst die ausgewaschene dunkle Kleidung beheben (ohne Render)?
+1. Figuren: C, D oder D mit drei Korrekturen (Blick, Profil, Kantenlicht)? Noch ist keine Variante endgültig.
+2. Gibt es nach den Korrekturen neue Standbilder?
 
 Bis dahin baut niemand weiter.
 

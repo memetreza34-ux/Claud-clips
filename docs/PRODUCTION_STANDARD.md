@@ -88,6 +88,10 @@ Einmalige Ausnahme für Variante C, Auftrag vom 2027-01-01: höchstens drei Kont
 
 Variante C verbraucht: Kontrollbilder 92, 180 und 262, ein Bewegungstest (297 Bilder, 9,9 s, 540 × 960, stumm), 2027-01-01 (vier Renderaufrufe, nichts wiederholt)
 
+Einmalige Ausnahme für Variante D, Auftrag vom 2027-01-01: höchstens drei Standbilder, nur `src/videos/variante_d`. Kein Video, keine Sprachaufnahme.
+
+Variante D verbraucht: Bild 92, 180 und 262, 2027-01-01 (drei Renderaufrufe, nichts wiederholt)
+
 ## 1. Rangfolge der Dokumente
 
 | Rang | Dokument | Rolle |

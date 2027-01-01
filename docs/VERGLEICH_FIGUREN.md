@@ -71,3 +71,39 @@ Stand 2027-01-01, REVIEW_REQUIRED. Plan: [shots.json](../projects/bewegungstest/
 6. **Technik oder Regie?** Vor allem Regie. Technisch fehlen die Kleidung im Figurenlicht und Lippen, falls jemand spricht.
 7. **Weniger Aufwand?** Orte mit geprüften Dreiergruppen und Winkeln, Gefühle statt Handposen, erst Skizze, dann ein Render. Dieser Test brauchte keine Wiederholung.
 8. **Kritik an den Empfehlungen?** Zehn Gefühle auf einmal sind mehr, als ein Short braucht; gerendert sind fünf. Drei Situationen in zehn Sekunden lassen zu wenig Zeit für Pausen. Das hohe Schloss war ein Problem des Orts, nicht der Körper.
+
+# Variante C gegen Variante D (Strichfiguren), drei Bilder
+
+Stand 2027-01-01, REVIEW_REQUIRED. **Keine Variante ist endgültig.** Kamera, Raum, Licht, Ausschnitt und Haltung sind gleich, geändert sind nur die Figuren und Roberts Pullover (in C eine Strickjacke). C wurde nicht neu gerendert.
+
+- [Figurenbogen D](../projects/variante_d/bilder/figurenbogen_d.jpg): vier Personen, je zehn Situationen, gezeichnet
+- [Funkgerät](../projects/variante_d/bilder/vergleich_funk.jpg) · [Tresortür](../projects/variante_d/bilder/vergleich_tuer.jpg) · [Loch](../projects/variante_d/bilder/vergleich_loch.jpg) · [alle sechs in Handygröße](../projects/variante_d/bilder/handy.png) (je Paar links C, rechts D)
+
+**Das Funkbild ist einen Schritt älter.** Es zeigte zwei Fehler, die danach behoben wurden: heller Saum zu stark (Beine wirken wie Röhren), Brauen des Polizisten unter dem Helm. Die Freigabe ließ kein viertes Bild zu. Der Bogen zeigt den neuen Stand.
+
+## Was die Referenz zeigt (38 Einzelbilder aus 20 Shorts, selbst angesehen)
+| Merkmal | Referenz | C | D |
+|---|---|---|---|
+| Kopf | fast weiß, hellste Fläche im Bild | Hautton | cremeweiß, dunkle Haut bleibt dunkel |
+| Arme, Beine | ein Tuschestrich | Ärmel und Hosen mit zwei Konturen | ein Strich, dazu Bündchen in Kleiderfarbe |
+| Hände | schwarze Punkte | Finger | Fäustling mit Daumen, Finger nur zum Zeigen, Abwehren, Greifen |
+| Augen | Punkt mit schwerem Lid, in Ruhe müde | weißes Auge mit Pupille | wacher Punkt, erst bei Schreck weiß |
+| Rumpf | bei fast allen dieselbe Bohne | Kleidung mit Falten, Knöpfen | je Person eine Grundform: Fass, Rechteck, Glocke, Birne |
+| Raum | sehr detailliert | ebenso | ebenso |
+
+Eigen an D sind Bündchen, Fäustlinge, Grundformen und wache Augen. Kopf, Strichglieder und schwere Lider beim Zweifeln bleiben nah an der Referenz.
+
+## Die zehn Fragen
+1. **Kanal:** D, knapp. Ernste Räume mit schlichten Figuren erzeugen Komik von selbst, und D passt zu Erklärthemen besser als zu Kriminalfällen allein. Preis: C ist unverwechselbarer, weiße Strichfiguren haben viele Kanäle.
+2. **Minimalistisch:** D, eindeutig. 39 bis 48 gezeichnete Teile je Figur statt 105 bis 142.
+3. **Smartphone:** D bei Köpfen und Gefühlen, an der Handyansicht sofort zu sehen. C bei der Blickrichtung: Am Loch schaut der Kommissar in C hinunter, in D zu uns.
+4. **Schauspiel:** heute C. Weiße Augen zeigen den Blick, die Nase zeigt die Richtung. D ist stark bei Schreck, Lachen, Zweifel und bei Armhaltungen, schwach bei leisen Blicken und im Profil.
+5. **Animation:** gleich schnell, beide benutzen dieselben Gelenke, Griffe und Reaktionen. Schneller ist D nur beim Entwerfen neuer Personen.
+6. **Hochwertiger:** im Standbild C an der Tür, D am Funkgerät. D lebt davon, dass der Raum die Arbeit macht. In leeren Räumen würde es billig wirken.
+7. **Viele Themen und Epochen:** D. Hut, Grundform und eine Farbe genügen für eine neue Figur. Ausnahme: Geht es um die Kleidung selbst, hat C mehr zu zeigen.
+8. **Probleme der Stricharme:** verschwinden vor dunklem Grund und dunkler Kleidung, der helle Saum rettet das und stört zugleich. Das Kantenlicht der Engine malt auf so schmale Glieder eine zweite Linie. Zwei Arme vor dem Körper verwirren (Robert). Arme wirken ohne Kraft, schweres Heben braucht Körperhaltung. Die Schatten der Beine sind dünn.
+9. **Meine Wahl:** D als Richtung, aber nicht in diesem Zustand. Vorher drei Korrekturen: weißes Auge, sobald jemand etwas Bestimmtes ansieht; kleiner Nasenansatz nur in Seitenansicht; Kantenlicht auf Armen und Beinen aus. Gelingt der Blick damit nicht, nehme ich C.
+10. **Ablehnen würde ich:** „keine Nase“ als feste Regel, denn im Profil fehlt sonst die Richtung. Punktaugen immer. Weiße Köpfe für alle: Der Wachtmeister bleibt dunkelhäutig (in D zu hell geraten). Und die Annahme, einfachere Figuren seien automatisch schneller animiert.
+
+## Offene Fehler in D
+Blick nach unten zu schwach · halb geschlossenes Auge an der Tür wird ein schwarzer Block · Lichtlinien auf den Beinen · Hautton des Wachtmeisters zu hell · Schnurrbart und offener Mund verschmelzen.

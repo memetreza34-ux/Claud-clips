@@ -103,7 +103,7 @@ export type ShotPlan = {
   /** text on the place's boards, e.g. {"tafel": "WARUM?"} */
   text?: Record<string, string>;
 };
-export type Plan = { fassung?: number; /** Zeichnung und Licht der Figuren: "C" ist Standard neuer Clips (docs/FIGUREN.md 12) */ figuren?: "C"; /** Look-Profil, docs/LICHT.md */ look?: string; /** für alle spielenden Figuren */ bewegung?: Bewegung; raumfest?: boolean; people?: Record<string, Outfit>; shots: ShotPlan[] };
+export type Plan = { fassung?: number; /** Zeichnung und Licht der Figuren: "C" vorläufig in neuen Clips, "D" Strichfiguren zum Vergleich (docs/FIGUREN.md 12, 13) */ figuren?: "C" | "D"; /** Look-Profil, docs/LICHT.md */ look?: string; /** für alle spielenden Figuren */ bewegung?: Bewegung; raumfest?: boolean; people?: Record<string, Outfit>; shots: ShotPlan[] };
 export type Timing = {
   beat: (id: number, w: string, nth?: number) => number; A: (id: number) => number; B: (id: number) => number;
   /** phrase / word start frames in a shot (camera beat moves land on them) */
@@ -200,7 +200,7 @@ export class PlaceWorld extends RoomWorld {
 
   /** Zusatzlicht einer Figur mit Kopf bei `kopf`; die Skizze fragt dasselbe (scripts/skizze.mjs) */
   figurLicht(id: number, c: CastPlan, o: Anzug, kopf: THREE.Vector3): Figurlicht | undefined {
-    const Z = this.zustand, m = this.plan(id)?.motive; if (!Z || o.stil !== "C") return undefined;
+    const Z = this.zustand, m = this.plan(id)?.motive; if (!Z || !o.stil) return undefined;
     const e = this.zurKamera, k = kopf.clone().applyMatrix4(e), h = this.hemi;
     return figurlicht({ quellen: this.quellen().map((q) => ({ ...q, v: new THREE.Vector3(...q.bei).applyMatrix4(e).sub(k).toArray() })), raum: h.color.toArray().map((x) => x * h.intensity) as V3, ton: Z.licht.charTint, hell: Z.figurHell, lampen: Z.figurLampen, nacht: Z.fenster.nacht > 0.5,
       rolle: c.gewicht ?? (!m?.length || m.some((x) => x.split(".")[0] === c.who) ? "haupt" : "neben"), haut: o.skin ?? "#f5cda5", fuell: Z.figurFuell, kante: Z.figurKante });

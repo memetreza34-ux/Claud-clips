@@ -109,7 +109,7 @@ export const bildPruefen = async (X, wahl = null) => {
       if (k.abstand < GRENZEN.abstand && k.farbe < GRENZEN.farbe) g.push(`Gesicht so hell und farbig wie der Hintergrund (${Math.round(k.gesicht)} zu ${Math.round(k.umfeld)})`); if (k.rand > 0.3) g.push(`spielt mit, aber ${Math.round(k.rand * 100)} % des Kopfes liegen außerhalb. Gewollt (Blick über die Schulter)?`); if (k.selbst > GRENZEN.figur) g.push(`spielt mit, ist aber unscharf (${k.selbst.toFixed(1)} Bildpunkte)`); if (k.unruhe > GRENZEN.unruhe) g.push(`unruhiger Hintergrund (${k.unruhe.toFixed(1)})`); if (k.grell > GRENZEN.grell) g.push(`${Math.round(k.grell * 100)} % grelles Licht direkt am Kopf`);
       if (g.length) hinweise.push(`Einstellung ${sh.id}, ${k.wer}: ${g.join(", ")}`);
     }
-    if (plan.figuren === "C") { const e = await regiefehler(X, sh, p); fehler.push(...e.fehler); hinweise.push(...e.hinweise); }
+    if (plan.figuren) { const e = await regiefehler(X, sh, p); fehler.push(...e.fehler); hinweise.push(...e.hinweise); }
   }
   const n = seiten.length, v = seiten.filter((x) => x.vorn).length; if (!wahl && n > 4 && v === n) hinweise.push(`Alle ${n} Einstellungen mit Figuren sind gerade von vorn gefilmt. Ist das gewollt?`); else if (n) hinweise.push(`Blick auf Figuren: ${v} von ${n} Einstellungen gerade von vorn (Zählung, keine Quote)`);
   return { fehler, hinweise, werte, seiten };

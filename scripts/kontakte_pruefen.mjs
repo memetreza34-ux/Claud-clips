@@ -77,7 +77,7 @@ export const luecken = (X) => {
   for (const { id } of SHOTS) {
     const p = plan.shots[id - 1]; if (p.weiter) continue;
     for (const c of p.cast ?? []) for (const [wort, h] of [["Beginn", c.haltung], ...(c.on ?? []).map((o) => [o.word, o.haltung])]) for (const q of SEITEN) {
-      const werk = (p.requisiten ?? []).find((r) => r.hand === `${c.who}.${q}`), tip = werk && spitzeVon(X, werk), streng = X.M.plan.figuren === "C" && !h?.[q]?.nebenbei;
+      const werk = (p.requisiten ?? []).find((r) => r.hand === `${c.who}.${q}`), tip = werk && spitzeVon(X, werk), streng = !!X.M.plan.figuren && !h?.[q]?.nebenbei;
       if (h?.[q]?.an && h[q].griff !== "zeig" && tip && !h[q].mit) dazu(streng ? F : N, `Einstellung ${id}, ${c.who} ${q}: UNGEPRÜFT, die Hand hält ${werk.name ?? werk.was} und greift ans Ziel, aber welcher Teil trifft? "mit": "${werk.name ?? werk.was}.${tip}" angeben`, wort);
       if (!Array.isArray(h?.[q]?.an) || T.HANDLUNGEN.some((x) => T.QUELLE[x.id - 1] === id && x.wer === c.who && x.hand === q)) continue;
       const hat = (s) => (p.requisiten ?? []).find((r) => r.hand === `${c.who}.${s}`), leer = !hat(q), dort = hat(andere(q)), wo = `Einstellung ${id}, ${c.who} ${q}`;
