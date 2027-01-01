@@ -103,7 +103,7 @@ export type ShotPlan = {
   /** text on the place's boards, e.g. {"tafel": "WARUM?"} */
   text?: Record<string, string>;
 };
-export type Plan = { fassung?: number; /** Zeichnung und Licht der Figuren: "C" vorläufig in neuen Clips, "D" abgelehnt, "E" Strichfiguren mit weichem Körper zum Vergleich (docs/FIGUREN.md 12 bis 14) */ figuren?: "C" | "D" | "E"; /** Look-Profil, docs/LICHT.md */ look?: string; /** für alle spielenden Figuren */ bewegung?: Bewegung; raumfest?: boolean; people?: Record<string, Outfit>; shots: ShotPlan[] };
+export type Plan = { fassung?: number; /** Zeichnung und Licht der Figuren: "E" Standard in neuen Clips, "C" Alternative, "D" abgelehnt. Fehlt das Feld, bleibt ein alter Clip, wie er ist (docs/FIGUREN.md 12 bis 14) */ figuren?: "C" | "D" | "E"; /** Look-Profil, docs/LICHT.md */ look?: string; /** für alle spielenden Figuren */ bewegung?: Bewegung; raumfest?: boolean; people?: Record<string, Outfit>; shots: ShotPlan[] };
 export type Timing = {
   beat: (id: number, w: string, nth?: number) => number; A: (id: number) => number; B: (id: number) => number;
   /** phrase / word start frames in a shot (camera beat moves land on them) */

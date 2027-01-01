@@ -5,7 +5,7 @@
 //   Vier Stufen, damit nichts ungeprüft besteht und niemand Nebensachen ausfüllen muss:
 //      Geste         kein Ziel oder griff „zeig“: nichts anzugeben
 //      Halten        Hand an einem benannten Punkt („tasse.henkel“): Reichweite genügt
-//      Werkzeug      Hand führt ein Ding mit Spitze an ein Ziel: „mit“ fehlt = FEHLER in neuen Clips ("figuren": "C"), Hinweis in alten. Ausnahme: "nebenbei": true
+//      Werkzeug      Hand führt ein Ding mit Spitze an ein Ziel: „mit“ fehlt = FEHLER in neuen Clips (mit "figuren"), Hinweis in alten. Ausnahme: "nebenbei": true
 //      Entscheidend  steht unter „handlungen“: fehlendes oder ungültiges „mit“ und „an“ sind immer ein FEHLER
 //   3. Fehlt eine Angabe? Eine leere Hand greift spitz an einen nackten Punkt, während die andere Hand etwas hält: so sah der Schlüssel in der falschen Hand aus.
 // Gemessen wird im Bild (was der Zuschauer sieht), umgerechnet in Meter am Ziel. Ob eine Hand etwas verdeckt, zeigt erst das Bild.

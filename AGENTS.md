@@ -22,7 +22,7 @@ thought experiments and humour. Not a story-only and not a true-crime channel (`
 
 ## Rules
 - Talk to Arman in German, short and direct. No filler.
-- The look is the Ricks Clips style: white-headed 2D cartoon people in a rich, lit 3D toy world. Everything in code:
+- The look is the Ricks Clips style: white-headed 2D cartoon people (new clips: figure standard E, `docs/FIGUREN.md` 14) in a rich, lit 3D toy world. Everything in code:
   never AI-generated images or video (no Z-Image plates, no Google Flow, no AI restyle over our renders).
 - Work on the Mac in `~/claud-clips-work/Claud-clips` (temp: `~/claud-clips-work/tmp`, models: `~/claud-clips-work`);
   when a clip is finished, `python3 scripts/to_t7.py <name>` moves the results to the external SSD T7. Do not work

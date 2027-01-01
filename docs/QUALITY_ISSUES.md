@@ -67,9 +67,9 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 | Q-71 | Stillstandprüfer verschluckt Fehler, endet immer mit 0, hält Wasser für Stillstand | P1 | S | niedrig | Gegenprüfung | Messung + Test | REVIEW_REQUIRED |
 | Q-72 | Stillstand, Hände und Bahnen nicht im Renderweg | P1 | S | niedrig | Gegenprüfung | Code + Test | REVIEW_REQUIRED |
 | Q-73 | Handprüfung weiß nicht, womit gehandelt wird | P1 | M | niedrig | Gegenprüfung | Film + Test | REVIEW_REQUIRED (Prüfung), OPEN (Werkzeugspitze steuern) |
-| Q-74 | Schrift auf hellem Papier unter Lampen fast unlesbar | P1 | S | niedrig | offen | Messung | OPEN |
-| Q-75 | Figuren reagieren gleichzeitig, klein und ohne Pause | P1 | M | mittel | offen | Messung am Plan | OPEN |
-| Q-76 | Kamera auf Figuren immer frontal, keine Rückenansicht | P1 | M | mittel | offen | Messung | OPEN |
+| Q-74 | Schrift auf hellem Papier unter Lampen fast unlesbar | P1 | S | niedrig | offen | Messung | REVIEW_REQUIRED für neue Pläne (`lesen`), im Film ungeprüft |
+| Q-75 | Figuren reagieren gleichzeitig, klein und ohne Pause | P1 | M | mittel | offen | Messung am Plan | REVIEW_REQUIRED für neue Pläne (`reaktionen`), im Film ungeprüft |
+| Q-76 | Kamera auf Figuren immer frontal, keine Rückenansicht | P1 | M | mittel | offen | Messung | REVIEW_REQUIRED für neue Pläne (`richtung`, Rückenansicht), im Film ungeprüft |
 | Q-77 | Unruhiger Grund hinter Gesichtern | P1 | S | niedrig | offen | Messung | OPEN |
 
 ## Details

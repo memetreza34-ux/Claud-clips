@@ -181,7 +181,8 @@ Ein Requisit kann sich verändern, ohne dass dafür ein neues gebaut wird: `stan
 
 Beispiele: Schrift entsteht unter der Feder, der Block klappt zu, der Handschuh greift. Welche Zustände ein Ding kennt, steht bei ihm in `requisiten_tat.ts`.
 
-## 12. Variante C, Standard in neuen Plänen (2027-01-01, REVIEW_REQUIRED)
+## 12. Variante C, Alternative und Bestand (2027-01-01)
+Neue Pläne nehmen E (14). Bestehende Pläne mit C bleiben C. Reichweite, Gefühle und Handregeln unten gelten auch für E.
 
 - **Ein Schalter:** `"figuren": "C"` im Plan. Kopf, Frisur, Hände und Körper aus A, größere Augen, klare Brauen, einfache Nase und ruhige Kleidung aus B. Ohne das Feld bleibt alles wie bisher.
 - **Reichweite:** Schulter, Rumpf und Becken gehen beim Greifen mit, der Arm wird nie länger. Liegt das Ziel zu weit weg, ist das ein Fehler: Figur näher stellen.
@@ -197,13 +198,13 @@ Beispiele: Schrift entsteht unter der Feder, der Block klappt zu, der Handschuh 
 - **Grundform** je Schnitt: Pullover Fass, Uniform Rechteck, Mantel Glocke, Jackett Birne.
 - **Bogen ohne Render:** `node scripts/figurenbogen.mjs <shots.json> <ziel.svg> <figur,figur> [C|D]`
 
-## 14. Variante E, vorläufig gewählt (2027-01-01, REVIEW_REQUIRED)
-**Vorläufige Wahl von Arman und ChatGPT.** C bleibt als vollständige Alternative. Im Plan steht E ausdrücklich, die Vorgabe der Engine ist nicht umgestellt. Bewertung mit Bewegungstest: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), sechster Teil.
+## 14. Variante E, Standard für neue Clips (entschieden 2027-01-01)
+**Entscheidung von Arman und ChatGPT, das Figurendesign ist damit abgeschlossen.** `new_short.py` trägt E in jeden neuen Plan ein. Ein Plan ohne das Feld oder mit C zeichnet wie bisher. C bleibt als vollständige Alternative. Spielregeln: [director.md](../.agents/skills/neuer-clip/roles/director.md). Bewertung mit Bewegungstest: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), sechster Teil.
 
 - **Schalter:** `"figuren": "E"` im Plan. Jeder vorhandene Anzug wird umgerechnet (`alsE`).
 - **Zeichnung:** `src/lib/figur_e.ts`. Gelenke, Griffe, Gang, Reaktionen und Prüfungen sind dieselben wie in C. Die Lichtkante ist für E aus.
 - **Gesicht in Ruhe:** `zug` am Anzug (`lid`, `braue`, `winkel`, `pupille`, `schief`, `tropfen`) wird auf jede Miene addiert. Zusammen mit `wesen` unterscheidet das die Personen.
-- **Ton der Glieder:** `TON`, für Arme und Beine gleich. Er liegt unter der Schwelle, ab der das Figurenlicht aufhellt. Hände brauchen deshalb einen helleren Hintergrund.
+- **Ton der Glieder:** `TON`, für Arme und Beine gleich. Er liegt unter der Schwelle, ab der das Figurenlicht aufhellt. Wichtige Hände brauchen deshalb einen deutlich helleren Hintergrund. Das misst keine Prüfung: Die Skizze lag beim Versuch bis zum Vierfachen neben dem Film (3,7 statt 1,0), also am Standbild ansehen.
 - **Nachschwingen:** `nachhaengen` in `auftritt.ts` vergleicht mit den Bildern davor. Bauch und Ärmel folgen verzögert, der Armbogen klappt nicht um. Nur für E, jedes Bild bleibt einzeln berechenbar.
 - **Rückweg der Hand:** Löst sie sich von einem Ding, liegt der Arm wieder auf dem Körper, sobald er sonst dahinter verschwände.
 - **Ansehen ohne Render:** `node studien/persoenlichkeit.mjs <ziel.svg>`

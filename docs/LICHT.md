@@ -135,4 +135,4 @@ Die Schattenfarbe wird aus dem Licht des Bildes gerechnet. Vorher war sie eine f
 
 ## 10. Figurenlicht (2027-01-01, REVIEW_REQUIRED)
 
-Ursache der dunklen Gesichter: wenig Grundlicht, und die Bildkurve drückt tiefe Töne fast auf Schwarz. Mit `"figuren": "C"` bekommt nur die Figur weiches Fülllicht und eine Lichtkante in der Farbe ihres Raums, der Raum bleibt dunkel. Helligkeit nach Rolle: `gewicht` `haupt`, `neben`, `hinten` (sonst aus `motive`). Feinregler: `licht.figur.fuell`, `licht.figur.kante`. Die Skizze rechnet dieses Licht mit. Noch zu viel: Dunkle Uniformen und Hosen wirken im Bild ausgewaschen.
+Ursache der dunklen Gesichter: wenig Grundlicht, und die Bildkurve drückt tiefe Töne fast auf Schwarz. Mit `"figuren": "C"` oder `"E"` (bei E ohne Lichtkante) bekommt nur die Figur weiches Fülllicht und eine Lichtkante in der Farbe ihres Raums, der Raum bleibt dunkel. Helligkeit nach Rolle: `gewicht` `haupt`, `neben`, `hinten` (sonst aus `motive`). Feinregler: `licht.figur.fuell`, `licht.figur.kante`. Die Skizze rechnet dieses Licht mit. Noch zu viel: Dunkle Uniformen und Hosen wirken im Bild ausgewaschen.

@@ -1,7 +1,11 @@
 """Regieplan in den Python-Werkzeugen: Tonzeiten und erste Fassung aus den Szenen. Künstliche Daten."""
+import json
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import new_short as N  # noqa: E402
@@ -11,6 +15,25 @@ LINES = [{"id": 0, "text": "Es kracht.", "start": 0.0, "end": 1.0}, {"id": 1, "t
 WORDS = [{"w": "Es", "s": 0.0, "e": 0.3}, {"w": "kracht.", "s": 0.5, "e": 1.0}, {"w": "Stille.", "s": 2.0, "e": 2.5}]
 EXPORT = {"total": 180, "shots": [{"id": 1, "a": 0, "b": 30}, {"id": 2, "a": 30, "b": 180}],
           "regie": {"vorlauf": 15, "ereignisse": [{"name": "treffer", "a": 30, "b": 30}], "toene": [{"ereignis": "treffer", "bild": 30, "sfx": "boom"}]}}
+
+
+class Figurenstandard(unittest.TestCase):
+    """Neue Pläne bekommen Variante E, vorhandene Pläne fasst das Werkzeug nicht an"""
+    def plan(self, alt):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d); (p / "SCRIPT.md").write_text("## Szenen\n"); (p / "shots.json").write_text(json.dumps(alt))
+            vorher = (p / "shots.json").read_text()
+            with mock.patch.object(N.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, json.dumps({"shots": [], "total": 1, "regie": {"hinweise": []}}), "")):
+                N.regieplan("probe", p, LINES, alt, False)
+            return vorher, (p / "shots.json").read_text()
+
+    def test_neuer_plan_bekommt_e(self):
+        self.assertEqual(json.loads(self.plan(N.PLATZHALTER)[1])["figuren"], "E")
+
+    def test_vorhandener_plan_bleibt(self):
+        for figuren in ({}, {"figuren": "C"}, {"figuren": "E"}):
+            with self.subTest(figuren):
+                vorher, nachher = self.plan({"fassung": 2, **figuren, "shots": [{"place": "labor", "light": "warm"}]}); self.assertEqual(vorher, nachher)
 
 
 class Ton(unittest.TestCase):

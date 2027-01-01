@@ -93,7 +93,7 @@ def regieplan(name: str, proj: Path, lines: list[dict], old: dict, long: bool) -
             if [z for g in gruppen for z in g] != list(range(len(lines))):
                 gruppen = [[i] for i in range(len(lines))]
             szenen = [("", g, {}) for g in gruppen]
-        plan = {"fassung": 2, "look": "wal", "bewegung": "natuerlich", "raumfest": True, "figuren": "C", "szenen": namen, "ereignisse": {}, "shots": shots}
+        plan = {"fassung": 2, "look": "wal", "bewegung": "natuerlich", "raumfest": True, "figuren": "E", "szenen": namen, "ereignisse": {}, "shots": shots}
         letzte, still = -1, 0
         for i, (_, z, notiz) in enumerate(szenen, 1):
             if z:

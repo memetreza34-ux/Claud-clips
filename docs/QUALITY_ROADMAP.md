@@ -12,7 +12,7 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 04 | Skriptsystem und Storytelling | REVIEW_REQUIRED (zweite Fassung 2026-12-31; die erste war VERIFIED, `b57688d`, und reichte bei Peigneur nicht) | Q-02, Q-52 bis Q-54, [SKRIPT_HANDBUCH.md](SKRIPT_HANDBUCH.md), [Analyse](SKRIPT_ANALYSE.md) |
 | 05 | Humor, Spannung und Zuschauerbindung | REVIEW_REQUIRED (zweite Fassung 2026-12-31) | Handbuch Abschnitte 3 bis 8 |
 | 06 | Storyboard und visuelle Regie | VERIFIED (ChatGPT, Technik, Commit `cd62b98`; am Bild ungeprüft) | Q-11, Q-34, Q-38, [REGIE.md](REGIE.md) |
-| 07 | Charakterdesign | REVIEW_REQUIRED, visuelle Arbeitsgrundlage angenommen (ChatGPT, `252a637`); eine Figur, weitere offen | Q-17, [FIGUREN.md](FIGUREN.md) |
+| 07 | Charakterdesign | Abgeschlossen (Arman und ChatGPT, 2027-01-01): Variante E ist Standard, C Alternative | Q-17, [FIGUREN.md](FIGUREN.md) |
 | 08 | Mimik, Gestik und Körperanimation | REVIEW_REQUIRED, visuelle Arbeitsgrundlage angenommen (ChatGPT, `252a637`); Klang, Gehen und mehrere Figuren offen | Q-12, Q-13, [FIGUREN.md](FIGUREN.md) |
 | 09 | 3D-Welten und Objektdetails | Labor als visuelle Arbeitsgrundlage abgeschlossen (ChatGPT, `dc137f9`). Andere Orte nach Bedarf je Geschichte. Bewegung im Labor ungeprüft | Q-23, Q-48 bis Q-50, [Plan](PHASE_09_10B_PLAN.md) |
 | 10 | Beleuchtung, Materialien und Farben | 10a REVIEW_REQUIRED (Sichtprobe nachgebessert, Urteil offen), 10b für das Labor als visuelle Arbeitsgrundlage abgeschlossen (ChatGPT, `dc137f9`) | Q-05, Q-06, Q-08, Q-17, Q-27, [LICHT.md](LICHT.md) |
@@ -25,8 +25,10 @@ Die Produktionssperre steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) 
 | 17 | Rendergeschwindigkeit und Creditverbrauch | REVIEW_REQUIRED, Renderweg gebaut ([RENDERN.md](RENDERN.md)); Zeit je Bild zeigt der erste echte Lauf | Q-16, Q-45 |
 | 18 | Automatische Qualitätskontrolle | 18a VERIFIED (ChatGPT, Commit `860850a`), 18b REVIEW_REQUIRED (strenge QA im Renderweg, [RENDERN.md](RENDERN.md)); Bildwirkung bleibt Menschensache | Q-14, Q-15, Q-20, Q-22, Q-31 |
 | 19 | Integration des Gesamtsystems | OPEN | Q-21 |
-| 20 | Erstes vollständiges Testvideo | IN_PROGRESS | Lake Peigneur, Entwurf in halber Größe, wartet auf Armans Urteil |
+| 20 | Erstes vollständiges Testvideo | IN_PROGRESS | Lake Peigneur v1 und Bankraub v1 als Entwürfe. Vorschlag: Bankraub v2 bis zur vollen Größe |
 | 21 | Videoanalyse und Nachbesserung | OPEN | |
+
+**Vorschlag für den Rest, noch nicht angenommen:** [BESTANDSAUFNAHME.md](BESTANDSAUFNAHME.md), Abschnitt 3.
 
 ## Reihenfolge (von ChatGPT angenommen, 2026-12-22)
 

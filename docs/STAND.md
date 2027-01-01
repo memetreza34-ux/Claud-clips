@@ -12,15 +12,15 @@ Stand 2027-01-01 · Arbeitsbranch `feat/look-licht-10a` · kein Merge in `main`
 - **Stimme:** F, 230 Wörter je Minute, abgenommen.
 
 ## Zuletzt
-**Variante E ist vorläufig gewählt und in Bewegung geprüft** ([VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), sechster Teil). Empfehlung: E behalten. Größte Schwäche: dunkle Hände gehen vor dunklem Grund unter. C bleibt als vollständige Alternative. Der freigegebene Render ist verbraucht.
+**Variante E ist Standard für neue Clips, das Figurendesign ist abgeschlossen.** C bleibt für bestehende Clips und als Alternative. Danach Bestandsaufnahme aller Bereiche mit Plan: [BESTANDSAUFNAHME.md](BESTANDSAUFNAHME.md).
 
 ## Als Nächstes zu entscheiden (Arman und ChatGPT)
-E endgültig als Standard bestätigen und die Figurendesign-Phase schließen?
+Bankraub v2 mit E beginnen, zuerst als stummes Storyboard aus Skizzen (ohne Render)? Und: Platz schaffen und die T7 schneller anschließen, sonst startet kein Render.
 
 Bis dahin baut niemand weiter.
 
 ## Bekannte Schwächen
-Dunkle Kleidung ausgewaschen, Endposen stehen zu lange, keine Sprechbewegung, flache Hände, kein echter Kontakt zwischen Figuren. Offene Punkte mit Nummern: [QUALITY_ISSUES.md](QUALITY_ISSUES.md).
+Gebaute Mittel (Reaktionen, Gehen, Blickrichtung) in den Filmen kaum benutzt, Nah-Hände passen nicht zu E, dunkle Hände vor dunklem Grund, dunkle Kleidung ausgewaschen, Endposen stehen zu lange, keine Sprechbewegung, flache Hände, kein echter Kontakt zwischen Figuren. Offene Punkte mit Nummern: [QUALITY_ISSUES.md](QUALITY_ISSUES.md).
 
 ## Nicht anfassen
 - Mac-Ordner `~/claud-clips-work/Claud-clips`: enthält fremde, nicht gesicherte Änderungen (`rattenwal`, `room.ts`, `vendor`). Gearbeitet wird in `~/claud-clips-work/Claud-clips-look`.

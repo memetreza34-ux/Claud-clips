@@ -1,4 +1,4 @@
-// Licht auf einer spielenden Figur, je Figur und Bild gerechnet (docs/LICHT.md 10). Nur für Clips mit "figuren": "C".
+// Licht auf einer spielenden Figur, je Figur und Bild gerechnet (docs/LICHT.md 10). Nur für Clips mit "figuren" im Plan; E bekommt keine Lichtkante.
 // Warum: Das Grundlicht einer Nachtszene (0,36) traf Figuren allein, Lampen verstärkten nur, was schon da war, und die Bildkurve drückt alles unter
 // etwa 0,3 fast auf Schwarz. Wer zwei Meter von der Lampe stand, verlor sein Gesicht. Hier kommt dazu, was ein Raum zurückwirft:
 //   Fülllicht  hebt das Gesicht bis zu einem Mindestwert seiner Rolle, in der Farbe der Lampen und Wände. Wer schon hell ist, bekommt nichts

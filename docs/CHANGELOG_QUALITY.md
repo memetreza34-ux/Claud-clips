@@ -1,5 +1,12 @@
 # Änderungen im Qualitätsprojekt
 
+## Variante E ist Standard, Bestandsaufnahme (2027-01-01, REVIEW_REQUIRED)
+
+- **Standard:** `new_short.py` trägt `"figuren": "E"` in neue Pläne ein. Vorhandene Pläne bleiben, mit Test. `gefuehle.mjs` zeichnet E, außer der Plan sagt C.
+- **Spielregeln** aus dem Bewegungstest in den Rollen Regie, Ortsbau und Bildprüfung.
+- **Verworfen:** ein Prüfer für Hände vor dunklem Grund. Die Skizze sagte 3,7 : 1, der Film zeigte 1,0 : 1.
+- **Neu:** [BESTANDSAUFNAHME.md](BESTANDSAUFNAHME.md). Kein Render, keine Aufnahme, nichts gelöscht.
+
 ## Variante E in Bewegung (2027-01-01, REVIEW_REQUIRED)
 
 - **Vorläufig gewählt:** E. C bleibt vollständig erhalten.
