@@ -58,3 +58,16 @@ Quelle: [vergleich.json](../projects/bankraub/vergleich.json), `src/videos/bankr
 | Gesichtshelligkeit 0 bis 255 | | Robert 162, Filialleiter 177 und 208, Kommissar am Funkgerät 28, Wachtmeister am Loch 36 |
 
 Kein Vergleich im Film: Alle Aussagen zur Bewegung stammen aus Skizzenfolgen.
+
+# Variante C, drei Bilder und ein Bewegungstest
+
+Stand 2027-01-01, REVIEW_REQUIRED. Plan: [shots.json](../projects/bewegungstest/shots.json). Bilder: [Funk](../projects/bewegungstest/bilder/c_funk.jpg), [Tür](../projects/bewegungstest/bilder/c_tuer.jpg), [Loch](../projects/bewegungstest/bilder/c_loch.jpg), [Film als Bogen](../projects/bewegungstest/bilder/film_bogen.jpg), [Film](../projects/bewegungstest/bilder/bewegungstest_c.mp4). Der Film ist bisher nur an Bildfolgen beurteilt (rund 100 Einzelbilder, teils jedes zweite Bild), nicht in Bewegung angesehen.
+
+1. **Besser als A und B?** Ja: Gesichter sind in allen drei Räumen lesbar, Hände behalten ihren Ausdruck. Ein Teil des Gewinns kommt von Licht und Kamera. Schlechter: dunkle Kleidung ist ausgewaschen.
+2. **Was wirkt noch künstlich?** Am Loch halten alle ihre Endpose zu lange. Der Schreck des Wachtmeisters friert mit erhobenen Händen ein. Roberts freie Hand ist in sechs Bildern oben (mit Bogen und Nachschwingen), wirkt von der Hüfte aus aber hart und sieht danach wie Winken aus. Beine stehen fast still.
+3. **Grenzen flacher Figuren?** Hände drehen sich nicht räumlich, Unterarme kreuzen im Profil den Körper, keine Lippen, kaum Stoff.
+4. **Miteinander?** Blick und versetzte Reaktion ja. Berühren, geben, schieben ist nicht gezeigt. Die Hand des Wachtmeisters am Mantel des Kommissars ist Überlappung, kein Kontakt.
+5. **Größter nächster Unterschied?** Nach der Reaktion weiterspielen (zweite kleine Handlung), dann Kleidung im Dunkeln, dann Gewicht in den Beinen.
+6. **Technik oder Regie?** Vor allem Regie. Technisch fehlen die Kleidung im Figurenlicht und Lippen, falls jemand spricht.
+7. **Weniger Aufwand?** Orte mit geprüften Dreiergruppen und Winkeln, Gefühle statt Handposen, erst Skizze, dann ein Render. Dieser Test brauchte keine Wiederholung.
+8. **Kritik an den Empfehlungen?** Zehn Gefühle auf einmal sind mehr, als ein Short braucht; gerendert sind fünf. Drei Situationen in zehn Sekunden lassen zu wenig Zeit für Pausen. Das hohe Schloss war ein Problem des Orts, nicht der Körper.

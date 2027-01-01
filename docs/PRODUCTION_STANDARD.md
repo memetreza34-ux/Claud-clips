@@ -84,6 +84,10 @@ Einmalige Ausnahme für den Figurenvergleich A/B, Auftrag vom 2027-01-01: höchs
 
 Figurenvergleich A/B verbraucht: Bild 80, 160 und 254, je A und B, Arman, 2027-01-01 (sechs Renderaufrufe, nichts wiederholt)
 
+Einmalige Ausnahme für Variante C, Auftrag vom 2027-01-01: höchstens drei Kontrollbilder und ein stummer Bewegungstest in halber Auflösung, höchstens 10 Sekunden, nur `src/videos/bewegungstest`. Keine Sprachaufnahme, kein Bankraub-Video.
+
+Variante C verbraucht: Kontrollbilder 92, 180 und 262, ein Bewegungstest (297 Bilder, 9,9 s, 540 × 960, stumm), 2027-01-01 (vier Renderaufrufe, nichts wiederholt)
+
 ## 1. Rangfolge der Dokumente
 
 | Rang | Dokument | Rolle |

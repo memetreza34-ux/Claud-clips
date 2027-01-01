@@ -1,5 +1,12 @@
 # Änderungen im Qualitätsprojekt
 
+## Variante C und Bewegungstest (2027-01-01, REVIEW_REQUIRED)
+
+- **Neu:** Figuren C, Figurenlicht, begrenzte Reichweite, neun Gefühle, Bildaufbau- und Kontaktprüfung (FIGUREN 12, LICHT 10, REGIE 5a). Regressionstests in `tests/variante_c.test.mjs`.
+- **Vorschau:** Skizze rechnet Figurenlicht und die Tiefe greifender Hände.
+- **Render:** drei Kontrollbilder, ein Bewegungstest mit 9,9 s. Auswertung: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md).
+- **Nicht geändert:** alte Clips, 1170 alte Haltungen gleich.
+
 ## Schritte 2 bis 7 der Gegenanalyse (2027-01-01, REVIEW_REQUIRED)
 
 - **Figuren:** acht Richtungen mit Rückseite (`richtung`), Werkzeugspitze (`mit`, `ort.punkt`), vereinfachte Zeichnung `schlicht` nur zum Vergleich. 1170 alte Haltungen sind unverändert.

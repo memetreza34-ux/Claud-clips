@@ -141,6 +141,10 @@ Reicht eine Figur im Vordergrund nur als Rahmen, darf sie dunkel und weich sein.
 
 Neue Seitenwinkel: `unterwelt.schluessel`, `unterwelt.loch_seite`, `funkwohnung.schulter`. Neue Orte liefern mindestens zwei Winkel, die nicht von vorn sind.
 
+### Bildaufbau, vor jedem Render geprüft (Figuren C)
+
+Fehler: Motiv nicht im Bild oder abgeschnitten, Ding oder Hand vor dem Gesicht eines Motivs, handelnde Hand verdeckt, Spielende unscharf, Gesicht im Streifen der Untertitel. Gewollt? `bewusst`: `anschnitt`, `verdeckt`, `unschaerfe`, `leere`. Nur Hinweise: dunkles Gesicht, fast geschlossene Augen, viel leere Fläche, unruhiger Grund.
+
 ## 6. Schnitt
 
 - Standard ist der harte Schnitt, auch beim Ortswechsel.

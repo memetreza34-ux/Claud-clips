@@ -11,14 +11,14 @@ export class SvgFlaeche {
   constructor() { this.aus = []; this.d = ""; this.st = []; this.globalAlpha = 1; this.lineCap = "butt"; this.lineJoin = "miter"; this.fillStyle = this.strokeStyle = "#000"; this.lineWidth = 1; this.def = []; this.auf = 0; this.globalCompositeOperation = "source-over"; }
   beginPath() { this.d = ""; } moveTo(x, y) { this.d += `M${x.toFixed(1)} ${y.toFixed(1)}`; } lineTo(x, y) { this.d += `L${x.toFixed(1)} ${y.toFixed(1)}`; } closePath() { this.d += "Z"; }
   arc(x, y, r) { this.d += `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`; }
-  farbe(c) { if (typeof c === "string") return c; const id = `v${nr++}`; this.def.push(c.svg(id)); return `url(#${id})`; }
+  farbe(c) { if (typeof c === "string") return this.ton ? this.ton(c) : c; const id = `v${nr++}`; this.def.push(c.svg(id)); return `url(#${id})`; }
   fill(regel) { if (this.globalCompositeOperation !== "source-over") return; this.aus.push(`<path d="${this.d}" fill="${this.farbe(this.fillStyle)}" fill-opacity="${this.globalAlpha}"${regel ? ` fill-rule="${regel}"` : ""}/>`); }
   stroke() { this.aus.push(`<path d="${this.d}" fill="none" stroke="${this.farbe(this.strokeStyle)}" stroke-opacity="${this.globalAlpha}" stroke-width="${this.lineWidth}" stroke-linecap="${this.lineCap}" stroke-linejoin="${this.lineJoin}"/>`); }
   fillRect(x, y, w, h) { this.aus.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${this.farbe(this.fillStyle)}" fill-opacity="${this.globalAlpha}"/>`); }
   save() { this.st.push([this.globalAlpha, this.auf, this.globalCompositeOperation]); this.auf = 0; }
   restore() { this.aus.push("</g>".repeat(this.auf)); [this.globalAlpha, this.auf, this.globalCompositeOperation] = this.st.pop(); }
   clip() { const id = `c${nr++}`; this.def.push(`<clipPath id="${id}"><path d="${this.d}"/></clipPath>`); this.aus.push(`<g clip-path="url(#${id})">`); this.auf++; }
-  verlauf(kopf) { const st = []; return { addColorStop: (o, c) => st.push(`<stop offset="${o}" stop-color="${c}"/>`), svg: (id) => kopf(id, st.join("")) }; }
+  verlauf(kopf) { const st = []; return { addColorStop: (o, c) => st.push(`<stop offset="${o}" stop-color="${this.ton ? this.ton(c) : c}"/>`), svg: (id) => kopf(id, st.join("")) }; }
   createLinearGradient(a, b, c, d) { return this.verlauf((id, s) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${a}" y1="${b}" x2="${c}" y2="${d}">${s}</linearGradient>`); }
   createRadialGradient(a, b, _r, c, d, r) { return this.verlauf((id, s) => `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${c}" cy="${d}" r="${r}">${s}</radialGradient>`); }
   translate(x, y) { this.aus.push(`<g transform="translate(${x} ${y})">`); this.auf++; }

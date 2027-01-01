@@ -180,3 +180,11 @@ Ein Requisit kann sich verändern, ohne dass dafür ein neues gebaut wird: `stan
 ```
 
 Beispiele: Schrift entsteht unter der Feder, der Block klappt zu, der Handschuh greift. Welche Zustände ein Ding kennt, steht bei ihm in `requisiten_tat.ts`.
+
+## 12. Variante C, Standard neuer Clips (2027-01-01, REVIEW_REQUIRED)
+
+- **Ein Schalter:** `"figuren": "C"` im Plan. Kopf, Frisur, Hände und Körper aus A, größere Augen, klare Brauen, einfache Nase und ruhige Kleidung aus B. Ohne das Feld bleibt alles wie bisher.
+- **Reichweite:** Schulter, Rumpf und Becken gehen beim Greifen mit, der Arm wird nie länger. Liegt das Ziel zu weit weg, ist das ein Fehler: Figur näher stellen.
+- **Gefühle:** `reaktion`: `ueberrascht`, `erschrickt`, `misstraut`, `konzentriert`, `neugierig`, `verlegen`, `freut_sich`, `aergert_sich`, `fuerchtet_sich`, `erleichtert`. Das Wesen bestimmt Größe, Tempo und Hände (eng, knapp, weit). Ansehen: `node scripts/gefuehle.mjs <shots.json> <ziel.svg>`.
+- **Hände:** Freie Hände weichen dem eigenen Gesicht aus (`gesicht: true` erlaubt es). Geste und Halten brauchen nichts. Werkzeug ohne `mit` ist ein Fehler, außer `nebenbei: true`. Was unter `handlungen` steht, ist entscheidend und stoppt bei jeder fehlenden oder falschen Angabe.
+- **Grenze:** Unterarme vor dem Gesicht erkennt die Prüfung nicht.

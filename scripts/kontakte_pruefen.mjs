@@ -2,6 +2,11 @@
 //   1. Erreicht die gezeichnete Hand ihr Ziel?
 //   2. Stimmt die Handlung? Für jede "handlungen"-Zeile des Plans: richtige Figur, richtige Hand, hält sie das Ding, liegt dessen Kontaktpunkt am Ziel,
 //      zeigt es richtig, ist es im Bild, stimmt der Zustand davor und danach (docs/REGIE.md).
+//   Vier Stufen, damit nichts ungeprüft besteht und niemand Nebensachen ausfüllen muss:
+//      Geste         kein Ziel oder griff „zeig“: nichts anzugeben
+//      Halten        Hand an einem benannten Punkt („tasse.henkel“): Reichweite genügt
+//      Werkzeug      Hand führt ein Ding mit Spitze an ein Ziel: „mit“ fehlt = FEHLER in neuen Clips ("figuren": "C"), Hinweis in alten. Ausnahme: "nebenbei": true
+//      Entscheidend  steht unter „handlungen“: fehlendes oder ungültiges „mit“ und „an“ sind immer ein FEHLER
 //   3. Fehlt eine Angabe? Eine leere Hand greift spitz an einen nackten Punkt, während die andere Hand etwas hält: so sah der Schlüssel in der falschen Hand aus.
 // Gemessen wird im Bild (was der Zuschauer sieht), umgerechnet in Meter am Ziel. Ob eine Hand etwas verdeckt, zeigt erst das Bild.
 //   node scripts/kontakte_pruefen.mjs <name>            Ende mit 1 bei einem Fehler
@@ -11,6 +16,7 @@ import { buehneVon } from "./bewegungsbogen.mjs";
 export const GRENZEN = { /** Zeichenpunkte bis zum Ziel */ hand: 14, /** Meter */ kontakt: 0.04, /** Grad */ richtung: 35, stand: 0.05 };
 /** Punkte, mit denen ein Werkzeug etwas tut. Wer so ein Ding hält und irgendwohin greift, muss sagen, womit (`mit`) */
 const SPITZEN = ["spitze", "bart", "blatt", "kopf", "ohr", "mund", "mikro", "rand"];
+const spitzeVon = (X, r) => Object.keys(X.M.R.REQUISITEN[r.was]?.punkte ?? {}).find((k) => SPITZEN.includes(k));
 const SEITEN = ["links", "rechts"], andere = (q) => (q === "links" ? "rechts" : "links"), cm = (m) => `${Math.round(m * 100)} cm`;
 
 /** Hand erreicht ihr Ziel nicht: der Arm ist zu kurz */
@@ -18,9 +24,9 @@ export const reichweite = (X) => {
   const L = new Map(); let n = 0;
   for (const sh of X.M.SHOTS) for (let f = sh.a; f < sh.b; f++) for (const { K, h } of X.stand(f).figuren) {
     const g = X.M.gelenke(h, 7);
-    for (const s of SEITEN) { n++; const d = Math.hypot(g[s].h[0] - h[s].zu[0], g[s].h[1] - h[s].zu[1]); if (d > GRENZEN.hand) { const k = `${sh.id}: ${K.wer} ${s}`, e = L.get(k) ?? { a: f, b: f, max: 0 }; e.b = f; e.max = Math.max(e.max, d); L.set(k, e); } }
+    for (const s of SEITEN) { n++; const d = Math.hypot(g[s].h[0] - h[s].zu[0], g[s].h[1] - h[s].zu[1]); const zug = h[s].zuWeit ?? g[s].zug; if (h.gerade && zug > 1.001) { const k = `${sh.id}: ${K.wer} ${s}`, e = L.get(k) ?? { a: f, b: f, max: 0 }; e.b = f; e.max = Math.max(e.max, zug); e.neu = (e.max - 0.92) * X.M.A.ARM_M * K.k; L.set(k, e); } else if (d > GRENZEN.hand) { const k = `${sh.id}: ${K.wer} ${s}`, e = L.get(k) ?? { a: f, b: f, max: 0 }; e.b = f; e.max = Math.max(e.max, d); L.set(k, e); } }
   }
-  return { n, fehler: [...L].map(([k, e]) => `Einstellung ${k}: Hand bleibt bis ${Math.round(e.max)} Zeichenpunkte vor dem Ziel, Bild ${e.a} bis ${e.b}`) };
+  return { n, fehler: [...L].map(([k, e]) => e.neu ? `Einstellung ${k}: Ziel liegt ${Math.round((e.max - 1) * 100)} % weiter weg, als Arm und Körper reichen, Bild ${e.a} bis ${e.b}. Etwa ${cm(e.neu)} näher heran (Marke, „walk“) oder das Ding versetzen` : `Einstellung ${k}: Hand bleibt bis ${Math.round(e.max)} Zeichenpunkte vor dem Ziel, Bild ${e.a} bis ${e.b}`) };
 };
 
 /** eine Handlung gegen die Szene; leere Liste = stimmt */
@@ -37,6 +43,7 @@ export const handlungPruefen = (X, H) => {
     if (f === H.a) stand(s, H.vorher, "vorher", f); if (f === H.b) stand(s, H.nachher, "nachher", f);
     const x = s.figuren.find(({ K }) => K.wer === H.wer); if (!x) { e(`${H.wer} ist nicht in der Einstellung`, f); continue; }
     let da = null;
+    if (!H.mit) { const r = s.dinge.find(({ r }) => r.hand === `${H.wer}.${H.hand}`)?.r, tip = r && spitzeVon(X, r); if (tip) { e(`hält ${r.name ?? r.was}, aber „mit“ fehlt: Welcher Teil trifft? "mit": "${r.name ?? r.was}.${tip}"`, f); continue; } }
     if (H.mit) {
       const P = punkt(s, H.mit); if (!P) { e(`„${H.mit}“ gibt es in der Einstellung nicht`, f); continue; }
       const hat = P.r.hand ?? M.R.besitzer(P.r, f, zeit(s.q)); da = P.p;
@@ -70,8 +77,8 @@ export const luecken = (X) => {
   for (const { id } of SHOTS) {
     const p = plan.shots[id - 1]; if (p.weiter) continue;
     for (const c of p.cast ?? []) for (const [wort, h] of [["Beginn", c.haltung], ...(c.on ?? []).map((o) => [o.word, o.haltung])]) for (const q of SEITEN) {
-      const werk = (p.requisiten ?? []).find((r) => r.hand === `${c.who}.${q}`), tip = werk && Object.keys(X.M.R.REQUISITEN[werk.was].punkte).find((k) => SPITZEN.includes(k));
-      if (h?.[q]?.an && tip && !h[q].mit) dazu(N, `Einstellung ${id}, ${c.who} ${q}: UNGEPRÜFT, die Hand hält ${werk.name ?? werk.was} und greift ans Ziel, aber welcher Teil trifft? "mit": "${werk.name ?? werk.was}.${tip}" angeben`, wort);
+      const werk = (p.requisiten ?? []).find((r) => r.hand === `${c.who}.${q}`), tip = werk && spitzeVon(X, werk), streng = X.M.plan.figuren === "C" && !h?.[q]?.nebenbei;
+      if (h?.[q]?.an && h[q].griff !== "zeig" && tip && !h[q].mit) dazu(streng ? F : N, `Einstellung ${id}, ${c.who} ${q}: UNGEPRÜFT, die Hand hält ${werk.name ?? werk.was} und greift ans Ziel, aber welcher Teil trifft? "mit": "${werk.name ?? werk.was}.${tip}" angeben`, wort);
       if (!Array.isArray(h?.[q]?.an) || T.HANDLUNGEN.some((x) => T.QUELLE[x.id - 1] === id && x.wer === c.who && x.hand === q)) continue;
       const hat = (s) => (p.requisiten ?? []).find((r) => r.hand === `${c.who}.${s}`), leer = !hat(q), dort = hat(andere(q)), wo = `Einstellung ${id}, ${c.who} ${q}`;
       if (leer && dort && h[q].griff === "spitz") dazu(F, `${wo}: leere Hand greift spitz ins Ziel, ${dort.name ?? dort.was} ist in der anderen Hand. Richtige Hand? Sonst als „handlungen“ eintragen`, wort);

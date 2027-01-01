@@ -441,7 +441,8 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 ### Q-78 Spielende Gesichter in dunklen Räumen
 - **Ort:** Figurenlicht (`cardshade.ts`), Look `lampen`
 - **Beleg:** Kommissar am Funkgerät 28, Wachtmeister am Loch 36 von 255. In der Skizze wirkten beide hell, sie rechnet keine Schatten auf Figuren
-- **Vorschlag:** Schatten in der Skizze mitrechnen, Untergrenze für Gesichter, die mitspielen
+- **Stand 2027-01-01 (REVIEW_REQUIRED):** für neue Pläne mit Figuren C gelöst (LICHT 10), Skizze rechnet das Licht mit. Offen: Dunkle Kleidung wird dabei ausgewaschen
 
 ### Q-79 Gegenstände an Köpfen
 - **Beleg:** Die Antenne läuft dem langen Polizisten über die Wange, `bild_pruefen.mjs` meldet das nicht
+- **Stand 2027-01-01 (REVIEW_REQUIRED):** Dinge, Hände und Köpfe vor dem Gesicht eines Motivs halten bei Figuren C den Render auf. Unterarme noch nicht

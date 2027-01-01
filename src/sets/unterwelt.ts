@@ -135,13 +135,13 @@ export const unterwelt: PlaceDef = {
     tuer_links: { x: -0.7, z: 0.62, note: "vor der Tür links" }, tuer_mitte: { x: -0.03, z: 0.95, note: "vor der Tür, etwas näher" }, tuer_rechts: { x: 0.9, z: 0.6, note: "vor der Tür rechts" }, gang: { x: 0, z: 2.6, note: "im Gang" },
     loch_links: { x: -0.98, z: -2.72, note: "links am Loch" }, loch_rechts: { x: 1.0, z: -2.8, note: "rechts am Loch" }, loch_hinten: { x: 0.05, z: -3.5, note: "hinter dem Loch" },
     am_schloss: { x: 0.84, z: 0.78, note: "nah an der Tür, die Hand reicht zum Schlüsselloch" }, schloss_warten: { x: 1.3, z: 1.16, note: "schräg hinter dem am Schloss, schaut zu" },
-    loch_nah: { x: 0.84, z: -2.55, note: "rechts vorn am Loch, für den Vordergrund" }, loch_rand: { x: -0.16, z: -3.0, note: "dicht hinter dem Loch" }, loch_ecke: { x: -0.72, z: -2.75, note: "links hinten am Loch" },
+    loch_nah: { x: 0.84, z: -2.55, note: "rechts vorn am Loch, für den Vordergrund" }, loch_rand: { x: -0.16, z: -3.0, note: "dicht hinter dem Loch" }, loch_ecke: { x: -0.72, z: -2.75, note: "links hinten am Loch" }, loch_ecke_rechts: { x: 0.52, z: -2.8, note: "rechts hinten am Loch, mit loch_ecke und loch_rand passen drei Figuren ins Hochformat" },
     lokal_links: { x: 3.42, z: -3.0, y: 3.52, sitz: 0.46, note: "Gast im Hähnchenlokal (fx schnitt)" }, lokal_rechts: { x: 4.62, z: -3.0, y: 3.52, sitz: 0.46, note: "Gast im Hähnchenlokal (fx schnitt)" },
   },
   punkte: { schloss: [0.34, 1.66, 0.19], schloss_rechts: [0.58, 1.66, 0.19], handrad: [0, 1.47, 0.24], uhr: [0, 2.14, 0.14], loch: [0, -0.1, -2], tunnel: [0.1, -1.6, -2.3] },
-  effects: { offen: "Tresortür schwingt auf", schnitt: "alles vor der Schnittebene verschwindet, Tunnel wird sichtbar", uhr: "die Uhr im Schloss läuft von Sonntag halb vier bis Montag neun", montag: "die Uhr steht schon auf Montag neun" },
+  effects: { offen: "Tresortür schwingt auf", steht_offen: "Tresortür steht schon offen", schnitt: "alles vor der Schnittebene verschwindet, Tunnel wird sichtbar", uhr: "die Uhr im Schloss läuft von Sonntag halb vier bis Montag neun", montag: "die Uhr steht schon auf Montag neun" },
   tick: (w, id, f) => {
-    const a = w.effectAt(id, "offen"), s = w.effectAt(id, "schnitt"), t = a === null ? 0 : (f - a) / FPS, u = w.effectAt(id, "uhr"), v = w.effectAt(id, "montag") !== null ? 1 : u === null ? 0 : sanft((f - u) / 34);
+    const a = w.effectAt(id, "offen"), s = w.effectAt(id, "schnitt"), t = w.effectAt(id, "steht_offen") !== null ? 9 : a === null ? 0 : (f - a) / FPS, u = w.effectAt(id, "uhr"), v = w.effectAt(id, "montag") !== null ? 1 : u === null ? 0 : sanft((f - u) / 34);
     // löst sich erst einen Spalt, zögert, dann das ganze Gewicht; am Ende setzt es sich
     w.parts.tuer.rotation.y = -0.05 * sanft(t / 0.25) - 1.9 * sanft((t - 0.3) / 1.45) + 0.025 * Math.sin(Math.max(0, t - 1.7) * 9) * Math.exp(-Math.max(0, t - 1.7) * 4) * (t > 1.7 ? 1 : 0); w.parts.vorn.visible = s === null || f < s;
     w.parts.stunde.rotation.z = -((3.5 + 17.5 * v) / 12) * 6.283; w.parts.minute.rotation.z = -Math.PI - Math.PI * 7 * v; w.parts.pudding.rotation.z = 0.1 * Math.sin(f * 0.9) * (0.4 + 0.6 * Math.max(0, Math.sin(f * 0.13))); w.parts.pudding.scale.y = 1 + 0.05 * Math.sin(f * 1.1);

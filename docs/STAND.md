@@ -12,17 +12,16 @@ Stand 2027-01-01 · Arbeitsbranch `feat/look-licht-10a` · kein Merge in `main`
 - **Stimme:** F, 230 Wörter je Minute, abgenommen.
 
 ## Zuletzt
-Schritte 2 bis 7 der Gegenanalyse umgesetzt (REVIEW_REQUIRED), Auswertung mit sechs Vergleichsbildern: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md). Neu und dauerhaft: Figuren aus jeder Richtung (`richtung`), Reaktionen nach Wesen (`reaktionen`), Werkzeugspitze (`mit`), Lesefläche (`lesen`), Bildprüfung vor dem Render, begründete Kamera (`blickwinkel`, [REGIE.md](REGIE.md) 5a), Rolle `director.md`.
+Variante C ist gebaut und Standard neuer Pläne (`"figuren": "C"`), dazu Figurenlicht, begrenzte Reichweite, Gefühle, Kontakt- und Bildprüfung. Drei Kontrollbilder und ein Bewegungstest (9,9 s) sind gerendert, Freigabe verbraucht. Auswertung: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), zweiter Teil.
 
 ## Als Nächstes zu entscheiden (Arman und ChatGPT)
-1. Figuren: A behalten und aus B nur Brauen, größere Augen und ruhigere Kleidung übernehmen?
-2. Zuerst die Helligkeit spielender Gesichter in dunklen Räumen lösen (ohne Render)?
-3. Danach ein kurzer Bewegungstest einer Reaktion, damit Übergänge im Film sichtbar werden?
+1. Variante C abnehmen?
+2. Zuerst die ausgewaschene dunkle Kleidung beheben (ohne Render)?
 
-Bis dahin baut niemand an Figuren, Bankraub oder Look weiter. Die sechs Render sind verbraucht.
+Bis dahin baut niemand weiter.
 
 ## Bekannte Schwächen
-Gesichter in dunklen Räumen zu dunkel (Q-78), Reaktionen und Rückenansicht nur an Standbildern und Skizzen gesehen, keine Sprechbewegung, flache Hände. Offene Punkte mit Nummern: [QUALITY_ISSUES.md](QUALITY_ISSUES.md).
+Dunkle Kleidung ausgewaschen, Endposen stehen zu lange, keine Sprechbewegung, flache Hände, kein echter Kontakt zwischen Figuren. Offene Punkte mit Nummern: [QUALITY_ISSUES.md](QUALITY_ISSUES.md).
 
 ## Nicht anfassen
 - Mac-Ordner `~/claud-clips-work/Claud-clips`: enthält fremde, nicht gesicherte Änderungen (`rattenwal`, `room.ts`, `vendor`). Gearbeitet wird in `~/claud-clips-work/Claud-clips-look`.

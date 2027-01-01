@@ -33,6 +33,9 @@ const crc = (() => { const t = Array.from({ length: 256 }, (_, n) => { for (let 
 export const png = (w, h, rgba) => { const teil = (n, d) => { const k = Buffer.concat([Buffer.from(n), d]), l = Buffer.alloc(4), c = Buffer.alloc(4); l.writeUInt32BE(d.length); c.writeUInt32BE(crc(k)); return Buffer.concat([l, k, c]); }, kopf = Buffer.alloc(13); kopf.writeUInt32BE(w, 0); kopf.writeUInt32BE(h, 4); kopf.set([8, 6, 0, 0, 0], 8); const roh = Buffer.alloc((w * 4 + 1) * h); for (let y = 0; y < h; y++) Buffer.from(rgba.buffer, y * w * 4, w * 4).copy(roh, y * (w * 4 + 1) + 1); return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), teil("IHDR", kopf), teil("IDAT", deflateSync(roh)), teil("IEND", Buffer.alloc(0))]); };
 const lin = (c) => (c / 255) ** 2.2;
 
+const weite = (s, p) => { const e = s.cam.matrixWorldInverse.elements; return -(e[2] * p[0] + e[6] * p[1] + e[10] * p[2] + e[14]); };
+/** Tiefe greifender und haltender Hände, wie place.ts sie setzt */
+export const handAnker = (X, s, K, h) => Object.fromEntries(["links", "rechts"].flatMap((q) => { const v = h[q].vor ?? 0, haelt = s.dinge.some(({ r }) => r.hand === `${K.wer}.${q}`); return Math.abs(v) > 1e-4 || haelt ? [[q, X.M.imRaum(K.pos, K.k, s.auge, h[q].zu, Math.abs(v) > 1e-4 ? v : X.Z.IN_DER_HAND).toArray()]] : []; }));
 /** Orte, deren Licht aus Lampen und Fenstern kommt: Tageslicht liegt dort nicht überall */
 const licht_innen = (w) => ["funkwohnung", "wache", "ladentisch", "pausenkiste", "tuerschnitt", "unterwelt"].includes(w.def.key);
 export const skizze = async (X, f, B = 540, H = 960) => {
@@ -74,14 +77,19 @@ export const skizze = async (X, f, B = 540, H = 960) => {
   let aus = ebene(Infinity); const P2 = (k, x, y) => X.pix(X.M.imRaum(k.pos, k.k, s.auge, [x, y], 0).toArray(), B, H);
   const versteckt = (K) => (K.c?.on ?? []).reduce((v, o) => (o.show || o.hide) && f >= w.T.beat(s.id, o.word) ? !!o.hide : v, !!K.c?.hidden);
   for (const { K, h } of s.figuren.filter((x) => !versteckt(x.K)).sort((a, b) => cam.position.distanceTo(new T.Vector3(...b.K.pos)) - cam.position.distanceTo(new T.Vector3(...a.K.pos)))) {
-    const c = new SvgFlaeche(), wer = K.c?.who ?? K.wer ?? K.name, anzug = K.anzug ?? X.leute[wer]; X.Z.zeichneFigur(new X.Z.Pen(c), anzug, h, "alles", { seed: 11 });
+    const wer = K.c?.who ?? K.wer ?? K.name, anzug = K.anzug ?? X.leute[wer];
     const o = P2(K, 300, 500), a = P2(K, 400, 500), b = P2(K, 300, 600), m = [(a[0] - o[0]) / 100, (a[1] - o[1]) / 100, (b[0] - o[0]) / 100, (b[1] - o[1]) / 100]; const z = Math.min(...[K.pos, ...K.fuesse.map((x) => x.bei)].map((p) => -new T.Vector3(p[0], 1, p[2]).applyMatrix4(cam.matrixWorldInverse).z)) - 0.02;
-    aus += `<g transform="matrix(${m.join(" ")} ${o[0] - m[0] * 300 - m[2] * 500} ${o[1] - m[1] * 300 - m[3] * 500})">${c.svg()}</g>` + ebene(z);
+    // greifende Arme liegen wie im Film auf eigenen Karten in der Tiefe ihres Ziels
+    const anker = handAnker(X, s, K, h), lagen = Object.keys(anker), T1 = X.Z.lagenVon({ anker, haltung: h }).map((l) => ({ ...l, z: l.anker ? weite(s, l.anker) - l.vor : z })).sort((p, q) => q.z - p.z);
+    for (const l of T1) { const c = new SvgFlaeche(); c.ton = tonFuer(X, s, K, h, anzug); X.Z.zeichneFigur(new X.Z.Pen(c), anzug, h, l.lage, { seed: 11, lagen }); aus += `<g transform="matrix(${m.join(" ")} ${o[0] - m[0] * 300 - m[2] * 500} ${o[1] - m[1] * 300 - m[3] * 500})">${c.svg()}</g>` + ebene(l.z); }
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${B}" height="${H}" viewBox="0 0 ${B} ${H}">${aus}</svg>`;
 };
+/** Licht auf der Figur wie im Shader (src/lib/figurlicht.ts), auf jede gezeichnete Farbe gerechnet. Ohne "figuren": "C" bleibt die Zeichnung hell wie auf Papier */
+export const lichtAuf = (X, s, K, h, anzug) => (anzug?.stil === "C" && s.w.figurLicht && K.c ? s.w.figurLicht(s.q, K.c, anzug, X.M.imRaum(K.pos, K.k, s.auge, X.M.gelenke(h, 11).kopf)) : undefined);
+const tonFuer = (X, s, K, h, anzug) => { const F = lichtAuf(X, s, K, h, anzug); if (!F) return undefined; const da = new Map(); return (c) => { if (da.has(c)) return da.get(c); const m = c.match(/^#([0-9a-f]{6})$/i) ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) : c.match(/^rgb/) ? c.match(/[\d.]+/g).slice(0, 3).map(Number) : c === "#000" ? [0, 0, 0] : c === "#fff" ? [255, 255, 255] : null, r = m ? `rgb(${X.Z.imBild(m.map(lin), F).map(Math.round).join(",")})` : c; da.set(c, r); return r; }; };
 /** Bühne mit allem, was die Skizze braucht */
-export const buehneFuer = async (datei) => { const X = await buehneVon(path.relative(process.cwd(), path.resolve(datei))); X.Z = await laden(`export { zeichneFigur } from "./src/lib/figur.ts"; export { Pen } from "./src/videos/pigeon/toon.ts"; export { CAST } from "./src/sets/place.ts"; export { eigenesLicht } from "./src/videos/pigeon/cardshade.ts";`); X.satz = X.Z.eigenesLicht({}); X.licht = (id) => X.M.plan.shots[id - 1]?.light; X.leute = { ...X.Z.CAST, ...X.M.plan.people }; return X; };
+export const buehneFuer = async (datei) => { const X = await buehneVon(path.relative(process.cwd(), path.resolve(datei))); X.Z = await laden(`export { zeichneFigur } from "./src/lib/figur.ts"; export { Pen } from "./src/videos/pigeon/toon.ts"; export { CAST } from "./src/sets/place.ts"; export { eigenesLicht } from "./src/videos/pigeon/cardshade.ts"; export { imBild, hell, linear } from "./src/lib/figurlicht.ts"; export { lidStand } from "./src/lib/figur.ts"; export { lagenVon } from "./src/lib/spiel.ts"; export { IN_DER_HAND } from "./src/sets/auftritt.ts";`); X.satz = X.Z.eigenesLicht({}); X.licht = (id) => X.M.plan.shots[id - 1]?.light; X.leute = { ...X.Z.CAST, ...X.M.plan.people }; return X; };
 const [, , datei, ziel, wahl = "0"] = process.argv; if (datei && process.argv[1] === fileURLToPath(import.meta.url)) {
   const X = await buehneFuer(datei);
   const l = []; for (const f of wahl.split(",")) l.push(await skizze(X, +f)); const n = l.length, gr = Math.max(n * 540, 960); mkdirSync(path.dirname(path.resolve(ziel)), { recursive: true });

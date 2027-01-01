@@ -8,6 +8,7 @@ import { Bild, Fahrt, KURVEN, fahrt, kameras } from "../lib/kamera";
 import type { Regie } from "../lib/regie";
 import type { Anzug } from "../lib/figur";
 import { lichtplan } from "../lib/look";
+import { ROLLEN } from "../lib/figurlicht";
 import { REQUISITEN, requisitFehler } from "./requisiten";
 import { besitzer } from "./requisiten";
 import { auftritt, gangFehler, teilOrt } from "./auftritt";
@@ -37,6 +38,8 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
       if (w) word(id, w);
     }
     for (const w of [...(s.punch ?? []), ...(s.kick ?? [])]) word(id, w);
+    if (i === 0 && plan.figuren !== undefined && plan.figuren !== "C") errs.push(`figuren „${plan.figuren}“ gibt es nicht ("C" oder weglassen)`);
+    for (const c of s.cast ?? []) if (c.gewicht !== undefined && !ROLLEN.includes(c.gewicht)) errs.push(`Shot ${id}: "${c.who}" gewicht „${c.gewicht}“ gibt es nicht (${ROLLEN.join(", ")})`);
     for (const b of [plan.bewegung, ...(s.cast ?? []).map((c) => c.bewegung)]) if (b !== undefined && !BEWEGUNGEN.includes(b)) errs.push(`Shot ${id}: bewegung „${b}“ gibt es nicht (${BEWEGUNGEN.join(", ")})`);
     const spielt = (s.cast ?? []).filter((c) => c.haltung).map((c) => c.who), vorher = errs.length;
     for (const c of s.cast ?? []) {
@@ -125,7 +128,7 @@ export const spieleReaktionen = (plan: Plan, T: Timing, places: Record<string, P
       const S = auftritt(w, id, at), K = S.koerper.find((x) => x.wer === r.wer)!, h: HaltungPlan = Object.assign({}, ...spielstand(w, id, at, c).map((x) => x.neu)), auge = teilOrt(K, "kopf");
       const hand = (q: "links" | "rechts") => (h[q]?.an !== undefined ? "fest" : (s.requisiten ?? []).some((x) => x.hand === `${r.wer}.${q}` || besitzer(x, at, (o) => einsatz(T, id, o)) === `${r.wer}.${q}`) ? "haelt" : "frei") as "fest" | "haelt" | "frei";
       const winkel = (z: Ziel) => { const X = S.ort(z), d = X.map((v, j) => v - auge[j]), x = d[0] * K.A.r[0] + d[2] * K.A.r[2], t = d[0] * K.A.n[0] + d[2] * K.A.n[2]; return { dreh: (Math.atan2(x, t) * 180) / Math.PI, nick: (Math.atan2(-d[1], Math.hypot(x, t)) * 180) / Math.PI }; };
-      const neu = reagiere(r, { haltung: h, sitzt: (h.sitz ?? 0) > 0.35, hand: { links: hand("links"), rechts: hand("rechts") }, winkel }, wesenVon(((plan.people?.[r.wer] ?? CAST[r.wer]) as Anzug | undefined)?.wesen), n, `${r.wer}${id}`);
+      const neu = reagiere(r, { ...(plan.figuren && { neu: true }), haltung: h, sitzt: (h.sitz ?? 0) > 0.35, hand: { links: hand("links"), rechts: hand("rechts") }, winkel }, wesenVon(((plan.people?.[r.wer] ?? CAST[r.wer]) as Anzug | undefined)?.wesen), n, `${r.wer}${id}`);
       (c.on ??= []).push(...neu.map((x) => ({ word: r.ab, ...(r.nr !== undefined && { nth: r.nr }), ...x, plus: r.nach + x.plus, aus: r.reaktion })));
     });
   });
@@ -137,6 +140,7 @@ export const librarySets = (plan: Plan, T: Timing, PSHOTS: ShotRow[], opts: Clip
   const errs = checkPlan(plan, T, places, own);
   if (errs.length) throw new Error("shots.json passt nicht zur Set-Bibliothek:\n" + errs.join("\n"));
 
+  if (plan.figuren) plan.people = Object.fromEntries([...new Set([...Object.keys(plan.people ?? {}), ...plan.shots.flatMap((s) => (s.cast ?? []).filter((c) => c.haltung).map((c) => c.who))])].map((n) => [n, { ...(plan.people?.[n] ?? CAST[n]), stil: plan.figuren } as never]));
   if (plan.bewegung) for (const s of plan.shots) for (const c of s.cast ?? []) if (c.haltung) c.bewegung ??= plan.bewegung;
   if (plan.raumfest) for (const s of plan.shots) for (const c of s.cast ?? []) if (c.haltung) c.raumfest ??= true;
   spieleReaktionen(plan, T, places);

@@ -14,7 +14,7 @@ type RGB = [number, number, number];
 /** alles, was Welt, Figuren und Nachbearbeitung für ein Bild brauchen */
 export type Zustand = {
   licht: LightPreset; himmel: { c: string[]; e: number[] }; wolken: "day" | "golden" | "night"; wolkenDeckung: number; scheibe: number;
-  bounce: RGB; sat: number; lampen: number; /** Lampen treffen Figuren */ figurLampen: number; figurHell: number; /** Figuren werfen einen Schlagschatten */ figurWirft: boolean; /** Kontakt-, Lampen- und Eckenschatten, 0 = keine */ kontakt: number;
+  bounce: RGB; sat: number; lampen: number; /** Lampen treffen Figuren */ figurLampen: number; figurHell: number; /** Regler für figurlicht.ts, 1 = Standard */ figurFuell?: number; figurKante?: number; /** Figuren werfen einen Schlagschatten */ figurWirft: boolean; /** Kontakt-, Lampen- und Eckenschatten, 0 = keine */ kontakt: number;
   /** Fenster von innen: Farbe draußen, Tageslicht das hereinfällt (1 = wie gebaut), Nachtbild (Mond, helle Fenster gegenüber) */ fenster: { farbe: string; licht: number; nacht: number };
   belichtung: number; saettigung: number; bloom: number; vignette: { offset: number; darkness: number }; grade: GradeParams; pool: PoolLook; dunst: AtmosLook;
 };
@@ -65,7 +65,7 @@ export type LichtWerte = {
   /** Lampen auf Wänden und Dingen, 1 = wie am Ort gebaut */ lampen?: number;
   /** Schatten, wo sich etwas berührt: unter Füßen, in Ecken, weg von Lampen. 1 = Profil, 0 = keine */ kontakt?: number;
   /** Dunst trennt Ebenen: beginnt bei ab, voll bei bis (Meter ab Kamera), max = Anteil. null = keiner */ dunst?: { ab: number; bis: number; max: number } | null;
-  figur?: { /** ganze Figur, 1 = Profil */ hell?: number; /** was im Schlagschatten übrig bleibt, 1 = kein Schatten */ schattenhell?: number; /** Verlauf zur Schattenseite, 1 = Profil */ verlauf?: number; /** Lampen auf Figuren, 0 = keine */ lampen?: number;
+  figur?: { /** ganze Figur, 1 = Profil */ hell?: number; /** was im Schlagschatten übrig bleibt, 1 = kein Schatten */ schattenhell?: number; /** Verlauf zur Schattenseite, 1 = Profil */ verlauf?: number; /** Lampen auf Figuren, 0 = keine */ lampen?: number; /** nur mit "figuren": "C": Fülllicht und Lichtkante, 1 = Standard, 0 = aus */ fuell?: number; kante?: number;
     /** Figur wirft einen Schlagschatten, sonst ja */ wirft?: boolean };
 };
 export type LichtWechsel = LichtWerte & { ab: Anker; /** Bilder */ dauer?: number; bis?: Anker; auf?: Stimmung; look?: string };
@@ -76,8 +76,8 @@ type Sonne = { winkel: [number, number]; fest: boolean };
 export type Stand = { z: Zustand; von: Sonne; nach: Sonne; u: number; /** Einstellung, deren erste Kamera die Sonnenwinkel festlegt */ achse: number };
 export type LichtPlan = { look: string; stand: (id: number, f: number) => Stand; protokoll: { id: number; look: string; light: Stimmung; licht?: SzenenLicht; wechsel: [number, number][] }[] };
 
-const GRENZEN: Record<string, [number, number]> = { staerke: [0.1, 2], schattenhell: [0.1, 3], lampen: [0, 4], kontakt: [0, 1.5], hell: [0.3, 1.2], "figur.schattenhell": [0.2, 1], verlauf: [0, 4], "figur.lampen": [0, 2] };
-const WERTE = ["sonne", "staerke", "schattenhell", "lampen", "kontakt", "dunst", "figur"], FIGUR = ["hell", "schattenhell", "verlauf", "lampen", "wirft"];
+const GRENZEN: Record<string, [number, number]> = { staerke: [0.1, 2], schattenhell: [0.1, 3], lampen: [0, 4], kontakt: [0, 1.5], hell: [0.3, 1.2], "figur.schattenhell": [0.2, 1], verlauf: [0, 4], "figur.lampen": [0, 2], fuell: [0, 1.5], kante: [0, 2] };
+const WERTE = ["sonne", "staerke", "schattenhell", "lampen", "kontakt", "dunst", "figur"], FIGUR = ["hell", "schattenhell", "verlauf", "lampen", "wirft", "fuell", "kante"];
 const zahl = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
 const gleich = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -92,7 +92,7 @@ const pruefe = (wo: string, o: LichtWerte, extra: string[], f0: (t: string) => v
   if (o.figur !== undefined) {
     if (!o.figur || typeof o.figur !== "object") { f0(`${wo}, figur: muss { … } sein`); return; }
     feld(`${wo}, figur`, o.figur, FIGUR); const F = o.figur;
-    wert(`${wo}, figur`, "hell", F.hell); wert(`${wo}, figur`, "figur.schattenhell", F.schattenhell); wert(`${wo}, figur`, "verlauf", F.verlauf); wert(`${wo}, figur`, "figur.lampen", F.lampen);
+    wert(`${wo}, figur`, "hell", F.hell); wert(`${wo}, figur`, "figur.schattenhell", F.schattenhell); wert(`${wo}, figur`, "verlauf", F.verlauf); wert(`${wo}, figur`, "figur.lampen", F.lampen); wert(`${wo}, figur`, "fuell", F.fuell); wert(`${wo}, figur`, "kante", F.kante);
     if (F.wirft !== undefined && typeof F.wirft !== "boolean") f0(`${wo}, figur: wirft ist true oder false`);
   }
 };
@@ -104,7 +104,7 @@ export const loese = (w: Wahl): { z: Zustand; sonne: Sonne } => {
   const st = w.staerke ?? 1, sh = w.schattenhell ?? 1;
   L.lit = mal(L.lit, st); L.sunI *= st; L.shade = mal(L.shade, sh); L.lift = mal(L.lift, sh);
   z.lampen *= w.lampen ?? 1; z.kontakt *= w.kontakt ?? 1; z.figurLampen = F.lampen ?? z.figurLampen; z.figurHell *= F.hell ?? 1;
-  L.charShade = F.schattenhell ?? L.charShade; L.charGrad *= F.verlauf ?? 1; L.bodyGrad *= F.verlauf ?? 1; z.figurWirft = F.wirft ?? z.figurWirft;
+  L.charShade = F.schattenhell ?? L.charShade; L.charGrad *= F.verlauf ?? 1; L.bodyGrad *= F.verlauf ?? 1; z.figurWirft = F.wirft ?? z.figurWirft; z.figurFuell = F.fuell ?? 1; z.figurKante = F.kante ?? 1;
   // Dunst in der Farbe des Horizonts, damit ferne Flächen im Himmel verschwinden und nicht in einem fremden Grau
   const h = new THREE.Color(z.himmel.c[0]); z.dunst = { haze: [h.r, h.g, h.b], near: w.dunst?.ab ?? 1, far: w.dunst?.bis ?? 2, max: w.dunst?.max ?? 0 };
   return { z, sonne: { winkel: w.sonne ?? sonne, fest: !!w.sonne } };

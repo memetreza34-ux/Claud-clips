@@ -16,7 +16,7 @@ export const buehneVon = async (planDatei) => {
   // ein ganzer Clip bringt seine Stimme mit: projects/<name>/shots.json mit src/videos/<name>/{shots,sets}.ts
   const clip = planDatei.match(/^projects\/([^/]+)\/shots\.json$/)?.[1];
   const plan_ = clip && existsSync(`src/videos/${clip}/shots.ts`) ? `export { default as plan } from "./${planDatei}"; export { T, PSHOTS as SHOTS } from "./src/videos/${clip}/shots.ts"; export { SETS, LOOK } from "./src/videos/${clip}/sets.ts";` : planDatei.endsWith(".json") ? `import json from "./${planDatei}"; import { regie } from "./src/lib/regie.ts"; import { librarySets } from "./src/sets/clip.ts";
-    export const plan = json, T = regie([{ id: 0, text: "Probe.", start: 0, end: 0.5 }], [{ w: "Probe.", s: 0, e: 0.5 }], plan), SHOTS = T.SHOTS.map((s, i) => ({ ...s, light: T.LICHT[i] })), { SETS } = librarySets(plan, T, SHOTS);` : `export * from "./${planDatei}";`;
+    export const plan = json, T = regie([{ id: 0, text: "Probe.", start: 0, end: 0.5 }], [{ w: "Probe.", s: 0, e: 0.5 }], plan), SHOTS = T.SHOTS.map((s, i) => ({ ...s, light: T.LICHT[i] })), { SETS, LOOK } = librarySets(plan, T, SHOTS);` : `export * from "./${planDatei}";`;
   const M = await laden(`${plan_} export * as A from "./src/sets/auftritt.ts"; export * as R from "./src/sets/requisiten.ts"; export { gelenke, zeichneFigur } from "./src/lib/figur.ts"; export { imRaum } from "./src/lib/spiel.ts"; export * as THREE from "three";`);
   const { SETS, SHOTS, plan, THREE } = M, welten = new Map(), cam = new THREE.PerspectiveCamera(40, 9 / 16, 0.12, 1500), szene = new THREE.Scene();
   const zuBild = (f) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];

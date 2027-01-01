@@ -9,6 +9,7 @@ import type { Fuehrung } from "../lib/schauspiel";
 import { type HaltungPlan, type Stufe, feldMischen, haltungAus, imRaum, spielHaltung } from "../lib/spiel";
 import { KURVEN, type Kurve } from "../lib/kamera";
 import { gelenke, type Anzug } from "../lib/figur";
+import { ROLLEN, figurlicht, type Figurlicht, type Rolle } from "../lib/figurlicht";
 import { alsLeseflaeche } from "../lib/leseflaeche";
 import type { Anker } from "../lib/regie";
 import { wesenVon, type ReaktionPlan } from "../lib/reaktion";
@@ -72,7 +73,7 @@ export type CastChange = {
 export type CastPlan = {
   who: string; at: string;
   expr?: Expr; arms?: [ArmPose, ArmPose]; look?: number; facing?: -1 | 0 | 1; mode?: "stand" | "sit" | "fall";
-  hidden?: boolean; scale?: number;
+  hidden?: boolean; scale?: number; /** wie wichtig die Figur im Bild ist, bestimmt ihr Mindestlicht (docs/LICHT.md 10). Fehlt es: wer unter `motive` steht, ist haupt, sonst neben */ gewicht?: Rolle;
   /** something in the right hand: clipboard, mug, paper, phone, book, wrench */
   hold?: Hold;
   /** spielende Figur mit Gelenken statt fertiger Posen (docs/FIGUREN.md). expr, arms, look, facing, mode und hold gelten dann nicht */ haltung?: HaltungPlan;
@@ -102,7 +103,7 @@ export type ShotPlan = {
   /** text on the place's boards, e.g. {"tafel": "WARUM?"} */
   text?: Record<string, string>;
 };
-export type Plan = { fassung?: number; /** Look-Profil, docs/LICHT.md */ look?: string; /** für alle spielenden Figuren */ bewegung?: Bewegung; raumfest?: boolean; people?: Record<string, Outfit>; shots: ShotPlan[] };
+export type Plan = { fassung?: number; /** Zeichnung und Licht der Figuren: "C" ist Standard neuer Clips (docs/FIGUREN.md 12) */ figuren?: "C"; /** Look-Profil, docs/LICHT.md */ look?: string; /** für alle spielenden Figuren */ bewegung?: Bewegung; raumfest?: boolean; people?: Record<string, Outfit>; shots: ShotPlan[] };
 export type Timing = {
   beat: (id: number, w: string, nth?: number) => number; A: (id: number) => number; B: (id: number) => number;
   /** phrase / word start frames in a shot (camera beat moves land on them) */
@@ -197,6 +198,13 @@ export class PlaceWorld extends RoomWorld {
     this.def.tick?.(this, id, f);
   }
 
+  /** Zusatzlicht einer Figur mit Kopf bei `kopf`; die Skizze fragt dasselbe (scripts/skizze.mjs) */
+  figurLicht(id: number, c: CastPlan, o: Anzug, kopf: THREE.Vector3): Figurlicht | undefined {
+    const Z = this.zustand, m = this.plan(id)?.motive; if (!Z || o.stil !== "C") return undefined;
+    const e = this.zurKamera, k = kopf.clone().applyMatrix4(e), h = this.hemi;
+    return figurlicht({ quellen: this.quellen().map((q) => ({ ...q, v: new THREE.Vector3(...q.bei).applyMatrix4(e).sub(k).toArray() })), raum: h.color.toArray().map((x) => x * h.intensity) as V3, ton: Z.licht.charTint, hell: Z.figurHell, lampen: Z.figurLampen, nacht: Z.fenster.nacht > 0.5,
+      rolle: c.gewicht ?? (!m?.length || m.some((x) => x.split(".")[0] === c.who) ? "haupt" : "neben"), haut: o.skin ?? "#f5cda5", fuell: Z.figurFuell, kante: Z.figurKante });
+  }
   protected stage(id: number, f: number, light: number): Stage {
     const out: Stage = { places: [], fx: [] }, plan = this.plan(id), L = q(light);
     if (!plan) return out;
@@ -218,7 +226,7 @@ export class PlaceWorld extends RoomWorld {
         }
         // die Karte steht am vordersten Fuß, sonst verschwände dessen Sohle im Boden
         const zu = this.kamera.clone().sub(new THREE.Vector3(...pos)).setY(0).normalize(), vorn = K.fuesse.map((x) => ({ x, d: (x.bei[0] - pos[0]) * zu.x + (x.bei[2] - pos[2]) * zu.z })).sort((l, r) => r.d - l.d)[0];
-        (out.figuren ??= []).push({ name: `${this.def.key}-${c.who}-${ci}`, anzug: outfit, pos, scale, haltung: h, seed: 11 + ci * 7, licht: L, anker: griff, ...(vorn.d > 0 && { vorn: vorn.x.bei }) });
+        (out.figuren ??= []).push({ name: `${this.def.key}-${c.who}-${ci}`, anzug: outfit, pos, scale, haltung: h, seed: 11 + ci * 7, licht: L, anker: griff, ...(vorn.d > 0 && { vorn: vorn.x.bei }), zusatzlicht: this.figurLicht(id, c, outfit, imRaum(pos, scale, this.kamera, gelenke(h).kopf)) });
         const A = K.A;
         if (this.zustand) figurSchatten(out, K.fuesse.map((x) => { const z = 14 * SU * scale * x.zeh; return { bei: [x.bei[0] + A.r[0] * z, x.bei[1], x.bei[2] + A.r[2] * z] as V3, hoch: x.hoch }; }), scale, this.zustand.licht, this.zustand.kontakt, this.lampen());
         else for (const x of K.fuesse) { const z = 14 * SU * scale * x.zeh; contact(out, x.bei[0] + A.r[0] * z, x.bei[1] + 0.003, x.bei[2] + A.r[2] * z, 0.24 * scale * (1 - 0.6 * clamp01(x.hoch / 0.1))); }

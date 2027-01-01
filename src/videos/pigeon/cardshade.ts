@@ -122,11 +122,30 @@ const KOPFZONE = "( 1.0 - smoothstep( 0.92, 1.12, length( ( vMapUv - uKopf.xy ) 
 const zonen = (t: string, paare: [string, string][]) => paare.reduce((s, [a, b]) => { if (!s.includes(a)) throw new Error(`cardshade.ts: Stelle fehlt: ${a}`); return s.split(a).join(b); }, t);
 const CARD_FIGUR = zonen(CARD, [["smoothstep( 0.565, 0.6, vMapUv.y )", KOPFZONE], ["( vMapUv.x - 0.5 ) / hw", "mix( ( vMapUv.x - uRumpf.x ) / uRumpf.z, ( vMapUv.x - uKopf.x ) / uKopf.z, head )"], ["( vMapUv.y - 0.69 ) / 0.11", "( vMapUv.y - uKopf.y ) / uKopf.w"]]);
 const LAMPEN_FIGUR = zonen(LAMPEN, [["float lampHw = mix( 0.15, 0.2, smoothstep( 0.565, 0.6, vMapUv.y ) );", `float lampKopf = ${KOPFZONE};`], ["( vMapUv.x - 0.5 ) / lampHw", "mix( ( vMapUv.x - uRumpf.x ) / uRumpf.z, ( vMapUv.x - uKopf.x ) / uKopf.z, lampKopf )"]]);
-export function figurShade(m: THREE.MeshLambertMaterial, zone: { uKopf: { value: THREE.Vector4 }; uRumpf: { value: THREE.Vector4 } }) {
+// Fülllicht, Schleier und Lichtkante je Figur (src/lib/figurlicht.ts). Ohne "figuren": "C" sind alle Werte 0 und ändern nichts.
+const FUELL = /* glsl */ `
+if ( uFuell.w > 0.0 ) {
+  float fuellU = mix( ( vMapUv.x - uRumpf.x ) / uRumpf.z, ( vMapUv.x - uKopf.x ) / uKopf.z, ${KOPFZONE} );
+  float fuellHell = dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
+  float fuellVor = max( outgoingLight.r, max( outgoingLight.g, outgoingLight.b ) );
+  outgoingLight += diffuseColor.rgb * uFuell.rgb * ( 1.0 + 0.2 * uSchleier.w * clamp( fuellU, -1.0, 1.0 ) );
+  outgoingLight += uSchleier.rgb * smoothstep( 0.01, 0.04, fuellHell ) * ( 1.0 - fuellHell );
+  #ifdef USE_MAP
+  {
+    vec2 kd = uKante.xy * uKanteMass.xy;
+    float innen = step( 0.5, texture2D( map, vMapUv + kd * uKanteMass.z ).a ), aussen = 1.0 - step( 0.5, texture2D( map, vMapUv + kd * uKanteMass.w ).a );
+    outgoingLight += uKanteFarbe * innen * aussen * smoothstep( 0.008, 0.02, fuellHell ) * ( 0.35 + 0.65 * ( 1.0 - fuellHell ) );
+  }
+  #endif
+  outgoingLight *= min( 1.0, max( fuellVor, 0.98 ) / max( max( outgoingLight.r, max( outgoingLight.g, outgoingLight.b ) ), 1e-3 ) );
+}
+`;
+export type FigurZone = { uKopf: { value: THREE.Vector4 }; uRumpf: { value: THREE.Vector4 }; /** w = an */ uFuell: { value: THREE.Vector4 }; /** w = Lichtseite */ uSchleier: { value: THREE.Vector4 }; uKante: { value: THREE.Vector2 }; uKanteFarbe: { value: THREE.Vector3 }; /** Zeichenmaß in UV, innerer und äußerer Abstand vom Rand */ uKanteMass: { value: THREE.Vector4 } };
+export function figurShade(m: THREE.MeshLambertMaterial, zone: FigurZone) {
   const vorher = m.onBeforeCompile;
-  m.onBeforeCompile = (sh, r) => { vorher(sh, r); if (!sh.fragmentShader.includes(CARD + LAMPEN)) throw new Error("Spielende Figuren brauchen einen Clip mit Look"); sh.uniforms.uKopf = zone.uKopf; sh.uniforms.uRumpf = zone.uRumpf; // nur Lage, Licht kommt weiter aus satzVon
-    sh.fragmentShader = sh.fragmentShader.replace("uniform vec3 uCharTint;", "uniform vec3 uCharTint; uniform vec4 uKopf; uniform vec4 uRumpf;").split(CARD + LAMPEN).join(CARD_FIGUR + LAMPEN_FIGUR); };
-  m.customProgramCacheKey = () => "figur1";
+  m.onBeforeCompile = (sh, r) => { vorher(sh, r); if (!sh.fragmentShader.includes(CARD + LAMPEN)) throw new Error("Spielende Figuren brauchen einen Clip mit Look"); Object.assign(sh.uniforms, zone); // Lage und Zusatzlicht dieser Figur, das Grundlicht kommt weiter aus satzVon
+    sh.fragmentShader = sh.fragmentShader.replace("uniform vec3 uCharTint;", "uniform vec3 uCharTint; uniform vec4 uKopf; uniform vec4 uRumpf; uniform vec4 uFuell; uniform vec4 uSchleier; uniform vec2 uKante; uniform vec3 uKanteFarbe; uniform vec4 uKanteMass;").split(CARD + LAMPEN).join(CARD_FIGUR + LAMPEN_FIGUR + FUELL); };
+  m.customProgramCacheKey = () => "figur2";
   return m;
 }
 

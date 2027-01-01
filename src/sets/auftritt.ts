@@ -7,7 +7,7 @@ import { SU } from "../videos/pigeon/cast";
 import { ARMLAENGE, BEINLAENGE, HUEFTE, gelenke, knoechel, type Fuss, type Hand, type Haltung, type Statur } from "../lib/figur";
 import { auslauf } from "../lib/schauspiel";
 import { gangStand, nachgeben, planeGang, type Gang } from "../lib/gang";
-import { aufKarte, spielHaltung, vorKarte, type Karte, type Zusatz, type Ziel } from "../lib/spiel";
+import { aufKarte, feldMischen, spielHaltung, vorKarte, type Karte, type Zusatz, type Ziel } from "../lib/spiel";
 import type { V3 } from "../lib/room";
 import { REQUISITEN, STATION_DAUER, besitzer, dingLage, requisitPunkt, type DingLage, type RequisitPlan } from "./requisiten";
 import { CAST, einsatz, spielstand, type CastPlan, type PlaceDef, type Richtung, type ShotPlan, type Timing } from "./place";
@@ -100,7 +100,7 @@ export const koerperVon = (w: Buehne, id: number, f: number, c: CastPlan, boden:
   const W = ausrichtung(w, id, f, c), A = W ? achseAus(W.koerper) : achse(w, id), k = groesseVon(w, c), zeit = zeitVon(w, id), liste = w.plans?.[id - 1]?.requisiten, last = lastAuf(liste, c.who, f, zeit);
   const plan = (b: number) => spielHaltung(spielstand(w, id, b, c)), ruhe = (b: number, pos: V3) => plan(b).fuesse.map((x, i) => ({ bei: imKoerper(W ? achseAus(W.fuesse[i].grad) : A, pos, k, [x.x, 975], (x.schritt ?? 0) * SU * k), ...(W && { grad: W.fuesse[i].grad + 32 * x.zeh }), hoch: ((x.hoch ?? 0) + (W?.fuesse[i].hoch ?? 0)) * SU * k, ferse: x.ferse ?? 0, zeh: x.zeh, steht: !(x.hoch ?? 0) }));
   const alle = gaenge(w, id, c), lauf = alle.filter((g) => f >= g.ab).pop(), m = w.def.marks[c.at];
-  const S = sitzplatz(w, id, c), sitzt = S ? k01(plan(f).sitz) : 0, statur = ((w.people?.[c.who] ?? CAST[c.who]) as { statur?: Statur } | undefined)?.statur;
+  const S = sitzplatz(w, id, c), sitzt = S ? k01(plan(f).sitz) : 0, { statur, stil } = ((w.people?.[c.who] ?? CAST[c.who]) as { statur?: Statur; stil?: string } | undefined) ?? {}, neu = stil === "C";
   let pos: V3 = S ? linie(S.fest, S.sitz, sitzt) : [m.x, m.y ?? 0, m.z], fuesse = ruhe(f, S ? S.fest : pos), G: ReturnType<typeof gangStand> | null = null, seit = 0, zurKamera = 0;
   if (lauf) {
     const { gang, von, nach } = lauf; G = gangStand(gang, f); pos = linie(von, nach, G.s / gang.strecke);
@@ -128,7 +128,7 @@ export const koerperVon = (w: Buehne, id: number, f: number, c: CastPlan, boden:
       const w0 = h.finger === undefined ? undefined : h.finger * RAD; return { ...h, zu: [300 + L * co + D * s, h.zu[1]], hinten: h.hinten && Math.abs(psi) < 30 ? true : tiefe < -35, ...(w0 !== undefined && { finger: Math.atan2(Math.sin(w0), Math.cos(w0) * co + 0.3 * s) / RAD }) };
     } }),
     koerper: (h) => {
-      if (statur) h.statur = statur;
+      if (statur) h.statur = statur; if (neu) h.gerade = true;
       if (W) h.rundum = true;
       if (!W && gier) { h.dreh = grenze(h.dreh - gier, -84, 84); h.kopf = { ...h.kopf, dreh: grenze(h.kopf.dreh - gier, -88, 88) }; }
       if (S && h.sitz > 0) { // Hüfte auf die Sitzfläche. Auf halbem Weg beugt sich der Oberkörper vor, sonst käme niemand hoch
@@ -191,12 +191,33 @@ const hebel = (w: Buehne, id: number, K: Koerper, X: V3, mit: string, finger: nu
   const P = (REQUISITEN[r.was] as { punkte: Record<string, V3> }).punkte[teil], v = new THREE.Vector3(...P).multiplyScalar(r.groesse ?? 1).applyQuaternion(haltQ(r, finger, K.c.richtung === undefined ? 0 : Math.atan2(cam.x - K.pos[0], cam.z - K.pos[2])));
   return [X[0] - v.x, X[1] - v.y, X[2] - v.z];
 };
+/** bequem gestreckt, höchstens gestreckt, Anteil der Armlänge */
+/** Armlänge in Metern bei Größe 1 */
+export const ARM_M = ARMLAENGE * SU;
+export const REICHT = { bequem: 0.84, hoechstens: 0.985 };
+/** Was der Körper beiträgt, wenn eine Hand nach etwas greift: erst kommt die Schulter mit, dann neigt sich der Rumpf, zuletzt das Becken. Der Arm wird nie länger.
+ *  Wächst stetig mit dem Abstand, darum ohne Ruck in jeder Bewegung. Reicht es nicht, meldet es scripts/kontakte_pruefen.mjs: Dann muss die Figur näher heran */
+export const griffHilfe = (h: Haltung, frei: { links: number; rechts: number }) => {
+  const j = gelenke(h), weit = (["links", "rechts"] as const).map((q) => { const a = j[q].a, d: [number, number] = [h[q].zu[0] - a[0], h[q].zu[1] - a[1]], l = Math.hypot(...d) || 1, zu = Math.max(0, l - REICHT.bequem * ARMLAENGE) * (1 - frei[q]); return { u: [d[0] / l, d[1] / l] as [number, number], zu }; });
+  const s = weit.reduce((x, y) => x + y.zu * y.u[0], 0), m = weit.reduce((x, y) => x + y.zu, 0); if (m < 0.5) return null;
+  const greif = weit.map(({ u, zu }) => { const v = Math.min(20, zu * 0.55); return [u[0] * v, u[1] * v * 0.8]; }) as [[number, number], [number, number]], rest = Math.sign(s) * Math.max(0, Math.abs(s) - 6), stand = 1 - h.sitz, beuge = grenze(rest * 0.16, -17, 17), becken = grenze(rest * 0.34, -32, 32) * stand;
+  return { greif, beuge, becken, tief: Math.abs(becken) * 0.16 };
+};
+/** Eine freie Hand weicht dem eigenen Gesicht nach unten aus: Im Profil läge sie sonst davor, obwohl sie von vorn daneben ist */
+export const gesichtFrei = (h: Haltung, z: Hand, frei: number): Hand => {
+  const j = gelenke(h), x = (z.zu[0] - j.kopf[0]) / (j.H.a + 16); if (!frei || Math.abs(x) >= 1 || z.zu[1] < j.kopf[1] - j.H.b) return z;
+  const unten = j.kopf[1] + (j.H.b + 26) * Math.sqrt(1 - x * x); return z.zu[1] >= unten ? z : { ...z, zu: [z.zu[0], misch(z.zu[1], unten, frei)] };
+};
+/** Ein Arm ist nie länger als ein Arm: Liegt das Ziel weiter weg, bleibt die Hand davor stehen */
+const armEnde = (h: Haltung) => { const j = gelenke(h); for (const q of ["links", "rechts"] as const) { const z = j[q].zug; if (z > 1) { const a = j[q].a, t = h[q].zu; h[q] = { ...h[q], zuWeit: z, zu: [a[0] + (t[0] - a[0]) / z, a[1] + (t[1] - a[1]) / z] }; } } };
+const mitHilfe = (z: Zusatz, G: NonNullable<ReturnType<typeof griffHilfe>>): Zusatz => ({ ...z, koerper: (h) => { z.koerper?.(h); h.greif = G.greif; h.beuge += G.beuge; h.becken = [h.becken[0] + G.becken, h.becken[1] + G.tief]; h.kopf = { ...h.kopf, neig: h.kopf.neig - G.beuge * 0.3 }; } });
 /** Schritte 4 und 5: fertige Haltung für diese Kamera. Füße, Hände und Blick liegen im Bild genau auf ihren Raumpunkten */
 export const fertig = (w: Buehne, id: number, f: number, S: Auftritt, K: Koerper, cam: THREE.Vector3): Haltung => {
   const karte: Karte = (z, mit, finger) => { let X = S.ort(z); if (mit) X = hebel(w, id, K, X, mit, finger, cam); return [...aufKarte(K.pos, K.k, cam, X), vorKarte(K.pos, K.k, cam, X)]; };
   const zx = cam.x - K.pos[0], zz = cam.z - K.pos[2], l = Math.hypot(zx, zz) || 1, A = K.A, cam_ = Math.atan2(zx, zz) / RAD, gier = K.c.raumfest || K.c.richtung !== undefined ? ((((Math.atan2(zx, zz) - Math.atan2(A.n[0], A.n[2])) * 180) / Math.PI + 540) % 360) - 180 : 0;
   const fuesse = K.fuesse.map((x): Fuss => { const [a, y] = aufKarte(K.pos, K.k, cam, x.bei); return { ...(K.roh.sitz > 0 && { vor: ((x.bei[0] - K.pos[0]) * zx + (x.bei[2] - K.pos[2]) * zz) / l / (SU * K.k), tief: y - 975 }), x: a, hoch: 975 - y + x.hoch / (SU * K.k), zeh: x.grad === undefined ? x.zeh : grenze(Math.sin((x.grad - cam_) * RAD) / 0.53, -1, 1), ferse: x.ferse }; });
-  const h = spielHaltung(spielstand(w, id, f, K.c), karte, K.zusatz(fuesse, gier)); h.fuesse = fuesse as Haltung["fuesse"];
+  const stufen = spielstand(w, id, f, K.c), zusatz = K.zusatz(fuesse, gier), spiele = (z: Zusatz) => { const x = spielHaltung(stufen, karte, z); x.fuesse = fuesse as Haltung["fuesse"]; return x; }; let h = spiele(zusatz);
+  if (((w.people?.[K.wer] ?? CAST[K.wer]) as { stil?: string } | undefined)?.stil === "C") { const frei = (q: "links" | "rechts") => k01(feldMischen(stufen, q, (p) => (p[q]?.an === undefined ? 1 : 0))), G = griffHilfe(h, { links: frei("links"), rechts: frei("rechts") }); if (G) h = spiele(mitHilfe(zusatz, G)); for (const q of ["links", "rechts"] as const) if (!h[q].gesicht) h[q] = gesichtFrei(h, h[q], frei(q)); armEnde(h); }
   return h;
 };
 /** Fehler und Zweifel an Gängen einer Figur, beim Laden */

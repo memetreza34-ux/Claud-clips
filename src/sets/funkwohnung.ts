@@ -121,7 +121,7 @@ export const funkwohnung: PlaceDef = {
   marks: {
     stuhl: { x: -0.6, z: 0.1, sitz: 0.46, note: "Roberts Stuhl links am Tisch, sitzen" }, hocker: { x: 0.12, z: -0.8, sitz: 0.5, note: "Hocker hinter dem Tisch, sitzen" },
     rechts: { x: 0.86, z: -0.6, note: "steht rechts hinter dem Tisch" }, fussbank: { x: -0.42, z: -1.4, y: 0.3, note: "steht auf der Fußbank, reicht bis zur Antenne" }, tuer: { x: -1.5, z: 1.2, note: "links vorn, kommt herein" },
-    vorn_rechts: { x: 1.2, z: 0.95, note: "vor dem Tisch rechts, für den Blick über die Schulter" }, hinter_tisch: { x: -0.43, z: -0.8, note: "steht hinter dem Tisch neben dem Hocker" },
+    vorn_rechts: { x: 1.2, z: 0.95, note: "vor dem Tisch rechts, für den Blick über die Schulter" }, hinter_tisch: { x: -0.43, z: -0.8, note: "steht hinter dem Tisch neben dem Hocker" }, hinter_stuhl: { x: -0.76, z: -0.85, note: "steht hinter Roberts Stuhl, von rechts vorn frei von der Antenne" },
   },
   punkte: { fenster: [0.67, 1.6, -2.35], antenne: ANTENNE, tuer: [-2.0, 1.2, 1.2] },
 };

@@ -132,3 +132,7 @@ Die Schattenfarbe wird aus dem Licht des Bildes gerechnet. Vorher war sie eine f
 2. `blur` erhöhen und `focus` auf das Gesicht, solange alle Spielenden scharf bleiben
 3. `licht.lampen` 0,6 bis 0,8 (Raum dunkler), dafür `licht.figur` {hell 1, lampen 1}
 4. zuletzt Farbe oder Muster des Orts ändern, der Raum bleibt detailreich
+
+## 10. Figurenlicht (2027-01-01, REVIEW_REQUIRED)
+
+Ursache der dunklen Gesichter: wenig Grundlicht, und die Bildkurve drückt tiefe Töne fast auf Schwarz. Mit `"figuren": "C"` bekommt nur die Figur weiches Fülllicht und eine Lichtkante in der Farbe ihres Raums, der Raum bleibt dunkel. Helligkeit nach Rolle: `gewicht` `haupt`, `neben`, `hinten` (sonst aus `motive`). Feinregler: `licht.figur.fuell`, `licht.figur.kante`. Die Skizze rechnet dieses Licht mit. Noch zu viel: Dunkle Uniformen und Hosen wirken im Bild ausgewaschen.

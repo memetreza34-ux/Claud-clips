@@ -51,11 +51,11 @@ export type RegiePlan = {
 /** redaktionelle Notizen, alle freiwillig */
 export const NOTIZEN = ["zweck", "blickwinkel", "motiv", "handlung", "vorher", "nachher", "schwerpunkt", "frage", "reaktion", "bildton", "anschluss", "notiz"] as const;
 export type Notiz = (typeof NOTIZEN)[number];
-export const BEWUSST = ["achse", "anschnitt", "sprung", "zustand", "bewegung", "kurz", "blende", "drehung", "naehe", "licht"];
+export const BEWUSST = ["achse", "anschnitt", "sprung", "zustand", "bewegung", "kurz", "blende", "drehung", "naehe", "licht", "unschaerfe", "leere", "verdeckt"];
 
 const BEZUG = ["zeile", "szene", "gruppe", "pause", "nach", "bild", "sekunde"] as const;
 const ERLAUBT = {
-  plan: ["fassung", "look", "vorlauf", "ende", "zustaende", "szenen", "ereignisse", "shots", "people", "bewegung", "raumfest", "klang", "schreibweise", "punkte", "raender"],
+  plan: ["fassung", "look", "vorlauf", "ende", "zustaende", "szenen", "ereignisse", "shots", "people", "bewegung", "raumfest", "figuren", "klang", "schreibweise", "punkte", "raender"],
   anker: [...BEZUG, "wort", "nr", "ende", "plus", "ersatz"],
   ereignis: ["ab", "dauer", "bis", "treffer", "was", "setzt", "ton", "grund"], ton: ["sfx", "gain", "pan", "plus", "raum", "trifft", "dauer"], szene: ["zeilen", ...NOTIZEN],
   shot: ["lines", "ab", "szene", "place", "light", "uebergang", "zustand", "blick", "richtung", "bewusst", ...NOTIZEN,

@@ -327,7 +327,7 @@ export abstract class RoomWorld {
   private pool = new Pool();
   private actors: Actor[] = [];
   private fxs: Fx[] = [];
-  private hemi = new THREE.HemisphereLight("#cfe6ff", "#6c5c8c", 0.55);
+  protected hemi = new THREE.HemisphereLight("#cfe6ff", "#6c5c8c", 0.55);
   private sun = new THREE.DirectionalLight("#fff3e0", 2.8);
   private fog: THREE.Fog | null = null;
   private fogCustom = false;
@@ -427,7 +427,7 @@ export abstract class RoomWorld {
       }
     }
   }
-  /** Standort der Kamera im laufenden Bild, gesetzt vor stage() */ protected kamera = new THREE.Vector3();
+  /** Standort der Kamera im laufenden Bild, gesetzt vor stage() */ protected kamera = new THREE.Vector3(); /** ihre Blickrichtung */ protected zurKamera = new THREE.Matrix4();
   private karten: Figurkarte[] = [];
   private fenster: THREE.Object3D[] = [];
   private leuchten: THREE.Mesh[] = [];
@@ -435,6 +435,8 @@ export abstract class RoomWorld {
   /** Licht des laufenden Bildes, nur mit Look. Gesetzt vor stage() */ protected zustand: Zustand | null = null;
   /** Lampen im Raum, ohne Tageslicht der Fenster */
   protected lampen(): Lampe[] { const k = this.zustand?.lampen ?? 0; return k <= 0 ? [] : this.lichter.map((l) => { l.updateWorldMatrix(true, false); const e = l.matrixWorld.elements; return { bei: [e[12], e[13], e[14]] as V3, kraft: l.visible ? l.intensity * k : 0, reichweite: l.distance || 99 }; }); }
+  /** dieselben Lampen mit Farbe, so stark, wie sie Figuren treffen */
+  protected quellen() { return this.lichter.filter((l) => l.visible && l.intensity > 0).map((l) => { l.updateWorldMatrix(true, false); const e = l.matrixWorld.elements; return { bei: [e[12], e[13], e[14]] as V3, farbe: l.color.toArray().map((x) => x * l.intensity) as V3, weit: l.distance || 99, abfall: l.decay }; }); }
   private winkelSonne(id: number, azDeg: number, elDeg: number) {
     const c = this.camAt(id, this.PSHOTS[id - 1].a), fw = V(c.look[0] - c.pos[0], 0, c.look[2] - c.pos[2]).normalize(), rt = V(-fw.z, 0, fw.x), az = rad(azDeg), el = rad(elDeg);
     return fw.multiplyScalar(Math.cos(az)).addScaledVector(rt, Math.sin(az)).multiplyScalar(Math.cos(el)).setY(Math.sin(el)).normalize();
@@ -555,7 +557,7 @@ export abstract class RoomWorld {
     this.tick(id, f);
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const light = Math.round(Math.atan2(-sunDir.y, sunDir.dot(right)) / (Math.PI / 4)) * (Math.PI / 4);
-    IDLE_F = f; this.kamera.copy(cam.position);
+    IDLE_F = f; this.kamera.copy(cam.position); this.zurKamera.copy(cam.matrixWorldInverse);
     const st = this.stage(id, f, light);
     if (this.dust && !Z) for (let i = 0; i < 18; i++) { // mit Look aus: scharf gestellt sind es weiße Punkte an der Wand
       // motes around the look point: slow sideways sway, a slow rise that wraps

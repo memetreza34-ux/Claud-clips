@@ -8,19 +8,22 @@ import type { Pen } from "../videos/pigeon/toon";
 import { ARMLAENGE, GRIFFE, MIENEN, STAND, gelenke, zeichneFigur, zwischen, type Anzug, type Hand, type Haltung, type Lage, type Miene, type P2 } from "./figur";
 import { REFLEX, antwort, atem, blinzeln, feder, holMass, lidschlag, standbein, type Fuehrung, type Teil } from "./schauspiel";
 import type { V3 } from "./room";
+import type { Figurlicht } from "./figurlicht";
 import { REQUISITEN, requisitPunkt, type RequisitPlan } from "../sets/requisiten";
 
 /** Ziel im Raum: Koordinaten oder Name eines Punktes, z.B. "tasse.henkel" */
 export type Ziel = V3 | string;
 export type HandPlan = Partial<Hand> & { an?: Ziel; /** Punkt am gehaltenen Ding, der `an` treffen soll: "schluesselbund.bart" */ mit?: string };
 export type HaltungPlan = Partial<Omit<Haltung, "miene" | "links" | "rechts" | "kopf" | "blick" | "trage">> & { trage?: Partial<Haltung["trage"]>; kopf?: Partial<Haltung["kopf"]>; miene?: keyof typeof MIENEN | Miene; blick?: P2 | { an: Ziel }; links?: HandPlan; rechts?: HandPlan };
-export type FigurPlatz = { name: string; anzug: Anzug; pos: V3; scale: number; haltung: Haltung; seed: number; licht: number; /** Raumpunkte, an denen eine Hand liegt */ anker: { links?: V3; rechts?: V3 }; /** vorderster Fuß: So weit vorn steht die Körperkarte */ vorn?: V3 };
+export type FigurPlatz = { /** Zusatzlicht, nur mit "figuren": "C" */ zusatzlicht?: Figurlicht; name: string; anzug: Anzug; pos: V3; scale: number; haltung: Haltung; seed: number; licht: number; /** Raumpunkte, an denen eine Hand liegt */ anker: { links?: V3; rechts?: V3 }; /** vorderster Fuß: So weit vorn steht die Körperkarte */ vorn?: V3 };
 
 const KARTE = { x: -200, y: -100, w: 1000, h: 1100 };
 /** Sitzende strecken die Füße nach vorn und damit im Bild nach unten: Ihre Karte ist länger, sonst fehlen die Schuhe */
 export const kartenHoehe = (F: Pick<FigurPlatz, "haltung">) => (F.haltung.sitz ? KARTE.h + 180 : KARTE.h);
 const flaeche = (h: number) => { const g = new THREE.PlaneGeometry(KARTE.w * SU, h * SU); g.translate((KARTE.x + KARTE.w / 2 - 300) * SU, (975 - KARTE.y - h / 2) * SU, 0); return g; }, GEO = flaeche(KARTE.h), GEO_SITZ = flaeche(KARTE.h + 180);
 /** Tiefenabstand der Handfläche hinter und der Finger vor dem Griffpunkt, in Metern */
+/** Lichtkante: beginnt hinter der Kontur und ist so breit, Zeichenmaße */
+const KANTE = [7, 14];
 const HINTER = 0.022, VOR = 0.03;
 
 /** Karte einer Figur: Standpunkt, Richtung zur Kamera, rechts im Bild */
@@ -131,13 +134,13 @@ export const haltungFehler = (h: HaltungPlan, da?: RequisitPlan[], figuren: stri
   nur("haltung", h, Object.keys(STAND)); nur("kopf", h.kopf, Object.keys(STAND.kopf)); nur("trage", h.trage, Object.keys(STAND.trage));
   if (typeof h.miene === "string" && !Object.hasOwn(MIENEN, h.miene)) err.push(`miene „${h.miene}“ gibt es nicht (${Object.keys(MIENEN).join(", ")})`);
   const ziel = (z: Ziel | undefined) => { if (typeof z !== "string") { if (z !== undefined && !(Array.isArray(z) && z.length === 3 && z.every(Number.isFinite))) err.push(`Ziel ${JSON.stringify(z)} braucht drei Zahlen oder einen Namen`); return; } const [n, teil] = z.split("."); if (n === "ort") { if (!orte.includes(teil)) err.push(`„${z}“: diesen Punkt hat der Ort nicht (${orte.join(", ") || "keiner benannt"})`); return; } if (figuren.includes(n)) { if (!["kopf", "brust", "fuss"].includes(teil)) err.push(`„${z}“: ${teil} gibt es nicht (kopf, brust, fuss)`); return; } try { requisitPunkt(da, z); } catch (e) { err.push((e as Error).message); } };
-  for (const s of ["links", "rechts"] as const) { nur(s, h[s], ["zu", "an", "griff", "finger", "knick", "hinten", "vor", "bogen", "weit", "mit"]); const g = h[s]?.griff; if (g && !GRIFFE.includes(g)) err.push(`griff „${g}“ gibt es nicht (${GRIFFE.join(", ")})`); ziel(h[s]?.an); const m = h[s]?.mit; if (m !== undefined) { const [n, t = "mitte"] = m.split("."), r = da?.find((x) => (x.name ?? x.was) === n), P = r && REQUISITEN[r.was]?.punkte; if (!P || !Object.hasOwn(P, t)) err.push(`mit „${m}“: ${P ? `${t} gibt es nicht (${Object.keys(P).join(", ")})` : `${n} steht nicht in dieser Einstellung`}`); if (h[s]?.an === undefined) err.push(`mit „${m}“ braucht an: Was soll die Spitze treffen?`); } }
+  for (const s of ["links", "rechts"] as const) { nur(s, h[s], ["zu", "an", "griff", "finger", "knick", "hinten", "vor", "bogen", "weit", "mit", "gesicht", "nebenbei"]); const g = h[s]?.griff; if (g && !GRIFFE.includes(g)) err.push(`griff „${g}“ gibt es nicht (${GRIFFE.join(", ")})`); ziel(h[s]?.an); const m = h[s]?.mit; if (m !== undefined) { const [n, t = "mitte"] = m.split("."), r = da?.find((x) => (x.name ?? x.was) === n), P = r && REQUISITEN[r.was]?.punkte; if (!P || !Object.hasOwn(P, t)) err.push(`mit „${m}“: ${P ? `${t} gibt es nicht (${Object.keys(P).join(", ")})` : `${n} steht nicht in dieser Einstellung`}`); if (h[s]?.an === undefined) err.push(`mit „${m}“ braucht an: Was soll die Spitze treffen?`); } }
   if (h.blick && !Array.isArray(h.blick)) ziel(h.blick.an);
   return err;
 };
 
 export class Figurkarte extends Actor {
-  private rs: Req | null = null; private zone = { uKopf: { value: new THREE.Vector4(0.5, 0.7, 0.12, 0.1) }, uRumpf: { value: new THREE.Vector4(0.5, 0.5, 0.1, 0.1) } };
+  private rs: Req | null = null; private zone = { uKopf: { value: new THREE.Vector4(0.5, 0.7, 0.12, 0.1) }, uRumpf: { value: new THREE.Vector4(0.5, 0.5, 0.1, 0.1) }, uFuell: { value: new THREE.Vector4() }, uSchleier: { value: new THREE.Vector4() }, uKante: { value: new THREE.Vector2() }, uKanteFarbe: { value: new THREE.Vector3() }, uKanteMass: { value: new THREE.Vector4() } };
   constructor(parent: THREE.Object3D) { super(parent, GEO); figurShade(this.mat, this.zone); }
   stelle(F: FigurPlatz, cam: THREE.Vector3, lage: Lage, anker: V3 | null, vor: number, req: (key: string, k: number, draw: (p: Pen) => void) => Req, mitSchatten: boolean) {
     const vorn = anker ?? F.vorn ?? null, { w, n, P } = lageVon(F.pos, cam), lagen = (["links", "rechts"] as const).filter((s) => F.anker[s]), key = `${F.name}|${JSON.stringify([F.haltung, F.licht, F.seed])}`;
@@ -149,6 +152,9 @@ export class Figurkarte extends Actor {
     const H = kartenHoehe(F); m.geometry = F.haltung.sitz ? GEO_SITZ : GEO; m.visible = true; m.position.copy(cam).addScaledVector(P.sub(cam), q); m.rotation.set(0, w, 0); m.scale.setScalar(F.scale * q); m.castShadow = false;
     const j = gelenke(F.haltung, F.seed), u = (p: P2): P2 => [(p[0] - KARTE.x) / KARTE.w, 1 - (p[1] - KARTE.y) / H], kk = u(j.kopf), rr = u(j.ruecken(0.5));
     this.zone.uKopf.value.set(...kk, 124 / KARTE.w, 118 / H); this.zone.uRumpf.value.set(...rr, 95 / KARTE.w, 125 / H);
+    const Z = F.zusatzlicht, z = this.zone; if (!Z) { z.uFuell.value.set(0, 0, 0, 0); return; }
+    // eigene Armkarten zeigen nur einen Hauch Kante, sonst zeichnete sie die Schulternaht nach
+    z.uFuell.value.set(...Z.fuell, 1); z.uSchleier.value.set(...Z.schleier, Z.seite); z.uKante.value.set(Z.kante.x, Z.kante.y); z.uKanteFarbe.value.set(...Z.kante.farbe).multiplyScalar(lage === "koerper" ? 1 : 0.4); z.uKanteMass.value.set(1 / KARTE.w, 1 / H, KANTE[0], KANTE[1]);
   }
   bind() { super.bind(); const t = this.rs?.tex; if (t) this.wurfBild(t); }
 }
