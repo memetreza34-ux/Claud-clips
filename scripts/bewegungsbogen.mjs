@@ -29,7 +29,7 @@ export const buehneVon = async (planDatei) => {
   const stand = (f) => {
     const { id, w } = kamera(f);
     const q = w.quelle(id), S = M.A.auftritt(w, q, f, (x, z) => w.floorAt(x, z)), auge = cam.position.clone();
-    return { id, q, w, S, cam, auge, figuren: S.koerper.map((K) => ({ K, h: M.A.fertig(w, q, f, S, K, auge) })), dinge: (plan.shots[q - 1].requisiten ?? []).map((r) => ({ r, lage: S.lage(r) })) };
+    return { id, q, w, S, cam, auge, figuren: S.koerper.map((K) => { const h = M.A.fertig(w, q, f, S, K, auge); M.A.nachhaengen(w, q, f, K, auge, h); return { K, h }; }), dinge: (plan.shots[q - 1].requisiten ?? []).map((r) => ({ r, lage: S.lage(r) })) };
   };
   const pix = (p, b = B, h = H) => { const v = new THREE.Vector3(...p).project(cam); return [((v.x + 1) / 2) * b, ((1 - v.y) / 2) * h, v.z]; };
   return { M, stand, kamera, pix, ende: SHOTS[SHOTS.length - 1].b };

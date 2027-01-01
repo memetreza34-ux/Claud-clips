@@ -182,3 +182,28 @@ Dazu: [Handygröße](../projects/variante_e/bilder/handy.png) · [Kaffeevideo un
 - **Tresortür:** Die Hand am Schlüssel ist ein dunkler Klumpen, der Griff ist schlecht lesbar. Hier ist C besser.
 - **Loch:** Der Kommissar schaut eher nach vorn als ins Loch. Die Brauen des Wachtmeisters verschwinden im Haar. Die Haare des Filialleiters sind am Rand angeschnitten.
 - **Arme:** Vor den dunklen Fächern sind die Hände des Wachtmeisters erkennbar, aber schwach.
+
+# Sechster Teil: E in Bewegung (2027-01-01, REVIEW_REQUIRED)
+
+Ein Render, 9,9 s, halbe Auflösung, stumm, 297 Bilder, kein defektes Bild. Dieselben drei Szenen und Zeitpunkte wie Test C.
+
+[C und E nebeneinander](../projects/bewegungstest_e/bilder/vergleich_c_e.mp4) · [Test E](../projects/bewegungstest_e/bilder/bewegungstest_e.mp4) · [Test C](../projects/bewegungstest/bilder/bewegungstest_c.mp4) · [Bogen](../projects/bewegungstest_e/bilder/vergleich_bogen.jpg)
+
+**Zwei Einschränkungen.** Der Vergleich misst nicht nur das Design: E ist neu inszeniert, C nicht, und am Loch steht eine neue Kamera. Und ich habe Einzelbilder und Messwerte geprüft, kein laufendes Video. Rhythmus und Fluss muss ein Mensch beurteilen.
+
+## Die sechs Fragen
+1. **Welche Figuren wirken lebendiger?** E. Robert lässt los, weicht zurück und greift wieder zu. Der Filialleiter zielt daneben, erschrickt und stemmt sich dagegen. Am Loch reagieren drei Personen nacheinander. In C bleibt Robert am Knopf und der Kommissar steht fast still. Viel davon ist Spiel, das auch C könnte. Vom Design kommen der biegsame Körper, die Lider und der Blick.
+2. **Was wirkt künstlich?** Der Wachtmeister schiebt seine Hand in zwei Bildern hoch, das ist sehr schnell. Der Filialleiter hält den Schreck am Loch fast nur mit dem Gesicht, der Körper bleibt steif. Langers Zeigen ist eine Geste ohne klares Ziel. Die Füße stehen in allen drei Szenen fest, niemand macht einen Schritt.
+3. **Sind die Hände verständlich?** Am Drehknopf ja, am Schlüssel besser als im Standbild, aber weiter klein und dunkel. Langers Zeigehand ist nur ein Punkt neben der Antenne. Die stützende Hand an der Tür ist ebenfalls nur ein Punkt. Bei feiner Handarbeit bleibt C besser.
+4. **Sind die Strichglieder jederzeit sichtbar?** **Nein.** Vor hellen Flächen sehr gut. Im dunklen Tresorraum gehen die Hände des Wachtmeisters unter: Kontrast zur Umgebung unter 1,5 in 80 % (links) und 57 % (rechts) der gemessenen Bilder, in C 2 % und 0 %. Außerdem ist Roberts Arm beim Zurückzucken kurz verdeckt. Das ist der Preis der gleichmäßig dunklen Glieder.
+5. **Überzeugend im Raum?** Ja, am Loch deutlich besser als C: vorn, Mitte und hinten sind klar, alle schauen auf denselben Punkt. Der Wachtmeister ist rechts zeitweise angeschnitten.
+6. **Langfristig?** **E.** Die Figur trägt Witz und Gefühl auch klein auf dem Handy, und neue Personen sind schnell gebaut. C bleibt vollständig erhalten.
+
+## Was E für jede Produktion verlangt
+- Hände vor dunklem Grund brauchen eine helle Fläche dahinter: Licht, Wand oder Kleidung. Das löst die Szene, nicht eine neue Figur.
+- Wichtige Gesten bekommen Finger, kein nackter Punkt.
+- Große Gefühle gehen durch den ganzen Körper, auch durch die Füße.
+
+Damit ist die Figurendesign-Phase aus meiner Sicht abgeschlossen. Die Entscheidung liegt bei Arman und ChatGPT.
+
+Messweise: Helligkeit an der berechneten Handmitte gegen einen Ring von 13 bis 18 Bildpunkten, jedes zweite Bild. Bei greifenden Händen trifft die Stelle nicht immer die Hand, deshalb stehen hier nur die freien Hände des Wachtmeisters.

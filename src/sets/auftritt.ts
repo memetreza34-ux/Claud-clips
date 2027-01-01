@@ -150,7 +150,8 @@ export const koerperVon = (w: Buehne, id: number, f: number, c: CastPlan, boden:
       }
       if (W) { // erst jetzt in diese Ansicht drehen: Was seitlich liegt, verkürzt sich, was nach vorn zeigt, wird im Profil sichtbar
         const cg = Math.cos(gier * RAD); vorn = gelenke(h); psi = h.dreh = rund180(h.dreh - gier); const kd = rund180(h.kopf.dreh - gier), ks = Math.sin(kd * RAD);
-        h.beuge *= cg; h.rund *= cg; h.becken = [h.becken[0] * cg, h.becken[1]]; h.kopf = { ...h.kopf, dreh: kd, neig: h.kopf.neig * cg + h.kopf.nick * 0.6 * ks, vor: h.kopf.vor * cg + 0.5 * h.neige * ks };
+        h.beuge *= cg; h.rund *= cg; if (stil === "E") h.rund += 0.55 * h.neige * Math.sin(psi * RAD); // weicher Rücken: Wer sich neigt, krümmt sich, statt zu kippen
+        h.becken = [h.becken[0] * cg, h.becken[1]]; h.kopf = { ...h.kopf, dreh: kd, neig: h.kopf.neig * cg + h.kopf.nick * 0.6 * ks, vor: h.kopf.vor * cg + 0.5 * h.neige * ks };
       }
       // Hüfte nie höher, als beide Beine reichen; der Übergang ist weich, damit nichts einrastet
       for (const [i, x] of (karte ?? fuesse.map(imKoerperMass)).entries()) {
@@ -219,6 +220,20 @@ export const fertig = (w: Buehne, id: number, f: number, S: Auftritt, K: Koerper
   const stufen = spielstand(w, id, f, K.c), zusatz = K.zusatz(fuesse, gier), spiele = (z: Zusatz) => { const x = spielHaltung(stufen, karte, z); x.fuesse = fuesse as Haltung["fuesse"]; return x; }; let h = spiele(zusatz);
   if (((w.people?.[K.wer] ?? CAST[K.wer]) as { stil?: string } | undefined)?.stil) { const frei = (q: "links" | "rechts") => k01(feldMischen(stufen, q, (p) => (p[q]?.an === undefined ? 1 : 0))), G = griffHilfe(h, { links: frei("links"), rechts: frei("rechts") }); if (G) h = spiele(mitHilfe(zusatz, G)); for (const q of ["links", "rechts"] as const) if (!h[q].gesicht) h[q] = gesichtFrei(h, h[q], frei(q)); armEnde(h); }
   return h;
+};
+/** Nachhängen für Figuren „E“: Lage vor vier Bildern in derselben Kamera. Kein Speicher, jedes Bild rechnet für sich */
+export const folgeVon = (jetzt: Haltung, vorher: Haltung, alle: Haltung[] = [jetzt, vorher]): NonNullable<Haltung["folge"]> => {
+  const a = gelenke(vorher), b = gelenke(jetzt), p = a.ruecken(0.4), q = b.ruecken(0.4), arm = (s: "links" | "rechts"): [number, number] => [0, 1].map((i) => grenze((a[s].h[i] + a[s].a[i] - b[s].h[i] - b[s].a[i]) * 0.26, -34, 34)) as [number, number];
+  const g = alle.map((h) => gelenke(h)), bogen = (s: "links" | "rechts") => [0, 1].map((i) => g.reduce((x, j) => x + j[s].e[i] - (j[s].a[i] + j[s].h[i]) / 2, 0) / g.length) as [number, number];
+  return { bogen: { links: bogen("links"), rechts: bogen("rechts") }, rumpf: grenze((p[0] - q[0]) * 0.7, -20, 20), stauch: grenze(b.kopf[1] - a.kopf[1], -24, 24), links: arm("links"), rechts: arm("rechts") };
+};
+/** setzt `folge` an einer fertigen Haltung, nur für Figuren „E“ mit natürlicher Bewegung */
+export const nachhaengen = (w: Buehne, id: number, f: number, K: Koerper, cam: THREE.Vector3, h: Haltung, boden?: (x: number, z: number) => number) => {
+  if (((w.people?.[K.wer] ?? CAST[K.wer]) as { stil?: string } | undefined)?.stil !== "E" || K.c.bewegung !== "natuerlich") return;
+  const v = [1, 2, 3, 4, 5, 6, 7].map((n) => { const S = auftritt(w, id, f - n, boden); return fertig(w, id, f - n, S, S.koerper.find((x) => x.wer === K.wer)!, cam); }); h.folge = folgeVon(h, v[3], [h, ...v]);
+  // Hand auf dem Rückweg vom Ding: Sobald sie nicht mehr vor der Körperkarte liegt (die steht am vordersten Fuß), gehört sie wieder zum Körper. Sonst verschwände der Arm dahinter
+  const d = Math.hypot(cam.x - K.pos[0], cam.z - K.pos[2]) || 1, vorn = Math.max(0, ...K.fuesse.map((x) => ((x.bei[0] - K.pos[0]) * (cam.x - K.pos[0]) + (x.bei[2] - K.pos[2]) * (cam.z - K.pos[2])) / d)), stufen = spielstand(w, id, f, K.c);
+  for (const q of ["links", "rechts"] as const) if (!h[q].hinten && (h[q].vor ?? 0) < vorn + 0.05 && stufen.filter((x) => x.neu[q]).pop()?.neu[q]?.an === undefined) h[q] = { ...h[q], vor: 0 };
 };
 /** Fehler und Zweifel an Gängen einer Figur, beim Laden */
 export const gangFehler = (w: Buehne, id: number, c: CastPlan): string[] => {

@@ -42,6 +42,7 @@ export type Haltung = {
   /** 0 = steht, 1 = sitzt. Sitzhöhe und Platz kommen von der Marke des Orts (`sitz`). Dazwischen steht die Figur gerade auf */ sitz: number;
   /** Körperbau aus dem Anzug, setzt auftritt.ts */ statur?: Statur; /** Schulter geht beim Greifen mit, [links, rechts] in Zeichenmaßen, setzt auftritt.ts */ greif?: [P2, P2]; /** Figuren „C“, setzt auftritt.ts: Wer normal steht, hat fast gerade Beine. Die Knie knicken erst, wenn die Hüfte sinkt oder ein Fuß sich hebt */ gerade?: boolean;
   /** setzt nur `richtung` (auftritt.ts): links und rechts gehören zum Körper, die Schultern wandern bei der Drehung aneinander vorbei */ rundum?: boolean;
+  /** nur Figuren „E“, setzt place.ts aus der Lage vor vier Bildern: So weit hängen Bauch und Unterarme der Bewegung nach, `stauch` > 0 = der Körper sinkt. Zeichenmaße */ folge?: { rumpf: number; stauch: number; links: P2; rechts: P2; /** Armbogen (Ellbogen gegen die Mitte von Schulter und Hand), gemittelt über acht Bilder: Er wandert auf die andere Seite, statt umzuklappen */ bogen: { links: P2; rechts: P2 } };
   /** setzt nur die natürliche Bewegung (spiel.ts): Der Ellbogen wechselt die Seite durch die Tiefe statt umzuspringen */ weich?: boolean;
 };
 

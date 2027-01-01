@@ -9,7 +9,7 @@ import { SvgFlaeche } from "../scripts/figurenblatt.mjs";
 import { reaktion } from "../scripts/gefuehle.mjs";
 import { laden } from "../scripts/ts_bundle.mjs";
 const E = JSON.parse(readFileSync("projects/variante_e/shots.json", "utf8")), C = JSON.parse(readFileSync("projects/bewegungstest/shots.json", "utf8"));
-const M = await laden(`export * as A from "./src/sets/auftritt.ts"; export * from "./src/lib/figur.ts"; export { alsE, CREME_E, gliedfarbe, TON } from "./src/lib/figur_e.ts"; export { spieleReaktionen } from "./src/sets/clip.ts"; export { Pen, INK } from "./src/videos/pigeon/toon.ts"; export * as THREE from "three";`);
+const M = await laden(`export * as A from "./src/sets/auftritt.ts"; export * from "./src/lib/figur.ts"; export { alsE, CREME_E, gliedfarbe, TON } from "./src/lib/figur_e.ts"; export { hell, linear } from "./src/lib/figurlicht.ts"; export { spieleReaktionen } from "./src/sets/clip.ts"; export { Pen, INK } from "./src/videos/pigeon/toon.ts"; export * as THREE from "three";`);
 const male = (o, h, lage = "alles", opts = {}) => { const g = new SvgFlaeche(); M.zeichneFigur(new M.Pen(g), o, h, lage, { seed: 11, ...opts }); return g.svg(); };
 
 test("E und C zeigen dieselben Orte, Kameras und Standpunkte: anders sind nur Figuren und Spiel", () => {
@@ -31,8 +31,8 @@ test("Lagen: Arm und Finger fehlen im Körper und liegen auf eigener Karte", () 
 test("Die drei Szenen bestehen Kontakt- und Bildprüfung auch mit Strichfiguren", async () => {
   const X = await buehneFuer("projects/variante_e/shots.json"); assert.deepEqual((await kontakte(X)).fehler, []); for (const i of [0, 1, 2]) assert.deepEqual((await regiefehler(X, X.M.SHOTS[i], X.M.plan.shots[i])).fehler, [], `Einstellung ${i + 1}`);
 });
-test("Keine Lichtkante an E, und Arme sind heller als die Tusche", async () => {
+test("Keine Lichtkante an E, und alle Glieder bleiben so dunkel, dass das Figurenlicht sie nicht aufhellt", async () => {
   const X = await buehneFuer("projects/variante_e/shots.json"); let n = 0;
   for (const f of [92, 180, 262]) { await skizze(X, f, 54, 96); const s = await X.stand(f); for (const { K, h } of s.figuren) { const L = lichtAuf(X, s, K, h, X.leute[K.wer]); if (L) { n++; assert.ok(L.kante.farbe.every((x) => x === 0), `${K.wer} bei ${f}`); } } } assert.ok(n >= 6);
-  const hell = (c) => [1, 3, 5].reduce((s, i) => s + parseInt(c.slice(i, i + 2), 16), 0); for (const o of Object.values(E.people)) assert.ok(hell(M.gliedfarbe(o.mantel ?? o.jacket, M.TON.arm)) > hell(M.INK) + 10);
+  for (const o of Object.values(E.people)) assert.ok(M.hell(M.linear(M.gliedfarbe(o.mantel ?? o.jacket, M.TON))) < 0.01);
 });

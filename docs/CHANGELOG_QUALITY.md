@@ -1,5 +1,14 @@
 # Änderungen im Qualitätsprojekt
 
+## Variante E in Bewegung (2027-01-01, REVIEW_REQUIRED)
+
+- **Vorläufig gewählt:** E. C bleibt vollständig erhalten.
+- **Verbessert an E:** gleichmäßig dunkle Glieder, kleine Hände mit Fingern nur beim Greifen und Zeigen, Brauen unter dem Haarrand, Lider folgen dem Blick, Bauch und Arme hängen nach.
+- **Fehler behoben:** Nach dem Loslassen verschwand der Arm hinter dem Körper. Nur für E.
+- **Neu:** `projects/bewegungstest_e`, `tests/bewegungstest_e.test.mjs`.
+- **Render:** ein Bewegungstest, 9,9 s, halbe Auflösung. Auswertung: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), sechster Teil.
+- **Nicht geändert:** Variante C, alte Clips, 1170 alte Haltungen gleich.
+
 ## Variante E in der Engine (2027-01-01, REVIEW_REQUIRED)
 
 - **Neu:** `"figuren": "E"`, `src/lib/figur_e.ts`, `zug` am Anzug, `studien/persoenlichkeit.mjs`, `tests/variante_e.test.mjs`.

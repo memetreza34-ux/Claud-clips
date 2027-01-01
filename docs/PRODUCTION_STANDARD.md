@@ -96,6 +96,10 @@ Einmalige Ausnahme für Variante E, Auftrag vom 2027-01-01: höchstens drei Stan
 
 Variante E verbraucht: Bild 92, 180 und 262, 2027-01-01 (drei Renderaufrufe, nichts wiederholt)
 
+Einmalige Ausnahme für E in Bewegung, Auftrag vom 2027-01-01: genau ein Bewegungstest, höchstens 10 Sekunden, halbe Auflösung, ohne Ton.
+
+Bewegungstest E verbraucht: 297 Bilder, 9,9 s, 540 × 960, stumm, 2027-01-01 (ein Renderaufruf, nichts wiederholt)
+
 ## 1. Rangfolge der Dokumente
 
 | Rang | Dokument | Rolle |

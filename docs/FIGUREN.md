@@ -197,11 +197,13 @@ Beispiele: Schrift entsteht unter der Feder, der Block klappt zu, der Handschuh 
 - **Grundform** je Schnitt: Pullover Fass, Uniform Rechteck, Mantel Glocke, Jackett Birne.
 - **Bogen ohne Render:** `node scripts/figurenbogen.mjs <shots.json> <ziel.svg> <figur,figur> [C|D]`
 
-## 14. Variante E, im Vergleich (2027-01-01, REVIEW_REQUIRED)
-**Noch nicht Standard.** C bleibt, bis Arman und ChatGPT entschieden haben. Bewertung: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), fünfter Teil.
+## 14. Variante E, vorläufig gewählt (2027-01-01, REVIEW_REQUIRED)
+**Vorläufige Wahl von Arman und ChatGPT.** C bleibt als vollständige Alternative. Im Plan steht E ausdrücklich, die Vorgabe der Engine ist nicht umgestellt. Bewertung mit Bewegungstest: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), sechster Teil.
 
 - **Schalter:** `"figuren": "E"` im Plan. Jeder vorhandene Anzug wird umgerechnet (`alsE`).
 - **Zeichnung:** `src/lib/figur_e.ts`. Gelenke, Griffe, Gang, Reaktionen und Prüfungen sind dieselben wie in C. Die Lichtkante ist für E aus.
 - **Gesicht in Ruhe:** `zug` am Anzug (`lid`, `braue`, `winkel`, `pupille`, `schief`, `tropfen`) wird auf jede Miene addiert. Zusammen mit `wesen` unterscheidet das die Personen.
-- **Ton der Glieder:** `TON`. Nicht nach der Skizze einstellen, im Film werden dunkle Töne deutlich heller.
+- **Ton der Glieder:** `TON`, für Arme und Beine gleich. Er liegt unter der Schwelle, ab der das Figurenlicht aufhellt. Hände brauchen deshalb einen helleren Hintergrund.
+- **Nachschwingen:** `nachhaengen` in `auftritt.ts` vergleicht mit den Bildern davor. Bauch und Ärmel folgen verzögert, der Armbogen klappt nicht um. Nur für E, jedes Bild bleibt einzeln berechenbar.
+- **Rückweg der Hand:** Löst sie sich von einem Ding, liegt der Arm wieder auf dem Körper, sobald er sonst dahinter verschwände.
 - **Ansehen ohne Render:** `node studien/persoenlichkeit.mjs <ziel.svg>`

@@ -14,7 +14,7 @@ import { alsLeseflaeche } from "../lib/leseflaeche";
 import type { Anker } from "../lib/regie";
 import { wesenVon, type ReaktionPlan } from "../lib/reaktion";
 import { RequisitPlan, baueRequisit, besitzer, bewege, standAuf, standflaeche } from "./requisiten";
-import { type Buehne as Spielort, auftritt, fertig, haltQ, koerperVon, standort } from "./auftritt";
+import { type Buehne as Spielort, auftritt, fertig, haltQ, koerperVon, nachhaengen, standort } from "./auftritt";
 import type { Schritt } from "../lib/kamera";
 import { dingSchatten, figurSchatten } from "../lib/kontakt";
 import type { SzenenLicht } from "../lib/look";
@@ -219,6 +219,7 @@ export class PlaceWorld extends RoomWorld {
         const K = S!.koerper.find((x) => x.c === c)!, h = fertig(this, this.quelle(id), f, S!, K, this.kamera), { pos } = K, griff: { links?: V3; rechts?: V3 } = {};
         // Saum hängt der Hüfte ein paar Bilder nach
         if ((c.on ?? []).some((x) => x.haltung || x.walk) || plan.requisiten?.some((r) => r.schwer)) { const v = koerperVon(this, this.quelle(id), f - 4, c).roh, hub = (x: typeof h) => x.becken[0] - x.beuge * 0.5; h.schwung = Math.max(-26, Math.min(26, (hub(v) - hub(K.roh)) * 1.1)); }
+        nachhaengen(this, this.quelle(id), f, K, this.kamera, h, (x, z) => this.floorAt(x, z));
         for (const q of ["links", "rechts"] as const) if (Math.abs(h[q].vor ?? 0) > 1e-4) griff[q] = imRaum(pos, scale, this.kamera, h[q].zu, h[q].vor).toArray();
         for (const r of plan.requisiten ?? []) if (r.hand?.startsWith(`${c.who}.`)) {
           const q = r.hand.endsWith("links") ? "links" : "rechts", g = this.ding(id, r); griff[q] ??= imRaum(pos, scale, this.kamera, h[q].zu, IN_DER_HAND).toArray(); gehalten.add(r);
