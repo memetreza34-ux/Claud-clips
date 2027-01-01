@@ -2,6 +2,7 @@
 // plan. A plan with "fassung": 2 (docs/REGIE.md) gets exactly the planned cameras and cuts; older plans keep their automatic
 // moves and crossfades. Checks the plan first and stops with one clear list of every unknown place, angle, mark, person or word.
 import { alsD } from "../lib/figur_d";
+import { alsE } from "../lib/figur_e";
 import { Kit } from "../videos/pigeon/build";
 import { OwnSet } from "../lib/CodeShort";
 import { ShotCam, ShotRow, camOf, dofOf } from "../lib/room";
@@ -39,7 +40,7 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
       if (w) word(id, w);
     }
     for (const w of [...(s.punch ?? []), ...(s.kick ?? [])]) word(id, w);
-    if (i === 0 && plan.figuren !== undefined && !["C", "D"].includes(plan.figuren)) errs.push(`figuren „${plan.figuren}“ gibt es nicht ("C", "D" oder weglassen)`);
+    if (i === 0 && plan.figuren !== undefined && !["C", "D", "E"].includes(plan.figuren)) errs.push(`figuren „${plan.figuren}“ gibt es nicht ("C", "D", "E" oder weglassen)`);
     for (const c of s.cast ?? []) if (c.gewicht !== undefined && !ROLLEN.includes(c.gewicht)) errs.push(`Shot ${id}: "${c.who}" gewicht „${c.gewicht}“ gibt es nicht (${ROLLEN.join(", ")})`);
     for (const b of [plan.bewegung, ...(s.cast ?? []).map((c) => c.bewegung)]) if (b !== undefined && !BEWEGUNGEN.includes(b)) errs.push(`Shot ${id}: bewegung „${b}“ gibt es nicht (${BEWEGUNGEN.join(", ")})`);
     const spielt = (s.cast ?? []).filter((c) => c.haltung).map((c) => c.who), vorher = errs.length;
@@ -141,7 +142,7 @@ export const librarySets = (plan: Plan, T: Timing, PSHOTS: ShotRow[], opts: Clip
   const errs = checkPlan(plan, T, places, own);
   if (errs.length) throw new Error("shots.json passt nicht zur Set-Bibliothek:\n" + errs.join("\n"));
 
-  if (plan.figuren) plan.people = Object.fromEntries([...new Set([...Object.keys(plan.people ?? {}), ...plan.shots.flatMap((s) => (s.cast ?? []).filter((c) => c.haltung).map((c) => c.who))])].map((n) => [n, (plan.figuren === "D" ? alsD((plan.people?.[n] ?? CAST[n]) as Anzug) : { ...(plan.people?.[n] ?? CAST[n]), stil: plan.figuren }) as never]));
+  if (plan.figuren) plan.people = Object.fromEntries([...new Set([...Object.keys(plan.people ?? {}), ...plan.shots.flatMap((s) => (s.cast ?? []).filter((c) => c.haltung).map((c) => c.who))])].map((n) => [n, (plan.figuren === "D" || plan.figuren === "E" ? (plan.figuren === "D" ? alsD : alsE)((plan.people?.[n] ?? CAST[n]) as Anzug) : { ...(plan.people?.[n] ?? CAST[n]), stil: plan.figuren }) as never]));
   if (plan.bewegung) for (const s of plan.shots) for (const c of s.cast ?? []) if (c.haltung) c.bewegung ??= plan.bewegung;
   if (plan.raumfest) for (const s of plan.shots) for (const c of s.cast ?? []) if (c.haltung) c.raumfest ??= true;
   spieleReaktionen(plan, T, places);

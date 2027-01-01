@@ -1,5 +1,11 @@
 # Änderungen im Qualitätsprojekt
 
+## Variante E in der Engine (2027-01-01, REVIEW_REQUIRED)
+
+- **Neu:** `"figuren": "E"`, `src/lib/figur_e.ts`, `zug` am Anzug, `studien/persoenlichkeit.mjs`, `tests/variante_e.test.mjs`.
+- **Render:** drei Standbilder. Auswertung: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), fünfter Teil.
+- **Nicht geändert:** Variante C, alte Clips, 1170 alte Haltungen gleich.
+
 ## Referenzvergleich und Entwurf E (2027-01-01, REVIEW_REQUIRED)
 
 - **Entschieden:** Variante D abgelehnt, C bleibt Standard.

@@ -92,6 +92,10 @@ Einmalige Ausnahme für Variante D, Auftrag vom 2027-01-01: höchstens drei Stan
 
 Variante D verbraucht: Bild 92, 180 und 262, 2027-01-01 (drei Renderaufrufe, nichts wiederholt)
 
+Einmalige Ausnahme für Variante E, Auftrag vom 2027-01-01: höchstens drei Standbilder, nur `src/videos/variante_e`. Kein Video, keine Sprachaufnahme.
+
+Variante E verbraucht: Bild 92, 180 und 262, 2027-01-01 (drei Renderaufrufe, nichts wiederholt)
+
 ## 1. Rangfolge der Dokumente
 
 | Rang | Dokument | Rolle |

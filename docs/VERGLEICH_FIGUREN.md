@@ -153,3 +153,32 @@ C behalten und die Suche nach Varianten beenden. Aus dem Kaffeevideo übernehmen
 
 ## Schwächen von E
 Dunkle Arme verschwinden vor dunkler Kleidung und dunklem Grund · zwei Arme vor dem Körper verwirren beim Vorbeugen · Gesten sind kleiner, weil die Hand ein Punkt ist · Wachtmeister mit dunkler Haut nicht gezeichnet · Licht und Raum ungeprüft.
+
+# Fünfter Teil: C gegen E in unserer Welt (2027-01-01, REVIEW_REQUIRED)
+
+E ist an die Engine angeschlossen und in denselben drei Szenen gerendert. Orte, Kameras, Lichter und Standpunkte sind gleich, das prüft `tests/variante_e.test.mjs`.
+
+**Der Vergleich ist nicht ganz fair:** E hat neues Spiel bekommen (Haltung, Blick, Gesten, Wesen) und kräftigere Kleiderfarben, C wurde nicht neu gerendert. Ein Teil des Vorsprungs bei Persönlichkeit kommt daher und wäre auch in C möglich.
+
+| | C und E | E groß |
+|---|---|---|
+| Funkgerät | [Vergleich](../projects/variante_e/bilder/vergleich_funk.jpg) | [Bild](../projects/variante_e/bilder/e_funk.jpg) |
+| Tresortür | [Vergleich](../projects/variante_e/bilder/vergleich_tuer.jpg) | [Bild](../projects/variante_e/bilder/e_tuer.jpg) |
+| Loch | [Vergleich](../projects/variante_e/bilder/vergleich_loch.jpg) | [Bild](../projects/variante_e/bilder/e_loch.jpg) |
+
+Dazu: [Handygröße](../projects/variante_e/bilder/handy.png) · [Kaffeevideo und E](../projects/variante_e/bilder/kaffee_e.jpg) · [vier Persönlichkeiten, gezeichnet](../studien/bilder/persoenlichkeit_e.jpg). Das Blatt mit den Referenzen liegt nur lokal.
+
+## Die sieben Fragen
+1. **Hochwertiger?** E. Die Form ist klarer, der Stoff wirkt rund, nichts ist überladen. C ist nur bei Händen und Kleidung feiner.
+2. **Passt besser in unsere Welt?** E. Unsere Räume sind dicht und bunt, die einfache Figur hebt sich besser ab. In C verschwimmen Jacke, Taschen und Falten mit dem Hintergrund.
+3. **Mehr Persönlichkeit?** E. Am Loch erkennt man auch in Handygröße drei verschiedene Menschen. Ein Teil davon ist das neue Spiel, siehe oben.
+4. **Humorvolle Erklärvideos?** E. Lid, Blick und Körperform tragen den Witz ohne Text.
+5. **Geschichte, Wissenschaft, Kultur, Gedankenexperimente?** E für fast alles, weil eine neue Person nur Kopfform, Haar und ein Kleidungsstück braucht. C ist im Vorteil, wenn die Tracht oder eine Handarbeit selbst das Thema ist. Geprüft ist das nur an Bankraub-Szenen.
+6. **Was bleibt zu den Referenzen?** Dort sind die Räume heller und ruhiger, die Posen schräger, die Augen kleiner und müder, die Arme gleichmäßig schwarz. Unsere Augen sind groß und weiß. Das ist auch unser wichtigster eigener Zug, zusammen mit den Körperformen und dem Raumlicht. Die Nähe zur Referenz bleibt trotzdem sichtbar.
+7. **Langfristig?** **E.** Meine frühere Empfehlung für C nehme ich zurück: Im Raum hält E, was die Zeichnung versprach. Bedingung ist ein kurzer Bewegungstest, denn E wurde noch nie in Bewegung gesehen.
+
+## Fehler in den drei Bildern
+- **Funkgerät:** Arme und Beine sind zu hell und graubraun. Das Figurenlicht hebt dunkle Töne stärker als die Skizze zeigt. Für die Bilder 2 und 3 ist der Ton korrigiert (`TON` in `figur_e.ts`), Bild 1 wurde wegen der Grenze von drei Rendern nicht wiederholt.
+- **Tresortür:** Die Hand am Schlüssel ist ein dunkler Klumpen, der Griff ist schlecht lesbar. Hier ist C besser.
+- **Loch:** Der Kommissar schaut eher nach vorn als ins Loch. Die Brauen des Wachtmeisters verschwinden im Haar. Die Haare des Filialleiters sind am Rand angeschnitten.
+- **Arme:** Vor den dunklen Fächern sind die Hände des Wachtmeisters erkennbar, aber schwach.

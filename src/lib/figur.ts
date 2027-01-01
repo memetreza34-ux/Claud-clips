@@ -3,6 +3,7 @@
 // Maße wie toon.ts: Zeichenfläche 600 x 1000, Sohlen bei y = 975, Mitte x = 300. Winkel in Grad, + dreht oder neigt nach Bild-rechts.
 import type { Wesen } from "./reaktion";
 import { zeichneD } from "./figur_d";
+import { zeichneE, type Zug } from "./figur_e";
 import { INK, Pen, blobPts, headBlob, mix, mul, thickAngle, type Outfit } from "../videos/pigeon/toon";
 
 export type P2 = [number, number];
@@ -149,7 +150,7 @@ export type Lage = "alles" | "koerper" | "arm_links" | "arm_rechts" | "finger_li
 export type Anzug = Outfit & { /** Eigenart beim Reagieren (src/lib/reaktion.ts): "nervoes", "gelassen" … oder Werte */ wesen?: string | Partial<Wesen>; /** Morgenmantel: Farbe und Aufschlag */ mantel?: string; aufschlag?: string; /** Jackett aus `jacket` über einem Hemd in dieser Farbe, dazu feste Schuhe */ hemd?: string; /** Einstecktuch */ tuch?: string; /** Haarform, sonst vom Bett zerzaust */ frisur?: "glatt" | "glatze"; /** Schutzhelm in dieser Farbe */ helm?: string; /** Lampe am Helm */ helmlampe?: boolean; /** Latzhose in der Farbe von `pants`, dazu feste Schuhe statt Schlafanzug */ latz?: boolean;
   // ---- Bankraub: jeder für sich erkennbar. Fehlt ein Feld, bleibt die Zeichnung wie sie war ----
   statur?: Statur; /** Schnitt der Oberbekleidung statt Jackett oder Morgenmantel; alle brauchen `hemd` */ schnitt?: "strickjacke" | "uniform" | "trench" | "pullover"; /** Haarform der 70er */ haar?: "scheitel" | "lang" | "locken"; /** Koteletten */ koteletten?: boolean;
-  hut?: "bobby" | "wollmuetze"; hutfarbe?: string; /** Fassung */ brille?: string; bart?: "schmal" | "voll"; /** Kopfhörer um den Hals */ kopfhoerer?: string; handschuh?: string; /** Decke um die Schultern: Grund und Karo */ decke?: [string, string]; pantoffeln?: boolean; /** Glanzpunkt im Auge, rosige Wangen, Nasengröße */ leben?: { wange?: string; nase?: number }; /** Variante B (docs/FIGUREN.md): weniger Linien, größere Augen und Brauen, einfache Hände und Nase */ schlicht?: boolean; /** Variante C, vorläufig in neuen Clips (Plan: "figuren": "C", docs/FIGUREN.md 12): Kopf, Haar, Hände und Körper aus A, große Augen, ruhige Kleidung und einfache Nase aus B */ stil?: "C" | "D" /* D = Strichfigur, figur_d.ts */ };
+  hut?: "bobby" | "wollmuetze"; hutfarbe?: string; /** Fassung */ brille?: string; bart?: "schmal" | "voll"; /** Kopfhörer um den Hals */ kopfhoerer?: string; handschuh?: string; /** Decke um die Schultern: Grund und Karo */ decke?: [string, string]; pantoffeln?: boolean; /** Glanzpunkt im Auge, rosige Wangen, Nasengröße */ leben?: { wange?: string; nase?: number }; /** Variante B (docs/FIGUREN.md): weniger Linien, größere Augen und Brauen, einfache Hände und Nase */ schlicht?: boolean; /** Variante C, vorläufig in neuen Clips (Plan: "figuren": "C", docs/FIGUREN.md 12): Kopf, Haar, Hände und Körper aus A, große Augen, ruhige Kleidung und einfache Nase aus B */ stil?: "C" | "D" | "E" /* D = Strichfigur (abgelehnt), figur_d.ts; E = figur_e.ts */; /** nur E: Gesicht in Ruhe */ zug?: Zug };
 /** weniger Linien auf Stoff und Nase: Varianten B und C */
 const ruhig = (o: Anzug) => !!o.schlicht || o.stil === "C";
 /** Wie weit das Oberlid steht (0 offen, 1 zu). In C sind Figuren in Ruhe wach: müde wirkt nur, wer es soll */
@@ -481,6 +482,7 @@ export const zeichneFigur = (p: Pen, o: Anzug, h: Haltung, lage: Lage = "alles",
   const licht = opts.licht ?? -120 * G, sitzt = h.sitz > 0.35, j = gelenke(h, opts.seed), ow = (o.stil === "C" ? 5.6 : o.schlicht ? 5.8 : 5) * U, dick = thickAngle(licht), S = { links: -1, rechts: 1 } as const;
   const [teil, seite] = lage.split("_") as [string, "links" | "rechts" | undefined];
   if (o.stil === "D") { zeichneD(p, o, h, lage, licht, dick, j, opts.lagen); return; }
+  if (o.stil === "E") { zeichneE(p, o, h, lage, licht, dick, j, opts.lagen); return; }
   if (seite) {
     arm(p, o, j[seite], h[seite], S[seite], licht, j.ruecken(0.55), teil === "finger" ? "finger" : "flaeche");
     if (h[seite].hinten && teil === "arm") { // abgewandter Arm auf eigener Karte: Was hinter Rumpf und Kopf liegt, fehlt

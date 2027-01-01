@@ -12,10 +12,10 @@ Stand 2027-01-01 · Arbeitsbranch `feat/look-licht-10a` · kein Merge in `main`
 - **Stimme:** F, 230 Wörter je Minute, abgenommen.
 
 ## Zuletzt
-**Variante D ist abgelehnt, C bleibt Standard.** Danach: Referenzvergleich und gezeichneter Entwurf E, ohne Render ([VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), vierter Teil). E liegt nur in `studien/` und ist nicht an die Engine angeschlossen. Empfehlung: C in der Form des Kaffeevideos.
+**Variante E läuft in der Engine und ist in drei Standbildern mit C verglichen** ([VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), fünfter Teil). Empfehlung: E, nach einem kurzen Bewegungstest. D ist abgelehnt. C bleibt Standard, bis entschieden ist.
 
 ## Als Nächstes zu entscheiden (Arman und ChatGPT)
-Figuren endgültig: C mit den Lehren aus dem Kaffeevideo (empfohlen) oder E?
+Figuren endgültig: E (empfohlen, erst mit kurzem Bewegungstest) oder C?
 
 Bis dahin baut niemand weiter.
 

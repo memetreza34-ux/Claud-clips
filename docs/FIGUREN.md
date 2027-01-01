@@ -190,9 +190,18 @@ Beispiele: Schrift entsteht unter der Feder, der Block klappt zu, der Handschuh 
 - **Grenze:** Unterarme vor dem Gesicht erkennt die Prüfung nicht.
 
 ## 13. Variante D, abgelehnt (2027-01-01)
-**Nicht für neue Pläne verwenden.** Der Code bleibt nur, damit die Vergleichsbilder nachvollziehbar sind. Variante E gibt es nur als Zeichnung in `studien/`. Bilder und Bewertung: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), dritter und vierter Teil.
+**Nicht für neue Pläne verwenden.** Der Code bleibt nur, damit die Vergleichsbilder nachvollziehbar sind. Bilder und Bewertung: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), dritter und vierter Teil.
 
 - **Schalter:** `"figuren": "D"` im Plan. Jeder vorhandene Anzug wird umgerechnet (`alsD`), es braucht keine neuen Angaben.
 - **Zeichnung:** `src/lib/figur_d.ts`. Gelenke, Reichweite, Griffe, Gang, Reaktionen, Figurenlicht und Prüfungen sind dieselben wie in C.
 - **Grundform** je Schnitt: Pullover Fass, Uniform Rechteck, Mantel Glocke, Jackett Birne.
 - **Bogen ohne Render:** `node scripts/figurenbogen.mjs <shots.json> <ziel.svg> <figur,figur> [C|D]`
+
+## 14. Variante E, im Vergleich (2027-01-01, REVIEW_REQUIRED)
+**Noch nicht Standard.** C bleibt, bis Arman und ChatGPT entschieden haben. Bewertung: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), fünfter Teil.
+
+- **Schalter:** `"figuren": "E"` im Plan. Jeder vorhandene Anzug wird umgerechnet (`alsE`).
+- **Zeichnung:** `src/lib/figur_e.ts`. Gelenke, Griffe, Gang, Reaktionen und Prüfungen sind dieselben wie in C. Die Lichtkante ist für E aus.
+- **Gesicht in Ruhe:** `zug` am Anzug (`lid`, `braue`, `winkel`, `pupille`, `schief`, `tropfen`) wird auf jede Miene addiert. Zusammen mit `wesen` unterscheidet das die Personen.
+- **Ton der Glieder:** `TON`. Nicht nach der Skizze einstellen, im Film werden dunkle Töne deutlich heller.
+- **Ansehen ohne Render:** `node studien/persoenlichkeit.mjs <ziel.svg>`
