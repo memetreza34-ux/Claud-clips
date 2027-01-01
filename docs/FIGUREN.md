@@ -181,7 +181,7 @@ Ein Requisit kann sich verändern, ohne dass dafür ein neues gebaut wird: `stan
 
 Beispiele: Schrift entsteht unter der Feder, der Block klappt zu, der Handschuh greift. Welche Zustände ein Ding kennt, steht bei ihm in `requisiten_tat.ts`.
 
-## 12. Variante C, vorläufig in neuen Plänen (2027-01-01, REVIEW_REQUIRED)
+## 12. Variante C, Standard in neuen Plänen (2027-01-01, REVIEW_REQUIRED)
 
 - **Ein Schalter:** `"figuren": "C"` im Plan. Kopf, Frisur, Hände und Körper aus A, größere Augen, klare Brauen, einfache Nase und ruhige Kleidung aus B. Ohne das Feld bleibt alles wie bisher.
 - **Reichweite:** Schulter, Rumpf und Becken gehen beim Greifen mit, der Arm wird nie länger. Liegt das Ziel zu weit weg, ist das ein Fehler: Figur näher stellen.
@@ -189,8 +189,8 @@ Beispiele: Schrift entsteht unter der Feder, der Block klappt zu, der Handschuh 
 - **Hände:** Freie Hände weichen dem eigenen Gesicht aus (`gesicht: true` erlaubt es). Geste und Halten brauchen nichts. Werkzeug ohne `mit` ist ein Fehler, außer `nebenbei: true`. Was unter `handlungen` steht, ist entscheidend und stoppt bei jeder fehlenden oder falschen Angabe.
 - **Grenze:** Unterarme vor dem Gesicht erkennt die Prüfung nicht.
 
-## 13. Variante D, Strichfiguren zum Vergleich (2027-01-01, REVIEW_REQUIRED)
-Entscheidung C oder D ist offen. Bilder und Bewertung: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), dritter Teil.
+## 13. Variante D, abgelehnt (2027-01-01)
+**Nicht für neue Pläne verwenden.** Der Code bleibt nur, damit die Vergleichsbilder nachvollziehbar sind. Variante E gibt es nur als Zeichnung in `studien/`. Bilder und Bewertung: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), dritter und vierter Teil.
 
 - **Schalter:** `"figuren": "D"` im Plan. Jeder vorhandene Anzug wird umgerechnet (`alsD`), es braucht keine neuen Angaben.
 - **Zeichnung:** `src/lib/figur_d.ts`. Gelenke, Reichweite, Griffe, Gang, Reaktionen, Figurenlicht und Prüfungen sind dieselben wie in C.

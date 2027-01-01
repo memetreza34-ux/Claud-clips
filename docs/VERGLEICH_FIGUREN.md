@@ -74,7 +74,7 @@ Stand 2027-01-01, REVIEW_REQUIRED. Plan: [shots.json](../projects/bewegungstest/
 
 # Variante C gegen Variante D (Strichfiguren), drei Bilder
 
-Stand 2027-01-01, REVIEW_REQUIRED. **Keine Variante ist endgültig.** Kamera, Raum, Licht, Ausschnitt und Haltung sind gleich, geändert sind nur die Figuren und Roberts Pullover (in C eine Strickjacke). C wurde nicht neu gerendert.
+Stand 2027-01-01, REVIEW_REQUIRED. **Entscheidung danach: D ist abgelehnt, siehe vierter Teil.** Die Bewertung unten ist der damalige Stand. Kamera, Raum, Licht, Ausschnitt und Haltung sind gleich, geändert sind nur die Figuren und Roberts Pullover (in C eine Strickjacke). C wurde nicht neu gerendert.
 
 - [Figurenbogen D](../projects/variante_d/bilder/figurenbogen_d.jpg): vier Personen, je zehn Situationen, gezeichnet
 - [Funkgerät](../projects/variante_d/bilder/vergleich_funk.jpg) · [Tresortür](../projects/variante_d/bilder/vergleich_tuer.jpg) · [Loch](../projects/variante_d/bilder/vergleich_loch.jpg) · [alle sechs in Handygröße](../projects/variante_d/bilder/handy.png) (je Paar links C, rechts D)
@@ -107,3 +107,49 @@ Eigen an D sind Bündchen, Fäustlinge, Grundformen und wache Augen. Kopf, Stric
 
 ## Offene Fehler in D
 Blick nach unten zu schwach · halb geschlossenes Auge an der Tür wird ein schwarzer Block · Lichtlinien auf den Beinen · Hautton des Wachtmeisters zu hell · Schnurrbart und offener Mund verschmelzen.
+
+# Referenzvergleich und Entwurf Variante E
+
+Stand 2027-01-01, REVIEW_REQUIRED. D ist von Arman und ChatGPT abgelehnt. **C bleibt Standard.** E ist nur gezeichnet: kein Render, kein Schalter im Plan, keine Änderung an der Engine.
+
+- [C, D und E in denselben fünf Haltungen](../studien/bilder/bogen_c_d_e.jpg) · [E allein](../studien/bilder/bogen_e.jpg) · [nah: neutral und Skepsis](../studien/bilder/nah_c_d_e.jpg)
+- Das Blatt mit den acht Referenzausschnitten liegt nur lokal (`out/studie_e/`), fremde Bilder kommen nicht ins Repo.
+- Neu zeichnen: `node studien/bogen_cde.mjs <ziel.svg> [C,D,E] [figur,…] [haltung,…]`
+
+## Gemessen und gesehen
+Referenz: Messbericht der Vorlage, dazu eigene Ablesung mit Raster an vier Figuren. C, D, E: an Robert im Bogen abgelesen, Genauigkeit etwa 5 %. Alles in Kopfbreiten, außer wo anders genannt.
+
+| Merkmal | Referenz | C | D | E |
+|---|---|---|---|---|
+| Rumpfbreite | 0,80 (0,58 bis 0,97) | 0,71 | 0,67 | 0,69 |
+| Kinn bis Rumpfende, in Kopfhöhen | 1,1 | 0,98 | 0,96 | 1,03 |
+| Armstärke | 0,05 | etwa 0,18 mit Kontur | 0,066 und Saum | 0,053 |
+| Augenabstand | 0,26 | 0,30 | 0,29 | 0,25 |
+| Hand | dunkler Punkt, 0,11 | Finger, hell | Fäustling, hell | dunkler Punkt, 0,12 |
+
+**Die Maße erklären den Unterschied nicht.** C, D und E haben fast gleiche Proportionen. Die Wirkung kommt aus dem, was man nur sieht:
+
+| Gesehen | Referenz | D |
+|---|---|---|
+| Rumpf | Bohne, unten voll rund, kippt als Ganzes mit der Haltung | gerader Boden mit Ecken, wirkt wie ein Brett |
+| Schultern, Armansatz | keine Schulter, Strich beginnt am oder im Rumpf | dicker Strich beginnt sichtbar auf der Brust |
+| Arme, Beine | ein Schwung, oft leicht schief | Knick am Ellbogen, Lichtlinie |
+| Hände | gehören zum Arm, fallen nicht auf | hellster Fleck neben dem Kopf, durch Bündchen abgetrennt |
+| Augen, Lider | Lidstrich über halber Scheibe, Ruhe wirkt müde | wache Punkte, halb zu wird ein schwarzer Block |
+| Licht | Kopf fast flach, Rumpf mit breitem Verlauf und Glanzstreif | Kopf plastisch, Rumpf flach: genau umgekehrt |
+| Kleidung | drei bis fünf Teile, folgen der Rundung | flache Flächen mit geraden Linien |
+| Umgebung | Figur fasst etwas an oder lehnt daran, Raumfarbe liegt auf ihr | steht davor, weißer Kopf und weiße Hände fallen heraus |
+| Silhouette | Hut, Haarspitze oder Haube macht die Person | vier Körperformen, aber kaum Kopfform |
+
+## Die fünf Antworten
+1. **Warum wirkt D schlechter?** D hat die Details von C weggenommen und nichts dafür gegeben. Übrig blieben eckige Flächen, helle Handschuhe und leere Augen.
+2. **Was macht die Referenz besser?** Wenige Formen, aber jede weich, schief und in Haltung. Der Körper spielt als ein Stück, das Lid spielt den Witz, und fast jede Figur hat gerade etwas zu tun.
+3. **Was haben wir übersehen?** Die Bohne stand in unserer eigenen Tabelle und wurde trotzdem durch Rechteck und Glocke ersetzt. Der Messbericht der Vorlage lag vor und wurde für D nur zum Teil gelesen. Bündchen, Fäustlinge und wache Augen waren eigene Entscheidungen, um Abstand zur Referenz zu schaffen. Alle drei haben das Bild verschlechtert. Auch die Empfehlung für D war falsch.
+4. **Welche Variante für einen professionellen Kanal?** **C, in der Form des Kaffeevideos.** E ist die bessere Strichfigur und schlägt D in jeder Haltung. Aber E ist nah an der Referenz und wäre schwer als eigener Kanal zu erkennen. E ist außerdem weder im Raum noch in Bewegung geprüft. Der Bogen von D sah auch besser aus als seine Render.
+5. **War das Kaffeevideo schon die bessere Richtung?** Ja. Es ist dieselbe Figurenfamilie wie C, nur ruhiger angezogen: helle Haut ohne rote Wangen, ein langes Kleidungsstück in einer kräftigen Farbe, heller Gürtel, heller Raum, Figur groß im Bild, eine klare Handlung. In Bankraub C kamen dunklere Haut, Wangen, Taschen, Knöpfe und gedämpfte Farben dazu. Das nahm Wirkung weg.
+
+## Empfehlung
+C behalten und die Suche nach Varianten beenden. Aus dem Kaffeevideo übernehmen: eine kräftige Hauptfarbe je Figur, keine Wangen, höchstens fünf Kleidungsteile. Aus E übernehmen: unten runder Rumpf statt gerader Kante, Glanzstreif auf dem Stoff. Das sind Anpassungen an C, keine neue Variante. Nichts davon ist umgesetzt.
+
+## Schwächen von E
+Dunkle Arme verschwinden vor dunkler Kleidung und dunklem Grund · zwei Arme vor dem Körper verwirren beim Vorbeugen · Gesten sind kleiner, weil die Hand ein Punkt ist · Wachtmeister mit dunkler Haut nicht gezeichnet · Licht und Raum ungeprüft.

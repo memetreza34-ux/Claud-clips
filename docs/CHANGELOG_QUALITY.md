@@ -1,5 +1,11 @@
 # Änderungen im Qualitätsprojekt
 
+## Referenzvergleich und Entwurf E (2027-01-01, REVIEW_REQUIRED)
+
+- **Entschieden:** Variante D abgelehnt, C bleibt Standard.
+- **Neu:** `studien/` mit Zeichnung E und Bogen C, D, E. Kein Render, keine Änderung in `src`.
+- **Auswertung:** [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), vierter Teil.
+
 ## Variante D, Strichfiguren im Vergleich (2027-01-01, REVIEW_REQUIRED)
 
 - **Neu:** `"figuren": "D"`, `src/lib/figur_d.ts`, `scripts/figurenbogen.mjs`, `tests/variante_d.test.mjs`. Räume, Licht, Gelenke und Prüfungen unverändert.

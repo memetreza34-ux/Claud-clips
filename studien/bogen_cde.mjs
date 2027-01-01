@@ -1,0 +1,26 @@
+// Bogen C, D, E in denselben Haltungen:  node studien/bogen_cde.mjs <ziel.svg> [C,D,E] [figur,…] [haltung,…]
+import { readFileSync, writeFileSync } from "node:fs";
+import { SvgFlaeche } from "../scripts/figurenblatt.mjs";
+import { laden } from "../scripts/ts_bundle.mjs";
+import { ansicht } from "../scripts/rundum.mjs";
+import { reaktion } from "../scripts/gefuehle.mjs";
+import { alsE, zeichneE } from "./variante_e.mjs";
+const [, , ziel, stile = "C,D,E", wer = "robert,kommissar,filialleiter,langer", was = "alle"] = process.argv, W = 620, H = 1090;
+const M = await laden(`export * as A from "./src/sets/auftritt.ts"; export * from "./src/lib/figur.ts"; export { alsD } from "./src/lib/figur_d.ts"; export { spieleReaktionen } from "./src/sets/clip.ts"; export { Pen, INK, mix, mul, blobPts, thickAngle } from "./src/videos/pigeon/toon.ts"; export * as THREE from "three";`);
+const C = JSON.parse(readFileSync("projects/bewegungstest/shots.json", "utf8")).people, Dp = JSON.parse(readFileSync("projects/variante_d/shots.json", "utf8")).people;
+const INKF = "#241726", ding = { robert: `<g stroke="${INKF}" stroke-width="9" stroke-linejoin="round"><path d="M-20 -62h44v92h-44z" fill="#6a6f86"/><path d="M-8 -44h20v20h-20z" fill="#ffd45a" stroke-width="6"/><path d="M14 -62v-90" fill="none" stroke-width="8"/></g>`, kommissar: `<g stroke="${INKF}" fill="none"><path d="M0 34V-34" stroke-width="20"/><path d="M0 34V-34" stroke="#9a5a2c" stroke-width="9"/><circle cx="0" cy="-80" r="46" stroke-width="18" fill="#cfeaf2" fill-opacity=".75"/><circle cx="0" cy="-80" r="46" stroke="#d9a94a" stroke-width="7"/></g>`, filialleiter: `<g stroke="${INKF}" stroke-width="8" stroke-linejoin="round" fill="#eab02e"><path d="M8 -8h66v16h-66z"/><path d="M46 8h11v20h-11zM63 8h11v15h-11z"/><circle cx="-10" cy="0" r="24"/></g>`, langer: `<g stroke="${INKF}" stroke-width="9" stroke-linejoin="round"><path d="M-62 -16h92v32h-92z" fill="#4a4660"/><path d="M30 -28h30v56h-30z" fill="#4a4660"/><path d="M60 -28h10v56h-10z" fill="#ffe58a"/></g>` };
+const steh = (n, o, grad) => structuredClone(ansicht(M, { who: n, at: "platz", richtung: 0, bewegung: "natuerlich", haltung: {} }, { [n]: o }, grad, 1.2));
+const POSEN = {
+  neutral: (n, o) => { const h = steh(n, o, -16); h.miene = { ...M.MIENEN.ruhig }; h.blick = [0.25, 0.05]; h.becken[0] -= 6; h.beuge = -2; h.kopf.neig = -3; h.links = { ...h.links, zu: [190, 660], finger: 95 }; h.rechts = { ...h.rechts, zu: [418, 640], finger: 80 }; return h; },
+  "Überraschung": (n, o) => { const h = reaktion(M, o, "ueberrascht", 34); h.links = { ...h.links, zu: [128, 540], griff: "offen", finger: 200, hinten: false }; h.rechts = { ...h.rechts, zu: [472, 515], griff: "offen", finger: -35, hinten: false }; h.beuge = -5; return h; }, Skepsis: (n, o) => reaktion(M, o, "misstraut", 34),
+  Greifen: (n, o) => { const h = steh(n, o, -48); h.beuge = 7; h.rund = 6; h.becken[0] += 8; h.kopf = { ...h.kopf, dreh: 52, nick: 10, neig: 4 }; h.blick = [0.55, 0.35]; h.miene = { ...M.MIENEN.konzentriert }; h.rechts = { ...h.rechts, zu: [508, 520], griff: "henkel", finger: 0, hinten: false }; h.links = { ...h.links, zu: [222, 640], finger: 100 }; return h; },
+  Vorbeugen: (n, o) => { const h = steh(n, o, -58); h.becken = [-62, 14]; h.beuge = 24; h.rund = 30; h.kopf = { ...h.kopf, dreh: 46, nick: 16, neig: 16 }; h.blick = [0.4, 0.95]; h.miene = { ...M.MIENEN.neugierig }; h.links = { ...h.links, zu: [300, 690], finger: 80, hinten: false }; h.rechts = { ...h.rechts, zu: [395, 700], finger: 80, hinten: false }; return h; },
+};
+const S = stile.split(","), N = wer.split(","), P = was === "alle" ? Object.keys(POSEN) : was.split(","), aus = []; let y = 0;
+for (const n of N) { P.forEach((t, x) => S.forEach((st, i) => {
+  const o = st === "C" ? { ...C[n], stil: "C" } : st === "D" ? M.alsD(Dp[n]) : alsE({ ...Dp[n], ...(n === "robert" && { jacket: "#f0b52f" }), ...(n === "langer" && { jacket: "#4763b5", statur: { breit: 0.84, rumpf: 1.14, kopf: [0.94, 1] } }), ...(n === "kommissar" && { mantel: "#c08a4e" }), ...(n === "filialleiter" && { jacket: "#8a4d60" }) }, M.mix), h = POSEN[t](n, o); h.statur = o.statur; h.gerade = true;
+  const mal = (lage, lagen) => { const g = new SvgFlaeche(), p = new M.Pen(g); if (st === "E") zeichneE(M, p, o, h, lage, lagen); else M.zeichneFigur(p, o, h, lage, { seed: 11, ...(lagen && { lagen }) }); return g.svg(); };
+  const f = t === "Greifen" ? mal("koerper", ["rechts"]) + mal("arm_rechts") + `<g transform="translate(${h.rechts.zu[0] + 6} ${h.rechts.zu[1]})">${ding[n]}</g>` + mal("finger_rechts") : mal("alles");
+  aus.push(`<svg x="${(x * S.length + i) * W}" y="${y}" width="${W}" height="${H}" viewBox="-10 -90 620 1090"><rect x="-10" y="-90" width="620" height="1090" fill="${x % 2 ? "#dfe3df" : "#e9e6dc"}"/><ellipse cx="${300 + h.becken[0] * 0.3}" cy="986" rx="150" ry="11" fill="#241726" opacity=".16"/>${f}<text x="14" y="-36" font-size="46" font-family="Helvetica" font-weight="bold" fill="#241726">${st}${i ? "" : `  ${t}`}</text></svg>`);
+})); y += H; }
+const B = P.length * S.length * W, Q = Math.max(B, y); writeFileSync(ziel, `<svg xmlns="http://www.w3.org/2000/svg" width="${Q / 4}" height="${Q / 4}" viewBox="0 0 ${Q} ${Q}">${aus.join("")}</svg>`); console.log(B, y);
