@@ -435,4 +435,13 @@ Stand 2026-12-22, geprüft an Commit `c1ab5e4`. Zeilennummern gelten für diesen
 - **Lösung:** ein gemeinsamer Aufruf `plan_pruefen.mjs`, fest vor dem Paket. Planfelder `ruhe` und `handlungen`. Tests am echten Plan des Bankraubs: `tests/plan_pruefen.projekt.test.mjs`
 
 ### Q-74 bis Q-77 Bildwirkung
-- **Belege und Vorschläge:** [GEGENANALYSE_BANKRAUB.md](GEGENANALYSE_BANKRAUB.md). Kontrast auf dem Block 1,5 bis 1,8 : 1, auf dem Vertrag 11,8 : 1. Kamera in 26 von 26 Figureneinstellungen höchstens 20° seitlich. Unruhe hinter Köpfen 11,5 statt 2,6 im Pokal. Wartet auf Entscheidung
+- **Belege und Vorschläge:** [GEGENANALYSE_BANKRAUB.md](GEGENANALYSE_BANKRAUB.md). Kontrast auf dem Block 1,5 bis 1,8 : 1, auf dem Vertrag 11,8 : 1. Kamera in 26 von 26 Figureneinstellungen höchstens 20° seitlich. Unruhe hinter Köpfen 11,5 statt 2,6 im Pokal.
+- **Stand 2027-01-01 (REVIEW_REQUIRED):** umgesetzt für neue Pläne, drei Szenen gerendert: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md). Bankraub v1 bleibt, wie er ist
+
+### Q-78 Spielende Gesichter in dunklen Räumen
+- **Ort:** Figurenlicht (`cardshade.ts`), Look `lampen`
+- **Beleg:** Kommissar am Funkgerät 28, Wachtmeister am Loch 36 von 255. In der Skizze wirkten beide hell, sie rechnet keine Schatten auf Figuren
+- **Vorschlag:** Schatten in der Skizze mitrechnen, Untergrenze für Gesichter, die mitspielen
+
+### Q-79 Gegenstände an Köpfen
+- **Beleg:** Die Antenne läuft dem langen Polizisten über die Wange, `bild_pruefen.mjs` meldet das nicht

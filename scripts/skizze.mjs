@@ -2,13 +2,13 @@
 // ungefähres Lampenlicht. Kein Produktionslook: ohne Umrisslinien, Schlagschatten, Schärfentiefe, Dunst, Leuchten.
 //   node scripts/skizze.mjs <shots.json> <ziel.svg> [bild,bild,…]
 import { mkdirSync, writeFileSync } from "node:fs";
-import path from "node:path";
+import path from "node:path"; import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
 
 const N = 64, zahl = (c) => { if (typeof c !== "string") return c?.mittel?.() ?? [128, 128, 128, 1]; if (c[0] === "#") { const h = c.length === 4 ? [...c.slice(1)].map((x) => x + x).join("") : c.slice(1); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).concat(1); } const m = c.match(/[\d.]+/g)?.map(Number) ?? [128, 128, 128]; return [m[0], m[1], m[2], m[3] ?? 1]; };
 /** kleine Zeichenfläche: malt Texturen mit 64 × 64 Punkten, nur Flächen, Linien und Rechtecke */
 class Mini {
-  constructor(cv) { this.cv = cv; this.p = new Float32Array(N * N * 4); this.m = [1, 0, 0, 1, 0, 0]; this.st = []; this.w = []; this.globalAlpha = 1; this.lineWidth = 1; this.fillStyle = this.strokeStyle = "#000"; }
+  constructor(cv) { this.cv = this.canvas = cv; this.p = new Float32Array(N * N * 4); this.m = [1, 0, 0, 1, 0, 0]; this.st = []; this.w = []; this.globalAlpha = 1; this.lineWidth = 1; this.fillStyle = this.strokeStyle = "#000"; }
   t(x, y) { const m = this.m; return [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]; }
   save() { this.st.push([[...this.m], this.globalAlpha]); } restore() { const s = this.st.pop(); if (s) [this.m, this.globalAlpha] = s; }
   mul(b) { const a = this.m; this.m = [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]]; }
@@ -70,6 +70,7 @@ export const skizze = async (X, f, B = 540, H = 960) => {
   }
   dinge.forEach((d) => wurzel.remove(d));
   const ton = (c) => Math.round(255 * Math.min(1, Math.max(0, c < 0.76 ? c : 0.76 + 0.24 * (1 - Math.exp(-(c - 0.76) * 2)))) ** (1 / 2.2)), ebene = (ab) => { const p = new Uint8Array(B * H * 4); for (let i = 0; i < B * H; i++) if (tief[i] < ab) { p[i * 4] = ton(bild[i * 3]); p[i * 4 + 1] = ton(bild[i * 3 + 1]); p[i * 4 + 2] = ton(bild[i * 3 + 2]); p[i * 4 + 3] = 255; } else if (ab === Infinity) { for (let k = 0; k < 3; k++) p[i * 4 + k] = ton(bild[i * 3 + k]); p[i * 4 + 3] = 255; } return `<image width="${B}" height="${H}" href="data:image/png;base64,${png(B, H, p).toString("base64")}"/>`; };
+  if (X.nurRaum) return { s, tief, rgba: ebene(Infinity) && Uint8Array.from({ length: B * H * 3 }, (_, i) => ton(bild[i])) };
   let aus = ebene(Infinity); const P2 = (k, x, y) => X.pix(X.M.imRaum(k.pos, k.k, s.auge, [x, y], 0).toArray(), B, H);
   const versteckt = (K) => (K.c?.on ?? []).reduce((v, o) => (o.show || o.hide) && f >= w.T.beat(s.id, o.word) ? !!o.hide : v, !!K.c?.hidden);
   for (const { K, h } of s.figuren.filter((x) => !versteckt(x.K)).sort((a, b) => cam.position.distanceTo(new T.Vector3(...b.K.pos)) - cam.position.distanceTo(new T.Vector3(...a.K.pos)))) {
@@ -79,8 +80,10 @@ export const skizze = async (X, f, B = 540, H = 960) => {
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${B}" height="${H}" viewBox="0 0 ${B} ${H}">${aus}</svg>`;
 };
-const [, , datei, ziel, wahl = "0"] = process.argv; if (datei) {
-  const X = await buehneVon(path.relative(process.cwd(), path.resolve(datei))); X.Z = await laden(`export { zeichneFigur } from "./src/lib/figur.ts"; export { Pen } from "./src/videos/pigeon/toon.ts"; export { CAST } from "./src/sets/place.ts"; export { eigenesLicht } from "./src/videos/pigeon/cardshade.ts";`); X.satz = X.Z.eigenesLicht({}); X.licht = (id) => X.M.plan.shots[id - 1]?.light; X.leute = { ...X.Z.CAST, ...X.M.plan.people };
+/** Bühne mit allem, was die Skizze braucht */
+export const buehneFuer = async (datei) => { const X = await buehneVon(path.relative(process.cwd(), path.resolve(datei))); X.Z = await laden(`export { zeichneFigur } from "./src/lib/figur.ts"; export { Pen } from "./src/videos/pigeon/toon.ts"; export { CAST } from "./src/sets/place.ts"; export { eigenesLicht } from "./src/videos/pigeon/cardshade.ts";`); X.satz = X.Z.eigenesLicht({}); X.licht = (id) => X.M.plan.shots[id - 1]?.light; X.leute = { ...X.Z.CAST, ...X.M.plan.people }; return X; };
+const [, , datei, ziel, wahl = "0"] = process.argv; if (datei && process.argv[1] === fileURLToPath(import.meta.url)) {
+  const X = await buehneFuer(datei);
   const l = []; for (const f of wahl.split(",")) l.push(await skizze(X, +f)); const n = l.length, gr = Math.max(n * 540, 960); mkdirSync(path.dirname(path.resolve(ziel)), { recursive: true });
   writeFileSync(ziel, `<svg xmlns="http://www.w3.org/2000/svg" width="${gr}" height="${gr}" viewBox="0 0 ${gr} ${gr}">${l.map((t, i) => t.replace("<svg ", `<svg x="${i * 540}" `)).join("")}</svg>`); console.log(ziel);
 }

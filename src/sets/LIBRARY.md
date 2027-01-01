@@ -280,6 +280,7 @@ Wohnzimmer eines Funkamateurs, London 1971, nachts oder am Morgen (light day): T
 **Winkel**
 - `runde`: alle um das Funkgerät, Fenster dahinter
 - `skala`: nah auf Skala und Knopf
+- `schulter`: über die Schulter von vorn_rechts auf Stuhl, Funkgerät und hinter_tisch
 - `fenster`: Fenster mit den Dächern, Anfang der Fahrt nach draußen
 
 **Marken**
@@ -288,6 +289,8 @@ Wohnzimmer eines Funkamateurs, London 1971, nachts oder am Morgen (light day): T
 - `rechts`: steht rechts hinter dem Tisch
 - `fussbank`: steht auf der Fußbank, reicht bis zur Antenne
 - `tuer`: links vorn, kommt herein
+- `vorn_rechts`: vor dem Tisch rechts, für den Blick über die Schulter
+- `hinter_tisch`: steht hinter dem Tisch neben dem Hocker
 
 ## daecher
 Dächer von London bei Nacht: Dach mit Brüstung, Schornstein, Oberlicht, Sitzkiste und Taube, darunter die Straße, dahinter die Stadt mit Post Office Tower und Kuppel. Look „lampen“.
@@ -314,6 +317,8 @@ Bank von unten: Tresorgang mit Stahltür und Zeitschloss, Tresorraum mit aufgebr
 - `schloss`: nah auf das Zeitschloss
 - `blick`: durch die offene Tür in den Tresorraum (fx offen)
 - `schnitt`: Raum, Beton, Tunnel übereinander (fx schnitt)
+- `schluessel`: von der Seite an der Tür entlang: Hand, Schloss und Gesicht in einem Bild (Marken am_schloss, schloss_warten)
+- `loch_seite`: im Tresorraum neben dem Loch, Loch vorn, Gesichter in die Tiefe gestaffelt (fx offen; Marken loch_ecke, loch_rand)
 - `ganz`: Bank, Lokal, Laden und Tunnel (fx schnitt)
 
 **Marken**
@@ -324,6 +329,11 @@ Bank von unten: Tresorgang mit Stahltür und Zeitschloss, Tresorraum mit aufgebr
 - `loch_links`: links am Loch
 - `loch_rechts`: rechts am Loch
 - `loch_hinten`: hinter dem Loch
+- `am_schloss`: nah an der Tür, die Hand reicht zum Schlüsselloch
+- `schloss_warten`: schräg hinter dem am Schloss, schaut zu
+- `loch_nah`: rechts vorn am Loch, für den Vordergrund
+- `loch_rand`: dicht hinter dem Loch
+- `loch_ecke`: links hinten am Loch
 - `lokal_links`: Gast im Hähnchenlokal (fx schnitt)
 - `lokal_rechts`: Gast im Hähnchenlokal (fx schnitt)
 

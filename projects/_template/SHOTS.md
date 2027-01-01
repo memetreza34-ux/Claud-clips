@@ -17,6 +17,12 @@ Build every place you plan here.
 ## Cast
 - **[Name]**: [costume, hand props, expressions]
 
+## Whose moment, from where?
+Answer before choosing angles (`docs/REGIE.md` 5a, role `director.md`). The reason goes into `blickwinkel` of the shot.
+| Shot | Whose moment | Camera stands where, and why there | Who reacts first, who does not | Must be readable (face, contact, text) |
+|---|---|---|---|---|
+| 1 | | | | |
+
 ## Shots
 | # | Frames | Voice | Set, light | Picture and camera | Joke prop / effect | Beats (frame -> word) |
 |---|---|---|---|---|---|---|

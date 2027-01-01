@@ -8,11 +8,11 @@ import type { Pen } from "../videos/pigeon/toon";
 import { ARMLAENGE, GRIFFE, MIENEN, STAND, gelenke, zeichneFigur, zwischen, type Anzug, type Hand, type Haltung, type Lage, type Miene, type P2 } from "./figur";
 import { REFLEX, antwort, atem, blinzeln, feder, holMass, lidschlag, standbein, type Fuehrung, type Teil } from "./schauspiel";
 import type { V3 } from "./room";
-import { requisitPunkt, type RequisitPlan } from "../sets/requisiten";
+import { REQUISITEN, requisitPunkt, type RequisitPlan } from "../sets/requisiten";
 
 /** Ziel im Raum: Koordinaten oder Name eines Punktes, z.B. "tasse.henkel" */
 export type Ziel = V3 | string;
-export type HandPlan = Partial<Hand> & { an?: Ziel };
+export type HandPlan = Partial<Hand> & { an?: Ziel; /** Punkt am gehaltenen Ding, der `an` treffen soll: "schluesselbund.bart" */ mit?: string };
 export type HaltungPlan = Partial<Omit<Haltung, "miene" | "links" | "rechts" | "kopf" | "blick" | "trage">> & { trage?: Partial<Haltung["trage"]>; kopf?: Partial<Haltung["kopf"]>; miene?: keyof typeof MIENEN | Miene; blick?: P2 | { an: Ziel }; links?: HandPlan; rechts?: HandPlan };
 export type FigurPlatz = { name: string; anzug: Anzug; pos: V3; scale: number; haltung: Haltung; seed: number; licht: number; /** Raumpunkte, an denen eine Hand liegt */ anker: { links?: V3; rechts?: V3 }; /** vorderster Fuß: So weit vorn steht die Körperkarte */ vorn?: V3 };
 
@@ -37,10 +37,11 @@ export const imRaum = (pos: V3, scale: number, cam: THREE.Vector3, [x, y]: P2, v
   const { r, P } = lageVon(pos, cam), Y = P.addScaledVector(r, (x - 300) * SU * scale); Y.y += (975 - y) * SU * scale; const d = cam.clone().sub(Y); return Y.addScaledVector(d, vor / d.length());
 };
 /** Plan zu vollständiger Haltung; `karte` rechnet Raumziele um (ohne Kamera, z.B. im Prüfer, bleiben sie weg) */
-export type Karte = (z: Ziel) => P2 | [number, number, number];
+/** `mit` = Punkt am gehaltenen Ding, der das Ziel treffen soll; die Hand weicht dann um diesen Hebel aus */
+export type Karte = (z: Ziel, mit?: string, finger?: number) => P2 | [number, number, number];
 export const blickZu = (z: readonly number[], k: P2): P2 => { const d: P2 = [z[0] - k[0], z[1] - k[1]], l = Math.hypot(...d) || 1, st = Math.min(1, l / 170); return [(d[0] / l) * st, (d[1] / l) * st]; };
 export const haltungAus = (h: HaltungPlan, karte?: Karte): Haltung => {
-  const hand = (z: HandPlan | undefined, s: Hand): Hand => { const { an, ...rest } = z ?? {}; return { ...s, ...rest, ...(an !== undefined && karte ? ((k) => ({ zu: [k[0], k[1]] as P2, vor: k[2] ?? 0 }))(karte(an)) : {}) }; };
+  const hand = (z: HandPlan | undefined, s: Hand): Hand => { const { an, mit, ...rest } = z ?? {}; return { ...s, ...rest, ...(an !== undefined && karte ? ((k) => ({ zu: [k[0], k[1]] as P2, vor: k[2] ?? 0 }))(karte(an, mit, rest.finger ?? s.finger)) : {}) }; };
   const { miene, blick, kopf, links, rechts, trage: _t, ...alle } = h, rest = Object.fromEntries(Object.entries(alle).filter(([, x]) => x !== undefined)), H: Haltung = { ...STAND, ...rest, kopf: { ...STAND.kopf, ...kopf }, trage: { ...STAND.trage, ...h.trage }, miene: typeof miene === "string" ? MIENEN[miene] : miene ?? STAND.miene, links: hand(links, STAND.links), rechts: hand(rechts, STAND.rechts), blick: [0, 0] };
   if (Array.isArray(blick)) H.blick = blick as P2;
   else if (blick && karte) H.blick = blickZu(karte(blick.an), gelenke(H).kopf);
@@ -49,10 +50,10 @@ export const haltungAus = (h: HaltungPlan, karte?: Karte): Haltung => {
 export { zwischen };
 /** Schritte einer Haltung in zeitlicher Folge: was sich ändert und wie weit (u). Der erste ist der Anfang. */
 export type Stufe = { neu: HaltungPlan; u: number; t: number; /** natürliche Bewegung (schauspiel.ts); fehlt sie, gilt der alte weiche Übergang */ natur?: Natur };
-export type Natur = { /** Bilder seit dem Ereignis, Dauer im Plan */ seit: number; dauer: number; fuehrt: Fuehrung; hol?: number; /** bewusster Stillstand danach */ still: boolean; /** Verlauf im Plan vorgegeben: nicht anfassen */ fest: boolean; /** Bildnummer und Eigenart der Figur, für Atem, Standbein, Blinzeln */ f: number; seed: number };
-const TEIL: Partial<Record<keyof HaltungPlan, Teil>> = { dreh: "rumpf", beuge: "rumpf", rund: "rumpf", schulter: "schulter", becken: "becken", kopf: "kopf", blick: "augen", links: "hand", rechts: "hand", trage: "trage" };
+export type Natur = { /** Bilder seit dem Ereignis, Dauer im Plan */ seit: number; dauer: number; fuehrt: Fuehrung; hol?: number; /** bewusster Stillstand danach */ still: boolean; /** Verlauf im Plan vorgegeben: nicht anfassen */ fest: boolean; /** Bildnummer und Eigenart der Figur, für Atem, Standbein, Blinzeln */ f: number; seed: number; /** Körperspannung, 1 = normal */ spannung?: number };
+const TEIL: Partial<Record<keyof HaltungPlan, Teil>> = { dreh: "rumpf", beuge: "rumpf", rund: "rumpf", neige: "rumpf", schub: "becken", schulter: "schulter", becken: "becken", kopf: "kopf", blick: "augen", links: "hand", rechts: "hand", trage: "trage" };
 /** ab wann ein Weg groß ist und Ausholen braucht, in Grad oder Zeichenmaßen */
-const GROSS: Partial<Record<keyof HaltungPlan, number>> = { dreh: 30, beuge: 11, rund: 14, schulter: 14, becken: 34, kopf: 40, links: 130, rechts: 130 };
+const GROSS: Partial<Record<keyof HaltungPlan, number>> = { dreh: 30, beuge: 11, neige: 11, schub: 34, rund: 14, schulter: 14, becken: 34, kopf: 40, links: 130, rechts: 130 };
 const haelt = (h: HaltungPlan, k: "links" | "rechts") => h[k]?.an !== undefined && h[k]?.griff !== "zeig";
 const weite = (a: unknown, b: unknown, k: keyof HaltungPlan): number => { const x = a as { zu?: P2; dreh?: number }, y = b as { zu?: P2; dreh?: number }; return k === "kopf" ? Math.abs(y.dreh! - x.dreh!) : typeof a === "number" ? Math.abs((b as number) - a) : Array.isArray(a) ? Math.hypot(...a.map((v, i) => v - (b as number[])[i])) : x?.zu && y?.zu ? Math.hypot(x.zu[0] - y.zu[0], x.zu[1] - y.zu[1]) : 0; };
 const eng = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x)), sanft = (x: number) => { const u = eng(x, 0, 1); return u * u * (3 - 2 * u); };
@@ -63,9 +64,9 @@ const mieneMischen = (x: Miene, y: Miene, t: number, D: number): Miene => {
 };
 /** Füße versetzen sich mit echten Schritten, einer nach dem anderen, statt über den Boden zu gleiten */
 const fuesseMischen = (x: Haltung["fuesse"], y: Haltung["fuesse"], n: Natur, u: number): Haltung["fuesse"] => {
-  const geht = [0, 1].filter((i) => Math.abs(x[i].x - y[i].x) > 5 || x[i].zeh * y[i].zeh < 0); if (!geht.length || y.some((q) => q.hoch) || x.some((q) => q.hoch && n.seit <= 0)) return zwischen(x, y, u);
+  const geht = [0, 1].filter((i) => Math.abs(x[i].x - y[i].x) > 5 || x[i].zeh * y[i].zeh < 0 || Math.abs((x[i].schritt ?? 0) - (y[i].schritt ?? 0)) > 8); if (!geht.length || y.some((q) => q.hoch) || x.some((q) => q.hoch && n.seit <= 0)) return zwischen(x, y, u);
   if (y[geht[0]].x > x[geht[0]].x) geht.reverse(); const D = Math.max(n.dauer, 7 * geht.length) / geht.length;
-  return x.map((a, i) => { const j = geht.indexOf(i); if (j < 0) return zwischen(a, y[i], u); const q = eng((n.seit - j * D) / D, 0, 1), s = sanft(q), auf = Math.sin(Math.PI * q) ** 2; return { x: zwischen(a.x, y[i].x, s), zeh: q < 0.5 ? a.zeh : y[i].zeh, hoch: zwischen(a.hoch ?? 0, 0, s) + auf * eng(Math.abs(a.x - y[i].x) * 0.45, 12, 26), ferse: zwischen(a.ferse ?? 0, y[i].ferse ?? 0, s) + 16 * auf * (1 - q) }; }) as Haltung["fuesse"];
+  return x.map((a, i) => { const j = geht.indexOf(i); if (j < 0) return zwischen(a, y[i], u); const q = eng((n.seit - j * D) / D, 0, 1), s = sanft(q), auf = Math.sin(Math.PI * q) ** 2; return { x: zwischen(a.x, y[i].x, s), zeh: q < 0.5 ? a.zeh : y[i].zeh, hoch: zwischen(a.hoch ?? 0, 0, s) + auf * eng(Math.abs(a.x - y[i].x) * 0.45, 12, 26), ...((a.schritt || y[i].schritt) && { schritt: zwischen(a.schritt ?? 0, y[i].schritt ?? 0, s) }), ferse: zwischen(a.ferse ?? 0, y[i].ferse ?? 0, s) + 16 * auf * (1 - q) }; }) as Haltung["fuesse"];
 };
 /** eine Stufe der natürlichen Bewegung für ein Feld */
 const naturMischen = (k: keyof HaltungPlan, x: unknown, y: unknown, s: Stufe, stufen: Stufe[], i: number): unknown => {
@@ -75,7 +76,7 @@ const naturMischen = (k: keyof HaltungPlan, x: unknown, y: unknown, s: Stufe, st
   if (!teil) return zwischen(x, y, s.u);
   const arm = k === "links" || k === "rechts", vorher = arm ? stufen.slice(0, i).filter((q) => q.neu[k] !== undefined).pop() : undefined, los = arm && !!vorher && haelt(vorher.neu, k);
   if (arm && haelt(s.neu, k)) return zwischen(x, y, s.u); // greift pünktlich und ohne Federn
-  const g = GROSS[k], hol = !g || los ? 0 : (n.hol ?? (n.fuehrt === "kraft" ? 1 : 0)) * holMass(weite(x, y, k), g), u = antwort(teil, n.seit, D, { fuehrt: n.fuehrt, hol });
+  const g = GROSS[k], hol = !g || los ? 0 : (n.hol ?? (n.fuehrt === "kraft" ? 1 : 0)) * holMass(weite(x, y, k), g), u = antwort(teil, n.seit, D, { fuehrt: n.fuehrt, hol, spannung: n.spannung });
   if (typeof x === "number" && arm) return zwischen(x, y as number, eng(u, 0, 1));
   const z = zwischen(x, y, u);
   if (k === "kopf") { const a = x as Haltung["kopf"], b = y as Haltung["kopf"], c = z as Haltung["kopf"]; return { ...c, nick: c.nick + 5 * Math.min(1, Math.abs(a.dreh - b.dreh) / 60) * Math.sin(Math.PI * eng(u, 0, 1)) ** 2 }; } // Kopf dreht über einen kleinen Bogen
@@ -87,7 +88,7 @@ const naturMischen = (k: keyof HaltungPlan, x: unknown, y: unknown, s: Stufe, st
 };
 /** Leben im Stand: Atem, Standbein, Gleichgewicht, Blinzeln. Im bewussten Stillstand ruht alles */
 const lebe = (H: Haltung, stufen: Stufe[]) => {
-  const { f, seed } = stufen[0].natur!, ruhe = stufen.slice(1).reduce((x, s) => { const n = s.natur!; return n.still ? x * (1 - sanft(n.seit / 6)) : x + (1 - x) * sanft(n.seit / 20); }, stufen[0].natur!.still ? 0 : 1), a = atem(f, seed) * ruhe, b = standbein(f, seed) * ruhe * (1 - 0.8 * H.sitz);
+  const { f, seed, spannung = 1 } = stufen[0].natur!, locker = Math.min(1.5, 1 / spannung), ruhe = stufen.slice(1).reduce((x, s) => { const n = s.natur!; return n.still ? x * (1 - sanft(n.seit / 6)) : x + (1 - x) * sanft(n.seit / 20); }, stufen[0].natur!.still ? 0 : 1), a = atem(f, seed) * ruhe, b = standbein(f, seed) * ruhe * locker * (1 - 0.8 * H.sitz);
   H.schulter += 1.7 * a; H.rund -= 0.7 * a; H.beuge -= 0.9 * b; H.becken = [H.becken[0] + 8 * b, H.becken[1]]; H.kopf = { ...H.kopf, neig: H.kopf.neig + 0.9 * b, hoch: H.kopf.hoch + 0.8 * a };
   // Schwerpunkt aus Becken, Rumpf und Kopf bleibt über den Füßen; beim Schritt trägt der stehende Fuß
   const j = gelenke(H), xs = H.fuesse.map((q) => q.x), hoch = H.fuesse.map((q) => eng((q.hoch ?? 0) / 20, 0, 1)), sp = 0.4 * j.becken[0] + 0.38 * j.ruecken(0.6)[0] + 0.22 * j.kopf[0], l = Math.min(...xs) - 8, r = Math.max(...xs) + 8, raus = (Math.max(0, sp - r) - Math.max(0, l - sp)) * (1 - H.sitz);
@@ -104,7 +105,7 @@ export const feldMischen = <T,>(stufen: Stufe[], k: keyof HaltungPlan, wert: (h:
 /** Hand, die auf etwas zeigt: Arm geht zum Ziel, soweit er reicht, der Finger zeigt weiter */
 const zeigeHand = (h: Hand, s: P2, ziel: readonly number[]): Hand => { const d: P2 = [ziel[0] - s[0], ziel[1] - s[1]], l = Math.hypot(...d) || 1, r = Math.min(Math.max(l * 0.6, l - 30), ARMLAENGE * 0.94), w = (Math.atan2(d[1], d[0]) * 180) / Math.PI; return { ...h, zu: [s[0] + (d[0] / l) * r, s[1] + (d[1] / l) * r], finger: h.finger ?? (w < -90 ? w + 360 : w), vor: 0 }; };
 /** Eingriffe von außen, in fester Reihenfolge: erst der Körper (Gehen, Last), dann freie Hände (`frei` = 1: ohne Ziel im Raum), zuletzt der Blick */
-export type Zusatz = { koerper?: (h: Haltung) => void; hand?: (h: Hand, q: "links" | "rechts", frei: number) => Hand };
+export type Zusatz = { koerper?: (h: Haltung) => void; /** freie Hand aus der Ansicht von vorn in diese Ansicht (`richtung`) */ frei?: (h: Hand, q: "links" | "rechts") => Hand; hand?: (h: Hand, q: "links" | "rechts", frei: number) => Hand };
 export const spielHaltung = (stufen: Stufe[], karte?: Karte, zusatz?: Zusatz): Haltung => {
   const H = { ...STAND } as Record<string, unknown>;
   const hand = (q: "links" | "rechts") => (x: unknown, s: Stufe) => { const b = s.neu[q]?.bogen, w = Math.sin(Math.PI * Math.min(1, s.t)), h = x as Hand; return b ? { ...h, zu: [h.zu[0] + b[0] * w, h.zu[1] + b[1] * w] as P2 } : h; };
@@ -113,7 +114,7 @@ export const spielHaltung = (stufen: Stufe[], karte?: Karte, zusatz?: Zusatz): H
   zusatz?.koerper?.(fertig);
   const g0 = gelenke(fertig), kopf = g0.kopf;
   for (const q of ["links", "rechts"] as const) {
-    const wert = (h: HaltungPlan) => { const p = h[q], z = haltungAus({ [q]: p } as HaltungPlan, karte)[q]; return p?.griff === "zeig" && p.an !== undefined && karte ? zeigeHand({ ...z, finger: p.finger }, g0[q].a, karte(p.an)) : z; };
+    const wert = (h: HaltungPlan) => { const p = h[q], z = haltungAus({ [q]: p } as HaltungPlan, karte)[q]; return p?.griff === "zeig" && p.an !== undefined && karte ? zeigeHand({ ...z, finger: p.finger }, g0[q].a, karte(p.an)) : zusatz?.frei && p?.an === undefined ? zusatz.frei(z, q) : z; };
     fertig[q] = feldMischen<Hand>(stufen, q, wert, hand(q) as (x: Hand, s: Stufe) => Hand);
     if (natur) { // freie Hand hängt an der Schulter: Sie geht mit Atem und Standbein mit und bleibt in Reichweite
       const frei = eng(feldMischen(stufen, q, (h) => (h[q]?.an === undefined ? 1 : 0)), 0, 1), d: P2 = [s1![q].a[0] - s0![q].a[0], s1![q].a[1] - s0![q].a[1]], a = g0[q].a, z = fertig[q].zu, zu: P2 = [z[0] + d[0] * frei * 0.9, z[1] + d[1] * frei * 0.9], l = Math.hypot(zu[0] - a[0], zu[1] - a[1]), k = 1 + frei * (Math.min(1, (ARMLAENGE * 0.985) / l) - 1);
@@ -125,12 +126,12 @@ export const spielHaltung = (stufen: Stufe[], karte?: Karte, zusatz?: Zusatz): H
   return fertig;
 };
 /** Tippfehler im Plan sollen auffallen, statt still die Grundhaltung zu zeigen */
-export const haltungFehler = (h: HaltungPlan, da?: RequisitPlan[], figuren: string[] = []): string[] => {
+export const haltungFehler = (h: HaltungPlan, da?: RequisitPlan[], figuren: string[] = [], orte: string[] = []): string[] => {
   const err: string[] = [], nur = (wo: string, o: object | undefined, k: string[]) => Object.keys(o ?? {}).filter((x) => !k.includes(x)).forEach((x) => err.push(`${wo}: „${x}“ gibt es nicht (${k.join(", ")})`));
   nur("haltung", h, Object.keys(STAND)); nur("kopf", h.kopf, Object.keys(STAND.kopf)); nur("trage", h.trage, Object.keys(STAND.trage));
   if (typeof h.miene === "string" && !Object.hasOwn(MIENEN, h.miene)) err.push(`miene „${h.miene}“ gibt es nicht (${Object.keys(MIENEN).join(", ")})`);
-  const ziel = (z: Ziel | undefined) => { if (typeof z !== "string") { if (z !== undefined && !(Array.isArray(z) && z.length === 3 && z.every(Number.isFinite))) err.push(`Ziel ${JSON.stringify(z)} braucht drei Zahlen oder einen Namen`); return; } const [n, teil] = z.split("."); if (figuren.includes(n)) { if (!["kopf", "brust", "fuss"].includes(teil)) err.push(`„${z}“: ${teil} gibt es nicht (kopf, brust, fuss)`); return; } try { requisitPunkt(da, z); } catch (e) { err.push((e as Error).message); } };
-  for (const s of ["links", "rechts"] as const) { nur(s, h[s], ["zu", "an", "griff", "finger", "knick", "hinten", "vor", "bogen"]); const g = h[s]?.griff; if (g && !GRIFFE.includes(g)) err.push(`griff „${g}“ gibt es nicht (${GRIFFE.join(", ")})`); ziel(h[s]?.an); }
+  const ziel = (z: Ziel | undefined) => { if (typeof z !== "string") { if (z !== undefined && !(Array.isArray(z) && z.length === 3 && z.every(Number.isFinite))) err.push(`Ziel ${JSON.stringify(z)} braucht drei Zahlen oder einen Namen`); return; } const [n, teil] = z.split("."); if (n === "ort") { if (!orte.includes(teil)) err.push(`„${z}“: diesen Punkt hat der Ort nicht (${orte.join(", ") || "keiner benannt"})`); return; } if (figuren.includes(n)) { if (!["kopf", "brust", "fuss"].includes(teil)) err.push(`„${z}“: ${teil} gibt es nicht (kopf, brust, fuss)`); return; } try { requisitPunkt(da, z); } catch (e) { err.push((e as Error).message); } };
+  for (const s of ["links", "rechts"] as const) { nur(s, h[s], ["zu", "an", "griff", "finger", "knick", "hinten", "vor", "bogen", "weit", "mit"]); const g = h[s]?.griff; if (g && !GRIFFE.includes(g)) err.push(`griff „${g}“ gibt es nicht (${GRIFFE.join(", ")})`); ziel(h[s]?.an); const m = h[s]?.mit; if (m !== undefined) { const [n, t = "mitte"] = m.split("."), r = da?.find((x) => (x.name ?? x.was) === n), P = r && REQUISITEN[r.was]?.punkte; if (!P || !Object.hasOwn(P, t)) err.push(`mit „${m}“: ${P ? `${t} gibt es nicht (${Object.keys(P).join(", ")})` : `${n} steht nicht in dieser Einstellung`}`); if (h[s]?.an === undefined) err.push(`mit „${m}“ braucht an: Was soll die Spitze treffen?`); } }
   if (h.blick && !Array.isArray(h.blick)) ziel(h.blick.an);
   return err;
 };

@@ -80,6 +80,10 @@ Renderfreigabe verbraucht: bankraub, Arman, 2026-12-31 (ein voller Entwurf, 2568
 
 Aufheben darf die Sperre nur Arman. Dann wird die Statuszeile auf `AUFGEHOBEN (Datum)` gesetzt. Die Abschnitte 1–7 gelten danach weiter.
 
+Einmalige Ausnahme für den Figurenvergleich A/B, Auftrag vom 2027-01-01: höchstens sechs Standbilder, drei Szenen in zwei Varianten, nur `src/videos/bankraub/vergleich.tsx`. Keine Wiederholung.
+
+Figurenvergleich A/B verbraucht: Bild 80, 160 und 254, je A und B, Arman, 2027-01-01 (sechs Renderaufrufe, nichts wiederholt)
+
 ## 1. Rangfolge der Dokumente
 
 | Rang | Dokument | Rolle |

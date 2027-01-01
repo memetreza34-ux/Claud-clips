@@ -132,9 +132,46 @@ Je Wechsel möglich: `"fuehrt": "blick"` oder `"kraft"`, `"hol": 0` bis `1`, `"s
 - **Licht in dunklen Räumen:** `licht.figur` {hell 0,85 bis 0,95, lampen 1}. Mit den Standardwerten waren Uniformen und dunkle Haut kaum lesbar.
 - **Reihenfolge vor jedem Bild:** `figurenblatt.mjs`, dann `skizze.mjs`, dann erst rendern.
 
-Grenzen: keine Rückenansicht, kein Blick steiler als 38 Grad auf Figuren, keine Sprechbewegung, der Rumpf bleibt eine Fläche. Gehaltene Dinge drehen mit dem Fingerwinkel (`finger`), aber nicht mit dem Körper. Gesteuert wird die Hand, nicht die Spitze des Werkzeugs: Die Handposition muss man um die Länge des Dings versetzen, `handlungen` prüft das.
+Grenzen: kein Blick steiler als 38 Grad auf Figuren, keine Sprechbewegung, der Rumpf bleibt eine Fläche. Rückenansicht und Werkzeugspitze: Abschnitte 8 und 10.
 
-## 8. Dinge mit Zustand (2026-12-31, REVIEW_REQUIRED)
+## 8. Richtung: dieselbe Figur aus jeder Kamera (2027-01-01, REVIEW_REQUIRED)
+
+`"richtung"` in `cast` und in `on`: wohin der Körper **im Raum** zeigt. Grad (0 = +z, 90 = +x), Punkt, Marke, Ding, Figur oder `"ort.schloss"`.
+- Haltungen schreibt man immer so, als sähe man die Figur von vorn. Die Engine dreht sie, auch nach hinten und über Schnitte hinweg.
+- Umdrehen in `on` macht echte Schritte, höchstens 60° je Schritt.
+- `hand.weit` schiebt eine freie Hand nach vorn, `fuesse[].schritt` einen Fuß vor oder zurück, `neige` beugt vor, `schub` schiebt das Becken.
+- Ansehen: `node scripts/rundum.mjs <shots.json> <ziel.svg> [figur[:s]|alle]` zeigt acht Richtungen, `:s` sitzend.
+- Ohne `richtung` bleibt alles wie früher.
+
+Grenzen: Hände und gehaltene Dinge sind Flächen zur Kamera. Im Profil ist nur ein Auge zu sehen, Mienen lesen sich schwächer als halb von vorn.
+
+## 9. Reaktionen (2027-01-01, REVIEW_REQUIRED)
+
+Statt jeder Pose schreibt man die Absicht. Daraus werden gewöhnliche Haltungswechsel, vor dem Render einsehbar.
+
+```json
+"people": {"wachtmeister": {"wesen": "nervoes"}},
+"reaktionen": [{"reaktion": "erschrickt", "wer": "wachtmeister", "ab": "@entdeckt", "ziel": "ort.loch", "staerke": 1.1, "danach": "kommissar.kopf",
+  "dann": [{"reaktion": "begreift", "wer": "kommissar", "nach": 6, "ziel": "ort.loch"}]}]
+```
+
+- **Sechs Bausteine:** `horcht`, `erschrickt`, `begreift`, `zweifelt`, `gibt_nach`, `schaut_mit` (folgt dem Blick von `ueber`).
+- **Wesen:** `ausgeglichen`, `nervoes`, `gelassen`, `steif`, `lebhaft`, `behaebig` oder eigene Werte {tempo, ausdruck, spannung, zuerst}. `zuerst` sagt, ob Augen oder Körper beginnen. Bei Schreck beginnt immer der Körper.
+- Abhängig von Wesen, Ausgangspose, gehaltenem Ding, Ziel und davon, wie oft die Figur schon so reagiert hat. Kein Zufall: gleicher Plan, gleiches Bild.
+- `staerke` 0,2 bis 1,5, `halten` = bewusst innehalten, `nach` = Bilder Verzögerung, `dann` = Kette.
+- Zwei Figuren mit demselben Baustein in 1,5 Sekunden: Hinweis. Wer nicht reagiert, ist oft der Witz.
+- Ein Baustein ist ein Anfang. Die eine Geste, die nur diese Figur macht (Hand an die Stirn), steht weiter von Hand in `on`.
+
+## 10. Werkzeugspitze und Kontakt (2027-01-01, REVIEW_REQUIRED)
+
+`"rechts": {"an": "ort.schloss", "mit": "schluesselbund.bart"}`: Die **Spitze** trifft das Ziel, die Hand weicht um den Hebel aus.
+Punkte am Ding stehen in `REQUISITEN`, feste Punkte am Ort in `PlaceDef.punkte`. Vorhanden: Stift `spitze`, Schlüssel `bart`, Hörer `ohr` und `mund`, Schaufel `blatt`, Tasse `rand` und `henkel`, Funkgerät `mikro`. Hammer und Hebel gibt es noch nicht; wer sie baut, gibt ihnen `kopf` oder `griff`.
+Jede Hand mit `mit` wird von selbst geprüft, auch ohne `handlungen`. Hält eine Hand ein Werkzeug, greift ans Ziel und nennt kein `mit`, steht dort **UNGEPRÜFT**. In Bankraub v1 und Peigneur war keine einzige Handlung geprüft, obwohl „0 Fehler“ dastand.
+
+### Vereinfachte Zeichnung
+`"schlicht": true` unter `people`: ohne Falten, Rippen, Taschen und Wangen, kräftigere Kontur und Brauen, größere Augen, Fäustlinge. Nur zum Vergleich, kein Standard ([VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md)).
+
+## 11. Dinge mit Zustand (2026-12-31, REVIEW_REQUIRED)
 
 Ein Requisit kann sich verändern, ohne dass dafür ein neues gebaut wird: `stand` nennt den Anfang, `lauf` die Änderungen.
 

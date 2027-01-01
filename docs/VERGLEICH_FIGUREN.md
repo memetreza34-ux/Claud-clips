@@ -1,0 +1,60 @@
+# Figurenvergleich A und B, Auswertung der Schritte 2 bis 7
+
+Stand 2027-01-01, REVIEW_REQUIRED. Auftrag nach der Gegenprüfung von `bba115d`. Sechs Renderaufrufe, keiner wiederholt, 1080 × 1920.
+Quelle: [vergleich.json](../projects/bankraub/vergleich.json), `src/videos/bankraub/vergleich.tsx`. Kamera, Licht, Pose, Raum und Bildnummer sind je Paar gleich, nur `schlicht` unterscheidet sich.
+
+| Szene | A: unsere Figuren | B: vereinfacht |
+|---|---|---|
+| Funkgerät, Bild 80 | [A](../projects/bankraub/bilder/vergleich_funk_A.jpg) | [B](../projects/bankraub/bilder/vergleich_funk_B.jpg) |
+| Tresortür, Bild 160 | [A](../projects/bankraub/bilder/vergleich_schloss_A.jpg) | [B](../projects/bankraub/bilder/vergleich_schloss_B.jpg) |
+| Loch, Bild 254 | [A](../projects/bankraub/bilder/vergleich_loch_A.jpg) | [B](../projects/bankraub/bilder/vergleich_loch_B.jpg) |
+
+**Nach den Bildern geändert:** Im Bild der Tresortür fehlt dem Filialleiter die Pupille (A und B). Das Auge im Profil ist danach in der Engine behoben und nur in der Skizze geprüft, nicht gerendert.
+
+## Die zehn Fragen
+
+**1. Welche Variante?** A als Grundlage, mit drei Dingen aus B: kräftigere Brauen, etwas größere Augen, ruhigere Kleidung ohne Rippen und Falten. Nicht übernehmen: die Fäustlinge. Am Loch sagen gespreizte Finger „Schreck“, der Fäustling sagt nichts. Auch Wangen und Glanzpunkt im Auge bleiben, ohne sie wirken die Gesichter leerer. Der Unterschied zwischen A und B ist viel kleiner als der zwischen v1 und diesen Bildern. Das Design war nicht unser Hauptproblem. Diese Mischung ist ein Vorschlag und nicht gebaut.
+
+**2. Was fehlt zu Rick.clips?** Gesichter tragen bei ihm das Bild, bei uns oft noch der Raum. Unsere Schatten auf Figuren in dunklen Räumen sind zu tief: Der Kommissar am Funkgerät und der Wachtmeister am Loch liegen fast im Schwarz. Übergänge in der Bewegung sind nur als Skizzenfolge gesehen, nicht als Film. Die Körper bleiben Flächen.
+
+**3. Was hat die Rückenansicht ermöglicht?** Über die Schulter (Bild 1), die Kamera quer an der Tür entlang (Bild 2), der Blick über das Loch in die Tiefe (Bild 3). Dazu rechnerisch: Schuss und Gegenschuss ohne Neustellen der Figuren, Umkreisen, jemand geht von uns weg. Diese vier sind nicht gerendert. Nicht möglich bleibt: steiler als 38° auf Figuren.
+
+**4. Welche Bewegungsprobleme bleiben?** Keine Sprechbewegung. Hände sind Flächen zur Kamera. Zwei Figuren berühren sich nicht wirklich. Stoff und Haar schwingen kaum nach. Beim Umdrehen wechselt die Zeichnung am schnellsten im Sitzen (größter Schritt 33 % der Fläche je 3°, im Mittel 16 %). Ob das im Film stört, zeigt erst ein Film.
+
+**5. Größter sichtbarer Unterschied?** Die Kameraposition, mit Abstand. Danach die gestaffelten Reaktionen, danach die Schrift. Das Figurendesign kommt zuletzt.
+
+**6. Welche Empfehlungen waren falsch?**
+- Meine: „Alle Figuren sind frontal.“ Die *Kamera* stand vorn, die Figuren waren oft 15 bis 35° gedreht. Das Problem war der Ort der Kamera.
+- Meine: Mehr Unschärfe löst den unruhigen Grund. Am Loch hat sie den mitspielenden Wachtmeister mit weichgezeichnet. Versetzen ist besser als Verwischen.
+- Meine: Die Handprüfung sei brauchbar. Sie hatte in v1 keine einzige Handlung geprüft.
+- Eure: Vereinfachte Hände. Im Vergleich verlieren sie Ausdruck.
+- Eure: 4,5 : 1 für alle technischen Beschriftungen. Für Schrift, die man lesen soll, ja. Die Zahlen auf der Funkskala (3,5 : 1) sind Dekoration.
+
+**7. Aufwand je Video?** Die Prüfung vor dem Render dauert bei 38 Einstellungen etwa eine Minute länger. Im Plan kommen je Einstellung ein Satz `blickwinkel` und oft eine Zeile `reaktionen` dazu. Dafür entfallen viele Posen von Hand. Neue Orte brauchen zwei Seitenwinkel und Kontaktpunkte.
+
+**8. Was greift von selbst?**
+
+| Automatisch | Braucht eine Entscheidung |
+|---|---|
+| Figur stimmt aus jeder Richtung, sobald `richtung` gesetzt ist | wohin sie schaut und wo die Kamera steht |
+| Reaktion passt sich Wesen, Pose, Ding und Wiederholung an | wer reagiert, wer nicht, wie stark |
+| jede Hand mit `mit` wird geprüft, fehlendes `mit` als UNGEPRÜFT gemeldet | die Geste selbst |
+| `lesen` begrenzt das Licht; zu kleine, unscharfe, verdeckte Schrift hält den Render auf | was gelesen werden soll |
+| Hinweis bei fehlendem `blickwinkel`, lauter Frontalen, unruhigem Grund, grellem Licht, unscharfen oder angeschnittenen Spielenden | ob der Hinweis recht hat |
+| neue Projekte starten mit natürlicher Bewegung, raumfesten Figuren und leerem `blickwinkel` | Ort, Licht, Stimmung |
+| | Kontrast am echten Bild messen (`schrift_messen.py`), nicht im Renderweg |
+
+**9. Welche Grenzen bleiben?** Flache Hände und Dinge. Kein Kontakt zwischen Figuren. Keine Lippen. Die Skizze kennt weder Schatten auf Figuren noch Leuchten: Deshalb sah der Wachtmeister dort gut aus und im Render nicht. Die Bildprüfung sieht keine Gegenstände vor oder hinter Köpfen, die Antenne an der Wange des langen Polizisten hat sie nicht gemeldet.
+
+**10. Was als Nächstes?** Die Helligkeit spielender Gesichter: Schatten auf Figuren in der Skizze mitrechnen und eine Untergrenze für Gesichter, die mitspielen. Dann ein kurzer Bewegungstest einer Reaktion, damit wir Übergänge sehen und nicht nur Standbilder. Erst danach die Mischung aus A und B.
+
+## Messwerte
+
+| | v1 | jetzt |
+|---|---|---|
+| Kontrast Schrift auf dem Block, Endbild | 1,5 bis 1,8 : 1 | 10,3 und 9,9 : 1 |
+| geprüfte Handlungen im Plan | 0 | 2 in den drei Szenen, beide bestanden |
+| Kamera zum Hauptgesicht | fast immer gerade davor | 35° (Robert), 65° (Filialleiter); im Lochbild stehen zwei Gesichter weiter fast frontal, die Kamera aber seitlich im Raum |
+| Gesichtshelligkeit 0 bis 255 | | Robert 162, Filialleiter 177 und 208, Kommissar am Funkgerät 28, Wachtmeister am Loch 36 |
+
+Kein Vergleich im Film: Alle Aussagen zur Bewegung stammen aus Skizzenfolgen.

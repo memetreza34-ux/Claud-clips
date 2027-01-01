@@ -115,10 +115,13 @@ export const funkwohnung: PlaceDef = {
   angles: {
     runde: { pos: [0.3, 1.38, 3.05], look: [0.08, 1.02, -0.5], fov: 43, focus: [0.05, 1.1, -0.2], blur: 1.5, note: "alle um das Funkgerät, Fenster dahinter" },
     skala: { pos: [-0.22, 0.98, 0.72], look: [0.03, 0.84, -0.1], fov: 32, focus: [0.03, 0.86, 0], blur: 8, note: "nah auf Skala und Knopf" },
+    schulter: { pos: [1.5, 1.6, 2.35], look: [-0.06, 0.98, -0.2], fov: 53, focus: [-0.5, 1.15, 0], blur: 2, neu: true, note: "über die Schulter von vorn_rechts auf Stuhl, Funkgerät und hinter_tisch" },
     fenster: { pos: [0.5, 1.5, 0.4], look: [0.68, 1.66, -2.6], fov: 40, focus: [0.68, 1.66, -2.35], blur: 3, note: "Fenster mit den Dächern, Anfang der Fahrt nach draußen" },
   },
   marks: {
     stuhl: { x: -0.6, z: 0.1, sitz: 0.46, note: "Roberts Stuhl links am Tisch, sitzen" }, hocker: { x: 0.12, z: -0.8, sitz: 0.5, note: "Hocker hinter dem Tisch, sitzen" },
     rechts: { x: 0.86, z: -0.6, note: "steht rechts hinter dem Tisch" }, fussbank: { x: -0.42, z: -1.4, y: 0.3, note: "steht auf der Fußbank, reicht bis zur Antenne" }, tuer: { x: -1.5, z: 1.2, note: "links vorn, kommt herein" },
+    vorn_rechts: { x: 1.2, z: 0.95, note: "vor dem Tisch rechts, für den Blick über die Schulter" }, hinter_tisch: { x: -0.43, z: -0.8, note: "steht hinter dem Tisch neben dem Hocker" },
   },
+  punkte: { fenster: [0.67, 1.6, -2.35], antenne: ANTENNE, tuer: [-2.0, 1.2, 1.2] },
 };

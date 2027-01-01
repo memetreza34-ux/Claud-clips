@@ -12,7 +12,7 @@ python3 scripts/make_clip.py <name> final            # volle Größe
 ```
 
 1. **Sperre:** Offen ist sie ganz oder nur für einen Clip. Dafür steht in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) Abschnitt 0 die Zeile `Renderfreigabe: <name>, Arman, <JJJJ-MM-TT>`. Eintragen nur auf Armans Ansage.
-2. **Vorprüfung ohne Render:** Aufnahme gültig, Mischung passt zum aktuellen Plan und zur Filmlänge, mindestens 2 GB frei, `code_check.py`, `kamera_pruefen.mjs`, `plan_pruefen.mjs` (Stillstand, Hände, Kamerabahnen; ein Fehler hält auf, bevor ein Paket entsteht).
+2. **Vorprüfung ohne Render:** Aufnahme gültig, Mischung passt zum aktuellen Plan und zur Filmlänge, mindestens 2 GB frei, `code_check.py`, `kamera_pruefen.mjs`, `plan_pruefen.mjs` (Stillstand, Hände und Werkzeuge, Kamerabahnen, versprochene Schrift halten auf; Gesichter vor dem Hintergrund und Blickwinkel sind Hinweise).
 3. **Paket:** nur dieser Clip (`src/videos/<name>/index.tsx`), einmal für alle Teile.
 4. **Teilstücke** zu 300 Bildern, stumm, ein Browserfenster. Jedes wird geprüft: Bildzahl aus dem Plan, keine zerstörten Kacheln. Ein kaputtes Teil wird einmal wiederholt, danach ist Schluss.
 5. **Abbruch:** derselbe Befehl macht beim nächsten fehlenden Teil weiter. Hat sich Code oder Plan geändert, entstehen alle Teile neu, alte mischen sich nicht darunter.
@@ -34,7 +34,7 @@ Alles andere in `report.md` (Sprünge, Flackern, ruhige Stellen) sind Hinweise z
 Gewollte Ruhe: `ruhe` im Plan ([REGIE.md](REGIE.md) Abschnitt 4). Vor- und Endprüfung lesen dasselbe Feld.
 Geplantes Schwarz, oder ein Standbild in alten Clips: `"planned": [[a, b]]` in `projects/<name>/shots_render.json`, zusammen mit den aktuellen Einstellungen.
 
-**Das prüft kein Werkzeug:** ob es gut aussieht, ob etwas verdeckt ist, ob die Geschichte trägt. Dafür Kontaktbögen und den ganzen Film ansehen.
+**Das prüft kein Werkzeug:** ob es gut aussieht, ob etwas verdeckt ist, ob die Geschichte trägt. Dafür Kontaktbögen und den ganzen Film ansehen. Schrift aus `lesen` am ersten Standbild mit `schrift_messen.py` messen.
 
 ## 3. Belege
 

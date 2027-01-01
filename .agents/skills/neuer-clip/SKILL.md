@@ -47,7 +47,9 @@ Claude writes only the IDEAS.md card, SCRIPT.md and shots.json. The detailed ste
    boards), `docs/REGIE.md` and `docs/LICHT.md` (`look`, `light`, `licht`), then fill `projects/<name>/shots.json` (`"fassung": 2`): first `ereignisse` (what happens
    when), then per shot `ab` or `lines`, `place`, `light`, `mood`, `ambience`, `kamera` (steps), `motive`, `cast` (who on
    which mark, face/arms, `on` changes, `walk` to a mark), `crowd`, `text` for boards. Own people under top-level `"people"`.
-   Cut because something happens, not on a quota. Check: `node scripts/kamera_pruefen.mjs <name>`. A wrong name or word stops the render
+   Work in the role `roles/director.md`: for every shot first whose moment it is and why the camera stands there (`blickwinkel`), then `richtung`, `reaktionen` (each person has a `wesen`),
+   `mit` for every tool that touches something, `lesen` for every text people must read (`docs/FIGUREN.md` 8 to 10, `docs/LICHT.md` 9). Library angles are mostly frontal; do not take the first one by habit.
+   Cut because something happens, not on a quota. Check: `node scripts/kamera_pruefen.mjs <name>` and `node scripts/plan_pruefen.mjs <name>`; read the hints, lines with UNGEPRÜFT are not passed. A wrong name or word stops the render
    with one clear list: fix exactly those lines. Do NOT read set files or `src/lib/room.ts` for a normal clip.
 5. **Only if the story needs it**: a place the library lacks -> build it ONCE into the library (role
    `roles/set-builder.md`): `src/sets/<place>.ts` exporting a `PlaceDef` (build + 5-8 tested angles + marks with notes

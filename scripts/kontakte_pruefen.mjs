@@ -9,6 +9,8 @@ import { fileURLToPath } from "node:url";
 import { buehneVon } from "./bewegungsbogen.mjs";
 
 export const GRENZEN = { /** Zeichenpunkte bis zum Ziel */ hand: 14, /** Meter */ kontakt: 0.04, /** Grad */ richtung: 35, stand: 0.05 };
+/** Punkte, mit denen ein Werkzeug etwas tut. Wer so ein Ding hält und irgendwohin greift, muss sagen, womit (`mit`) */
+const SPITZEN = ["spitze", "bart", "blatt", "kopf", "ohr", "mund", "mikro", "rand"];
 const SEITEN = ["links", "rechts"], andere = (q) => (q === "links" ? "rechts" : "links"), cm = (m) => `${Math.round(m * 100)} cm`;
 
 /** Hand erreicht ihr Ziel nicht: der Arm ist zu kurz */
@@ -49,12 +51,27 @@ export const handlungPruefen = (X, H) => {
   return [...funde].map(([was, l]) => `Einstellung ${H.id}, ${H.wer} ${H.hand}: ${was}${/trifft/.test(was) ? ` (bis ${cm(funde.weit)} daneben)` : ""}, Bild ${l[0]}${l.length > 1 ? ` bis ${l.at(-1)}` : ""}`);
 };
 
+/** Jede Hand, die im Plan eine Werkzeugspitze führt (`mit`), wird geprüft, auch ohne eigene Zeile unter „handlungen“: vom Ende der Bewegung bis zu ihrem nächsten Wechsel */
+export const spitzen = (X) => {
+  const { plan, SHOTS, T } = X.M, aus = [];
+  for (const sh of SHOTS) {
+    const p = plan.shots[sh.id - 1]; if (p.weiter) continue; let bis = sh.b; for (let i = sh.id; plan.shots[i]?.weiter; i++) bis = SHOTS[i].b;
+    for (const c of p.cast ?? []) for (const q of SEITEN) {
+      const l = [{ at: sh.a, h: c.haltung?.[q], dauer: 0 }, ...(c.on ?? []).filter((o) => o.haltung?.[q]).map((o) => ({ at: T.beat(sh.id, o.word, o.nth) + (o.plus ?? 0), h: o.haltung[q], dauer: o.dauer ?? 7 }))].sort((a, b) => a.at - b.at);
+      l.forEach((x, i) => { const a = Math.max(sh.a, x.at + x.dauer), b = Math.min(bis, l[i + 1]?.at ?? bis) - 1; if (x.h?.mit && x.h.an && b >= a) for (const s of SHOTS) { const a1 = Math.max(a, s.a), b1 = Math.min(b, s.b - 1); if (b1 >= a1) aus.push({ id: s.id, wer: c.who, hand: q, mit: x.h.mit, an: x.h.an, a: a1, b: b1 }); } });
+    }
+  }
+  return aus;
+};
+
 /** Griffe, für die im Plan eine Handlung stehen müsste */
 export const luecken = (X) => {
   const { plan, SHOTS, T } = X.M, F = new Map(), N = new Map(), dazu = (m, k, w) => m.set(k, [...(m.get(k) ?? []), w]);
   for (const { id } of SHOTS) {
     const p = plan.shots[id - 1]; if (p.weiter) continue;
     for (const c of p.cast ?? []) for (const [wort, h] of [["Beginn", c.haltung], ...(c.on ?? []).map((o) => [o.word, o.haltung])]) for (const q of SEITEN) {
+      const werk = (p.requisiten ?? []).find((r) => r.hand === `${c.who}.${q}`), tip = werk && Object.keys(X.M.R.REQUISITEN[werk.was].punkte).find((k) => SPITZEN.includes(k));
+      if (h?.[q]?.an && tip && !h[q].mit) dazu(N, `Einstellung ${id}, ${c.who} ${q}: UNGEPRÜFT, die Hand hält ${werk.name ?? werk.was} und greift ans Ziel, aber welcher Teil trifft? "mit": "${werk.name ?? werk.was}.${tip}" angeben`, wort);
       if (!Array.isArray(h?.[q]?.an) || T.HANDLUNGEN.some((x) => T.QUELLE[x.id - 1] === id && x.wer === c.who && x.hand === q)) continue;
       const hat = (s) => (p.requisiten ?? []).find((r) => r.hand === `${c.who}.${s}`), leer = !hat(q), dort = hat(andere(q)), wo = `Einstellung ${id}, ${c.who} ${q}`;
       if (leer && dort && h[q].griff === "spitz") dazu(F, `${wo}: leere Hand greift spitz ins Ziel, ${dort.name ?? dort.was} ist in der anderen Hand. Richtige Hand? Sonst als „handlungen“ eintragen`, wort);
@@ -64,10 +81,10 @@ export const luecken = (X) => {
   const text = (m) => [...m].map(([k, w]) => `${k} (${w.join(", ")})`); return { fehler: text(F), hinweise: text(N) };
 };
 
-export const kontakte = (X) => { const r = reichweite(X), l = luecken(X), h = X.M.T.HANDLUNGEN; return { n: r.n, handlungen: h.length, fehler: [...r.fehler, ...h.flatMap((x) => handlungPruefen(X, x)), ...l.fehler], hinweise: l.hinweise }; };
+export const kontakte = (X) => { const r = reichweite(X), l = luecken(X), h = [...X.M.T.HANDLUNGEN, ...spitzen(X).filter((s) => !X.M.T.HANDLUNGEN.some((x) => x.id === s.id && x.wer === s.wer && x.hand === s.hand && x.mit === s.mit && x.a <= s.a && x.b >= s.b))]; return { n: r.n, handlungen: h.length, ...(h.length ? {} : { leer: true }), fehler: [...r.fehler, ...h.flatMap((x) => handlungPruefen(X, x)), ...l.fehler], hinweise: [...l.hinweise, ...(!h.length && l.hinweise.length ? ["Keine einzige Handlung ist geprüft: weder „mit“ an einer Hand noch „handlungen“ im Plan"] : [])] }; };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const e = kontakte(await buehneVon(`projects/${process.argv[2]}/shots.json`));
   for (const x of e.fehler) console.log(`FAIL ${x}`); for (const x of e.hinweise) console.log(`HINWEIS ${x}`);
-  console.log(`${e.n} Handstellungen und ${e.handlungen} Handlungen geprüft, ${e.fehler.length} Fehler, ${e.hinweise.length} Hinweise`); process.exit(e.fehler.length ? 1 : 0);
+  console.log(`${e.n} Handstellungen und ${e.handlungen} Handlungen geprüft, ${e.fehler.length} Fehler, ${e.hinweise.length} Hinweise. Ungeprüfte Griffe: ${e.hinweise.length}${e.handlungen ? "" : ". ACHTUNG: keine einzige Handlung ist geprüft, „0 Fehler“ sagt hier nur, dass die Arme lang genug sind"}`); process.exit(e.fehler.length ? 1 : 0);
 }

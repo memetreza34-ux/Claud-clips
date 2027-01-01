@@ -6,11 +6,14 @@ import { OwnSet } from "../lib/CodeShort";
 import { ShotCam, ShotRow, camOf, dofOf } from "../lib/room";
 import { Bild, Fahrt, KURVEN, fahrt, kameras } from "../lib/kamera";
 import type { Regie } from "../lib/regie";
+import type { Anzug } from "../lib/figur";
 import { lichtplan } from "../lib/look";
 import { REQUISITEN, requisitFehler } from "./requisiten";
-import { gangFehler } from "./auftritt";
-import { haltungFehler } from "../lib/spiel";
-import { BEWEGUNGEN, CAST, KOERPER, Plan, PlaceDef, PlaceWorld, Timing, dauerFehler, koerperpunkt, shotCam, einsatz } from "./place";
+import { besitzer } from "./requisiten";
+import { auftritt, gangFehler, teilOrt } from "./auftritt";
+import { haltungFehler, type HaltungPlan, type Ziel } from "../lib/spiel";
+import { WESEN, kette, reagiere, reaktionFehler, wesenVon } from "../lib/reaktion";
+import { BEWEGUNGEN, CAST, KOERPER, Plan, PlaceDef, PlaceWorld, Timing, dauerFehler, koerperpunkt, shotCam, einsatz, spielstand } from "./place";
 import { LIBRARY } from "./index";
 
 export type ClipOpts = {
@@ -52,9 +55,12 @@ export const checkPlan = (plan: Plan, T: Timing, places: Record<string, PlaceDef
       }
       for (const h of [c.haltung, ...(c.on ?? []).map((x) => x.haltung)]) if (h) {
         if (plan.fassung !== 2 || plan.look === undefined) errs.push(`Shot ${id}: haltung braucht "fassung": 2 und einen "look"`);
-        errs.push(...haltungFehler(h, s.requisiten, spielt).map((e) => `Shot ${id}: "${c.who}" ${e}`));
+        errs.push(...haltungFehler(h, s.requisiten, spielt, Object.keys(p.punkte ?? {})).map((e) => `Shot ${id}: "${c.who}" ${e}`));
       }
     }
+    for (const l of s.lesen ?? []) { if (!s.weiter && !(s.requisiten ?? []).some((r) => (r.name ?? r.was) === l.was)) errs.push(`Shot ${id}: lesen „${l.was}“ steht nicht in dieser Einstellung`); for (const k of Object.keys(l)) if (!["was", "ab", "dauer", "woerter", "hoehe", "wichtig"].includes(k)) errs.push(`Shot ${id}: lesen: „${k}“ gibt es nicht`); }
+    for (const r of s.reaktionen ?? []) { errs.push(...reaktionFehler(r, spielt).map((e) => `Shot ${id}: ${e}`)); if (r.ab) word(id, r.ab, r.nr); }
+    for (const c of s.cast ?? []) { const w = ((plan.people?.[c.who] ?? CAST[c.who]) as Anzug | undefined)?.wesen; if (typeof w === "string" && !Object.hasOwn(WESEN, w)) errs.push(`Shot ${id}: wesen „${w}“ gibt es nicht (${Object.keys(WESEN).join(", ")})`); }
     if (s.requisiten?.length && (plan.fassung !== 2 || plan.look === undefined)) errs.push(`Shot ${id}: requisiten brauchen "fassung": 2 und einen "look"`);
     for (const r of s.requisiten ?? []) {
       const n = r.name ?? r.was; if (!Object.hasOwn(REQUISITEN, r.was)) { errs.push(`Shot ${id}: Requisit "${r.was}" gibt es nicht (da: ${Object.keys(REQUISITEN).join(", ")})`); continue; }
@@ -92,7 +98,7 @@ export const planKameras = (plan: Plan, T: Regie, place: string, def?: PlaceDef,
     const id = i + 1, wo = `Einstellung ${id}, Kamera`, namen = Object.keys(def?.angles ?? {});
     if (!s.kamera?.length) {
       if (!def) { errs.push(`${wo}: fehlt`); return; }
-      T.hinweise.push(`${wo}: nicht geplant, steht still im Winkel „${namen[0]}“`);
+      T.hinweise.push(`${wo}: nicht geplant, steht still im ersten Winkel „${namen[0]}“. Das ist fast immer die Übersicht gerade von vorn. Wer erlebt diesen Moment, und von wo?`);
     }
     try {
       F[id] = fahrt(s.kamera?.length ? s.kamera : [{ von: namen[0] as Bild }], {
@@ -106,6 +112,25 @@ export const planKameras = (plan: Plan, T: Regie, place: string, def?: PlaceDef,
   return { ...kameras(F, T.SHOTS), F };
 };
 
+/** `reaktionen` in gewöhnliche Wechsel übersetzen. Mehrfach aufrufbar: Alte Ergebnisse (`aus`) fallen vorher weg */
+export const spieleReaktionen = (plan: Plan, T: Timing, places: Record<string, PlaceDef>) => {
+  const mal = new Map<string, number>(), hin = (t: string) => { const l = (T as Partial<Regie>).hinweise; if (l && !l.includes(t)) l.push(t); };
+  plan.shots.forEach((s, i) => {
+    const id = i + 1, def = places[s.place]; if (!s.reaktionen?.length || !def || s.weiter) return;
+    for (const c of s.cast ?? []) if (c.on) c.on = c.on.filter((x) => x.aus === undefined);
+    const w = { def, T, plans: plan.shots, people: plan.people ?? {} } as never, liste = s.reaktionen.flatMap(kette).map((r) => ({ r, at: einsatz(T, id, r.ab, r.nr) + r.nach })).sort((a, b) => a.at - b.at);
+    liste.forEach(({ r, at }, k) => {
+      const c = s.cast!.find((x) => x.who === r.wer)!, key = `${r.wer}|${r.reaktion}`, n = mal.get(key) ?? 0; mal.set(key, n + 1);
+      const gleich = liste.find((x, j) => j < k && x.r.reaktion === r.reaktion && x.r.wer !== r.wer && at - x.at < 45); if (gleich) hin(`Einstellung ${id}: ${gleich.r.wer} und ${r.wer} spielen beide „${r.reaktion}“. Zwei Menschen reagieren selten gleich`);
+      const S = auftritt(w, id, at), K = S.koerper.find((x) => x.wer === r.wer)!, h: HaltungPlan = Object.assign({}, ...spielstand(w, id, at, c).map((x) => x.neu)), auge = teilOrt(K, "kopf");
+      const hand = (q: "links" | "rechts") => (h[q]?.an !== undefined ? "fest" : (s.requisiten ?? []).some((x) => x.hand === `${r.wer}.${q}` || besitzer(x, at, (o) => einsatz(T, id, o)) === `${r.wer}.${q}`) ? "haelt" : "frei") as "fest" | "haelt" | "frei";
+      const winkel = (z: Ziel) => { const X = S.ort(z), d = X.map((v, j) => v - auge[j]), x = d[0] * K.A.r[0] + d[2] * K.A.r[2], t = d[0] * K.A.n[0] + d[2] * K.A.n[2]; return { dreh: (Math.atan2(x, t) * 180) / Math.PI, nick: (Math.atan2(-d[1], Math.hypot(x, t)) * 180) / Math.PI }; };
+      const neu = reagiere(r, { haltung: h, sitzt: (h.sitz ?? 0) > 0.35, hand: { links: hand("links"), rechts: hand("rechts") }, winkel }, wesenVon(((plan.people?.[r.wer] ?? CAST[r.wer]) as Anzug | undefined)?.wesen), n, `${r.wer}${id}`);
+      (c.on ??= []).push(...neu.map((x) => ({ word: r.ab, ...(r.nr !== undefined && { nth: r.nr }), ...x, plus: r.nach + x.plus, aus: r.reaktion })));
+    });
+  });
+};
+
 export const librarySets = (plan: Plan, T: Timing, PSHOTS: ShotRow[], opts: ClipOpts = {}) => {
   const places: Record<string, PlaceDef & { extra?: (w: PlaceWorld) => void }> = { ...LIBRARY, ...(opts.places ?? {}) };
   const own = opts.own ?? {};
@@ -114,6 +139,7 @@ export const librarySets = (plan: Plan, T: Timing, PSHOTS: ShotRow[], opts: Clip
 
   if (plan.bewegung) for (const s of plan.shots) for (const c of s.cast ?? []) if (c.haltung) c.bewegung ??= plan.bewegung;
   if (plan.raumfest) for (const s of plan.shots) for (const c of s.cast ?? []) if (c.haltung) c.raumfest ??= true;
+  spieleReaktionen(plan, T, places);
   const people = plan.people ?? {};
   const make: Record<string, OwnSet> = { ...own };
   for (const key of new Set(plan.shots.map((s) => s.place))) {

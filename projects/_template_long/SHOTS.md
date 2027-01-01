@@ -10,6 +10,12 @@ than in shorts. Start from `## Szenen` in SCRIPT.md: what happens is decided the
 |---|---|---|
 | [Place] | [1, 4] | [warm] |
 
+## Whose moment, from where?
+Answer before choosing angles (`docs/REGIE.md` 5a, role `director.md`). The reason goes into `blickwinkel` of the shot.
+| Shot | Whose moment | Camera stands where, and why there | Who reacts first, who does not | Must be readable (face, contact, text) |
+|---|---|---|---|---|
+| 1 | | | | |
+
 ## Chapters and shots
 | # | Chapter | Voice | Set, light | Picture and camera | Beats (word) |
 |---|---|---|---|---|---|

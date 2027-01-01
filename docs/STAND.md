@@ -2,7 +2,7 @@
 
 **Für jede neue Sitzung von Claude oder ChatGPT zuerst lesen.** Eine Seite, immer aktuell. Wer etwas abschließt, ändert diese Datei im selben Commit. Verlauf steht in [CHANGELOG_QUALITY.md](CHANGELOG_QUALITY.md), Regeln in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) (die gelten, wenn etwas widerspricht).
 
-Stand 2026-12-31 · Arbeitsbranch `feat/look-licht-10a` · kein Merge in `main`
+Stand 2027-01-01 · Arbeitsbranch `feat/look-licht-10a` · kein Merge in `main`
 
 ## Wo wir sind
 - **Ziel:** deutschsprachiger Erklär- und Unterhaltungskanal mit eigener Welt, Bildsprache auf dem Niveau von Rick.clips.
@@ -12,17 +12,17 @@ Stand 2026-12-31 · Arbeitsbranch `feat/look-licht-10a` · kein Merge in `main`
 - **Stimme:** F, 230 Wörter je Minute, abgenommen.
 
 ## Zuletzt
-Gegenanalyse zu Bankraub v1: [GEGENANALYSE_BANKRAUB.md](GEGENANALYSE_BANKRAUB.md) (REVIEW_REQUIRED). Dazu repariert: Prüfungen halten den Render jetzt wirklich auf (`plan_pruefen.mjs`), neue Planfelder `ruhe` und `handlungen`.
+Schritte 2 bis 7 der Gegenanalyse umgesetzt (REVIEW_REQUIRED), Auswertung mit sechs Vergleichsbildern: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md). Neu und dauerhaft: Figuren aus jeder Richtung (`richtung`), Reaktionen nach Wesen (`reaktionen`), Werkzeugspitze (`mit`), Lesefläche (`lesen`), Bildprüfung vor dem Render, begründete Kamera (`blickwinkel`, [REGIE.md](REGIE.md) 5a), Rolle `director.md`.
 
 ## Als Nächstes zu entscheiden (Arman und ChatGPT)
-1. Figuren behalten und zuerst das Schauspiel verbessern (Variante A), B nur als sparsamer Vergleich?
-2. Auftrag für die Schritte 2 bis 6 der Gegenanalyse, ohne Render: Reaktionsbausteine, Rückenansicht, Lesefläche, Werkzeugspitze, Kontrastmessung?
-3. Danach sechs Kontrollbilder freigeben?
+1. Figuren: A behalten und aus B nur Brauen, größere Augen und ruhigere Kleidung übernehmen?
+2. Zuerst die Helligkeit spielender Gesichter in dunklen Räumen lösen (ohne Render)?
+3. Danach ein kurzer Bewegungstest einer Reaktion, damit Übergänge im Film sichtbar werden?
 
-Bis dahin baut niemand an Figuren, Bankraub oder Look weiter.
+Bis dahin baut niemand an Figuren, Bankraub oder Look weiter. Die sechs Render sind verbraucht.
 
 ## Bekannte Schwächen
-Müde und ähnlich wirkende Figuren, Kamera fast immer frontal, blasse Schrift unter Lampen, unruhiger Grund hinter Gesichtern, keine Ansicht von hinten. Offene Punkte mit Nummern: [QUALITY_ISSUES.md](QUALITY_ISSUES.md) Q-71 bis Q-77.
+Gesichter in dunklen Räumen zu dunkel (Q-78), Reaktionen und Rückenansicht nur an Standbildern und Skizzen gesehen, keine Sprechbewegung, flache Hände. Offene Punkte mit Nummern: [QUALITY_ISSUES.md](QUALITY_ISSUES.md).
 
 ## Nicht anfassen
 - Mac-Ordner `~/claud-clips-work/Claud-clips`: enthält fremde, nicht gesicherte Änderungen (`rattenwal`, `room.ts`, `vendor`). Gearbeitet wird in `~/claud-clips-work/Claud-clips-look`.

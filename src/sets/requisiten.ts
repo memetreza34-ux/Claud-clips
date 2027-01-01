@@ -28,7 +28,7 @@ export type RequisitPlan = {
   /** was sich im Ding selbst ändert, z. B. Schrift, Zeiger, Spulen: Stände am Anfang und wohin sie laufen. Namen stehen in der Notiz des Dings */ stand?: Record<string, number>; lauf?: Lauf[];
 };
 export type Lauf = { was: string; ab: string; dauer?: number; auf: number; kurve?: Kurve };
-export type Bau = { note: string; punkte: Record<string, V3>; bau: (g: THREE.Group, r?: RequisitPlan) => void };
+export type Bau = { note: string; /** Höhe eines Großbuchstabens der wichtigsten Schrift in Metern: Das Ding trägt Text, den man lesen können muss */ schrift?: number; punkte: Record<string, V3>; bau: (g: THREE.Group, r?: RequisitPlan) => void };
 
 const TASSE = "#2f62cf", TON = "#f3ead8", KAFFEE = "#5b2f17";
 export const stoff = (n: string, col: string, seiten = false) => lam(`rq${n}`, () => ({ color: col, ...(seiten ? { side: THREE.DoubleSide } : {}) }));

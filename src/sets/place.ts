@@ -9,8 +9,11 @@ import type { Fuehrung } from "../lib/schauspiel";
 import { type HaltungPlan, type Stufe, feldMischen, haltungAus, imRaum, spielHaltung } from "../lib/spiel";
 import { KURVEN, type Kurve } from "../lib/kamera";
 import { gelenke, type Anzug } from "../lib/figur";
+import { alsLeseflaeche } from "../lib/leseflaeche";
+import type { Anker } from "../lib/regie";
+import { wesenVon, type ReaktionPlan } from "../lib/reaktion";
 import { RequisitPlan, baueRequisit, besitzer, bewege, standAuf, standflaeche } from "./requisiten";
-import { type Buehne as Spielort, achse, auftritt, fertig, koerperVon, standort } from "./auftritt";
+import { type Buehne as Spielort, auftritt, fertig, haltQ, koerperVon, standort } from "./auftritt";
 import type { Schritt } from "../lib/kamera";
 import { dingSchatten, figurSchatten } from "../lib/kontakt";
 import type { SzenenLicht } from "../lib/look";
@@ -43,6 +46,7 @@ export type PlaceDef = {
   crowd?: { x: [number, number]; z: [number, number]; y: number };
   /** named effects a shot can start on a word ("fx": {"welle": "Wort"}); name -> note for LIBRARY.md */
   effects?: Record<string, string>;
+  /** benannte Punkte für Hände, Werkzeuge und Blicke: "ort.schloss" */ punkte?: Record<string, V3>;
   /** height offset of the floor under (x, z) right now (moving decks); people follow it */
   floor?: (w: PlaceWorld, x: number, z: number) => number;
   /** per-frame animation of the place itself (water, clocks, screens) */
@@ -52,9 +56,11 @@ export type PlaceDef = {
 // ---------- shot plan (projects/<name>/shots.json) ----------
 export const BEWEGUNGEN = ["einfach", "natuerlich"] as const;
 export type Bewegung = (typeof BEWEGUNGEN)[number];
+export type Richtung = number | V3 | string;
 export type CastChange = {
-  word: string; nth?: number;
+  word: string; nth?: number; /** Bilder nach dem Wort oder Ereignis */ plus?: number; /** aus diesem Baustein entstanden (`reaktionen`), nicht von Hand setzen */ aus?: string;
   expr?: Expr; arms?: [ArmPose, ArmPose]; look?: number; facing?: -1 | 0 | 1;
+  /** nur mit `richtung`: dreht sich auf der Stelle dorthin, mit echten Schritten */ richtung?: Richtung;
   /** walk to another mark, taking `dur` frames (default from the distance). Mit haltung: echte Schritte auf festen Tritten (src/lib/gang.ts) */
   walk?: string; dur?: number;
   mode?: "stand" | "sit" | "fall"; hide?: boolean; show?: boolean;
@@ -71,8 +77,11 @@ export type CastPlan = {
   hold?: Hold;
   /** spielende Figur mit Gelenken statt fertiger Posen (docs/FIGUREN.md). expr, arms, look, facing, mode und hold gelten dann nicht */ haltung?: HaltungPlan;
   /** versetzte Teile, Ausholen, Nachschwingen, Atem, Standbein (docs/FIGUREN.md 6). Fehlt es, gilt der Plan */ bewegung?: Bewegung; still?: boolean; /** Körper und Kopf bleiben im Raum gedreht: Fährt die Kamera herum, sieht man die Figur von einer anderen Seite, statt dass sie sich mitdreht */ raumfest?: boolean;
+  /** wohin der Körper im Raum zeigt: Grad (0 = nach +z, 90 = nach +x), Punkt, Marke, Ding oder Figur. Dann stimmt die Figur aus jeder Kamera, auch von hinten. Alle Haltungen so angeben, wie man sie von vorn sähe (docs/FIGUREN.md 8) */ richtung?: Richtung;
   on?: CastChange[];
 };
+/** Ding, das man lesen soll. wichtig: false = nur ruhig halten, niemand muss es lesen */
+export type LesePlan = { was: string; ab?: Anker; /** Bilder, sonst bis zum Ende */ dauer?: number; /** Anzahl Wörter */ woerter?: number; /** Höhe eines Großbuchstabens in Metern, wenn das Ding sie nicht kennt */ hoehe?: number; wichtig?: boolean };
 export type ShotPlan = {
   /** lines, cam, beats, punch, kick: plans without "fassung". Fassung 2 (docs/REGIE.md) uses kamera, weiter, motive. */
   lines?: number[]; kamera?: Schritt[]; weiter?: boolean; motive?: string[]; bewusst?: string[]; look?: string; licht?: SzenenLicht; blick?: Record<string, string>; place: string; light?: ShotRow["light"]; mood?: string; ambience?: string;
@@ -84,6 +93,8 @@ export type ShotPlan = {
   punch?: string[]; kick?: string[];
   cast?: CastPlan[];
   /** Dinge, die gegriffen werden, fallen oder zerbrechen (src/sets/requisiten.ts) */ requisiten?: RequisitPlan[];
+  /** was hier gelesen werden soll (docs/LICHT.md, Lesefläche) */ lesen?: LesePlan[];
+  /** Reaktionen als Absicht statt Einzelwerte (src/lib/reaktion.ts) */ reaktionen?: ReaktionPlan[];
   /** walkers in the background (places with a crowd area) */
   crowd?: number;
   /** place effects started on a word ("" = from the shot start), e.g. {"welle": "Teppich"} */
@@ -175,7 +186,7 @@ export class PlaceWorld extends RoomWorld {
   castAt(id: number, f: number, ci: number) { return castState(this, this.quelle(id), f, this.plan(id).cast![ci]); }
 
   private dinge = new Map<RequisitPlan, THREE.Group>();
-  private ding(_id: number, r: RequisitPlan) { let g = this.dinge.get(r); if (!g) { g = baueRequisit(r); this.root.add(g); this.dinge.set(r, g); } return g; }
+  private ding(id: number, r: RequisitPlan) { let g = this.dinge.get(r); if (!g) { g = baueRequisit(r); if (this.plans?.some((s, i) => (i + 1 === id || s.weiter) && s.lesen?.some((l) => l.was === (r.name ?? r.was)) && this.quelle(i + 1) === this.quelle(id))) alsLeseflaeche(g); this.root.add(g); this.dinge.set(r, g); } return g; }
 
   protected tick(id: number, f: number) {
     const t = f - this.beginn(id), texts = this.plan(id)?.text ?? {};
@@ -203,12 +214,12 @@ export class PlaceWorld extends RoomWorld {
         for (const q of ["links", "rechts"] as const) if (Math.abs(h[q].vor ?? 0) > 1e-4) griff[q] = imRaum(pos, scale, this.kamera, h[q].zu, h[q].vor).toArray();
         for (const r of plan.requisiten ?? []) if (r.hand?.startsWith(`${c.who}.`)) {
           const q = r.hand.endsWith("links") ? "links" : "rechts", g = this.ding(id, r); griff[q] ??= imRaum(pos, scale, this.kamera, h[q].zu, IN_DER_HAND).toArray(); gehalten.add(r);
-          g.position.set(...griff[q]!); g.rotation.z = (((r.dreh?.[2] ?? 0) + 180 - (h[q].finger ?? 180)) * Math.PI) / 180;
+          g.position.set(...griff[q]!); if (h.rundum) g.quaternion.copy(haltQ(r, h[q].finger, Math.atan2(this.kamera.x - pos[0], this.kamera.z - pos[2]))); else g.rotation.z = (((r.dreh?.[2] ?? 0) + 180 - (h[q].finger ?? 180)) * Math.PI) / 180;
         }
         // die Karte steht am vordersten Fuß, sonst verschwände dessen Sohle im Boden
         const zu = this.kamera.clone().sub(new THREE.Vector3(...pos)).setY(0).normalize(), vorn = K.fuesse.map((x) => ({ x, d: (x.bei[0] - pos[0]) * zu.x + (x.bei[2] - pos[2]) * zu.z })).sort((l, r) => r.d - l.d)[0];
         (out.figuren ??= []).push({ name: `${this.def.key}-${c.who}-${ci}`, anzug: outfit, pos, scale, haltung: h, seed: 11 + ci * 7, licht: L, anker: griff, ...(vorn.d > 0 && { vorn: vorn.x.bei }) });
-        const A = achse(this, this.quelle(id));
+        const A = K.A;
         if (this.zustand) figurSchatten(out, K.fuesse.map((x) => { const z = 14 * SU * scale * x.zeh; return { bei: [x.bei[0] + A.r[0] * z, x.bei[1], x.bei[2] + A.r[2] * z] as V3, hoch: x.hoch }; }), scale, this.zustand.licht, this.zustand.kontakt, this.lampen());
         else for (const x of K.fuesse) { const z = 14 * SU * scale * x.zeh; contact(out, x.bei[0] + A.r[0] * z, x.bei[1] + 0.003, x.bei[2] + A.r[2] * z, 0.24 * scale * (1 - 0.6 * clamp01(x.hoch / 0.1))); }
         return;
@@ -257,12 +268,12 @@ const IN_DER_HAND = 0.05;
 export const dauerFehler = (d: unknown) => (d === undefined || (Number.isInteger(d) && (d as number) >= 1) ? null : `dauer ${typeof d === "number" ? d : JSON.stringify(d)} ist keine ganze Zahl ab 1 (sofort wechseln: 1)`);
 /** Schritte einer spielenden Figur in zeitlicher Folge. Ein Wechsel, der in einen laufenden fällt, setzt auf dessen Zwischenstand
  *  auf, je Feld für sich (spielHaltung). `impuls` geht hin und zurück und hinterlässt nichts */
-export const spielstand = (w: Pick<PlaceWorld, "T">, id: number, f: number, c: CastPlan): Stufe[] => {
-  const on = (c.on ?? []).filter((ch) => ch.haltung).map((ch) => { const e = dauerFehler(ch.dauer); if (e) throw new Error(`"${c.who}": ${e}`); return { ch, at: einsatz(w.T, id, ch.word, ch.nth) }; }).sort((a, b) => a.at - b.at);
-  const lebt = c.bewegung === "natuerlich", seed = [...c.who].reduce((s, x) => (s * 31 + x.charCodeAt(0)) % 997, 7), blick = new Set(on.filter(({ ch }) => ch.haltung!.blick !== undefined).map(({ at }) => at));
-  return [{ neu: c.haltung!, u: 1, t: 1, ...(lebt && { natur: { seit: 0, dauer: 1, fuehrt: "kraft" as const, still: !!c.still, fest: false, f, seed } }) }, ...on.filter(({ at }) => f >= at).map(({ ch, at }): Stufe => {
+export const spielstand = (w: Pick<PlaceWorld, "T"> & { people?: Record<string, object> }, id: number, f: number, c: CastPlan): Stufe[] => {
+  const on = (c.on ?? []).filter((ch) => ch.haltung).map((ch) => { const e = dauerFehler(ch.dauer); if (e) throw new Error(`"${c.who}": ${e}`); return { ch, at: einsatz(w.T, id, ch.word, ch.nth) + (ch.plus ?? 0) }; }).sort((a, b) => a.at - b.at);
+  const lebt = c.bewegung === "natuerlich", eigen = ((w.people?.[c.who] ?? CAST[c.who]) as Anzug | undefined)?.wesen, sp = eigen === undefined ? {} : { spannung: wesenVon(eigen).spannung }, seed = [...c.who].reduce((s, x) => (s * 31 + x.charCodeAt(0)) % 997, 7), blick = new Set(on.filter(({ ch }) => ch.haltung!.blick !== undefined).map(({ at }) => at));
+  return [{ neu: c.haltung!, u: 1, t: 1, ...(lebt && { natur: { seit: 0, dauer: 1, fuehrt: "kraft" as const, still: !!c.still, fest: false, f, seed, ...sp } }) }, ...on.filter(({ at }) => f >= at).map(({ ch, at }): Stufe => {
     const dauer = ch.dauer ?? 7, t = clamp01((f - at) / dauer);
-    return { neu: ch.haltung!, t, u: ch.kurve ? KURVEN[ch.kurve](t) : t * t * (3 - 2 * t), ...(lebt && { natur: { seit: f - at, dauer, fuehrt: ch.fuehrt ?? (blick.has(at) ? "blick" : "kraft"), hol: ch.hol, still: !!ch.still, fest: ch.kurve !== undefined, f, seed } }) };
+    return { neu: ch.haltung!, t, u: ch.kurve ? KURVEN[ch.kurve](t) : t * t * (3 - 2 * t), ...(lebt && { natur: { seit: f - at, dauer, fuehrt: ch.fuehrt ?? (blick.has(at) ? "blick" : "kraft"), hol: ch.hol, still: !!ch.still, fest: ch.kurve !== undefined, f, seed, ...sp } }) };
   })];
 };
 export { spielHaltung };
@@ -275,7 +286,7 @@ export const castState = (w: Buehne, id: number, f: number, c: CastPlan) => {
   let hold: Hold | undefined = c.hold ?? w.people[c.who]?.hold ?? CAST[c.who]?.hold;
   const swaps: number[] = [];
   for (const ch of c.on ?? []) {
-    const at = einsatz(w.T, id, ch.word, ch.nth);
+    const at = einsatz(w.T, id, ch.word, ch.nth) + (ch.plus ?? 0);
     if (ch.expr) swaps.push(at);
     if (f < at) continue;
     if (ch.expr) expr = ch.expr;

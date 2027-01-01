@@ -117,3 +117,18 @@ Die Schattenfarbe wird aus dem Licht des Bildes gerechnet. Vorher war sie eine f
 - Feines Webmuster an Wand und Regal, unter der Tasse kein Schatten, am Tischbein kaum einer. **Alle drei danach behoben**: weicher ausgemittelt (gemessen 0,0066 → 0,0013), eigener Schatten für bewegliche Dinge, zweiter enger Messradius. In diesen Bildern noch nicht zu sehen.
 
 **Offen:** die drei Korrekturen im Bild. Zusammen mit den gemalten Schatten im Labor (`kontakt()` in `raumbild.ts`) könnte es dort zu dunkel werden. Mehraufwand beim Rendern nicht gemessen.
+
+## 9. Lesefläche und ruhiger Grund (2027-01-01, REVIEW_REQUIRED)
+
+**Schrift, die man lesen soll:** `"lesen": [{"was": "block", "ab": "@zeigt", "dauer": 60, "woerter": 2}]` in der Einstellung.
+- Das Papier bleibt im Licht des Raums, seine Helligkeit wird aber begrenzt (0,55 bis 0,86), damit das Leuchten die Schrift nicht überstrahlt. Gilt nur für dieses Ding in diesem Clip.
+- Vor dem Render hält auf: Großbuchstaben unter 2,5 % der Bildhöhe, unscharf, zu schräg, Hand davor, am Rand, unter dem Untertitel, kürzer als 1 s + 0,3 s je Wort.
+- Dekoration: `"wichtig": false`. Das Ding bekommt die Lesefläche, geprüft wird nichts.
+- **Kontrast erst am echten Bild:** `python3 scripts/schrift_messen.py <bild> x0 y0 x1 y1`, Ziel 4,5 : 1. Block am Funkgerät: 1,5 bis 1,8 : 1 vorher, 10 : 1 jetzt.
+- Selbstleuchtende Flächen (Skalen, Bildschirme) begrenzt die Lesefläche nicht. Die kleinen Zahlen der Funkskala haben 3,5 : 1.
+
+**Gesichter vor dem Raum:** `node scripts/bild_pruefen.mjs <name>` schätzt Helligkeit, Farbe, Unruhe und grelles Licht hinter jedem wichtigen Kopf, dazu Schärfe und Anschnitt. Nur Hinweise. Abhilfe in dieser Reihenfolge:
+1. Figur oder Kamera so versetzen, dass Lampe, Antenne oder Regalkante nicht am Kopf liegt
+2. `blur` erhöhen und `focus` auf das Gesicht, solange alle Spielenden scharf bleiben
+3. `licht.lampen` 0,6 bis 0,8 (Raum dunkler), dafür `licht.figur` {hell 1, lampen 1}
+4. zuletzt Farbe oder Muster des Orts ändern, der Raum bleibt detailreich

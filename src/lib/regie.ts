@@ -49,7 +49,7 @@ export type RegiePlan = {
   szenen?: Record<string, Szene>; ereignisse?: Record<string, Ereignis>; punkte?: Record<string, PunktPlan>; shots: RegieShot[];
 };
 /** redaktionelle Notizen, alle freiwillig */
-export const NOTIZEN = ["zweck", "motiv", "handlung", "vorher", "nachher", "schwerpunkt", "frage", "reaktion", "bildton", "anschluss", "notiz"] as const;
+export const NOTIZEN = ["zweck", "blickwinkel", "motiv", "handlung", "vorher", "nachher", "schwerpunkt", "frage", "reaktion", "bildton", "anschluss", "notiz"] as const;
 export type Notiz = (typeof NOTIZEN)[number];
 export const BEWUSST = ["achse", "anschnitt", "sprung", "zustand", "bewegung", "kurz", "blende", "drehung", "naehe", "licht"];
 
@@ -59,7 +59,7 @@ const ERLAUBT = {
   anker: [...BEZUG, "wort", "nr", "ende", "plus", "ersatz"],
   ereignis: ["ab", "dauer", "bis", "treffer", "was", "setzt", "ton", "grund"], ton: ["sfx", "gain", "pan", "plus", "raum", "trifft", "dauer"], szene: ["zeilen", ...NOTIZEN],
   shot: ["lines", "ab", "szene", "place", "light", "uebergang", "zustand", "blick", "richtung", "bewusst", ...NOTIZEN,
-    "ruhe", "handlungen", "weiter", "mood", "ambience", "kamera", "cast", "requisiten", "crowd", "fx", "text", "motive", "look", "licht"],
+    "ruhe", "handlungen", "reaktionen", "lesen", "weiter", "mood", "ambience", "kamera", "cast", "requisiten", "crowd", "fx", "text", "motive", "look", "licht"],
 };
 /** Kamera-Automatik alter Pläne; in Fassung 2 wird jede Bewegung als Schritt in `kamera` geplant */
 const ALT: Record<string, string> = { cam: "kamera", beats: "kamera", punch: "kamera: zoom", kick: "kamera: stoss" };

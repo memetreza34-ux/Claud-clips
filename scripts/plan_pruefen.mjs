@@ -1,7 +1,7 @@
-// Alle Bewegungsprüfungen eines Plans auf einmal, vor jedem Render (scripts/renderweg.py): Stillstand, Hände, Kamerabahnen. Kein Render, Sekunden statt Minuten.
+// Alle Bild- und Bewegungsprüfungen eines Plans auf einmal, vor jedem Render (scripts/renderweg.py): Stillstand, Hände und Werkzeuge, Kamerabahnen, Gesichter vor dem Hintergrund, versprochene Schrift, Blickwinkel. Kein Render, etwa eine Minute.
 //   node scripts/plan_pruefen.mjs <name>            Ende mit 1 bei einem Fehler. Hinweise halten nicht auf, müssen aber gelesen werden
 import { fileURLToPath } from "node:url";
-import { buehneVon } from "./bewegungsbogen.mjs"; import { bahnen } from "./bahnen_pruefen.mjs"; import { kontakte } from "./kontakte_pruefen.mjs"; import { stillstand } from "./stillstand_pruefen.mjs";
+import { bahnen } from "./bahnen_pruefen.mjs"; import { kontakte } from "./kontakte_pruefen.mjs"; import { stillstand } from "./stillstand_pruefen.mjs"; import { bildPruefen } from "./bild_pruefen.mjs"; import { buehneFuer } from "./skizze.mjs";
 
 /** Eine Prüfung, die selbst abbricht, ist ein Fehler und nie ein Bestehen */
 export const pruefungen = async (liste) => {
@@ -11,8 +11,8 @@ export const pruefungen = async (liste) => {
 };
 /** Durchfahrten und zu enge Bahnen sind Fehler. Tempo und Drehung sind Geschmack (Peigneur hat zwei gewollte schnelle Fahrten), also Hinweise */
 export const planPruefen = async (name) => {
-  const X = await buehneVon(`projects/${name}/shots.json`);
-  return pruefungen([["Hände", () => kontakte(X)], ["Kamerabahn", async () => { const l = (await bahnen(name, 1, 999, X)).flatMap((e) => e.fehler.map((x) => `Einstellung ${e.id} ${x}`)), tempo = (x) => /m je Bild|Grad je Bild/.test(x); return { fehler: l.filter((x) => !tempo(x)), hinweise: l.filter(tempo) }; }], ["Stillstand", () => stillstand(X)]]);
+  const X = await buehneFuer(`projects/${name}/shots.json`);
+  return pruefungen([["Hände", () => kontakte(X)], ["Kamerabahn", async () => { const l = (await bahnen(name, 1, 999, X)).flatMap((e) => e.fehler.map((x) => `Einstellung ${e.id} ${x}`)), tempo = (x) => /m je Bild|Grad je Bild/.test(x); return { fehler: l.filter((x) => !tempo(x)), hinweise: l.filter(tempo) }; }], ["Stillstand", () => stillstand(X)], ["Bild", () => bildPruefen(X)]]);
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

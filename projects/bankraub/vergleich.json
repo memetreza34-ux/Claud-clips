@@ -1,0 +1,850 @@
+{
+ "fassung": 2,
+ "look": "lampen",
+ "bewegung": "natuerlich",
+ "raumfest": true,
+ "people": {
+  "robert": {
+   "skin": "#f8d9bd",
+   "jacket": "#d9a02e",
+   "pants": "#6b5a4c",
+   "boots": "#8a3f3a",
+   "hemd": "#cfe0ea",
+   "schnitt": "strickjacke",
+   "pantoffeln": true,
+   "hair": "#6e4526",
+   "haar": "locken",
+   "koteletten": true,
+   "kopfhoerer": "#c8483c",
+   "aufschlag": "#f0dcb8",
+   "leben": {
+    "wange": "#e8836a",
+    "nase": 1.1
+   },
+   "statur": {
+    "breit": 0.9,
+    "rumpf": 0.98,
+    "kopf": [
+     0.98,
+     1.03
+    ]
+   },
+   "wesen": "lebhaft"
+  },
+  "kommissar": {
+   "skin": "#f1c7a4",
+   "jacket": "#4c4a5e",
+   "pants": "#4a4354",
+   "boots": "#3a2723",
+   "mantel": "#b07d47",
+   "aufschlag": "#8f6236",
+   "hemd": "#f4eedf",
+   "tie": "#7d2f3c",
+   "schnitt": "trench",
+   "hair": "#3a2b2c",
+   "haar": "scheitel",
+   "koteletten": true,
+   "bart": "schmal",
+   "leben": {
+    "wange": "#d9795c",
+    "nase": 1.25
+   },
+   "statur": {
+    "breit": 1.12,
+    "bauch": 0.12,
+    "kopf": [
+     0.97,
+     1.08
+    ]
+   },
+   "wesen": "gelassen"
+  },
+  "langer": {
+   "skin": "#f9d5c0",
+   "jacket": "#2c3d6e",
+   "pants": "#26345c",
+   "boots": "#20202c",
+   "hemd": "#e8eef6",
+   "tie": "#1f2436",
+   "schnitt": "uniform",
+   "hair": "#c06a32",
+   "haar": "lang",
+   "hut": "bobby",
+   "hutfarbe": "#26325a",
+   "leben": {
+    "wange": "#ee7f6c",
+    "nase": 0.9
+   },
+   "statur": {
+    "breit": 0.8,
+    "rumpf": 1.2,
+    "kopf": [
+     0.86,
+     0.98
+    ]
+   },
+   "wesen": "steif"
+  },
+  "dachmann": {
+   "skin": "#f3c9a6",
+   "jacket": "#6a4a3a",
+   "pants": "#4b5470",
+   "boots": "#3a2a2a",
+   "hemd": "#d8c8a8",
+   "schnitt": "pullover",
+   "hair": "#5a3a2c",
+   "haar": "lang",
+   "hut": "wollmuetze",
+   "hutfarbe": "#c4502e",
+   "decke": [
+    "#3f7a68",
+    "#f0c65a"
+   ],
+   "handschuh": "#7a4a5a",
+   "bart": "voll",
+   "leben": {
+    "wange": "#e2604e",
+    "nase": 1.2
+   },
+   "statur": {
+    "breit": 1.05,
+    "kopf": [
+     1.02,
+     0.98
+    ]
+   },
+   "wesen": "ausgeglichen"
+  },
+  "filialleiter": {
+   "skin": "#fbdcc8",
+   "jacket": "#7a4a5c",
+   "pants": "#5c3a4c",
+   "boots": "#4a2a22",
+   "hemd": "#f7e9c8",
+   "tie": "#e09a2c",
+   "tuch": "#f7e9c8",
+   "hair": "#b9b3b0",
+   "frisur": "glatze",
+   "brille": "#6a3d22",
+   "leben": {
+    "wange": "#ef8f80",
+    "nase": 1.05
+   },
+   "statur": {
+    "breit": 1.16,
+    "bauch": 0.24,
+    "rumpf": 0.94,
+    "kopf": [
+     1.05,
+     0.96
+    ]
+   },
+   "wesen": {
+    "tempo": 0.9,
+    "ausdruck": 1.1,
+    "spannung": 0.8,
+    "zuerst": "koerper"
+   }
+  },
+  "wachtmeister": {
+   "skin": "#8a5a3c",
+   "jacket": "#2c3d6e",
+   "pants": "#26345c",
+   "boots": "#20202c",
+   "hemd": "#e8eef6",
+   "tie": "#1f2436",
+   "schnitt": "uniform",
+   "hair": "#2a1d1e",
+   "frisur": "glatt",
+   "koteletten": true,
+   "leben": {
+    "wange": "#a8533c",
+    "nase": 1.15
+   },
+   "statur": {
+    "breit": 1.2,
+    "bauch": 0.2,
+    "rumpf": 0.95,
+    "kopf": [
+     1.06,
+     0.98
+    ]
+   },
+   "moustache": "#2a1d1e",
+   "wesen": "nervoes"
+  }
+ },
+ "ende": {
+  "bild": 300
+ },
+ "ereignisse": {
+  "geraeusch": {
+   "ab": {
+    "bild": 20
+   }
+  },
+  "tuer": {
+   "ab": {
+    "bild": 100
+   }
+  },
+  "steckt": {
+   "ab": {
+    "bild": 115
+   },
+   "dauer": 9
+  },
+  "druck": {
+   "ab": {
+    "bild": 134
+   }
+  },
+  "loch": {
+   "ab": {
+    "bild": 190
+   }
+  },
+  "entdeckt": {
+   "ab": {
+    "bild": 206
+   }
+  },
+  "stirn": {
+   "ab": {
+    "bild": 234
+   }
+  }
+ },
+ "shots": [
+  {
+   "ab": {
+    "bild": 0
+   },
+   "place": "funkwohnung",
+   "light": "night",
+   "zweck": "Alle hören dasselbe Geräusch: Robert merkt es zuerst, der Lange folgt seinem Blick, der Kommissar glaubt noch nichts",
+   "blickwinkel": "Über die Schulter des Kommissars: Wir stehen auf der Seite dessen, der noch nicht glaubt, und lesen die Entdeckung in Roberts Gesicht",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       1.5,
+       1.6,
+       2.35
+      ],
+      "look": [
+       -0.06,
+       0.98,
+       -0.2
+      ],
+      "fov": 53,
+      "focus": [
+       -0.5,
+       1.15,
+       0.0
+      ],
+      "blur": 3
+     }
+    }
+   ],
+   "lesen": [
+    {
+     "was": "block",
+     "ab": {
+      "bild": 20
+     },
+     "dauer": 60,
+     "woerter": 3,
+     "wichtig": false
+    }
+   ],
+   "licht": {
+    "lampen": 0.72,
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "motive": [
+    "robert.kopf",
+    "langer.kopf"
+   ],
+   "requisiten": [
+    {
+     "was": "funkgeraet",
+     "bei": [
+      0.14,
+      0.66,
+      -0.1
+     ],
+     "dreh": [
+      0,
+      22,
+      0
+     ],
+     "groesse": 1.16
+    },
+    {
+     "was": "block",
+     "hand": "kommissar.rechts",
+     "dreh": [
+      0,
+      0,
+      194
+     ],
+     "groesse": 1.45
+    },
+    {
+     "was": "bluemchentasse",
+     "hand": "langer.links"
+    }
+   ],
+   "cast": [
+    {
+     "who": "langer",
+     "at": "hinter_tisch",
+     "richtung": 20,
+     "haltung": {
+      "neige": 4,
+      "kopf": {
+       "dreh": -4,
+       "nick": 6
+      },
+      "miene": "ruhig",
+      "blick": {
+       "an": "robert.kopf"
+      },
+      "links": {
+       "zu": [
+        195,
+        520
+       ],
+       "griff": "henkel",
+       "finger": 0
+      },
+      "rechts": {
+       "zu": [
+        408,
+        660
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "fuesse": [
+       {
+        "x": 252,
+        "zeh": -1
+       },
+       {
+        "x": 350,
+        "zeh": 1
+       }
+      ]
+     }
+    },
+    {
+     "who": "robert",
+     "at": "stuhl",
+     "richtung": 78,
+     "haltung": {
+      "sitz": 1,
+      "neige": 9,
+      "kopf": {
+       "dreh": 4,
+       "nick": 10,
+       "vor": 4
+      },
+      "miene": "ruhig",
+      "blick": {
+       "an": "funkgeraet.skala"
+      },
+      "links": {
+       "zu": [
+        215,
+        640
+       ],
+       "griff": "flach",
+       "finger": 90
+      },
+      "rechts": {
+       "an": "funkgeraet.knopf",
+       "griff": "spitz",
+       "finger": 0
+      }
+     }
+    },
+    {
+     "who": "kommissar",
+     "at": "vorn_rechts",
+     "richtung": -132,
+     "haltung": {
+      "neige": 2,
+      "becken": [
+       14,
+       0
+      ],
+      "kopf": {
+       "dreh": 6,
+       "nick": 10
+      },
+      "miene": "ruhig",
+      "blick": [
+       0.1,
+       0.7
+      ],
+      "links": {
+       "zu": [
+        196,
+        668
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        462,
+        640
+       ],
+       "griff": "spitz",
+       "finger": 188
+      },
+      "fuesse": [
+       {
+        "x": 246,
+        "zeh": -1
+       },
+       {
+        "x": 352,
+        "zeh": 1
+       }
+      ]
+     }
+    }
+   ],
+   "reaktionen": [
+    {
+     "reaktion": "horcht",
+     "wer": "robert",
+     "ab": "@geraeusch",
+     "ziel": "funkgeraet.skala",
+     "staerke": 1.1,
+     "dann": [
+      {
+       "reaktion": "schaut_mit",
+       "wer": "langer",
+       "nach": 12,
+       "ueber": "robert",
+       "ziel": "funkgeraet.skala",
+       "staerke": 1.1
+      },
+      {
+       "reaktion": "zweifelt",
+       "wer": "kommissar",
+       "nach": 20,
+       "ziel": "robert.kopf",
+       "staerke": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ab": "tuer",
+   "place": "unterwelt",
+   "light": "night",
+   "zweck": "Der Schlüssel steckt, die Tür bleibt zu",
+   "blickwinkel": "Von der Seite, knapp an der Tür entlang: Nur so sieht man Schlüssel, Schloss und Gesicht in einem Bild",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       -1.3,
+       1.45,
+       2.05
+      ],
+      "look": [
+       0.84,
+       1.3,
+       0.74
+      ],
+      "fov": 56,
+      "focus": [
+       0.7,
+       1.5,
+       0.6
+      ],
+      "blur": 2.0
+     }
+    }
+   ],
+   "licht": {
+    "figur": {
+     "hell": 0.95,
+     "lampen": 1.0
+    }
+   },
+   "motive": [
+    "filialleiter.kopf",
+    "kommissar.kopf"
+   ],
+   "requisiten": [
+    {
+     "was": "schluesselbund",
+     "hand": "filialleiter.rechts",
+     "dreh": [
+      0,
+      0,
+      -90
+     ],
+     "groesse": 1.25
+    }
+   ],
+   "handlungen": [
+    {
+     "wer": "filialleiter",
+     "hand": "rechts",
+     "ab": {
+      "nach": "steckt"
+     },
+     "dauer": 24,
+     "mit": "schluesselbund.bart",
+     "an": "ort.schloss_rechts"
+    }
+   ],
+   "cast": [
+    {
+     "who": "kommissar",
+     "at": "schloss_warten",
+     "richtung": -80,
+     "haltung": {
+      "neige": -4,
+      "kopf": {
+       "dreh": -4,
+       "nick": 2
+      },
+      "miene": "ruhig",
+      "blick": {
+       "an": "filialleiter.kopf"
+      },
+      "links": {
+       "zu": [
+        262,
+        600
+       ],
+       "griff": "flach",
+       "finger": 20
+      },
+      "rechts": {
+       "zu": [
+        340,
+        585
+       ],
+       "griff": "flach",
+       "finger": 160
+      },
+      "becken": [
+       16,
+       0
+      ]
+     }
+    },
+    {
+     "who": "filialleiter",
+     "at": "am_schloss",
+     "richtung": 236,
+     "haltung": {
+      "neige": 2,
+      "kopf": {
+       "dreh": -4,
+       "nick": 4
+      },
+      "miene": "vorfreude",
+      "blick": {
+       "an": "ort.schloss_rechts"
+      },
+      "rechts": {
+       "zu": [
+        410,
+        560
+       ],
+       "griff": "henkel",
+       "finger": 180
+      },
+      "links": {
+       "zu": [
+        190,
+        690
+       ],
+       "griff": "locker",
+       "finger": 90
+      }
+     },
+     "on": [
+      {
+       "word": "@steckt",
+       "haltung": {
+        "rechts": {
+         "an": "ort.schloss_rechts",
+         "mit": "schluesselbund.bart",
+         "griff": "spitz",
+         "finger": 180
+        }
+       },
+       "dauer": 9
+      },
+      {
+       "word": "@druck",
+       "haltung": {
+        "neige": 8,
+        "schub": 8,
+        "schulter": 13,
+        "miene": "angestrengt",
+        "kopf": {
+         "dreh": -6,
+         "nick": -4,
+         "neig": 4,
+         "vor": 6
+        },
+        "links": {
+         "zu": [
+          205,
+          560
+         ],
+         "griff": "offen",
+         "finger": 240
+        },
+        "fuesse": [
+         {
+          "x": 244,
+          "zeh": -1,
+          "schritt": -30
+         },
+         {
+          "x": 356,
+          "zeh": 1,
+          "schritt": 12
+         }
+        ]
+       },
+       "dauer": 10
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "reaktion": "zweifelt",
+     "wer": "kommissar",
+     "ab": "@druck",
+     "nach": 6,
+     "ziel": "ort.schloss_rechts",
+     "staerke": 1.3
+    }
+   ]
+  },
+  {
+   "ab": "loch",
+   "place": "unterwelt",
+   "light": "night",
+   "zweck": "Drei Menschen sehen dasselbe Loch und reagieren verschieden",
+   "blickwinkel": "Tief im Raum neben dem Wachtmeister: Das Loch liegt zwischen uns und den anderen, die Gesichter stehen in die Tiefe gestaffelt",
+   "kamera": [
+    {
+     "von": {
+      "pos": [
+       1.4,
+       1.22,
+       -0.9
+      ],
+      "look": [
+       -0.13,
+       0.7,
+       -2.9
+      ],
+      "fov": 64,
+      "focus": [
+       0.0,
+       1.0,
+       -2.75
+      ],
+      "blur": 14
+     }
+    }
+   ],
+   "licht": {
+    "lampen": 0.7,
+    "figur": {
+     "hell": 1.0,
+     "lampen": 1.1
+    }
+   },
+   "fx": {
+    "offen": ""
+   },
+   "motive": [
+    "filialleiter.kopf",
+    "kommissar.kopf"
+   ],
+   "requisiten": [
+    {
+     "was": "schluesselbund",
+     "hand": "filialleiter.links",
+     "groesse": 1.15
+    }
+   ],
+   "cast": [
+    {
+     "who": "filialleiter",
+     "at": "loch_ecke",
+     "richtung": 58,
+     "haltung": {
+      "neige": -2,
+      "kopf": {
+       "dreh": 4,
+       "nick": 0
+      },
+      "miene": "vorfreude",
+      "blick": {
+       "an": "kommissar.kopf"
+      },
+      "links": {
+       "zu": [
+        200,
+        560
+       ],
+       "griff": "henkel",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        402,
+        660
+       ],
+       "griff": "locker",
+       "finger": 90
+      }
+     }
+    },
+    {
+     "who": "kommissar",
+     "at": "loch_rand",
+     "richtung": 20,
+     "haltung": {
+      "kopf": {
+       "dreh": 0,
+       "nick": 4
+      },
+      "miene": "ruhig",
+      "blick": {
+       "an": "filialleiter.kopf"
+      },
+      "links": {
+       "zu": [
+        198,
+        690
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        402,
+        690
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "becken": [
+       12,
+       0
+      ]
+     },
+     "on": [
+      {
+       "word": "@stirn",
+       "haltung": {
+        "rechts": {
+         "zu": [
+          352,
+          330
+         ],
+         "griff": "flach",
+         "finger": 200,
+         "weit": 40
+        },
+        "neige": 6,
+        "kopf": {
+         "dreh": -8,
+         "nick": 16,
+         "neig": 6
+        },
+        "schulter": -4,
+        "zu": 0.55
+       },
+       "dauer": 15
+      }
+     ]
+    },
+    {
+     "who": "wachtmeister",
+     "at": "loch_nah",
+     "richtung": -50,
+     "haltung": {
+      "kopf": {
+       "dreh": 0,
+       "nick": 4
+      },
+      "miene": "ruhig",
+      "blick": {
+       "an": "ort.loch"
+      },
+      "links": {
+       "zu": [
+        200,
+        690
+       ],
+       "griff": "locker",
+       "finger": 90
+      },
+      "rechts": {
+       "zu": [
+        402,
+        690
+       ],
+       "griff": "locker",
+       "finger": 90
+      }
+     }
+    }
+   ],
+   "reaktionen": [
+    {
+     "reaktion": "erschrickt",
+     "wer": "wachtmeister",
+     "ab": "@entdeckt",
+     "ziel": "ort.loch",
+     "staerke": 1.1,
+     "halten": 48,
+     "danach": "kommissar.kopf",
+     "dann": [
+      {
+       "reaktion": "begreift",
+       "wer": "kommissar",
+       "nach": 6,
+       "ziel": "ort.loch",
+       "staerke": 0.9
+      },
+      {
+       "reaktion": "schaut_mit",
+       "wer": "filialleiter",
+       "nach": 9,
+       "ueber": "wachtmeister",
+       "ziel": "ort.loch",
+       "staerke": 1.3
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -127,13 +127,18 @@ export const unterwelt: PlaceDef = {
     schloss: { pos: [-0.1, 1.75, 1.5], look: [0, 2.0, 0.1], fov: 34, focus: [0, 2.05, 0.1], blur: 6, note: "nah auf das Zeitschloss" },
     blick: { pos: [0.15, 1.6, 2.4], look: [0, 1.05, -3.2], fov: 46, focus: [0, 0.9, -3], blur: 2, note: "durch die offene Tür in den Tresorraum (fx offen)" },
     schnitt: { pos: [0.35, 0.85, 3.9], look: [0.1, 0.12, -2.6], fov: 48, focus: [0, 0.3, -2.6], blur: 0.6, note: "Raum, Beton, Tunnel übereinander (fx schnitt)" },
+    schluessel: { pos: [-1.3, 1.45, 2.05], look: [0.84, 1.3, 0.74], fov: 56, focus: [0.7, 1.5, 0.6], blur: 1.4, neu: true, note: "von der Seite an der Tür entlang: Hand, Schloss und Gesicht in einem Bild (Marken am_schloss, schloss_warten)" },
+    loch_seite: { pos: [1.4, 1.22, -0.9], look: [-0.13, 0.7, -2.9], fov: 64, focus: [0, 1, -2.75], blur: 6, neu: true, note: "im Tresorraum neben dem Loch, Loch vorn, Gesichter in die Tiefe gestaffelt (fx offen; Marken loch_ecke, loch_rand)" },
     ganz: { pos: [3.6, 1.2, 17], look: [3.4, 1.3, -2.5], fov: 50, focus: [3, 0, -2], blur: 0, note: "Bank, Lokal, Laden und Tunnel (fx schnitt)" },
   },
   marks: {
     tuer_links: { x: -0.7, z: 0.62, note: "vor der Tür links" }, tuer_mitte: { x: -0.03, z: 0.95, note: "vor der Tür, etwas näher" }, tuer_rechts: { x: 0.9, z: 0.6, note: "vor der Tür rechts" }, gang: { x: 0, z: 2.6, note: "im Gang" },
     loch_links: { x: -0.98, z: -2.72, note: "links am Loch" }, loch_rechts: { x: 1.0, z: -2.8, note: "rechts am Loch" }, loch_hinten: { x: 0.05, z: -3.5, note: "hinter dem Loch" },
+    am_schloss: { x: 0.84, z: 0.78, note: "nah an der Tür, die Hand reicht zum Schlüsselloch" }, schloss_warten: { x: 1.3, z: 1.16, note: "schräg hinter dem am Schloss, schaut zu" },
+    loch_nah: { x: 0.84, z: -2.55, note: "rechts vorn am Loch, für den Vordergrund" }, loch_rand: { x: -0.16, z: -3.0, note: "dicht hinter dem Loch" }, loch_ecke: { x: -0.72, z: -2.75, note: "links hinten am Loch" },
     lokal_links: { x: 3.42, z: -3.0, y: 3.52, sitz: 0.46, note: "Gast im Hähnchenlokal (fx schnitt)" }, lokal_rechts: { x: 4.62, z: -3.0, y: 3.52, sitz: 0.46, note: "Gast im Hähnchenlokal (fx schnitt)" },
   },
+  punkte: { schloss: [0.34, 1.66, 0.19], schloss_rechts: [0.58, 1.66, 0.19], handrad: [0, 1.47, 0.24], uhr: [0, 2.14, 0.14], loch: [0, -0.1, -2], tunnel: [0.1, -1.6, -2.3] },
   effects: { offen: "Tresortür schwingt auf", schnitt: "alles vor der Schnittebene verschwindet, Tunnel wird sichtbar", uhr: "die Uhr im Schloss läuft von Sonntag halb vier bis Montag neun", montag: "die Uhr steht schon auf Montag neun" },
   tick: (w, id, f) => {
     const a = w.effectAt(id, "offen"), s = w.effectAt(id, "schnitt"), t = a === null ? 0 : (f - a) / FPS, u = w.effectAt(id, "uhr"), v = w.effectAt(id, "montag") !== null ? 1 : u === null ? 0 : sanft((f - u) / 34);

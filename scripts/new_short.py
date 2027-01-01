@@ -93,7 +93,7 @@ def regieplan(name: str, proj: Path, lines: list[dict], old: dict, long: bool) -
             if [z for g in gruppen for z in g] != list(range(len(lines))):
                 gruppen = [[i] for i in range(len(lines))]
             szenen = [("", g, {}) for g in gruppen]
-        plan = {"fassung": 2, "look": "wal", "szenen": namen, "ereignisse": {}, "shots": shots}
+        plan = {"fassung": 2, "look": "wal", "bewegung": "natuerlich", "raumfest": True, "szenen": namen, "ereignisse": {}, "shots": shots}
         letzte, still = -1, 0
         for i, (_, z, notiz) in enumerate(szenen, 1):
             if z:
@@ -108,9 +108,9 @@ def regieplan(name: str, proj: Path, lines: list[dict], old: dict, long: bool) -
             else:
                 ab = {"pause": letzte}
             namen[str(i)] = {**({"zeilen": [z[0], z[-1]]} if z else {}), **notiz}
-            shots.append({**({"ab": ab} if shots else {}), "szene": str(i), "place": "labor", "light": "warm", "kamera": [{"von": "weit"}]})
+            shots.append({**({"ab": ab} if shots else {}), "szene": str(i), "place": "labor", "light": "warm", "blickwinkel": "", "kamera": [{"von": "weit"}]})
         (proj / "shots.json").write_text(json.dumps(plan, indent=1, ensure_ascii=False), encoding="utf-8")
-        print(f"  shots.json: {len(shots)} Einstellungen, eine je Szene, als Anfang. Jetzt nach docs/REGIE.md planen")
+        print(f"  shots.json: {len(shots)} Einstellungen, eine je Szene, als Anfang. Jetzt nach docs/REGIE.md planen: „blickwinkel“ je Einstellung begründen, „weit“ ist nur ein Platzhalter")
     p = subprocess.run(["node", "scripts/export_shots.mjs", name], cwd=ROOT, capture_output=True, text=True)
     if p.returncode:
         sys.exit(p.stderr.strip())

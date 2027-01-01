@@ -119,6 +119,28 @@ Winkel kommen genau so an, wie sie in der Bibliothek stehen. Alte Pläne rechnen
 **Eigene Orte:** `planKameras(plan, T, "ort")` aus `src/sets/clip.ts` liefert `cam` und `dof` für jeden `RoomWorld`-Ort. Ein `flight` geht weiter, mit `streng = true` als fünftem Wert:
 Ein Schnitt, der nicht auf sein Bild passt, bricht dann ab. Ohne `streng` steht er in `verworfen`.
 
+## 5a. Von wo wird erzählt? (2027-01-01, REVIEW_REQUIRED)
+
+**Befund:** Bankraub v1 zeigte alle 26 Figureneinstellungen fast gerade von vorn. Vier Ursachen, keine war eine Entscheidung: 62 von 78 Bibliothekswinkeln stehen höchstens 25° zur Seite, bei 16 von 19 Orten auch der erste, den die Automatik nimmt, wenn `kamera` fehlt. Die Projektvorlage setzte überall dieselbe Übersicht. Und Figuren hatten keine Rückseite.
+
+Jede Einstellung mit Figuren bekommt `blickwinkel`: ein Satz, warum genau von hier. Fehlt er, meldet es `plan_pruefen.mjs`. Keine Quote: Gerade von vorn ist richtig, wenn eine Figur uns oder den Raum konfrontiert.
+
+| Frage an den Moment | Perspektive | So geplant |
+|---|---|---|
+| Wer glaubt es noch nicht, wer weiß mehr? | über die Schulter | vordere Figur mit `richtung` von der Kamera weg, nah an der Kamera, angeschnitten |
+| Was sieht sie gerade? | aus ihren Augen | `pos` auf Augenhöhe, Figur nicht in `cast` |
+| Trifft die Hand wirklich? | von der Seite, an der Wand entlang | Kamera quer zur Linie Hand–Ziel, `mit` und `an` |
+| Zwei gegeneinander | Schuss und Gegenschuss | zwei Einstellungen auf derselben Seite der Achse, zweite mit `weiter`. `richtung` bleibt, nur die Kamera wechselt |
+| Wer ist klein, wer hat die Macht? | Auf- oder Untersicht | bis 38° Neigung auf Figuren, darüber Dinge statt Gesichter |
+| Was wissen wir noch nicht? | Enthüllung | Vordergrund verdeckt, dann `seit`, `vor` negativ oder `hoch` |
+| Wie groß ist das? | Loch, Abgrund, Modell im Vordergrund | Kamera dahinter, Gesichter in die Tiefe gestaffelt |
+| Worauf kommt es an? | Nahaufnahme der Handlung | `fov` 28–36, `focus` auf den Kontakt |
+
+Eine Fahrt braucht einen Anlass: Jemand geht, schaut, entdeckt, oder wir erfahren etwas. Sonst steht die Kamera.
+Reicht eine Figur im Vordergrund nur als Rahmen, darf sie dunkel und weich sein. **Spielt sie mit, braucht sie Gesicht, Licht und Schärfe:** Im Vergleichsbild am Loch ist genau das misslungen.
+
+Neue Seitenwinkel: `unterwelt.schluessel`, `unterwelt.loch_seite`, `funkwohnung.schulter`. Neue Orte liefern mindestens zwei Winkel, die nicht von vorn sind.
+
 ## 6. Schnitt
 
 - Standard ist der harte Schnitt, auch beim Ortswechsel.
@@ -133,14 +155,14 @@ Ein Schnitt, der nicht auf sein Bild passt, bricht dann ab. Ohne `streng` steht 
 **Anschluss:** Mit `setzt`, `zustand`, `blick` und `richtung` (`links`, `rechts`) prüft das Programm, ob ein zerdrücktes Auto zerdrückt bleibt und ob Blick und Laufrichtung zusammenpassen.
 Es prüft nur, was im Plan steht. Was gezeichnet wird, muss der Clip selbst nach dem Ereignis richten: `T.zustand(ding, bild)`, `T.seit(name, bild)`, `T.lauf(name, bild)`. Das ist auch der Anschluss für Schauspiel und Physik.
 
-Freiwillige Notizen: `zweck`, `motiv`, `handlung`, `vorher`, `nachher`, `schwerpunkt`, `frage`, `reaktion`, `bildton`, `anschluss`, `notiz`. Leere Felder weglassen.
+Pflicht bei Figuren: `blickwinkel` (Abschnitt 5a). Freiwillige Notizen: `zweck`, `motiv`, `handlung`, `vorher`, `nachher`, `schwerpunkt`, `frage`, `reaktion`, `bildton`, `anschluss`, `notiz`. Leere Felder weglassen.
 
 ## 7. Prüfen
 
 - `node scripts/kamera_pruefen.mjs <name>` rechnet jedes Bild mit der Kamera, die three.js wirklich bekommt: Liegen die `motive` im Bild, frei von Untertitel und Bedienelementen? Dazu Blickraum, Achsensprung, fast gleiche Bilder, zu schnelle Drehung.
 - `python3 scripts/code_check.py <name>` enthält diese Prüfung.
 - Hinweise ändern nichts am Bild. Was Absicht ist, kommt in `bewusst`: `achse`, `anschnitt`, `sprung`, `zustand`, `bewegung`, `kurz`, `blende`, `drehung`, `naehe`, `licht`.
-- `node scripts/plan_pruefen.mjs <name>` prüft Stillstand, Hände und Kamerabahnen und läuft vor jedem Render von selbst.
+- `node scripts/plan_pruefen.mjs <name>` prüft Stillstand, Hände und Werkzeuge, Kamerabahnen, Gesichter vor dem Hintergrund, versprochene Schrift und `blickwinkel` und läuft vor jedem Render von selbst.
 - **Nicht prüfbar:** ob etwas davor steht, ob es gut aussieht, ob der Witz sitzt.
 
 ## 8. Welche Darstellung wofür

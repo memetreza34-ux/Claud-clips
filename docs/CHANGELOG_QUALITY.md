@@ -1,5 +1,15 @@
 # Änderungen im Qualitätsprojekt
 
+## Schritte 2 bis 7 der Gegenanalyse (2027-01-01, REVIEW_REQUIRED)
+
+- **Figuren:** acht Richtungen mit Rückseite (`richtung`), Werkzeugspitze (`mit`, `ort.punkt`), vereinfachte Zeichnung `schlicht` nur zum Vergleich. 1170 alte Haltungen sind unverändert.
+- **Schauspiel:** `src/lib/reaktion.ts`, sechs Reaktionen, sechs Wesen, Körperspannung.
+- **Lesefläche:** `src/lib/leseflaeche.ts`, Planfeld `lesen`. Block im Endbild 10 : 1 statt 1,5 bis 1,8 : 1.
+- **Prüfen:** neu `bild_pruefen.mjs`, `schrift_messen.py`, `rundum.mjs`. `kontakte_pruefen.mjs` prüft jede geführte Werkzeugspitze und nennt Ungeprüftes. Alles vor jedem Render über `plan_pruefen.mjs`.
+- **Regie:** REGIE 5a, Rolle `director.md`, Vorlagen, `new_short.py`. 62 von 78 Bibliothekswinkeln waren frontal, drei Seitenwinkel dazu.
+- **Render:** sechs Standbilder, keines wiederholt. Auswertung: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md).
+- **Nicht geändert:** alte Clips, Bankraub v1, Stimme, Ton.
+
 ## Gegenprüfung Bankraub v1 (2026-12-31, REVIEW_REQUIRED)
 
 - **Analyse:** [GEGENANALYSE_BANKRAUB.md](GEGENANALYSE_BANKRAUB.md) mit Messungen, allen 38 Einstellungen, Widerspruch und Plan. Stand für neue Sitzungen: [STAND.md](STAND.md).

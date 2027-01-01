@@ -24,11 +24,11 @@ const START: Record<Fuehrung, Record<Teil, number>> = { blick: { augen: 0, kopf:
 const TAKT: Record<Teil, [number, number]> = { augen: [6, 0.95], kopf: [2.3, 0.7], rumpf: [2, 0.72], schulter: [2.2, 0.68], becken: [1.6, 0.82], hand: [3, 0.64], trage: [2, 0.92] };
 export const REFLEX = 9;
 /** Anteil des Wegs, den ein Teil t Bilder nach dem Ereignis geschafft hat. Darf kurz unter 0 (Ausholen) und über 1 (Nachschwingen) */
-export const antwort = (teil: Teil, t: number, D: number, o: { fuehrt?: Fuehrung; /** Ausholen 0 bis 1 */ hol?: number } = {}): number => {
+export const antwort = (teil: Teil, t: number, D: number, o: { fuehrt?: Fuehrung; /** Ausholen 0 bis 1 */ hol?: number; /** Körperspannung: über 1 steifer, schwingt schneller und kürzer nach */ spannung?: number } = {}): number => {
   if (t <= 0) return 0;
   // Augen springen: Ein Blickwechsel dauert 3 bis 5 Bilder, egal wie lang der Körper braucht
   if (teil === "augen") return weich(t / Math.min(D, 4));
-  const hol = D < REFLEX ? 0 : k01(o.hol ?? 0), h = hol ? Math.min(5, 0.2 * D) * Math.min(1, hol * 2) : 0, [hz, z] = TAKT[teil], d = START[o.fuehrt ?? "kraft"][teil] * Math.min(1, D / 12) + h;
+  const hol = D < REFLEX ? 0 : k01(o.hol ?? 0), h = hol ? Math.min(5, 0.2 * D) * Math.min(1, hol * 2) : 0, s = o.spannung ?? 1, [hz, z] = s === 1 ? TAKT[teil] : [TAKT[teil][0] * Math.sqrt(s), Math.min(0.97, Math.max(0.6, TAKT[teil][1] * s ** 0.4))], d = START[o.fuehrt ?? "kraft"][teil] * Math.min(1, D / 12) + h;
   const w = Math.max((2 * Math.PI * hz) / 30, (2 * z) / (0.28 * D)), lauf = Math.max(0.4 * D, D - d - (1.4 * z) / w), b = h ? k01((t - d + h) / (2.4 * h)) : 0;
   return feder(t - d, lauf, w, z) - 0.13 * hol * 16 * b * b * (1 - b) ** 2;
 };
