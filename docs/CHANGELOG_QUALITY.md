@@ -1,5 +1,11 @@
 # Änderungen im Qualitätsprojekt
 
+## 3D-Techniktest, sechs Blindvergleiche (2027-01-02, REVIEW_REQUIRED)
+
+- **Neu:** isolierter Prototyp [studien/koerper3d](../studien/koerper3d) mit Test, Auswertung in [KOERPER3D_TEST.md](KOERPER3D_TEST.md). Zwölf Standbilder in halber Auflösung, als sechs gemischte Paare.
+- **Offen:** Armans Wahl. Die Zuordnung liegt nicht im Repository.
+- **Nicht geändert:** Engine, Figuren, Clips. Kein Video, keine Aufnahme, keine Installation.
+
 ## Ursachenanalyse Figurenqualität (2027-01-02, REVIEW_REQUIRED)
 
 - **Neu:** [FIGUREN_URSACHEN.md](FIGUREN_URSACHEN.md) mit Quellen, Vergleichsbild aus eigenen Filmen, Ursachen, Techniken und Beweistest.

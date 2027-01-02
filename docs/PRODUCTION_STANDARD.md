@@ -100,6 +100,10 @@ Einmalige Ausnahme für E in Bewegung, Auftrag vom 2027-01-01: genau ein Bewegun
 
 Bewegungstest E verbraucht: 297 Bilder, 9,9 s, 540 × 960, stumm, 2027-01-01 (ein Renderaufruf, nichts wiederholt)
 
+Einmalige Ausnahme für den 3D-Techniktest, Auftrag vom 2027-01-02: sechs Bildpaare, höchstens zwölf Bildberechnungen, halbe Auflösung, nur `studien/koerper3d`. Kein Video, keine Sprachaufnahme, keine Wiederholung.
+
+3D-Techniktest verbraucht: zwölf Bildberechnungen, 540 × 960, 2027-01-02 (keine gescheitert, keine wiederholt)
+
 ## 1. Rangfolge der Dokumente
 
 | Rang | Dokument | Rolle |
