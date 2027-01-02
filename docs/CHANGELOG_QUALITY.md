@@ -1,9 +1,15 @@
 # Änderungen im Qualitätsprojekt
 
+## Letzte Designuntersuchung (2027-01-02, REVIEW_REQUIRED)
+
+- **Neu:** [FIGUREN_VORSCHLAG.md](FIGUREN_VORSCHLAG.md) mit Auflösung des Blindtests, Antworten, Techniken und einem Vorschlag: Kaffeefigur statt E, kein 3D.
+- **Ausprobiert, nur als Skizze:** Kaffeefigur auf räumlichem Körper (`studien/koerper3d/kombi.ts`). Nicht überzeugend.
+- **Nicht geändert:** Engine, Figuren, Clips, Standard. Kein Render.
+
 ## 3D-Techniktest, sechs Blindvergleiche (2027-01-02, REVIEW_REQUIRED)
 
 - **Neu:** isolierter Prototyp [studien/koerper3d](../studien/koerper3d) mit Test, Auswertung in [KOERPER3D_TEST.md](KOERPER3D_TEST.md). Zwölf Standbilder in halber Auflösung, als sechs gemischte Paare.
-- **Offen:** Armans Wahl. Die Zuordnung liegt nicht im Repository.
+- **Damals offen:** die Wahl. Aufgelöst im Eintrag darüber.
 - **Nicht geändert:** Engine, Figuren, Clips. Kein Video, keine Aufnahme, keine Installation.
 
 ## Ursachenanalyse Figurenqualität (2027-01-02, REVIEW_REQUIRED)

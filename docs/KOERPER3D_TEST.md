@@ -2,7 +2,7 @@
 
 Status: REVIEW_REQUIRED · 2027-01-02 · isolierter Prototyp in [studien/koerper3d](../studien/koerper3d). Die Engine unter `src/` ist unverändert, keine Figur ist umgestellt, nichts wurde installiert.
 
-**Blindtest läuft.** Die Zuordnung der Bilder A und B liegt nicht im Repository. Sichtbare Unterschiede, die sie verraten würden, stehen hier bewusst nicht. Sie folgen nach Armans Wahl.
+**Aufgelöst:** ChatGPT wählte viermal 3D, zweimal E. Stehen ging an E, damit ist die Bedingung aus Abschnitt 4 nicht ganz erfüllt. Zuordnung und Folgerung: [FIGUREN_VORSCHLAG.md](FIGUREN_VORSCHLAG.md).
 
 ## 1. Aufbau
 - **Ein Plan für beide Seiten:** gleiche Küche, Kamera, Sonne, Figur, Kleidung, Farben, Miene, Fußpunkte, Tasse und Haltung. Für die 3D-Seite fallen nur die Karten weg, der Körper tritt an dieselbe Stelle.
@@ -29,8 +29,8 @@ Eingestellt am groben Nachbau auf dem Prozessor, vor dem ersten Renderbild. Dana
 ## 3. Was nicht ganz gleich ist
 - Die 3D-Seite braucht Angaben, die eine flache Zeichnung nicht kennt: Richtung von Ellbogen und Fingern in die Tiefe, Drehung der Brust gegen die Hüfte, in zwei Motiven einen Handpunkt neben statt auf dem Körper.
 - Das Kopfnicken wirkt im Raum stärker als in der Zeichnung und ist dort auf 62 % gesetzt.
-- **Farbe:** Haar (Motive 1 bis 5) und Uniform samt Helm (Motiv 6) fallen trotz gleicher Farbwerte verschieden hell und kräftig aus. Die Skizze zeigte das nicht, die Ursache ist noch nicht untersucht. Das ist ein Störfaktor: Wer nach Farbe wählt, bewertet nicht den Körper.
-- Zwei weitere kleine Unterschiede sind notiert, aber bis zur Wahl zurückgehalten.
+- **Farbe:** Haar (Motive 1 bis 5) und Uniform samt Helm (Motiv 6) fallen trotz gleicher Farbwerte verschieden hell und kräftig aus. Die Skizze zeigte das nicht. Wahrscheinliche Ursache ist der Schleier im Figurenlicht, der nur auf E wirkt. Das ist ein Störfaktor: Wer nach Farbe wählt, bewertet nicht den Körper.
+- **Nach der Wahl ergänzt:** Der Kopf von E wird in der Aufsicht gestaucht. Den Hutschatten im Gesicht hat nur 3D, gemalte Glanzstreifen nur E. In Motiv 3 ist der greifende 3D-Arm um 15 % gestreckt.
 - Motiv 6 nutzt den Wachmann. Für ihn steht die Sonne höher, damit überhaupt ein Hutschatten entstehen kann.
 
 ## 4. Die sechs Blindvergleiche
@@ -71,9 +71,9 @@ Motiv 1 ist im Mittel nicht enthalten: Dort lief das allererste Bild (3D, 5,2 s)
 2. **Neue Schwierigkeiten?** Ellbogen und Finger brauchen Richtungen in die Tiefe. Körperteile können sich durchdringen, das prüft noch nichts. Umrisse innerhalb der Figur brauchen Pflege. Jede Frisur und jedes Kleidungsstück ist ein kleines Modell.
 3. **Bewegungsbausteine?** Die Haltungsdaten sind dieselben, deshalb sollten sie laufen. Getestet ist das nicht.
 4. **Was bleibt von der Engine?** Räume, Kamera, Licht, Dinge, Schnitt, Ton, Plan und Haltungen. Neu wären Körperbau, Material und Kontur: im Prototyp rund 350 Zeilen.
-5. **Bleibt der gezeichnete Charakter?** Entscheidet die Blindwahl. Meine Einschätzung ist bis dahin zurückgehalten.
+5. **Bleibt der gezeichnete Charakter?** Teilweise. Gesicht ja, im Stehen wirkt die Figur steifer als gezeichnet.
 6. **Blender?** Nicht nötig für das, was hier zu sehen ist. Denkbar für aufwendige Frisuren oder Kopfbedeckungen.
-7. **Langfristig?** Meine Empfehlung folgt nach der Wahl, damit sie nicht beeinflusst.
+7. **Langfristig?** 3D nicht weiterführen, siehe [FIGUREN_VORSCHLAG.md](FIGUREN_VORSCHLAG.md).
 8. **Ungeprüft:** jede Bewegung, flimmernde Konturen, Sprechen, mehrere Figuren, Kontakt zwischen Figuren, Nacht- und Lampenlicht, Full HD, Nahaufnahme von Händen, übrige Kleidung und Frisuren.
 
 ## 7. Nachrechnen

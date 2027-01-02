@@ -15,7 +15,7 @@ Stand 2027-01-02 · Arbeitsbranch `feat/look-licht-10a` · kein Merge in `main`
 **Die Figurenqualität ist wieder offen.** Ursachenanalyse: [FIGUREN_URSACHEN.md](FIGUREN_URSACHEN.md). Kern: E hat passende Maße, aber zu wenig Körperspiel. Karten stoßen bei Drehung, Aufsicht, Greifen und Schatten an Grenzen. Variante E bleibt vorläufig Standard. Bankraub v2 ruht.
 
 ## Als Nächstes zu entscheiden (Arman und ChatGPT)
-Der 3D-Techniktest ist gerendert: [KOERPER3D_TEST.md](KOERPER3D_TEST.md). Arman wählt blind aus sechs Paaren, danach wird aufgelöst. Keine Umstellung, kein Bewegungstest ohne neue Freigabe.
+Blindtest aufgelöst, letzte Designuntersuchung fertig: [FIGUREN_VORSCHLAG.md](FIGUREN_VORSCHLAG.md). Vorschlag: Kaffeefigur als Standard für neue Clips, E und 3D ruhen, Designsuche beendet. Noch nicht umgestellt. Davor zu lösen: Zusatzlicht für Nachtszenen.
 
 Bis dahin baut niemand weiter.
 

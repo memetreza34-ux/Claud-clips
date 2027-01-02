@@ -38,6 +38,30 @@ export const maleGesicht = (p: Pen, o: Anzug, H: Kopfmass, miene: Miene, blick: 
   else { const L: P2[] = []; for (let i = 0; i <= 16; i++) { const t = i / 8 - 1; L.push([mx + b * t, my - m.bogen * 5 * U * (t * t - 0.4) + b * t * sch]); } p.stroke(L, 3.3 * U); }
 };
 
+/** Ruhiges Gesicht für die Kaffeefigur im Raum: kleiner, enger, weniger Striche. Die Nase ist eine eigene Form und wird hier nicht gezeichnet */
+export const maleGesichtRuhig = (p: Pen, o: Anzug, H: Kopfmass, miene: Miene, blick: P2, zu: number, _seite: number) => {
+  const haut = o.skin!, haar = o.hair ?? "#5a4038", X = mitZug(miene, o.zug), m = X.mund, F2 = (l: number, y: number): P2 => { const q = (1 - Math.abs(y) ** 2.15) ** (1 / 2.15); return [H.a * q * Math.sin(l * G), H.b * y]; };
+  p.g.fillStyle = haut; p.g.fillRect(-H.a * WEIT, -H.b * WEIT, 2 * H.a * WEIT, 2 * H.b * WEIT);
+  [-1, 1].forEach((s, i) => {
+    const gross = glatt((0.12 - X.lid[i]) / 0.12), [x, y] = F2(s * 12.6, -0.03), rx = (7.4 + 1.6 * gross) * U, ry = (8.6 + 2.2 * gross) * U, lid = 1 - (1 - klemm(X.lid[i], 0, 1)) * (1 - zu), yl = y - ry + 2 * ry * lid, E: P2[] = []; for (let q = 0; q < 40; q++) E.push([x + rx * Math.cos(q * 9 * G), y + ry * Math.sin(q * 9 * G)]);
+    if (lid > 0.86) p.arc(x, y - ry * 0.1, rx, ry * 0.5, 15, 165, 2.6 * U); else {
+      p.clip(E, () => { p.g.fillStyle = "#ffffff"; p.g.fillRect(x - 60, yl, 120, 120); const rp = (4.3 - 0.9 * gross) * U, px = x + blick[0] * (rx - rp * 0.95), py = klemm(y + blick[1] * (ry - rp), yl + rp * 0.5, y + ry - rp * 0.6); p.clip([[x - 60, yl], [x + 60, yl], [x + 60, y + 60], [x - 60, y + 60]], () => p.ell(px, py, rp, rp * 1.25, INK, 0)); });
+      const q0 = lid < 0.1 ? -90 : Math.asin(klemm((yl - y) / ry, -1, 1)) / G, b: P2[] = []; for (let q = 0; q <= 30; q++) { const w = (q0 + ((180 - 2 * q0) * q) / 30) * G; b.push([x + rx * Math.cos(w), y + ry * Math.sin(w)]); } p.stroke(b, 1.9 * U);
+      if (lid >= 0.1) { const br = rx * Math.sqrt(Math.max(0, 1 - ((yl - y) / ry) ** 2)) + 1.4 * U, n = Math.tan(klemm(X.brauenwinkel[i], -20, 20) * 0.35 * G) * br * s; p.stroke([[x - br, yl - n], [x + br, yl + n]], 3.2 * U); }
+    }
+    const bw = 8.2 * U, n = Math.tan(X.brauenwinkel[i] * G) * bw * s, by = y - ry - (4.4 + X.braue[i] * 0.5) * U; p.stroke([[x - bw, by - n], [x, by - 2 * U], [x + bw, by + n]], 3.7 * U, mix(haar, INK, 0.62));
+  });
+  const [mx, my] = F2(0, 0.48), b = 7.6 * U * m.breit, sch = Math.tan(m.schief * G);
+  if (m.offen > 0.06) { const f = m.offen * 10 * U; p.ell(mx, my + f * 0.3, b * 0.95, f, "#4f1c26", 2.4 * U); if (m.offen > 0.3) p.ell(mx, my + f * 0.85, b * 0.55, f * 0.32, "#d9707a", 0); }
+  else { const L: P2[] = []; for (let i = 0; i <= 16; i++) { const t = i / 8 - 1; L.push([mx + b * t, my - m.bogen * 4 * U * (t * t - 0.4) + b * t * sch]); } p.stroke(L, 2.8 * U); }
+};
+/** Mantel: eine Farbe, heller Ausschnitt mit Aufschlag. Mehr nicht */
+export const maleMantel = (p: Pen, o: Anzug) => {
+  const T = (s: number, t: number): P2 => [STOFF.b * (0.5 + Math.asin(klemm(s, -1, 1)) / G / 360), STOFF.h * (1 - t)], D = (l: P2[], c: string, w: number) => p.poly(l.map(([s, t]) => T(s, t)), c, w * U);
+  p.g.fillStyle = o.mantel ?? o.jacket ?? "#a63f4c"; p.g.fillRect(0, 0, STOFF.b, STOFF.h); D([[-0.44, 1.02], [0.44, 1.02], [0.44, 0.9], [0.09, 0.32], [-0.33, 0.9]], o.hemd ?? o.jacket ?? "#efe4cd", 0);
+  for (const [a, b] of [[-0.44, 0.06], [0.44, 0.1]]) D([[a, 1.02], [a * 1.42, 0.9], [a * 1.25, 0.72], [b, 0.3], [a * 0.5, 0.74], [a * 0.62, 1.02]], o.aufschlag ?? "#e8c9a0", 1.7);
+};
+
 /** Maße der Stofftextur: ringsum (Länge -180 bis 180) und von unten nach oben, in Zeichenmaßen */
 export const STOFF = { b: 540, h: 256 };
 /** Kleidung wie in figur_e.ts: s = -1 bis 1 über die Brust, t = 0 Saum bis 1 Hals. Der Verlauf kommt aus dem Licht, nicht aus der Zeichnung */

@@ -8,7 +8,7 @@ import type { Anzug, P2 } from "../../src/lib/figur";
 import type { FigurPlatz, HaltungPlan } from "../../src/lib/spiel";
 import type { Stage, V3 } from "../../src/lib/room";
 import type { PlaceWorld } from "../../src/sets/place";
-import { maleGesicht, maleStoff, STOFF, WEIT } from "./gesicht";
+import { maleGesicht, maleGesichtRuhig, maleMantel, maleStoff, STOFF, WEIT } from "./gesicht";
 import { baue, blickVon, gliedTon, type Drei, type Koerper3D, type Zeichner } from "./koerper";
 import { EBENE, figurMaterial, kontur, konturBreite, konturMaterial, setzeZusatz, TOENE, zusatz } from "./material";
 import { alsGeometrie, type Teil } from "./netz";
@@ -31,8 +31,8 @@ export class Figur3D {
   zeige(B: Koerper3D, o: Anzug, F: FigurPlatz, blick: P2, kamera: THREE.Vector3, pxJeMeter: number, winkel: number) {
     this.leere(); setzeZusatz(this.licht, F.zusatzlicht); this.linie.uBreit.value = konturBreite(pxJeMeter * B.u); this.linie.uDick.value.set(Math.cos(winkel), -Math.sin(winkel));
     const H = B.kopfmass, zur = kamera.clone().sub(B.mitte), seite = zur.dot(B.kopfAchsen.r) > 0 ? -1 : 1, h = F.haltung;
-    const gesicht = LEINWAND.mach(2 * H.a * WEIT, 2 * H.b * WEIT, (p) => { p.g.translate(H.a * WEIT, H.b * WEIT); maleGesicht(p, o, H, h.miene, blick, h.zu, seite); }, "gesicht"), stoff = LEINWAND.mach(STOFF.b, STOFF.h, (p) => maleStoff(p, o), "stoff"); this.wegwerfen.push(gesicht, stoff);
-    this.dazu(B.kopf, figurMaterial(o.skin!, TOENE.haut, this.licht, gesicht), 1); this.dazu(B.rumpf, figurMaterial("#fff", TOENE.stoff, this.licht, stoff), 1); this.dazu(B.glieder, figurMaterial(gliedTon(o), TOENE.glied, this.licht), 0);
+    const gesicht = LEINWAND.mach(2 * H.a * WEIT, 2 * H.b * WEIT, (p) => { p.g.translate(H.a * WEIT, H.b * WEIT); (B.extra.length ? maleGesichtRuhig : maleGesicht)(p, o, H, h.miene, blick, h.zu, seite); }, "gesicht"), stoff = LEINWAND.mach(STOFF.b, STOFF.h, (p) => (B.extra.length ? maleMantel : maleStoff)(p, o), "stoff"); this.wegwerfen.push(gesicht, stoff);
+    this.dazu(B.kopf, figurMaterial(o.skin!, TOENE.haut, this.licht, gesicht), 1); this.dazu(B.rumpf, figurMaterial("#fff", TOENE.stoff, this.licht, stoff), 1); if (B.glieder.idx.length) this.dazu(B.glieder, figurMaterial(gliedTon(o), TOENE.glied, this.licht), 0); for (const e of B.extra) this.dazu(e.t, figurMaterial(e.farbe, TOENE[e.ton], this.licht), e.kontur);
     if (B.haar.idx.length) this.dazu(B.haar, figurMaterial(o.hair ?? "#5a4038", TOENE.haar, this.licht), 1, true);
     if (B.ansatz.idx.length) this.dazu(B.ansatz, figurMaterial(INK, TOENE.glied, this.licht), 0);
     if (B.locken.idx.length) this.dazu(B.locken, figurMaterial(mix(o.hair ?? "#5a4038", "#ffd9a8", 0.34), TOENE.haar, this.licht), 0);
