@@ -199,7 +199,7 @@ Neue Pläne nehmen E (14). Bestehende Pläne mit C bleiben C. Reichweite, Gefüh
 - **Bogen ohne Render:** `node scripts/figurenbogen.mjs <shots.json> <ziel.svg> <figur,figur> [C|D]`
 
 ## 14. Variante E, Standard für neue Clips (entschieden 2027-01-01)
-**Entscheidung von Arman und ChatGPT, das Figurendesign ist damit abgeschlossen.** `new_short.py` trägt E in jeden neuen Plan ein. Ein Plan ohne das Feld oder mit C zeichnet wie bisher. C bleibt als vollständige Alternative. Spielregeln: [director.md](../.agents/skills/neuer-clip/roles/director.md). Bewertung mit Bewegungstest: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), sechster Teil.
+**Entscheidung von Arman und ChatGPT, das Figurendesign ist damit abgeschlossen.** (Seit 2027-01-02 wieder offen, E gilt vorläufig: [FIGUREN_URSACHEN.md](FIGUREN_URSACHEN.md).) `new_short.py` trägt E in jeden neuen Plan ein. Ein Plan ohne das Feld oder mit C zeichnet wie bisher. C bleibt als vollständige Alternative. Spielregeln: [director.md](../.agents/skills/neuer-clip/roles/director.md). Bewertung mit Bewegungstest: [VERGLEICH_FIGUREN.md](VERGLEICH_FIGUREN.md), sechster Teil.
 
 - **Schalter:** `"figuren": "E"` im Plan. Jeder vorhandene Anzug wird umgerechnet (`alsE`).
 - **Zeichnung:** `src/lib/figur_e.ts`. Gelenke, Griffe, Gang, Reaktionen und Prüfungen sind dieselben wie in C. Die Lichtkante ist für E aus.

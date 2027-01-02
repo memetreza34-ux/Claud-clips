@@ -99,7 +99,7 @@ Regeln: Bei Überlegung führen die Augen, bei Schreck und Stoß nicht. Zwei Per
 
 - **Mehrere fertig gemalte Ansichten:** viel Arbeit je Figur, sichtbarer Sprung beim Wechsel. Nein.
 - **2,5D-Rig:** Das haben wir im Kern schon. Ein veröffentlichtes Verfahren dazu ist patentiert ([US 8,791,942](https://patents.google.com/patent/US8791942)), also nicht nachbauen, ohne das zu klären. Wir bleiben bei der eigenen Zeichnung.
-- **Echte 3D-Körper:** nur für Hände und Arme in Nahaufnahme, wie jetzt beim Block. Für ganze Figuren wäre es ein Stilbruch.
+- **Echte 3D-Körper:** nur für Hände und Arme in Nahaufnahme, wie jetzt beim Block. Für ganze Figuren wäre es ein Stilbruch. (Berichtigt 2027-01-02: nie getestet, siehe [FIGUREN_URSACHEN.md](FIGUREN_URSACHEN.md).)
 - **Blender oder andere Engine:** kein belegter Vorteil. Das Problem liegt zuerst in der Kameraposition.
 
 **Heute gemieden** wegen der Figuren: Umkreisen, Blick über die Schulter, Verfolgung von hinten, steile Aufsicht, Gang direkt auf die Kamera. Die Rückenansicht öffnet die ersten drei. Sie ist noch nicht erprobt.

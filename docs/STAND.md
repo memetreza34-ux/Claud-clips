@@ -2,7 +2,7 @@
 
 **Für jede neue Sitzung von Claude oder ChatGPT zuerst lesen.** Eine Seite, immer aktuell. Wer etwas abschließt, ändert diese Datei im selben Commit. Verlauf steht in [CHANGELOG_QUALITY.md](CHANGELOG_QUALITY.md), Regeln in [PRODUCTION_STANDARD.md](PRODUCTION_STANDARD.md) (die gelten, wenn etwas widerspricht).
 
-Stand 2027-01-01 · Arbeitsbranch `feat/look-licht-10a` · kein Merge in `main`
+Stand 2027-01-02 · Arbeitsbranch `feat/look-licht-10a` · kein Merge in `main`
 
 ## Wo wir sind
 - **Ziel:** deutschsprachiger Erklär- und Unterhaltungskanal mit eigener Welt, Bildsprache auf dem Niveau von Rick.clips.
@@ -12,10 +12,10 @@ Stand 2027-01-01 · Arbeitsbranch `feat/look-licht-10a` · kein Merge in `main`
 - **Stimme:** F, 230 Wörter je Minute, abgenommen.
 
 ## Zuletzt
-**Variante E ist Standard für neue Clips, das Figurendesign ist abgeschlossen.** C bleibt für bestehende Clips und als Alternative. Danach Bestandsaufnahme aller Bereiche mit Plan: [BESTANDSAUFNAHME.md](BESTANDSAUFNAHME.md).
+**Die Figurenqualität ist wieder offen.** Ursachenanalyse: [FIGUREN_URSACHEN.md](FIGUREN_URSACHEN.md). Kern: E hat passende Maße, aber zu wenig Körperspiel. Karten stoßen bei Drehung, Aufsicht, Greifen und Schatten an Grenzen. Variante E bleibt vorläufig Standard. Bankraub v2 ruht.
 
 ## Als Nächstes zu entscheiden (Arman und ChatGPT)
-Bankraub v2 mit E beginnen, zuerst als stummes Storyboard aus Skizzen (ohne Render)? Und: Platz schaffen und die T7 schneller anschließen, sonst startet kein Render.
+Beweistest mit sechs Standbildern freigeben: E gegen einen einfachen 3D-Körper mit gezeichnetem Gesicht? Er braucht eine ausdrückliche Render-Freigabe.
 
 Bis dahin baut niemand weiter.
 

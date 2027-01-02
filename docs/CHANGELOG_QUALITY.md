@@ -1,5 +1,11 @@
 # Änderungen im Qualitätsprojekt
 
+## Ursachenanalyse Figurenqualität (2027-01-02, REVIEW_REQUIRED)
+
+- **Neu:** [FIGUREN_URSACHEN.md](FIGUREN_URSACHEN.md) mit Quellen, Vergleichsbild aus eigenen Filmen, Ursachen, Techniken und Beweistest.
+- **Berichtigt:** „3D-Körper wären ein Stilbruch“ war nie getestet. E gilt nicht mehr als abgeschlossen.
+- **Nicht geändert:** Engine, Figuren, Clips. Kein Render, keine Installation, nichts gelöscht.
+
 ## Variante E ist Standard, Bestandsaufnahme (2027-01-01, REVIEW_REQUIRED)
 
 - **Standard:** `new_short.py` trägt `"figuren": "E"` in neue Pläne ein. Vorhandene Pläne bleiben, mit Test. `gefuehle.mjs` zeichnet E, außer der Plan sagt C.
